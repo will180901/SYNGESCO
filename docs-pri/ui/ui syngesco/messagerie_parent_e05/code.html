@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+
+<html class="light" lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-primary-fixed": "#001c38",
+                    "surface-container-low": "#ecf5ff",
+                    "on-primary": "#ffffff",
+                    "primary-fixed": "#d3e4ff",
+                    "surface-container": "#e5effa",
+                    "on-primary-container": "#fdfcff",
+                    "on-tertiary": "#ffffff",
+                    "on-background": "#131d24",
+                    "on-tertiary-container": "#fffbff",
+                    "surface-tint": "#1660a5",
+                    "on-primary-fixed-variant": "#004882",
+                    "tertiary-fixed": "#ffdeaa",
+                    "on-tertiary-fixed-variant": "#5f4100",
+                    "on-surface-variant": "#414751",
+                    "on-secondary": "#ffffff",
+                    "tertiary": "#7a5500",
+                    "tertiary-container": "#9a6c00",
+                    "secondary-container": "#cadeff",
+                    "on-tertiary-fixed": "#271900",
+                    "inverse-on-surface": "#e8f2fd",
+                    "on-secondary-fixed": "#041c35",
+                    "on-secondary-container": "#4e627e",
+                    "tertiary-fixed-dim": "#f9bc4b",
+                    "surface-variant": "#dae4ef",
+                    "on-error-container": "#93000a",
+                    "inverse-surface": "#28313a",
+                    "surface-container-high": "#dfe9f4",
+                    "secondary-fixed": "#d3e4ff",
+                    "on-secondary-fixed-variant": "#344863",
+                    "surface": "#f6f9ff",
+                    "primary-fixed-dim": "#a2c9ff",
+                    "outline-variant": "#c1c7d2",
+                    "error-container": "#ffdad6",
+                    "primary-container": "#3777bd",
+                    "error": "#ba1a1a",
+                    "outline": "#727782",
+                    "on-surface": "#131d24",
+                    "surface-bright": "#f6f9ff",
+                    "secondary": "#4b607c",
+                    "on-error": "#ffffff",
+                    "surface-dim": "#d1dbe6",
+                    "background": "#f6f9ff",
+                    "surface-container-highest": "#dae4ef",
+                    "inverse-primary": "#a2c9ff",
+                    "primary": "#115ea2",
+                    "surface-container-lowest": "#ffffff",
+                    "secondary-fixed-dim": "#b3c8e8"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "fontFamily": {
+                    "headline": ["Plus Jakarta Sans"],
+                    "body": ["Plus Jakarta Sans"],
+                    "label": ["Plus Jakarta Sans"]
+            }
+          },
+        },
+      }
+    </script>
+<style>body {
+    font-family: "Plus Jakarta Sans", sans-serif;
+    background-color: #f6f9ff;
+    background-image: url(https://lh3.googleusercontent.com/aida-public/AB6AXuCyF_WImIq25Qby_xs2nHED2NUnuhYp_SUVNzE-dVSOPrlEk3NEu4cTRv6i6zeMq7N2KVvSyGrenOEoiJfXKLbXjpR5xMnKRjeT5bk-boi9XSRSmGOWhA112s8SZJdk-VdaxL5yp4T9Bg_TzsRSFAstfnd6AaWJC_WMNHPfla-eJZ5BlRWmadsvosSuyX5QyU2rZrvQdvyZmYUb8FBF1KKo7XVghvEnr3_s3fN3oI0KjvmSLigkSy3riUBFNmxnaRleJ4RK8dpb0J50);
+    /* Subtle fractal noise simulation */
+    }
+.message-bubble-left {
+    border-radius: 1rem 1rem 1rem 0.125rem
+    }
+.message-bubble-right {
+    border-radius: 1rem 1rem 0.125rem 1rem
+    }
+.hide-scrollbar::-webkit-scrollbar {
+    display: none
+    }
+.hide-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none
+    }</style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface antialiased">
+<!-- Top Navigation Bar -->
+<header class="fixed top-0 w-full z-50 flex justify-between items-center px-4 h-14 bg-blue-50/80 backdrop-blur-md border-b-[0.5px] border-slate-300/50">
+<div class="flex items-center gap-3">
+<button class="p-2 hover:bg-blue-100/50 rounded-lg transition-all active:scale-95 text-blue-700">
+<span class="material-symbols-outlined" data-icon="arrow_back">arrow_back</span>
+</button>
+<h1 class="text-lg font-bold tracking-tight text-blue-800">Messages</h1>
+</div>
+<div class="flex items-center gap-2">
+<button class="p-2 hover:bg-blue-100/50 rounded-lg transition-all active:scale-95 text-blue-700">
+<span class="material-symbols-outlined" data-icon="edit_square">edit_square</span>
+</button>
+<div class="w-8 h-8 rounded-full overflow-hidden border-[0.5px] border-outline-variant">
+<img alt="Profile" class="w-full h-full object-cover" data-alt="professional portrait of a middle-aged woman with a friendly expression in a modern office setting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC3RgnTLQ1kUrdzpbb1wMfB0SHGv7G9cMmAsz7YBOq9CfTHLk8ACFz16LfP4ugacftzeIOZPi0cgVgCUgIRQeAn4GgLpr7ZgS49DgN3Lgo2fZ-W2F2A45aS_i2nsKgbcNYm1aOLLziI-p0yH-yo0tPO9c7CUCI1Ad5PaiXMKbkXuoiMyxbp3jDSyetKh0MX7pyk1sn1sC-2erMQ4p0XlV4qglyvhN59nnT932_kku_C72aMrWzovlNm_oa-PZR0kSwiqH6iAdbaqoPG"/>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="pt-14 h-screen flex overflow-hidden">
+<!-- Sidebar: Conversation List -->
+<aside class="hidden md:flex w-80 flex-col border-r-[0.5px] border-outline-variant bg-surface-container-lowest">
+<div class="p-4 border-b-[0.5px] border-outline-variant bg-surface-container-low/30">
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-3 top-2.5 text-outline text-sm" data-icon="search">search</span>
+<input class="w-full pl-10 pr-4 py-2 bg-surface-container-low border-none rounded-lg text-sm focus:ring-1 focus:ring-primary placeholder:text-outline transition-all" placeholder="Rechercher une discussion..." type="text"/>
+</div>
+</div>
+<div class="flex-1 overflow-y-auto hide-scrollbar">
+<!-- Conversation Item Active -->
+<div class="p-4 flex items-center gap-3 bg-blue-50 border-r-2 border-primary cursor-pointer transition-colors">
+<div class="relative">
+<img alt="Teacher" class="w-12 h-12 rounded-full object-cover" data-alt="professional school teacher in classroom setting wearing glasses and smiling" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDfVZLSad_FqcgxcetPI_mFM8QtYb2ndkPhOY0FkcQDMGdGGxjgWCQkeMxinPYsaB50CyHbojyEECavqXcxHjmgrCN-MP_dSxzOttYWPgj2Ufl0QcYZMsUxqrz_AFZXdonOzHmFMhDj9lPgLON-fvmPOsRdJjA6EFXKD9N4qtoib9VNGDk1GFtEXjnVBb6PqM19RN-eZPSp5MxVjQoJyXz0HXZ022S4lR7rl7su0300VSPCrAA4NBmDbcMBIwqlft74sLXwC4o6-kdQ"/>
+<div class="absolute bottom-0 right-0 w-3 h-3 bg-green-500 border-2 border-white rounded-full"></div>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-baseline">
+<h3 class="text-sm font-semibold text-on-surface truncate">Mme. Diallo — CM1-B</h3>
+<span class="text-[10px] text-primary font-bold">14:20</span>
+</div>
+<p class="text-xs text-secondary font-medium truncate">Votre message concernant la sortie...</p>
+</div>
+<div class="w-5 h-5 bg-primary text-white text-[10px] flex items-center justify-center rounded-full font-bold">2</div>
+</div>
+<!-- Conversation Item -->
+<div class="p-4 flex items-center gap-3 hover:bg-surface-container-low cursor-pointer transition-colors">
+<img alt="Admin" class="w-12 h-12 rounded-full object-cover grayscale" data-alt="male school administrator in professional attire with neutral background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBDLZQtp1DVeJdY0y2ESPT5ZfpTZphnF-OSCo0S8KJS9pIwlzqP7VA_uZ5sf74u1TfBx9nJNFwjsLBTb--Sc-gGrywVXS-doc7kG6W-Emb0o8cy_YzsYbGbKHDSqSo5adUepfaBpdd_-FXw_2MDaIWMjegdLadCOXZ5L-EYV5oQNGwzQ1nu3m_36gcKIj0K8bpVdtxXpWcNMvQI3lJiyS_1iJEGjj9SrpaX3kDBFhrGoPD5c84U_M1KeY-2fce4s5bg7PETaVMzSO4V"/>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-baseline">
+<h3 class="text-sm font-medium text-on-surface truncate">Direction Scolaire</h3>
+<span class="text-[10px] text-outline">Lun.</span>
+</div>
+<p class="text-xs text-outline truncate">Le relevé de notes est disponible.</p>
+</div>
+</div>
+<!-- Conversation Item -->
+<div class="p-4 flex items-center gap-3 hover:bg-surface-container-low cursor-pointer transition-colors">
+<img alt="Parent" class="w-12 h-12 rounded-full object-cover" data-alt="woman wearing casual clothing in a bright studio lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCJeOuqlpA0BBa34ICoEy9jZPawENRwjofLiwiGNZOUA_b1sA6TBNGUSf3XqzSMu3QBE5aNV34PYDHvePLPfHB3zlmaPWtprwPdO2ZBDU5eT7tawr0rB7-bMPV2sY5ygifQ-ya9naRkuV5xkAOPb76ZJoFmJEtCBRh2S6-fphTAnXcddGGH8g-BJgXAITlgY--9ycEMEVfJLm9L3nAO8mA5H23d3Zgg35XvhoZqIHVHoQqCHjG8Cjm1Ew1dV8lFHMaAr-b7V5N5nlNs"/>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-baseline">
+<h3 class="text-sm font-medium text-on-surface truncate">Maman de Lucas</h3>
+<span class="text-[10px] text-outline">Dim.</span>
+</div>
+<p class="text-xs text-outline truncate">On peut s'organiser pour le covoiturage?</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- Conversation View -->
+<section class="flex-1 flex flex-col bg-surface-container-lowest relative">
+<!-- Chat Header (Mobile & Web Context) -->
+<div class="flex items-center justify-between px-6 py-3 border-b-[0.5px] border-outline-variant bg-surface-container-lowest/80 backdrop-blur-sm">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full border-[0.5px] border-outline-variant overflow-hidden">
+<img alt="Current Chat" class="w-full h-full object-cover" data-alt="school teacher profile photo" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCRX3xLtmOSewKfh7obz2TVANXTM56pGNgqNHieAGIOvGkUvj9vb9oNxkrLv400azGe-d1k9UwPnc-bqwAuRwPbOzBYVKiC2-ZKND2ktXQlmh_yXexg3nWCGwM1xN2l5mVLk3auTDa0ZuGWzq6PHZPIcVnRwtshw44BkcIebmMbLLceD1HyYgRpB-jI0lPLmmcyX22WIzC66oxQwpaYuBcYt0wrSNjbr9Mm03vrR4NPamVu3aEfvu0VWyqgUNrC3ooHIkEUF1uauH31"/>
+</div>
+<div>
+<h2 class="text-sm font-bold text-on-surface">Mme. Diallo — CM1-B</h2>
+<div class="flex items-center gap-1">
+<span class="w-1.5 h-1.5 bg-green-500 rounded-full"></span>
+<span class="text-[10px] text-outline font-medium">En ligne</span>
+</div>
+</div>
+</div>
+<div class="flex gap-1">
+<button class="p-2 text-outline hover:text-primary transition-colors"><span class="material-symbols-outlined" data-icon="videocam">videocam</span></button>
+<button class="p-2 text-outline hover:text-primary transition-colors"><span class="material-symbols-outlined" data-icon="call">call</span></button>
+<button class="p-2 text-outline hover:text-primary transition-colors"><span class="material-symbols-outlined" data-icon="info">info</span></button>
+</div>
+</div>
+<!-- Messages Area -->
+<div class="flex-1 overflow-y-auto p-6 space-y-6 hide-scrollbar bg-surface/40">
+<!-- Date Divider -->
+<div class="flex justify-center">
+<span class="text-[10px] font-bold uppercase tracking-widest text-outline bg-surface-container-high px-3 py-1 rounded-full">Aujourd'hui</span>
+</div>
+<!-- Received Message -->
+<div class="flex items-end gap-2 max-w-[85%]">
+<img alt="avatar" class="w-6 h-6 rounded-full object-cover" data-alt="profile icon" src="https://lh3.googleusercontent.com/aida-public/AB6AXuALEZ3ln6GBolzddOibFy6IlXqhn2QGM_f7xD3r_LSUdlrB3sl3BVv0CyvrwDQEcHNNGBcCDEN5MAQjR-HP16F_pmZ8cskH_iEOfLkHCm3lhJzqdmqhCWs8v2mVR0C6iTplkCTujdmG3ylwCW64u2xjAiSeWgneQtoE-1IHSmruZnAg9Y9swlo-uxghi2s2S9Ks8n92Qq_qNgYaETGprcek613gNbjyxdKw3KDAVBFOYau59ksmsJbN6MpzBvg2rHprP3CfX2fQznUC"/>
+<div class="bg-surface-container-high text-on-surface p-3 message-bubble-left shadow-sm border-[0.5px] border-outline-variant/30">
+<p class="text-sm leading-relaxed">Bonjour ! J'ai bien reçu les documents pour l'inscription de Malik à la sortie de fin d'année. Tout est en ordre.</p>
+<span class="text-[9px] text-outline block mt-1 text-right">14:15</span>
+</div>
+</div>
+<!-- Sent Message -->
+<div class="flex flex-col items-end gap-1 ml-auto max-w-[85%]">
+<div class="bg-primary text-on-primary p-3 message-bubble-right shadow-md border-[0.5px] border-primary-container/20">
+<p class="text-sm leading-relaxed">Parfait, merci beaucoup. Est-ce qu'il y a d'autres éléments à fournir avant vendredi ?</p>
+<div class="flex justify-end items-center gap-1 mt-1">
+<span class="text-[9px] text-blue-100 opacity-80">14:18</span>
+<span class="material-symbols-outlined text-[12px] text-blue-100" data-icon="done_all">done_all</span>
+</div>
+</div>
+</div>
+<!-- Received Message (Typing State Simulation) -->
+<div class="flex items-end gap-2 max-w-[85%]">
+<img alt="avatar" class="w-6 h-6 rounded-full object-cover" data-alt="profile icon" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAZvgzJz34K9yylWLcDqHDJrCL-mOg8DDJg82AmD5f83HHFPxwtunlFOQdJAf3BSIm6RDLTjPAIqUbfVY7fibPu6-U0Z-NW1VU_7nj9BmR9hEOY9-v_aUHH0438KqacQtclxaAuXs4Zplzy0ZYcST5hJfhIGZZPTiqtPtEZ6eCZhyOn53aiE20ybsN5lPI3UkUj8-B83ZvnnIpJE9bCY9uvDFUoEv5VQCZlqtw-gEAFwVG-88gc297AMEfjtvxsesq8DAwuQejr1e9W"/>
+<div class="bg-surface-container-high text-on-surface p-3 message-bubble-left flex gap-1">
+<span class="w-1.5 h-1.5 bg-outline rounded-full animate-pulse"></span>
+<span class="w-1.5 h-1.5 bg-outline rounded-full animate-pulse" style="animation-delay: 0.2s"></span>
+<span class="w-1.5 h-1.5 bg-outline rounded-full animate-pulse" style="animation-delay: 0.4s"></span>
+</div>
+</div>
+</div>
+<!-- Input Bar -->
+<div class="p-4 bg-surface-container-lowest border-t-[0.5px] border-outline-variant">
+<div class="flex items-end gap-3 max-w-5xl mx-auto">
+<div class="flex-1 relative flex items-center">
+<button class="absolute left-2 p-2 text-outline hover:text-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="attachment">attachment</span>
+</button>
+<textarea class="w-full pl-12 pr-12 py-3 bg-surface-container-low border-none rounded-xl text-sm focus:ring-1 focus:ring-primary resize-none placeholder:text-outline transition-all hide-scrollbar" placeholder="Écrire un message..." rows="1"></textarea>
+<button class="absolute right-2 p-2 text-outline hover:text-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="mood">mood</span>
+</button>
+</div>
+<button class="w-11 h-11 bg-primary text-on-primary flex items-center justify-center rounded-xl shadow-lg hover:bg-primary/90 transition-all active:scale-95 group">
+<span class="material-symbols-outlined group-hover:translate-x-0.5 transition-transform" data-icon="send">send</span>
+</button>
+</div>
+</div>
+</section>
+</main>
+<!-- Visual Grain Texture Overlay (3% opacity as requested) -->
+<div class="fixed inset-0 pointer-events-none opacity-[0.03] z-[100]" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCu2Y2rUFiWIa43epsacl_r4d9KcLXel8AhyMDn9yf7OxbDZFHYi-GWq7McUarsuRRlRUzz-2Omo6ebe2EXxpRa51p2X5TC8-2BXZpJ-poyv0hCVf2afRbXXMNEBkFHt6d7all9YdVJFOPH3PjPjKbApw6fVxTZwywshHB-Y-Si_IRDpNq86XSCGmMIQBFSKe2-RlWYsXr1av6uV3GuAy70ET73Jp8ODrcwiaIZAG4NGQGWUo_GqoKcjezOPgj-86Q8hMl7I875mmD_');"></div>
+</body></html>

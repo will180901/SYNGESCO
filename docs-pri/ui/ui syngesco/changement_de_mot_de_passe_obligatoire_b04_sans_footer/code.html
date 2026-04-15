@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+
+<html class="light" lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SYNGESCO - Changement de mot de passe obligatoire</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-dim": "#d1dbe6",
+                        "surface-tint": "#1660a5",
+                        "on-background": "#131d24",
+                        "on-primary-fixed-variant": "#004882",
+                        "primary-fixed-dim": "#a2c9ff",
+                        "on-secondary-container": "#4e627e",
+                        "outline": "#727782",
+                        "tertiary-fixed-dim": "#f9bc4b",
+                        "error": "#ba1a1a",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary-container": "#cadeff",
+                        "on-surface-variant": "#414751",
+                        "surface-container-highest": "#dae4ef",
+                        "on-tertiary-fixed-variant": "#5f4100",
+                        "on-tertiary-fixed": "#271900",
+                        "surface-container-low": "#ecf5ff",
+                        "on-error-container": "#93000a",
+                        "on-primary-container": "#fdfcff",
+                        "on-surface": "#131d24",
+                        "primary-container": "#3777bd",
+                        "secondary-fixed-dim": "#b3c8e8",
+                        "outline-variant": "#c1c7d2",
+                        "secondary": "#4b607c",
+                        "error-container": "#ffdad6",
+                        "tertiary-container": "#9a6c00",
+                        "primary-fixed": "#d3e4ff",
+                        "primary": "#115ea2",
+                        "inverse-on-surface": "#e8f2fd",
+                        "background": "#f6f9ff",
+                        "secondary-fixed": "#d3e4ff",
+                        "surface-container-high": "#dfe9f4",
+                        "on-secondary-fixed-variant": "#344863",
+                        "on-secondary": "#ffffff",
+                        "on-primary-fixed": "#001c38",
+                        "on-tertiary": "#ffffff",
+                        "surface": "#f6f9ff",
+                        "inverse-surface": "#28313a",
+                        "tertiary-fixed": "#ffdeaa",
+                        "on-primary": "#ffffff",
+                        "on-error": "#ffffff",
+                        "inverse-primary": "#a2c9ff",
+                        "on-secondary-fixed": "#041c35",
+                        "surface-variant": "#dae4ef",
+                        "tertiary": "#7a5500",
+                        "surface-container": "#e5effa",
+                        "surface-bright": "#f6f9ff",
+                        "on-tertiary-container": "#fffbff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["Plus Jakarta Sans"],
+                        "body": ["Plus Jakarta Sans"],
+                        "label": ["Plus Jakarta Sans"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .grain-texture {
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+            opacity: 0.03;
+            pointer-events: none;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .btn-texture {
+            position: relative;
+            overflow: hidden;
+        }
+        .btn-texture::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+            opacity: 0.17;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body class="bg-background font-body text-on-surface min-h-screen flex flex-col items-center justify-center p-4">
+<div class="fixed inset-0 grain-texture"></div>
+<!-- Top Navigation Anchor (Non-interactive Shell) -->
+<header class="flex flex-col items-center justify-center w-full pt-12 pb-6 absolute top-0">
+<h1 class="text-2xl font-semibold tracking-tight text-primary">SYNGESCO</h1>
+</header>
+<main class="w-full max-w-md relative z-10 mt-16">
+<!-- Main Card Component -->
+<div class="bg-surface-container-lowest/80 backdrop-blur-md border-[0.5px] border-outline-variant rounded-xl overflow-hidden">
+<!-- Info Banner -->
+<div class="bg-[#EFF6FF] px-6 py-4 flex items-start gap-3 border-b-[0.5px] border-outline-variant/30">
+<span class="material-symbols-outlined text-primary text-[20px] mt-0.5" data-icon="info">info</span>
+<p class="text-sm leading-relaxed text-on-surface-variant">
+                    Pour votre sécurité, vous devez définir votre propre mot de passe avant de continuer.
+                </p>
+</div>
+<!-- Content Area -->
+<div class="p-8 space-y-8">
+<form class="space-y-6">
+<!-- Temporary Password -->
+<div class="space-y-2">
+<label class="text-[11px] font-semibold uppercase tracking-[0.05em] text-on-surface-variant block">Mot de passe temporaire actuel</label>
+<div class="relative">
+<input class="w-full h-11 bg-surface-container-low border-[0.5px] border-outline-variant rounded-lg px-4 text-sm focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary/10 transition-all placeholder:text-outline/50" placeholder="••••••••" type="password"/>
+<span class="material-symbols-outlined absolute right-3 top-2.5 text-outline cursor-pointer" data-icon="visibility">visibility</span>
+</div>
+</div>
+<!-- New Password -->
+<div class="space-y-4">
+<div class="space-y-2">
+<label class="text-[11px] font-semibold uppercase tracking-[0.05em] text-on-surface-variant block">Nouveau mot de passe</label>
+<div class="relative">
+<input class="w-full h-11 bg-surface-container-low border-[0.5px] border-outline-variant rounded-lg px-4 text-sm focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary/10 transition-all placeholder:text-outline/50" placeholder="••••••••" type="password"/>
+<span class="material-symbols-outlined absolute right-3 top-2.5 text-outline cursor-pointer" data-icon="visibility">visibility</span>
+</div>
+</div>
+<!-- Password Strength Indicator -->
+<div class="space-y-2">
+<div class="flex gap-1.5 h-1 w-full">
+<div class="h-full w-1/4 bg-primary rounded-full"></div>
+<div class="h-full w-1/4 bg-primary rounded-full"></div>
+<div class="h-full w-1/4 bg-surface-container-highest rounded-full"></div>
+<div class="h-full w-1/4 bg-surface-container-highest rounded-full"></div>
+</div>
+<span class="text-[10px] font-medium text-primary">Force du mot de passe : Moyen</span>
+</div>
+<!-- Security Rules -->
+<div class="grid grid-cols-1 gap-2.5 bg-surface-container-low/50 p-4 rounded-lg border-[0.5px] border-outline-variant/30">
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-[16px] text-primary" data-icon="check_circle" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="text-xs text-on-surface-variant">Au moins 8 caractères</span>
+</div>
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-[16px] text-primary" data-icon="check_circle" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="text-xs text-on-surface-variant">Une lettre majuscule et une minuscule</span>
+</div>
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-[16px] text-outline/30" data-icon="check_circle">check_circle</span>
+<span class="text-xs text-outline">Un chiffre (0-9)</span>
+</div>
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-[16px] text-outline/30" data-icon="check_circle">check_circle</span>
+<span class="text-xs text-outline">Un caractère spécial (!@#$...)</span>
+</div>
+</div>
+</div>
+<!-- Confirm Password -->
+<div class="space-y-2">
+<label class="text-[11px] font-semibold uppercase tracking-[0.05em] text-on-surface-variant block">Confirmer le nouveau mot de passe</label>
+<input class="w-full h-11 bg-surface-container-low border-[0.5px] border-outline-variant rounded-lg px-4 text-sm focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary/10 transition-all placeholder:text-outline/50" placeholder="••••••••" type="password"/>
+</div>
+<!-- Action Button -->
+<div class="pt-2">
+<button class="btn-texture w-full h-12 bg-primary text-white font-semibold text-sm rounded-lg flex items-center justify-center hover:opacity-90 active:scale-[0.98] transition-all" type="submit">
+                            Définir mon mot de passe
+                        </button>
+</div>
+</form>
+<div class="text-center">
+<button class="text-xs text-primary hover:underline transition-all">
+                        Besoin d'aide ? Contacter l'administrateur
+                    </button>
+</div>
+</div>
+</div>
+<!-- Subtle branding element -->
+</main>
+<!-- Visual Accents -->
+<div class="fixed top-[-10%] right-[-5%] w-[400px] h-[400px] rounded-full bg-primary/5 blur-[120px] -z-10"></div>
+<div class="fixed bottom-[-5%] left-[-5%] w-[300px] h-[300px] rounded-full bg-secondary-container/10 blur-[100px] -z-10"></div>
+</body></html>

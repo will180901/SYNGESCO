@@ -1,0 +1,1311 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CG-01 — Couleurs & Tokens · SYNGESCO Design System</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════════════════════════════
+   SOURCE DE VÉRITÉ — TOUS LES TOKENS SYNGESCO
+   Ce fichier est la référence absolue. Chaque module hérite d'ici.
+═══════════════════════════════════════════════════════════════ */
+:root {
+  --syn-blue-50:#EFF4FB; --syn-blue-100:#D6E4F5; --syn-blue-200:#ADC9EB;
+  --syn-blue-300:#7AABDF; --syn-blue-400:#4A87CE; --syn-blue-500:#2563B8;
+  --syn-blue-600:#1A4FA0; --syn-blue-700:#1A3A6C; --syn-blue-800:#122A52; --syn-blue-900:#0B1C38;
+
+  --syn-gray-50:#F7F9FC; --syn-gray-100:#EDF1F7; --syn-gray-200:#D8E2ED;
+  --syn-gray-300:#B8C9DB; --syn-gray-400:#8A9BB0; --syn-gray-500:#6B7A8D;
+  --syn-gray-600:#4A5568; --syn-gray-700:#3A4A5E; --syn-gray-800:#1E2D42; --syn-gray-900:#0F1724;
+
+  --syn-success-bg:#EDF7F1; --syn-success-border:#A8D5B8; --syn-success-text:#2D7A4F; --syn-success-main:#2D7A4F;
+  --syn-error-bg:#FAEAEA;   --syn-error-border:#E8AAAA;   --syn-error-text:#B44343;   --syn-error-main:#B44343;
+  --syn-warning-bg:#FEF6E8; --syn-warning-border:#F0C878; --syn-warning-text:#B5752A; --syn-warning-main:#B5752A;
+  --syn-info-bg:#EFF4FB;    --syn-info-border:#ADC9EB;    --syn-info-text:#2563B8;    --syn-info-main:#2563B8;
+
+  --syn-bg-page:#F0F4F8; --syn-bg-surface:#FFFFFF; --syn-bg-elevated:#FFFFFF;
+  --syn-bg-sunken:#EDF1F7; --syn-bg-glass:rgba(255,255,255,0.72); --syn-bg-overlay:rgba(15,23,36,0.48);
+
+  --syn-text-primary:#0F1724; --syn-text-secondary:#3A4A5E; --syn-text-tertiary:#6B7A8D;
+  --syn-text-placeholder:#8A9BB0; --syn-text-disabled:#B8C9DB; --syn-text-inverse:#FFFFFF;
+  --syn-text-accent:#2563B8; --syn-text-accent-mid:#4A87CE;
+
+  --syn-border-subtle:#EDF1F7; --syn-border-default:#D8E2ED; --syn-border-strong:#B8C9DB;
+  --syn-border-accent:#4A87CE; --syn-border-focus:#4A87CE;
+
+  --syn-accent:#4A87CE; --syn-accent-hover:#2563B8; --syn-accent-active:#1A4FA0;
+  --syn-accent-subtle:#EFF4FB; --syn-accent-mid:#2563B8; --syn-accent-text:#FFFFFF;
+
+  --syn-glass-blur:blur(14px) saturate(1.4);
+  --syn-glass-border:rgba(255,255,255,0.30);
+
+  --syn-radius-xs:4px; --syn-radius-sm:6px; --syn-radius-md:8px;
+  --syn-radius-lg:10px; --syn-radius-xl:12px;
+
+  --syn-dur-fast:150ms; --syn-dur-normal:200ms; --syn-timing:linear;
+
+  --grain-url:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='256' height='256' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  --grain-op-btn:0.17; --grain-op-card:0.055; --grain-op-bg:0.028;
+}
+[data-theme="dark"] {
+  --syn-bg-page:#0D1117; --syn-bg-surface:#161B22; --syn-bg-elevated:#1C2230;
+  --syn-bg-sunken:#0A0E14; --syn-bg-glass:rgba(22,27,34,0.78); --syn-bg-overlay:rgba(0,0,0,0.65);
+  --syn-text-primary:#E6EDF3; --syn-text-secondary:#8B949E; --syn-text-tertiary:#6E7681;
+  --syn-text-placeholder:#484F58; --syn-text-disabled:#30363D; --syn-text-inverse:#0D1117;
+  --syn-text-accent:#7AABDF; --syn-text-accent-mid:#4A87CE;
+  --syn-border-subtle:#21262D; --syn-border-default:#30363D; --syn-border-strong:#484F58;
+  --syn-border-accent:#4A87CE; --syn-border-focus:#7AABDF;
+  --syn-accent:#4A87CE; --syn-accent-hover:#7AABDF; --syn-accent-active:#2563B8;
+  --syn-accent-subtle:rgba(26,58,108,0.35); --syn-accent-mid:#2563B8; --syn-accent-text:#FFFFFF;
+  --syn-glass-border:rgba(255,255,255,0.07);
+  --syn-success-bg:rgba(45,122,79,0.12); --syn-success-border:#1A5C32; --syn-success-text:#4ADE80;
+  --syn-error-bg:rgba(180,67,67,0.12);   --syn-error-border:#5C1A1A;   --syn-error-text:#F87171;
+  --syn-warning-bg:rgba(181,117,42,0.12);--syn-warning-border:#5C3A0D; --syn-warning-text:#FBBF24;
+  --syn-info-bg:rgba(37,99,184,0.12);    --syn-info-border:#4A87CE;    --syn-info-text:#7AABDF;
+}
+
+/* ─── BASE ─── */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{font-size:16px;scroll-behavior:smooth}
+body{
+  font-family:'Plus Jakarta Sans',system-ui,sans-serif;
+  font-size:13px;line-height:1.6;
+  color:var(--syn-text-primary);
+  background:var(--syn-bg-page);
+  transition:background var(--syn-dur-normal) var(--syn-timing),color var(--syn-dur-normal) var(--syn-timing);
+}
+body::after{
+  content:'';position:fixed;inset:0;
+  background-image:var(--grain-url);background-size:256px 256px;background-repeat:repeat;
+  opacity:var(--grain-op-bg);pointer-events:none;z-index:0;mix-blend-mode:multiply;
+}
+[data-theme="dark"] body::after{mix-blend-mode:screen;opacity:calc(var(--grain-op-bg)*1.8)}
+a{color:inherit;text-decoration:none}
+
+/* ─── NAVBAR ─── */
+.navbar{
+  position:fixed;top:0;left:0;right:0;height:52px;
+  background:var(--syn-bg-glass);
+  backdrop-filter:var(--syn-glass-blur);-webkit-backdrop-filter:var(--syn-glass-blur);
+  border-bottom:0.5px solid var(--syn-border-default);
+  display:flex;align-items:center;padding:0 24px;z-index:200;gap:0;
+}
+.navbar::after{
+  content:'';position:absolute;inset:0;
+  background-image:var(--grain-url);background-size:256px 256px;
+  opacity:calc(var(--grain-op-card)*0.8);mix-blend-mode:overlay;pointer-events:none;
+}
+[data-theme="dark"] .navbar::after{mix-blend-mode:screen}
+.nav-back{font-size:12px;color:var(--syn-text-tertiary);display:flex;align-items:center;gap:5px}
+.nav-back svg{width:14px;height:14px;stroke:currentColor;stroke-width:1.5;fill:none}
+.nav-sep{width:0.5px;height:16px;background:var(--syn-border-default);margin:0 12px}
+.nav-module{
+  display:flex;align-items:center;gap:8px;
+}
+.nav-pill{
+  font-size:10px;font-weight:500;
+  background:var(--syn-accent-subtle);color:var(--syn-text-accent-mid);
+  border:0.5px solid var(--syn-info-border);
+  border-radius:var(--syn-radius-xs);padding:2px 8px;
+}
+.nav-title{font-size:13px;font-weight:600;color:var(--syn-text-primary)}
+.ns{flex:1}
+.toggle-wrap{display:flex;align-items:center;gap:8px}
+.toggle-label{font-size:11px;color:var(--syn-text-tertiary)}
+.toggle-btn{
+  width:40px;height:22px;background:var(--syn-bg-sunken);
+  border:0.5px solid var(--syn-border-default);border-radius:99px;
+  cursor:pointer;position:relative;transition:background var(--syn-dur-normal) var(--syn-timing);outline:none;
+}
+.toggle-btn::before{
+  content:'';position:absolute;top:3px;left:3px;
+  width:14px;height:14px;border-radius:50%;
+  background:var(--syn-accent);transition:transform var(--syn-dur-fast) var(--syn-timing);
+}
+[data-theme="dark"] .toggle-btn::before{transform:translateX(18px)}
+
+/* ─── LAYOUT ─── */
+.layout{display:flex;padding-top:52px;min-height:100vh;position:relative;z-index:1}
+
+/* ─── SIDEBAR ─── */
+.sidebar{
+  width:208px;flex-shrink:0;position:sticky;top:52px;height:calc(100vh - 52px);
+  overflow-y:auto;padding:24px 12px;
+  background:var(--syn-bg-glass);
+  backdrop-filter:var(--syn-glass-blur);-webkit-backdrop-filter:var(--syn-glass-blur);
+  border-right:0.5px solid var(--syn-border-default);
+  position:fixed;top:52px;left:0;bottom:0;
+  overflow-y:auto;scrollbar-width:thin;
+}
+.sidebar::after{
+  content:'';position:absolute;inset:0;
+  background-image:var(--grain-url);background-size:256px 256px;
+  opacity:calc(var(--grain-op-card)*1.1);mix-blend-mode:overlay;pointer-events:none;
+}
+[data-theme="dark"] .sidebar::after{mix-blend-mode:screen}
+.sb-group-label{
+  font-size:10px;font-weight:500;color:var(--syn-text-placeholder);
+  letter-spacing:0.07em;text-transform:uppercase;
+  padding:0 8px;margin:20px 0 6px;
+}
+.sb-group-label:first-child{margin-top:0}
+.sb-item{
+  display:flex;align-items:center;gap:8px;
+  padding:6px 8px;border-radius:var(--syn-radius-xs);
+  font-size:12px;color:var(--syn-text-secondary);
+  transition:background var(--syn-dur-fast) var(--syn-timing),color var(--syn-dur-fast) var(--syn-timing);
+  cursor:pointer;
+}
+.sb-item:hover{background:var(--syn-accent-subtle);color:var(--syn-text-accent)}
+.sb-item.active{background:var(--syn-accent-subtle);color:var(--syn-accent);font-weight:500}
+.sb-num{
+  width:16px;height:16px;border-radius:3px;
+  background:var(--syn-accent-subtle);
+  color:var(--syn-text-accent-mid);
+  font-size:9px;font-weight:600;
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+.sb-item.active .sb-num{background:var(--syn-accent-mid);color:white}
+
+/* ─── CONTENT ─── */
+.content{
+  flex:1;margin-left:208px;
+  padding:40px 48px 80px;
+  max-width:1000px;
+}
+section{padding-top:8px;margin-bottom:56px;scroll-margin-top:72px}
+section:last-child{margin-bottom:0}
+
+/* ─── SECTION HEADER ─── */
+.sec-header{display:flex;align-items:flex-start;gap:14px;margin-bottom:24px;padding-bottom:16px;border-bottom:0.5px solid var(--syn-border-subtle)}
+.sec-num{
+  width:32px;height:32px;border-radius:var(--syn-radius-sm);
+  background:var(--syn-accent);color:white;
+  font-size:12px;font-weight:600;
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px;
+  position:relative;overflow:hidden;
+}
+.sec-num::after{
+  content:'';position:absolute;inset:0;
+  background-image:var(--grain-url);background-size:128px 128px;
+  opacity:var(--grain-op-btn);mix-blend-mode:overlay;pointer-events:none;
+}
+[data-theme="dark"] .sec-num::after{mix-blend-mode:screen}
+.sec-title{font-size:18px;font-weight:600;color:var(--syn-text-primary);letter-spacing:-0.01em;margin-bottom:4px}
+.sec-desc{font-size:12.5px;color:var(--syn-text-secondary);line-height:1.6;max-width:620px}
+
+/* ─── SWATCHES ─── */
+.swatch-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin-bottom:8px}
+.swatch{
+  height:88px;border-radius:var(--syn-radius-sm);
+  cursor:pointer;padding:10px;
+  display:flex;flex-direction:column;justify-content:flex-end;
+  transition:transform var(--syn-dur-fast) var(--syn-timing);
+  position:relative;overflow:hidden;
+  border:0.5px solid transparent;
+}
+.swatch:hover{transform:translateY(-2px)}
+.swatch-label{font-size:10px;font-weight:600;line-height:1.2}
+.swatch-hex{font-size:9px;font-family:'Courier New',monospace;margin-top:2px;opacity:0.85}
+.swatch-copied{
+  position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  font-size:11px;font-weight:600;
+  background:rgba(45,122,79,0.85);color:white;border-radius:inherit;
+  opacity:0;transition:opacity var(--syn-dur-fast) var(--syn-timing);pointer-events:none;
+}
+.swatch.flash .swatch-copied{opacity:1}
+.swatch-tag{
+  display:inline-block;font-size:9px;font-weight:600;
+  padding:1px 5px;border-radius:3px;margin-bottom:4px;
+  background:rgba(255,255,255,0.2);
+}
+
+/* ─── SEMANTIC BLOCKS ─── */
+.sem-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.sem-card{border-radius:var(--syn-radius-md);overflow:hidden;border:0.5px solid var(--syn-border-default)}
+.sem-top{padding:14px 14px 12px;position:relative;overflow:hidden}
+.sem-top::after{
+  content:'';position:absolute;inset:0;
+  background-image:var(--grain-url);background-size:128px 128px;
+  opacity:calc(var(--grain-op-card)*1.5);mix-blend-mode:overlay;pointer-events:none;
+}
+.sem-label{font-size:12px;font-weight:600;margin-bottom:8px}
+.sem-dot{width:28px;height:28px;border-radius:50%;border:2px solid rgba(255,255,255,0.35)}
+.sem-variants{padding:10px 14px;display:flex;flex-direction:column;gap:6px;background:var(--syn-bg-surface)}
+.sem-row{display:flex;align-items:center;gap:8px;font-size:11px}
+.sem-preview{width:10px;height:10px;border-radius:2px;flex-shrink:0}
+.sem-key{color:var(--syn-text-tertiary);min-width:52px}
+.sem-val{color:var(--syn-text-primary);font-family:'Courier New',monospace;font-size:10px}
+
+/* ─── TOKEN TABLE ─── */
+.token-section{margin-bottom:28px}
+.token-section-title{
+  font-size:11px;font-weight:500;color:var(--syn-text-secondary);
+  letter-spacing:0.06em;text-transform:uppercase;
+  margin-bottom:8px;padding-bottom:6px;
+  border-bottom:0.5px solid var(--syn-border-subtle);
+}
+.token-table{width:100%;border-collapse:collapse}
+.token-table th{
+  font-size:10px;font-weight:500;color:var(--syn-text-tertiary);
+  letter-spacing:0.06em;text-transform:uppercase;
+  padding:6px 10px;border-bottom:0.5px solid var(--syn-border-default);
+  text-align:left;background:var(--syn-bg-sunken);
+}
+.token-table td{
+  padding:7px 10px;border-bottom:0.5px solid var(--syn-border-subtle);
+  vertical-align:middle;
+  transition:background var(--syn-dur-fast) var(--syn-timing);
+}
+.token-table tr:hover td{background:var(--syn-accent-subtle)}
+.token-table tr:last-child td{border-bottom:none}
+.tok-name{
+  font-family:'Courier New',monospace;font-size:11px;
+  color:var(--syn-text-accent-mid);cursor:pointer;
+  display:inline-flex;align-items:center;gap:5px;
+}
+.tok-name:hover{color:var(--syn-accent)}
+.tok-preview{display:inline-flex;align-items:center;gap:6px}
+.tok-swatch{width:12px;height:12px;border-radius:2px;border:0.5px solid var(--syn-border-default);flex-shrink:0}
+.tok-hex{font-family:'Courier New',monospace;font-size:11px;color:var(--syn-text-secondary)}
+.tok-dark-preview{display:inline-flex;align-items:center;gap:6px}
+.tok-desc{font-size:11.5px;color:var(--syn-text-tertiary);line-height:1.4}
+.tok-copy-hint{font-size:9px;color:var(--syn-text-placeholder);margin-left:4px}
+
+/* ─── USAGE RULES TABLE ─── */
+.usage-table{width:100%;border-collapse:collapse;border:0.5px solid var(--syn-border-default);border-radius:var(--syn-radius-md);overflow:hidden}
+.usage-table th{background:var(--syn-bg-sunken);font-size:10px;font-weight:500;color:var(--syn-text-tertiary);text-transform:uppercase;letter-spacing:0.06em;padding:8px 12px;text-align:left}
+.usage-table td{padding:8px 12px;border-top:0.5px solid var(--syn-border-subtle);font-size:12px;vertical-align:middle}
+.usage-table tr:hover td{background:var(--syn-accent-subtle)}
+.usage-ctx{font-weight:500;color:var(--syn-text-primary)}
+.usage-token{font-family:'Courier New',monospace;font-size:11px;color:var(--syn-text-accent-mid)}
+.usage-rule{color:var(--syn-text-secondary)}
+
+/* ─── CHARTS ─── */
+.charts-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.chart-full{grid-column:1/-1}
+.chart-card{
+  background:var(--syn-bg-surface);
+  border:0.5px solid var(--syn-border-default);
+  border-radius:var(--syn-radius-md);
+  overflow:hidden;
+  position:relative;
+}
+.chart-card::after{
+  content:'';position:absolute;inset:0;
+  background-image:var(--grain-url);background-size:256px 256px;
+  opacity:calc(var(--grain-op-card)*0.8);mix-blend-mode:overlay;pointer-events:none;z-index:10;
+}
+[data-theme="dark"] .chart-card::after{mix-blend-mode:screen}
+.chart-header{
+  padding:14px 16px 10px;
+  border-bottom:0.5px solid var(--syn-border-subtle);
+  display:flex;align-items:center;justify-content:space-between;
+}
+.chart-title{font-size:12px;font-weight:600;color:var(--syn-text-primary)}
+.chart-sub{font-size:11px;color:var(--syn-text-tertiary);margin-top:1px}
+.chart-badge{
+  font-size:9px;font-weight:500;padding:2px 7px;
+  border-radius:var(--syn-radius-xs);
+  background:var(--syn-accent-subtle);color:var(--syn-text-accent-mid);
+  border:0.5px solid var(--syn-info-border);
+}
+.chart-badge.original{background:var(--syn-warning-bg);color:var(--syn-warning-text);border-color:var(--syn-warning-border)}
+.chart-body{padding:16px}
+.chart-legend{
+  display:flex;gap:16px;flex-wrap:wrap;padding:0 16px 12px;
+}
+.legend-item{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--syn-text-secondary)}
+.legend-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.legend-line{width:16px;height:2px;border-radius:1px;flex-shrink:0}
+
+/* SVG chart common */
+.chart-svg{width:100%;overflow:visible}
+.axis-text{font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-size:10px;fill:var(--syn-text-tertiary)}
+.axis-line{stroke:var(--syn-border-subtle);stroke-width:0.5}
+.grid-line{stroke:var(--syn-border-subtle);stroke-width:0.5;stroke-dasharray:3 3}
+
+/* Donut specific */
+.donut-wrap{position:relative;width:200px;height:200px;margin:0 auto}
+.donut-center{
+  position:absolute;inset:0;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  font-size:28px;font-weight:600;color:var(--syn-text-primary);letter-spacing:-0.03em;
+}
+.donut-center span{font-size:11px;font-weight:400;color:var(--syn-text-tertiary);margin-top:-2px}
+.donut-kpi-list{display:flex;flex-direction:column;gap:10px;padding:8px 0 0}
+.kpi-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.kpi-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.kpi-label{font-size:11px;color:var(--syn-text-secondary);flex:1}
+.kpi-value{font-size:13px;font-weight:600;color:var(--syn-text-primary)}
+.kpi-bar-track{flex:1;height:3px;background:var(--syn-border-subtle);border-radius:2px;overflow:hidden}
+.kpi-bar-fill{height:100%;border-radius:2px;transition:width 0.5s var(--syn-timing)}
+
+/* Heatmap */
+.heatmap-table{width:100%;border-collapse:collapse}
+.heatmap-table th{font-size:9px;font-weight:500;color:var(--syn-text-tertiary);text-align:center;padding:4px 6px;text-transform:uppercase;letter-spacing:0.05em}
+.heatmap-table th:first-child{text-align:left;min-width:90px}
+.heatmap-table td{padding:0;text-align:center}
+.heatmap-table tr th:first-child{padding:4px 8px}
+.hm-cell{
+  display:flex;align-items:center;justify-content:center;
+  font-size:10px;font-weight:500;
+  height:30px;margin:1px;border-radius:3px;
+  transition:transform var(--syn-dur-fast) var(--syn-timing);cursor:default;
+}
+.hm-cell:hover{transform:scale(1.05)}
+.hm-dept{font-size:11px;color:var(--syn-text-secondary);padding:4px 8px;text-align:left}
+
+/* Radar */
+.radar-labels text{font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-size:10px;fill:var(--syn-text-tertiary)}
+
+/* ─── GRAIN DEMO ─── */
+.grain-levels{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.grain-demo{
+  height:80px;border-radius:var(--syn-radius-md);
+  border:0.5px solid var(--syn-border-default);
+  background:var(--syn-accent);
+  position:relative;overflow:hidden;
+  display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:8px;
+}
+.grain-demo::before{
+  content:'';position:absolute;inset:0;
+  background-image:var(--grain-url);background-size:128px 128px;
+  mix-blend-mode:overlay;pointer-events:none;
+}
+.grain-demo.bg-demo{background:var(--syn-bg-surface);border:0.5px solid var(--syn-border-default)}
+.grain-demo.bg-demo::before{mix-blend-mode:multiply}
+[data-theme="dark"] .grain-demo.bg-demo::before{mix-blend-mode:screen}
+.grain-name{font-size:9px;font-weight:500;color:rgba(255,255,255,0.8);position:relative;z-index:1}
+.grain-op{font-size:11px;font-weight:600;color:white;position:relative;z-index:1;font-family:'Courier New',monospace}
+.grain-demo.bg-demo .grain-name,.grain-demo.bg-demo .grain-op{color:var(--syn-text-secondary)}
+
+/* ─── GLASS DEMO ─── */
+.glass-demo-wrap{
+  height:160px;border-radius:var(--syn-radius-md);overflow:hidden;
+  background:linear-gradient(135deg,var(--syn-blue-50) 0%,var(--syn-blue-200) 100%);
+  display:flex;align-items:center;justify-content:center;gap:16px;padding:20px;
+  position:relative;
+}
+[data-theme="dark"] .glass-demo-wrap{background:linear-gradient(135deg,#0B1C38 0%,#4A87CE 100%)}
+.glass-elem{
+  padding:14px 18px;
+  background:var(--syn-bg-glass);
+  backdrop-filter:var(--syn-glass-blur);-webkit-backdrop-filter:var(--syn-glass-blur);
+  border:0.5px solid var(--syn-glass-border);
+  border-radius:var(--syn-radius-md);
+  font-size:11px;color:var(--syn-text-primary);font-weight:500;
+  position:relative;overflow:hidden;
+}
+.glass-elem::after{
+  content:'';position:absolute;inset:0;
+  background-image:var(--grain-url);background-size:128px 128px;
+  opacity:calc(var(--grain-op-card)*1.4);mix-blend-mode:overlay;pointer-events:none;
+}
+[data-theme="dark"] .glass-elem::after{mix-blend-mode:screen}
+.glass-label{font-size:10px;color:var(--syn-text-tertiary);margin-top:4px}
+
+/* ─── RADIUS TABLE ─── */
+.radius-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.radius-demo{
+  background:var(--syn-accent);
+  height:64px;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:2px;
+  position:relative;overflow:hidden;
+}
+.radius-demo::after{
+  content:'';position:absolute;inset:0;
+  background-image:var(--grain-url);background-size:128px 128px;
+  opacity:var(--grain-op-btn);mix-blend-mode:overlay;pointer-events:none;
+}
+[data-theme="dark"] .radius-demo::after{mix-blend-mode:screen}
+.radius-val{font-size:14px;font-weight:600;color:white;position:relative;z-index:1;font-family:'Courier New',monospace}
+.radius-name{font-size:9px;color:rgba(255,255,255,0.7);position:relative;z-index:1}
+
+/* ─── GRADIENT RULE ─── */
+.grad-rule-demo{
+  background:var(--syn-bg-surface);
+  border:0.5px solid var(--syn-border-default);
+  border-radius:var(--syn-radius-md);
+  padding:20px;
+}
+.grad-allowed{
+  background:var(--syn-success-bg);border:0.5px solid var(--syn-success-border);
+  border-radius:var(--syn-radius-sm);padding:8px 12px;
+  font-size:12px;font-weight:500;color:var(--syn-success-text);
+  display:flex;align-items:center;gap:8px;margin-bottom:8px;
+}
+.grad-allowed::before{content:'';width:3px;height:100%;background:var(--syn-success-main);border-radius:2px;flex-shrink:0}
+
+/* ─── INTERDICTIONS ─── */
+.rule-block{
+  padding:10px 14px;border-radius:var(--syn-radius-sm);
+  font-size:12px;margin-bottom:6px;
+  display:flex;align-items:flex-start;gap:10px;
+}
+.rule-block::before{content:'';width:2.5px;min-height:16px;border-radius:2px;flex-shrink:0;margin-top:1px}
+.rule-block.forbidden{background:var(--syn-error-bg);color:var(--syn-error-text)}
+.rule-block.forbidden::before{background:var(--syn-error-main)}
+.rule-block.required{background:var(--syn-success-bg);color:var(--syn-success-text)}
+.rule-block.required::before{background:var(--syn-success-main)}
+.rule-block.warning{background:var(--syn-warning-bg);color:var(--syn-warning-text)}
+.rule-block.warning::before{background:var(--syn-warning-main)}
+.rule-title{font-weight:600}
+.rule-detail{font-size:11px;margin-top:2px;opacity:0.85}
+
+/* ─── UTILITIES ─── */
+.prose{font-size:13px;color:var(--syn-text-secondary);line-height:1.7;margin-bottom:16px;max-width:680px}
+.prose strong{color:var(--syn-text-primary);font-weight:500}
+.subsec-title{font-size:13px;font-weight:600;color:var(--syn-text-primary);margin-bottom:10px;margin-top:20px}
+.copy-feedback{
+  position:fixed;bottom:24px;left:50%;transform:translateX(-50%);
+  background:var(--syn-bg-elevated);color:var(--syn-text-primary);
+  border:0.5px solid var(--syn-border-default);border-radius:var(--syn-radius-md);
+  padding:8px 16px;font-size:12px;font-weight:500;z-index:999;
+  opacity:0;transition:opacity var(--syn-dur-fast) var(--syn-timing);pointer-events:none;
+  backdrop-filter:blur(8px);
+}
+.copy-feedback.show{opacity:1}
+</style>
+</head>
+<body>
+
+<!-- ── NAVBAR ── -->
+<nav class="navbar">
+  <a class="nav-back" href="index.html">
+    <svg viewBox="0 0 16 16"><polyline points="10 3 5 8 10 13"/></svg>Design System
+  </a>
+  <div class="nav-sep"></div>
+  <div class="nav-module">
+    <span class="nav-pill">CG-01</span>
+    <span class="nav-title">Couleurs &amp; Tokens</span>
+  </div>
+  <div class="ns"></div>
+  <div class="toggle-wrap">
+    <span class="toggle-label" id="lbl">Clair</span>
+    <button class="toggle-btn" onclick="toggleTheme()" aria-label="Basculer thème"></button>
+  </div>
+</nav>
+
+<!-- ── LAYOUT ── -->
+<div class="layout">
+
+<!-- ── SIDEBAR ── -->
+<aside class="sidebar">
+  <div class="sb-group-label">Palette</div>
+  <div class="sb-item active" onclick="scrollTo('philosophie')"><div class="sb-num">1</div>Philosophie</div>
+  <div class="sb-item" onclick="scrollTo('palette-bleue')"><div class="sb-num">2</div>Palette Bleue</div>
+  <div class="sb-item" onclick="scrollTo('palette-gris')"><div class="sb-num">3</div>Gris Froids</div>
+  <div class="sb-item" onclick="scrollTo('semantiques')"><div class="sb-num">4</div>Sémantiques</div>
+
+  <div class="sb-group-label">Tokens</div>
+  <div class="sb-item" onclick="scrollTo('tokens-clair')"><div class="sb-num">5</div>Mode Clair</div>
+  <div class="sb-item" onclick="scrollTo('tokens-sombre')"><div class="sb-num">6</div>Mode Sombre</div>
+  <div class="sb-item" onclick="scrollTo('usage')"><div class="sb-num">7</div>Règles d'usage</div>
+
+  <div class="sb-group-label">Graphiques</div>
+  <div class="sb-item" onclick="scrollTo('graphiques')"><div class="sb-num">8</div>5 Types SYNGESCO</div>
+
+  <div class="sb-group-label">Effets</div>
+  <div class="sb-item" onclick="scrollTo('grain')"><div class="sb-num">9</div>Grain</div>
+  <div class="sb-item" onclick="scrollTo('glassmorphism')"><div class="sb-num">10</div>Glassmorphism</div>
+  <div class="sb-item" onclick="scrollTo('radius')"><div class="sb-num">11</div>Border-radius</div>
+  <div class="sb-item" onclick="scrollTo('degrades')"><div class="sb-num">12</div>Dégradés</div>
+  <div class="sb-item" onclick="scrollTo('interdictions')"><div class="sb-num">13</div>Interdictions</div>
+</aside>
+
+<!-- ── MAIN CONTENT ── -->
+<main class="content">
+
+<!-- ═══ 1. PHILOSOPHIE ═══ -->
+<section id="philosophie">
+  <div class="sec-header">
+    <div class="sec-num">1</div>
+    <div>
+      <div class="sec-title">Philosophie chromatique</div>
+      <div class="sec-desc">Les principes directeurs qui gouvernent toutes les décisions de couleur dans SYNGESCO.</div>
+    </div>
+  </div>
+  <p class="prose"><strong>Un seul accent, décliné en 10 niveaux.</strong> SYNGESCO n'utilise qu'une seule couleur d'accent — le Bleu Institutionnel — décliné en 10 niveaux de luminosité. Aucune autre couleur vive n'est autorisée en dehors des 4 couleurs sémantiques (succès, erreur, alerte, info).</p>
+  <p class="prose"><strong>Fonds froids bleutés.</strong> Les gris de SYNGESCO contiennent une légère teinte azurée (+6 bleu sur chaque canal) qui maintient une cohérence chromatique totale avec l'accent. L'interface respire dans une seule famille de couleur.</p>
+  <p class="prose"><strong>Sémantiques désaturées.</strong> Le vert, le rouge, l'orange sémantiques sont volontairement désaturés. Ils restent lisibles et distincts, mais ne cassent pas l'harmonie monochrome. Ils ne crient pas — ils signalent.</p>
+  <p class="prose"><strong>Support natif dual mode.</strong> Chaque token est défini pour le mode clair ET le mode sombre. Il n'y a pas de "version sombre" du design — c'est un seul système qui bascule via une variable CSS <code style="font-family:Courier New;background:var(--syn-bg-sunken);padding:1px 5px;border-radius:3px;font-size:11px">[data-theme]</code>.</p>
+</section>
+
+<!-- ═══ 2. PALETTE BLEUE ═══ -->
+<section id="palette-bleue">
+  <div class="sec-header">
+    <div class="sec-num">2</div>
+    <div>
+      <div class="sec-title">Palette Bleue Institutionnelle</div>
+      <div class="sec-desc">10 niveaux du Bleu SYNGESCO. Cliquez sur une swatch pour copier la valeur hex.</div>
+    </div>
+  </div>
+  <div class="swatch-grid">
+    <div class="swatch" style="background:#EFF4FB;border-color:#D8E2ED" onclick="copySwatch(this,'#EFF4FB')">
+      <div class="swatch-label" style="color:#4A87CE">--syn-blue-50</div>
+      <div class="swatch-hex" style="color:#3A4A5E">#EFF4FB</div>
+      <div class="swatch-copied">Copié !</div>
+    </div>
+    <div class="swatch" style="background:#D6E4F5;border-color:#ADC9EB" onclick="copySwatch(this,'#D6E4F5')">
+      <div class="swatch-label" style="color:#4A87CE">--syn-blue-100</div>
+      <div class="swatch-hex" style="color:#3A4A5E">#D6E4F5</div>
+      <div class="swatch-copied">Copié !</div>
+    </div>
+    <div class="swatch" style="background:#ADC9EB;border-color:#7AABDF" onclick="copySwatch(this,'#ADC9EB')">
+      <div class="swatch-label" style="color:#4A87CE">--syn-blue-200</div>
+      <div class="swatch-hex" style="color:#3A4A5E">#ADC9EB</div>
+      <div class="swatch-copied">Copié !</div>
+    </div>
+    <div class="swatch" style="background:#7AABDF;border-color:#7AABDF" onclick="copySwatch(this,'#7AABDF')">
+      <div class="swatch-label" style="color:#4A87CE">--syn-blue-300</div>
+      <div class="swatch-hex" style="color:#1A4FA0">#7AABDF</div>
+      <div class="swatch-copied">Copié !</div>
+    </div>
+    <div class="swatch" style="background:#4A87CE" onclick="copySwatch(this,'#4A87CE')">
+      <div class="swatch-label" style="color:#EFF4FB">--syn-blue-400</div>
+      <div class="swatch-hex" style="color:#D6E4F5">#4A87CE</div>
+      <div class="swatch-copied">Copié !</div>
+    </div>
+    <div class="swatch" style="background:#2563B8" onclick="copySwatch(this,'#2563B8')">
+      <div class="swatch-label" style="color:#EFF4FB">--syn-blue-500</div>
+      <div class="swatch-hex" style="color:#D6E4F5">#2563B8</div>
+      <div class="swatch-copied">Copié !</div>
+    </div>
+    <div class="swatch" style="background:#2563B8" onclick="copySwatch(this,'#2563B8')">
+      <div class="swatch-label" style="color:#EFF4FB">--syn-blue-600</div>
+      <div class="swatch-hex" style="color:#D6E4F5">#2563B8</div>
+      <div class="swatch-copied">Copié !</div>
+    </div>
+    <div class="swatch" style="background:#4A87CE" onclick="copySwatch(this,'#4A87CE')">
+      <div class="swatch-tag">BRAND PRIMARY</div>
+      <div class="swatch-label" style="color:#EFF4FB">--syn-blue-700</div>
+      <div class="swatch-hex" style="color:#ADC9EB">#4A87CE</div>
+      <div class="swatch-copied">Copié !</div>
+    </div>
+    <div class="swatch" style="background:#1A4FA0" onclick="copySwatch(this,'#1A4FA0')">
+      <div class="swatch-label" style="color:#EFF4FB">--syn-blue-800</div>
+      <div class="swatch-hex" style="color:#ADC9EB">#1A4FA0</div>
+      <div class="swatch-copied">Copié !</div>
+    </div>
+    <div class="swatch" style="background:#0B1C38" onclick="copySwatch(this,'#0B1C38')">
+      <div class="swatch-label" style="color:#EFF4FB">--syn-blue-900</div>
+      <div class="swatch-hex" style="color:#ADC9EB">#0B1C38</div>
+      <div class="swatch-copied">Copié !</div>
+    </div>
+  </div>
+  <p class="prose" style="margin-top:12px"><strong>Règle d'usage :</strong> blue-700 est la couleur de marque principale. blue-500 est l'accent interactif en mode clair. blue-400 est l'accent en mode sombre. Les niveaux 50-200 servent aux surfaces et fonds accentués.</p>
+</section>
+
+<!-- ═══ 3. GRIS FROIDS ═══ -->
+<section id="palette-gris">
+  <div class="sec-header">
+    <div class="sec-num">3</div>
+    <div>
+      <div class="sec-title">Palette Gris Froids</div>
+      <div class="sec-desc">Gris azurés — chaque niveau contient une légère teinte bleue pour la cohérence chromatique.</div>
+    </div>
+  </div>
+  <div class="swatch-grid">
+    <div class="swatch" style="background:#F7F9FC;border-color:#D8E2ED" onclick="copySwatch(this,'#F7F9FC')">
+      <div class="swatch-label" style="color:#3A4A5E">--syn-gray-50</div>
+      <div class="swatch-hex" style="color:#6B7A8D">#F7F9FC</div>
+      <div class="swatch-copied">Copié !</div>
+    </div>
+    <div class="swatch" style="background:#EDF1F7;border-color:#D8E2ED" onclick="copySwatch(this,'#EDF1F7')">
+      <div class="swatch-label" style="color:#3A4A5E">--syn-gray-100</div>
+      <div class="swatch-hex" style="color:#6B7A8D">#EDF1F7</div>
+      <div class="swatch-copied">Copié !</div>
+    </div>
+    <div class="swatch" style="background:#D8E2ED;border-color:#B8C9DB" onclick="copySwatch(this,'#D8E2ED')">
+      <div class="swatch-label" style="color:#3A4A5E">--syn-gray-200</div>
+      <div class="swatch-hex" style="color:#3A4A5E">#D8E2ED</div>
+      <div class="swatch-copied">Copié !</div>
+    </div>
+    <div class="swatch" style="background:#B8C9DB" onclick="copySwatch(this,'#B8C9DB')">
+      <div class="swatch-label" style="color:#1E2D42">--syn-gray-300</div>
+      <div class="swatch-hex" style="color:#1E2D42">#B8C9DB</div>
+      <div class="swatch-copied">Copié !</div>
+    </div>
+    <div class="swatch" style="background:#8A9BB0" onclick="copySwatch(this,'#8A9BB0')">
+      <div class="swatch-label" style="color:#EDF1F7">--syn-gray-400</div>
+      <div class="swatch-hex" style="color:#EDF1F7">#8A9BB0</div>
+      <div class="swatch-copied">Copié !</div>
+    </div>
+    <div class="swatch" style="background:#6B7A8D" onclick="copySwatch(this,'#6B7A8D')">
+      <div class="swatch-label" style="color:#F7F9FC">--syn-gray-500</div>
+      <div class="swatch-hex" style="color:#D8E2ED">#6B7A8D</div>
+      <div class="swatch-copied">Copié !</div>
+    </div>
+    <div class="swatch" style="background:#4A5568" onclick="copySwatch(this,'#4A5568')">
+      <div class="swatch-label" style="color:#F7F9FC">--syn-gray-600</div>
+      <div class="swatch-hex" style="color:#D8E2ED">#4A5568</div>
+      <div class="swatch-copied">Copié !</div>
+    </div>
+    <div class="swatch" style="background:#3A4A5E" onclick="copySwatch(this,'#3A4A5E')">
+      <div class="swatch-label" style="color:#F7F9FC">--syn-gray-700</div>
+      <div class="swatch-hex" style="color:#D8E2ED">#3A4A5E</div>
+      <div class="swatch-copied">Copié !</div>
+    </div>
+    <div class="swatch" style="background:#1E2D42" onclick="copySwatch(this,'#1E2D42')">
+      <div class="swatch-label" style="color:#F7F9FC">--syn-gray-800</div>
+      <div class="swatch-hex" style="color:#B8C9DB">#1E2D42</div>
+      <div class="swatch-copied">Copié !</div>
+    </div>
+    <div class="swatch" style="background:#0F1724" onclick="copySwatch(this,'#0F1724')">
+      <div class="swatch-label" style="color:#F7F9FC">--syn-gray-900</div>
+      <div class="swatch-hex" style="color:#B8C9DB">#0F1724</div>
+      <div class="swatch-copied">Copié !</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 4. SÉMANTIQUES ═══ -->
+<section id="semantiques">
+  <div class="sec-header">
+    <div class="sec-num">4</div>
+    <div>
+      <div class="sec-title">Couleurs Sémantiques</div>
+      <div class="sec-desc">4 états — désaturés et intégrés au monochrome. Chaque état expose 4 tokens : fond, bordure, texte, couleur principale.</div>
+    </div>
+  </div>
+  <div class="sem-grid">
+    <div class="sem-card">
+      <div class="sem-top" style="background:#EDF7F1;border-bottom:0.5px solid #A8D5B8">
+        <div class="sem-label" style="color:#2D7A4F">Succès</div>
+        <div class="sem-dot" style="background:#2D7A4F"></div>
+      </div>
+      <div class="sem-variants">
+        <div class="sem-row"><div class="sem-preview" style="background:#EDF7F1;border:0.5px solid #A8D5B8"></div><span class="sem-key">bg</span><span class="sem-val">#EDF7F1</span></div>
+        <div class="sem-row"><div class="sem-preview" style="background:#A8D5B8"></div><span class="sem-key">border</span><span class="sem-val">#A8D5B8</span></div>
+        <div class="sem-row"><div class="sem-preview" style="background:#2D7A4F"></div><span class="sem-key">text</span><span class="sem-val">#2D7A4F</span></div>
+        <div class="sem-row"><div class="sem-preview" style="background:#2D7A4F"></div><span class="sem-key">main</span><span class="sem-val">#2D7A4F</span></div>
+      </div>
+    </div>
+    <div class="sem-card">
+      <div class="sem-top" style="background:#FAEAEA;border-bottom:0.5px solid #E8AAAA">
+        <div class="sem-label" style="color:#B44343">Erreur</div>
+        <div class="sem-dot" style="background:#B44343"></div>
+      </div>
+      <div class="sem-variants">
+        <div class="sem-row"><div class="sem-preview" style="background:#FAEAEA;border:0.5px solid #E8AAAA"></div><span class="sem-key">bg</span><span class="sem-val">#FAEAEA</span></div>
+        <div class="sem-row"><div class="sem-preview" style="background:#E8AAAA"></div><span class="sem-key">border</span><span class="sem-val">#E8AAAA</span></div>
+        <div class="sem-row"><div class="sem-preview" style="background:#B44343"></div><span class="sem-key">text</span><span class="sem-val">#B44343</span></div>
+        <div class="sem-row"><div class="sem-preview" style="background:#B44343"></div><span class="sem-key">main</span><span class="sem-val">#B44343</span></div>
+      </div>
+    </div>
+    <div class="sem-card">
+      <div class="sem-top" style="background:#FEF6E8;border-bottom:0.5px solid #F0C878">
+        <div class="sem-label" style="color:#B5752A">Alerte</div>
+        <div class="sem-dot" style="background:#B5752A"></div>
+      </div>
+      <div class="sem-variants">
+        <div class="sem-row"><div class="sem-preview" style="background:#FEF6E8;border:0.5px solid #F0C878"></div><span class="sem-key">bg</span><span class="sem-val">#FEF6E8</span></div>
+        <div class="sem-row"><div class="sem-preview" style="background:#F0C878"></div><span class="sem-key">border</span><span class="sem-val">#F0C878</span></div>
+        <div class="sem-row"><div class="sem-preview" style="background:#B5752A"></div><span class="sem-key">text</span><span class="sem-val">#B5752A</span></div>
+        <div class="sem-row"><div class="sem-preview" style="background:#B5752A"></div><span class="sem-key">main</span><span class="sem-val">#B5752A</span></div>
+      </div>
+    </div>
+    <div class="sem-card">
+      <div class="sem-top" style="background:#EFF4FB;border-bottom:0.5px solid #ADC9EB">
+        <div class="sem-label" style="color:#2563B8">Info</div>
+        <div class="sem-dot" style="background:#2563B8"></div>
+      </div>
+      <div class="sem-variants">
+        <div class="sem-row"><div class="sem-preview" style="background:#EFF4FB;border:0.5px solid #ADC9EB"></div><span class="sem-key">bg</span><span class="sem-val">#EFF4FB</span></div>
+        <div class="sem-row"><div class="sem-preview" style="background:#ADC9EB"></div><span class="sem-key">border</span><span class="sem-val">#ADC9EB</span></div>
+        <div class="sem-row"><div class="sem-preview" style="background:#2563B8"></div><span class="sem-key">text</span><span class="sem-val">#2563B8</span></div>
+        <div class="sem-row"><div class="sem-preview" style="background:#2563B8"></div><span class="sem-key">main</span><span class="sem-val">#2563B8</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 5. TOKENS MODE CLAIR ═══ -->
+<section id="tokens-clair">
+  <div class="sec-header">
+    <div class="sec-num">5</div>
+    <div>
+      <div class="sec-title">Tokens — Mode Clair</div>
+      <div class="sec-desc">68 variables CSS nommées. Cliquez sur un token pour le copier. Aucun composant ne référence directement un hex — il référence un token.</div>
+    </div>
+  </div>
+
+  <div class="token-section">
+    <div class="token-section-title">Backgrounds (6 tokens)</div>
+    <table class="token-table">
+      <tr><th>Token</th><th>Valeur</th><th>Usage</th></tr>
+      <tr><td><span class="tok-name" onclick="copyTok(this,'--syn-bg-page')">--syn-bg-page <span class="tok-copy-hint">⌘C</span></span></td><td><div class="tok-preview"><div class="tok-swatch" style="background:#F0F4F8;border-color:#D8E2ED"></div><span class="tok-hex">#F0F4F8</span></div></td><td class="tok-desc">Fond principal de toutes les pages</td></tr>
+      <tr><td><span class="tok-name" onclick="copyTok(this,'--syn-bg-surface')">--syn-bg-surface</span></td><td><div class="tok-preview"><div class="tok-swatch" style="background:#FFFFFF;border-color:#D8E2ED"></div><span class="tok-hex">#FFFFFF</span></div></td><td class="tok-desc">Surface des cartes, modales, tableaux</td></tr>
+      <tr><td><span class="tok-name" onclick="copyTok(this,'--syn-bg-elevated')">--syn-bg-elevated</span></td><td><div class="tok-preview"><div class="tok-swatch" style="background:#FFFFFF;border-color:#D8E2ED"></div><span class="tok-hex">#FFFFFF</span></div></td><td class="tok-desc">Éléments au-dessus de la surface (dropdowns, tooltips)</td></tr>
+      <tr><td><span class="tok-name" onclick="copyTok(this,'--syn-bg-sunken')">--syn-bg-sunken</span></td><td><div class="tok-preview"><div class="tok-swatch" style="background:#EDF1F7;border-color:#D8E2ED"></div><span class="tok-hex">#EDF1F7</span></div></td><td class="tok-desc">Sections enfoncées, headers de tableaux, inputs désactivés</td></tr>
+      <tr><td><span class="tok-name" onclick="copyTok(this,'--syn-bg-glass')">--syn-bg-glass</span></td><td><div class="tok-preview"><div class="tok-swatch" style="background:rgba(255,255,255,0.72);border-color:#D8E2ED"></div><span class="tok-hex">rgba(255,255,255,0.72)</span></div></td><td class="tok-desc">Sidebar, cartes glass, toasts (avec backdrop-filter)</td></tr>
+      <tr><td><span class="tok-name" onclick="copyTok(this,'--syn-bg-overlay')">--syn-bg-overlay</span></td><td><div class="tok-preview"><div class="tok-swatch" style="background:rgba(15,23,36,0.48)"></div><span class="tok-hex">rgba(15,23,36,0.48)</span></div></td><td class="tok-desc">Fond derrière les modales et drawers</td></tr>
+    </table>
+  </div>
+
+  <div class="token-section">
+    <div class="token-section-title">Textes (8 tokens)</div>
+    <table class="token-table">
+      <tr><th>Token</th><th>Valeur</th><th>Usage</th></tr>
+      <tr><td><span class="tok-name" onclick="copyTok(this,'--syn-text-primary')">--syn-text-primary</span></td><td><div class="tok-preview"><div class="tok-swatch" style="background:#0F1724"></div><span class="tok-hex">#0F1724</span></div></td><td class="tok-desc">Corps de texte principal, titres, valeurs</td></tr>
+      <tr><td><span class="tok-name" onclick="copyTok(this,'--syn-text-secondary')">--syn-text-secondary</span></td><td><div class="tok-preview"><div class="tok-swatch" style="background:#3A4A5E"></div><span class="tok-hex">#3A4A5E</span></div></td><td class="tok-desc">Texte secondaire, descriptions, labels</td></tr>
+      <tr><td><span class="tok-name" onclick="copyTok(this,'--syn-text-tertiary')">--syn-text-tertiary</span></td><td><div class="tok-preview"><div class="tok-swatch" style="background:#6B7A8D"></div><span class="tok-hex">#6B7A8D</span></div></td><td class="tok-desc">Métadonnées, captions, texte d'aide</td></tr>
+      <tr><td><span class="tok-name" onclick="copyTok(this,'--syn-text-placeholder')">--syn-text-placeholder</span></td><td><div class="tok-preview"><div class="tok-swatch" style="background:#8A9BB0"></div><span class="tok-hex">#8A9BB0</span></div></td><td class="tok-desc">Placeholders d'input, texte à compléter</td></tr>
+      <tr><td><span class="tok-name" onclick="copyTok(this,'--syn-text-disabled')">--syn-text-disabled</span></td><td><div class="tok-preview"><div class="tok-swatch" style="background:#B8C9DB"></div><span class="tok-hex">#B8C9DB</span></div></td><td class="tok-desc">Éléments désactivés, non-interactifs</td></tr>
+      <tr><td><span class="tok-name" onclick="copyTok(this,'--syn-text-inverse')">--syn-text-inverse</span></td><td><div class="tok-preview"><div class="tok-swatch" style="background:#FFFFFF;border-color:#D8E2ED"></div><span class="tok-hex">#FFFFFF</span></div></td><td class="tok-desc">Texte sur fond sombre (boutons accent, badges colorés)</td></tr>
+      <tr><td><span class="tok-name" onclick="copyTok(this,'--syn-text-accent')">--syn-text-accent</span></td><td><div class="tok-preview"><div class="tok-swatch" style="background:#4A87CE"></div><span class="tok-hex">#4A87CE</span></div></td><td class="tok-desc">Liens, éléments accentués, pilules de module</td></tr>
+      <tr><td><span class="tok-name" onclick="copyTok(this,'--syn-text-accent-mid')">--syn-text-accent-mid</span></td><td><div class="tok-preview"><div class="tok-swatch" style="background:#2563B8"></div><span class="tok-hex">#2563B8</span></div></td><td class="tok-desc">Liens en hover, tokens en code, navigation active</td></tr>
+    </table>
+  </div>
+
+  <div class="token-section">
+    <div class="token-section-title">Bordures (5 tokens)</div>
+    <table class="token-table">
+      <tr><th>Token</th><th>Valeur</th><th>Usage</th></tr>
+      <tr><td><span class="tok-name" onclick="copyTok(this,'--syn-border-subtle')">--syn-border-subtle</span></td><td><div class="tok-preview"><div class="tok-swatch" style="background:#EDF1F7;border-color:#D8E2ED"></div><span class="tok-hex">#EDF1F7</span></div></td><td class="tok-desc">Séparateurs internes, lignes de tableau très discrètes</td></tr>
+      <tr><td><span class="tok-name" onclick="copyTok(this,'--syn-border-default')">--syn-border-default</span></td><td><div class="tok-preview"><div class="tok-swatch" style="background:#D8E2ED"></div><span class="tok-hex">#D8E2ED</span></div></td><td class="tok-desc">Bordure standard de tous les composants</td></tr>
+      <tr><td><span class="tok-name" onclick="copyTok(this,'--syn-border-strong')">--syn-border-strong</span></td><td><div class="tok-preview"><div class="tok-swatch" style="background:#B8C9DB"></div><span class="tok-hex">#B8C9DB</span></div></td><td class="tok-desc">Bordure en survol, contenu important, boutons ghost</td></tr>
+      <tr><td><span class="tok-name" onclick="copyTok(this,'--syn-border-accent')">--syn-border-accent</span></td><td><div class="tok-preview"><div class="tok-swatch" style="background:#2563B8"></div><span class="tok-hex">#2563B8</span></div></td><td class="tok-desc">Cartes en survol, inputs en focus, éléments sélectionnés</td></tr>
+      <tr><td><span class="tok-name" onclick="copyTok(this,'--syn-border-focus')">--syn-border-focus</span></td><td><div class="tok-preview"><div class="tok-swatch" style="background:#4A87CE"></div><span class="tok-hex">#4A87CE</span></div></td><td class="tok-desc">Anneau de focus clavier (outline-offset: 2px)</td></tr>
+    </table>
+  </div>
+
+  <div class="token-section">
+    <div class="token-section-title">Accents interactifs (6 tokens)</div>
+    <table class="token-table">
+      <tr><th>Token</th><th>Valeur</th><th>Usage</th></tr>
+      <tr><td><span class="tok-name" onclick="copyTok(this,'--syn-accent')">--syn-accent</span></td><td><div class="tok-preview"><div class="tok-swatch" style="background:#4A87CE"></div><span class="tok-hex">#4A87CE</span></div></td><td class="tok-desc">Couleur d'accent au repos — BRAND primaire</td></tr>
+      <tr><td><span class="tok-name" onclick="copyTok(this,'--syn-accent-hover')">--syn-accent-hover</span></td><td><div class="tok-preview"><div class="tok-swatch" style="background:#2563B8"></div><span class="tok-hex">#2563B8</span></div></td><td class="tok-desc">Survol des boutons et éléments interactifs principaux</td></tr>
+      <tr><td><span class="tok-name" onclick="copyTok(this,'--syn-accent-active')">--syn-accent-active</span></td><td><div class="tok-preview"><div class="tok-swatch" style="background:#1A4FA0"></div><span class="tok-hex">#1A4FA0</span></div></td><td class="tok-desc">État actif (clic maintenu) des éléments interactifs</td></tr>
+      <tr><td><span class="tok-name" onclick="copyTok(this,'--syn-accent-subtle')">--syn-accent-subtle</span></td><td><div class="tok-preview"><div class="tok-swatch" style="background:#EFF4FB;border-color:#D8E2ED"></div><span class="tok-hex">#EFF4FB</span></div></td><td class="tok-desc">Fond des pilules, badges, éléments accentués doux</td></tr>
+      <tr><td><span class="tok-name" onclick="copyTok(this,'--syn-accent-mid')">--syn-accent-mid</span></td><td><div class="tok-preview"><div class="tok-swatch" style="background:#2563B8"></div><span class="tok-hex">#2563B8</span></div></td><td class="tok-desc">Boutons secondaires, liens actifs, icônes principales</td></tr>
+      <tr><td><span class="tok-name" onclick="copyTok(this,'--syn-accent-text')">--syn-accent-text</span></td><td><div class="tok-preview"><div class="tok-swatch" style="background:#FFFFFF;border-color:#D8E2ED"></div><span class="tok-hex">#FFFFFF</span></div></td><td class="tok-desc">Texte sur fond accent (labels de boutons primaires)</td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- ═══ 6. TOKENS MODE SOMBRE ═══ -->
+<section id="tokens-sombre">
+  <div class="sec-header">
+    <div class="sec-num">6</div>
+    <div>
+      <div class="sec-title">Tokens — Mode Sombre</div>
+      <div class="sec-desc">Mêmes noms de tokens, valeurs adaptées. Le basculement est total — aucun composant ne nécessite de modification.</div>
+    </div>
+  </div>
+  <div class="token-section">
+    <div class="token-section-title">Backgrounds sombre</div>
+    <table class="token-table">
+      <tr><th>Token</th><th>Mode Clair</th><th>Mode Sombre</th><th>Usage</th></tr>
+      <tr><td><span class="tok-name">--syn-bg-page</span></td><td><div class="tok-preview"><div class="tok-swatch" style="background:#F0F4F8;border:0.5px solid #D8E2ED"></div><span class="tok-hex">#F0F4F8</span></div></td><td><div class="tok-preview"><div class="tok-swatch" style="background:#0D1117"></div><span class="tok-hex">#0D1117</span></div></td><td class="tok-desc">Page background</td></tr>
+      <tr><td><span class="tok-name">--syn-bg-surface</span></td><td><div class="tok-preview"><div class="tok-swatch" style="background:#FFFFFF;border:0.5px solid #D8E2ED"></div><span class="tok-hex">#FFFFFF</span></div></td><td><div class="tok-preview"><div class="tok-swatch" style="background:#161B22"></div><span class="tok-hex">#161B22</span></div></td><td class="tok-desc">Surface des cartes</td></tr>
+      <tr><td><span class="tok-name">--syn-bg-elevated</span></td><td><div class="tok-preview"><div class="tok-swatch" style="background:#FFFFFF;border:0.5px solid #D8E2ED"></div><span class="tok-hex">#FFFFFF</span></div></td><td><div class="tok-preview"><div class="tok-swatch" style="background:#1C2230"></div><span class="tok-hex">#1C2230</span></div></td><td class="tok-desc">Éléments au-dessus</td></tr>
+      <tr><td><span class="tok-name">--syn-bg-sunken</span></td><td><div class="tok-preview"><div class="tok-swatch" style="background:#EDF1F7;border:0.5px solid #D8E2ED"></div><span class="tok-hex">#EDF1F7</span></div></td><td><div class="tok-preview"><div class="tok-swatch" style="background:#0A0E14"></div><span class="tok-hex">#0A0E14</span></div></td><td class="tok-desc">Zones enfoncées</td></tr>
+    </table>
+  </div>
+  <div class="token-section">
+    <div class="token-section-title">Textes sombre</div>
+    <table class="token-table">
+      <tr><th>Token</th><th>Mode Clair</th><th>Mode Sombre</th><th>Usage</th></tr>
+      <tr><td><span class="tok-name">--syn-text-primary</span></td><td><div class="tok-preview"><div class="tok-swatch" style="background:#0F1724"></div><span class="tok-hex">#0F1724</span></div></td><td><div class="tok-preview"><div class="tok-swatch" style="background:#E6EDF3"></div><span class="tok-hex">#E6EDF3</span></div></td><td class="tok-desc">Texte principal</td></tr>
+      <tr><td><span class="tok-name">--syn-text-secondary</span></td><td><div class="tok-preview"><div class="tok-swatch" style="background:#3A4A5E"></div><span class="tok-hex">#3A4A5E</span></div></td><td><div class="tok-preview"><div class="tok-swatch" style="background:#8B949E"></div><span class="tok-hex">#8B949E</span></div></td><td class="tok-desc">Texte secondaire</td></tr>
+      <tr><td><span class="tok-name">--syn-text-tertiary</span></td><td><div class="tok-preview"><div class="tok-swatch" style="background:#6B7A8D"></div><span class="tok-hex">#6B7A8D</span></div></td><td><div class="tok-preview"><div class="tok-swatch" style="background:#6E7681"></div><span class="tok-hex">#6E7681</span></div></td><td class="tok-desc">Texte tertiaire</td></tr>
+      <tr><td><span class="tok-name">--syn-text-accent</span></td><td><div class="tok-preview"><div class="tok-swatch" style="background:#4A87CE"></div><span class="tok-hex">#4A87CE</span></div></td><td><div class="tok-preview"><div class="tok-swatch" style="background:#7AABDF"></div><span class="tok-hex">#7AABDF</span></div></td><td class="tok-desc">Texte accent</td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- ═══ 7. RÈGLES D'USAGE ═══ -->
+<section id="usage">
+  <div class="sec-header">
+    <div class="sec-num">7</div>
+    <div>
+      <div class="sec-title">Règles d'usage par contexte</div>
+      <div class="sec-desc">Quel token utiliser dans quel contexte — la règle absolue pour chaque situation.</div>
+    </div>
+  </div>
+  <table class="usage-table">
+    <tr><th>Contexte</th><th>Token recommandé</th><th>Règle</th></tr>
+    <tr><td class="usage-ctx">Fond de page</td><td class="usage-token">--syn-bg-page</td><td class="usage-rule">Toujours. Jamais de blanc pur directement en page</td></tr>
+    <tr><td class="usage-ctx">Carte / panneau</td><td class="usage-token">--syn-bg-surface</td><td class="usage-rule">Surface principale de tout composant délimité</td></tr>
+    <tr><td class="usage-ctx">Sidebar / topbar</td><td class="usage-token">--syn-bg-glass + backdrop-filter</td><td class="usage-rule">Glassmorphism obligatoire sur navigation principale</td></tr>
+    <tr><td class="usage-ctx">Toast / notification</td><td class="usage-token">--syn-bg-glass + backdrop-filter</td><td class="usage-rule">Glassmorphism pour les toasts</td></tr>
+    <tr><td class="usage-ctx">Modal fond</td><td class="usage-token">--syn-bg-overlay</td><td class="usage-rule">Overlay semi-transparent derrière la modale</td></tr>
+    <tr><td class="usage-ctx">Titre H1–H2</td><td class="usage-token">--syn-text-primary</td><td class="usage-rule">Jamais de couleur d'accent sur les titres principaux</td></tr>
+    <tr><td class="usage-ctx">Labels de formulaire</td><td class="usage-token">--syn-text-secondary</td><td class="usage-rule">Labels moins importants que les valeurs</td></tr>
+    <tr><td class="usage-ctx">Placeholder d'input</td><td class="usage-token">--syn-text-placeholder</td><td class="usage-rule">Distinctement plus clair que le texte saisi</td></tr>
+    <tr><td class="usage-ctx">Bordure composant</td><td class="usage-token">--syn-border-default</td><td class="usage-rule">0.5px solid, jamais 1px sauf exception documentée</td></tr>
+    <tr><td class="usage-ctx">Bouton primaire</td><td class="usage-token">--syn-accent → --syn-accent-hover → --syn-accent-active</td><td class="usage-rule">Trois états obligatoires. Grain prononcé sur tous</td></tr>
+    <tr><td class="usage-ctx">Bouton ghost</td><td class="usage-token">transparent / --syn-border-strong / --syn-text-secondary</td><td class="usage-rule">Fond transparent, bordure strong, texte secondary</td></tr>
+    <tr><td class="usage-ctx">Alerte succès</td><td class="usage-token">--syn-success-bg + --syn-success-border + --syn-success-text</td><td class="usage-rule">Les 3 tokens ensemble — jamais un seul isolé</td></tr>
+  </table>
+</section>
+
+<!-- ═══ 8. LES 5 GRAPHIQUES ═══ -->
+<section id="graphiques">
+  <div class="sec-header">
+    <div class="sec-num">8</div>
+    <div>
+      <div class="sec-title">Les 5 Types de Graphiques SYNGESCO</div>
+      <div class="sec-desc">3 types standards + 2 types originaux SYNGESCO. Les dégradés ne sont autorisés que sous les courbes (line chart).</div>
+    </div>
+  </div>
+
+  <!-- GRAPHIQUE 1 — BARRES -->
+  <div class="chart-card chart-full" style="margin-bottom:16px">
+    <div class="chart-header">
+      <div><div class="chart-title">Type 1 — Graphique en Barres</div><div class="chart-sub">Taux de présence mensuel · Lycée de Bacongo · Brazzaville</div></div>
+      <span class="chart-badge">Standard</span>
+    </div>
+    <div class="chart-body">
+      <svg class="chart-svg" viewBox="0 0 580 200" style="height:200px">
+        <defs></defs>
+        <!-- Grid -->
+        <line class="grid-line" x1="48" y1="20" x2="560" y2="20"/>
+        <line class="grid-line" x1="48" y1="60" x2="560" y2="60"/>
+        <line class="grid-line" x1="48" y1="100" x2="560" y2="100"/>
+        <line class="grid-line" x1="48" y1="140" x2="560" y2="140"/>
+        <!-- Y axis labels -->
+        <text class="axis-text" x="40" y="24" text-anchor="end">100%</text>
+        <text class="axis-text" x="40" y="64" text-anchor="end">75%</text>
+        <text class="axis-text" x="40" y="104" text-anchor="end">50%</text>
+        <text class="axis-text" x="40" y="144" text-anchor="end">25%</text>
+        <!-- Bars: h = (val/100)*120, y = 160 - h -->
+        <!-- Jan 82% h=98.4 y=61.6 -->
+        <rect x="60" y="62" width="60" height="98" rx="4" fill="#2563B8" opacity="0.9"/>
+        <!-- Fév 78% h=93.6 y=66.4 -->
+        <rect x="148" y="66" width="60" height="94" rx="4" fill="#4A87CE" opacity="0.9"/>
+        <!-- Mar 85% h=102 y=58 -->
+        <rect x="236" y="58" width="60" height="102" rx="4" fill="#2563B8" opacity="0.9"/>
+        <!-- Avr 88% h=105.6 y=54.4 -->
+        <rect x="324" y="54" width="60" height="106" rx="4" fill="#2563B8" opacity="0.9"/>
+        <!-- Mai 86% h=103.2 y=56.8 -->
+        <rect x="412" y="57" width="60" height="103" rx="4" fill="#2563B8" opacity="0.9"/>
+        <!-- Jun 91% h=109.2 y=50.8 -->
+        <rect x="500" y="51" width="60" height="109" rx="4" fill="#4A87CE" opacity="0.9"/>
+        <!-- Values on bars -->
+        <text class="axis-text" x="90" y="55" text-anchor="middle" style="font-weight:600;fill:#4A87CE">82%</text>
+        <text class="axis-text" x="178" y="59" text-anchor="middle" style="font-weight:600;fill:#4A87CE">78%</text>
+        <text class="axis-text" x="266" y="51" text-anchor="middle" style="font-weight:600;fill:#4A87CE">85%</text>
+        <text class="axis-text" x="354" y="47" text-anchor="middle" style="font-weight:600;fill:#4A87CE">88%</text>
+        <text class="axis-text" x="442" y="50" text-anchor="middle" style="font-weight:600;fill:#4A87CE">86%</text>
+        <text class="axis-text" x="530" y="44" text-anchor="middle" style="font-weight:600;fill:#4A87CE">91%</text>
+        <!-- Baseline -->
+        <line class="axis-line" x1="48" y1="160" x2="570" y2="160"/>
+        <!-- X labels -->
+        <text class="axis-text" x="90" y="176" text-anchor="middle">Janvier</text>
+        <text class="axis-text" x="178" y="176" text-anchor="middle">Février</text>
+        <text class="axis-text" x="266" y="176" text-anchor="middle">Mars</text>
+        <text class="axis-text" x="354" y="176" text-anchor="middle">Avril</text>
+        <text class="axis-text" x="442" y="176" text-anchor="middle">Mai</text>
+        <text class="axis-text" x="530" y="176" text-anchor="middle">Juin</text>
+      </svg>
+    </div>
+    <div style="padding:0 16px 12px;font-size:11px;color:var(--syn-text-tertiary)">
+      ✦ Pas de dégradé sur les barres · Border-radius 4px en haut uniquement · Palette bleue SYNGESCO
+    </div>
+  </div>
+
+  <!-- GRAPHIQUE 2 — COURBES avec dégradé -->
+  <div class="chart-card chart-full" style="margin-bottom:16px">
+    <div class="chart-header">
+      <div><div class="chart-title">Type 2 — Graphique en Courbes</div><div class="chart-sub">Évolution des moyennes générales · Comparatif 3 classes · Année 2025–2026</div></div>
+      <span class="chart-badge">Standard</span>
+    </div>
+    <div class="chart-legend">
+      <div class="legend-item"><div class="legend-line" style="background:#2563B8"></div>6ème A — 14.2 → 15.1</div>
+      <div class="legend-item"><div class="legend-line" style="background:#2D7A4F"></div>4ème B — 12.6 → 13.9</div>
+      <div class="legend-item"><div class="legend-line" style="background:#B5752A"></div>Tle C — 11.8 → 13.1</div>
+    </div>
+    <div class="chart-body" style="padding-top:0">
+      <svg class="chart-svg" viewBox="0 0 560 180" style="height:180px">
+        <defs>
+          <!-- Dégradé courbe 1 (bleu) — SEUL endroit autorisé pour les dégradés -->
+          <linearGradient id="grad-line1" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#2563B8" stop-opacity="0.22"/>
+            <stop offset="100%" stop-color="#2563B8" stop-opacity="0"/>
+          </linearGradient>
+          <!-- Dégradé courbe 2 (vert) -->
+          <linearGradient id="grad-line2" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#2D7A4F" stop-opacity="0.22"/>
+            <stop offset="100%" stop-color="#2D7A4F" stop-opacity="0"/>
+          </linearGradient>
+          <!-- Dégradé courbe 3 (amber) -->
+          <linearGradient id="grad-line3" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#B5752A" stop-opacity="0.22"/>
+            <stop offset="100%" stop-color="#B5752A" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <!-- Grid -->
+        <line class="grid-line" x1="48" y1="20" x2="530" y2="20"/>
+        <line class="grid-line" x1="48" y1="55" x2="530" y2="55"/>
+        <line class="grid-line" x1="48" y1="90" x2="530" y2="90"/>
+        <line class="grid-line" x1="48" y1="125" x2="530" y2="125"/>
+        <!-- Y labels: 20/17.5/15/12.5/10 mapped to y=20/55/90/125/160 -->
+        <text class="axis-text" x="42" y="24" text-anchor="end">20</text>
+        <text class="axis-text" x="42" y="59" text-anchor="end">17.5</text>
+        <text class="axis-text" x="42" y="94" text-anchor="end">15</text>
+        <text class="axis-text" x="42" y="129" text-anchor="end">12.5</text>
+        <text class="axis-text" x="42" y="164" text-anchor="end">10</text>
+        <!-- X positions: T1=140, T2=290, T3=440 -->
+        <!-- Y formula: y = 160 - ((val-10)/10)*140 -->
+        <!-- 6ème A: 14.2→ y=104.8, 13.8→y=109.2, 15.1→y=95.6 -->
+        <!-- Area 1 -->
+        <path d="M140,105 C215,105 215,96 290,109 C365,109 365,96 440,96 L440,160 L290,160 L140,160 Z" fill="url(#grad-line1)"/>
+        <!-- Line 1 -->
+        <path d="M140,105 C215,105 215,96 290,109 C365,109 365,96 440,96" stroke="#2563B8" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <!-- 4ème B: 12.6→y=130.4, 13.2→y=122, 13.9→y=112.6 -->
+        <!-- Area 2 -->
+        <path d="M140,130 C215,130 215,122 290,122 C365,122 365,113 440,113 L440,160 L290,160 L140,160 Z" fill="url(#grad-line2)"/>
+        <!-- Line 2 -->
+        <path d="M140,130 C215,130 215,122 290,122 C365,122 365,113 440,113" stroke="#2D7A4F" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <!-- Tle C: 11.8→y=141.2, 12.5→y=131, 13.1→y=123.4 -->
+        <!-- Area 3 -->
+        <path d="M140,141 C215,141 215,131 290,131 C365,131 365,123 440,123 L440,160 L290,160 L140,160 Z" fill="url(#grad-line3)"/>
+        <!-- Line 3 -->
+        <path d="M140,141 C215,141 215,131 290,131 C365,131 365,123 440,123" stroke="#B5752A" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <!-- Dots -->
+        <circle cx="140" cy="105" r="3.5" fill="#2563B8"/><circle cx="290" cy="109" r="3.5" fill="#2563B8"/><circle cx="440" cy="96" r="3.5" fill="#2563B8"/>
+        <circle cx="140" cy="130" r="3.5" fill="#2D7A4F"/><circle cx="290" cy="122" r="3.5" fill="#2D7A4F"/><circle cx="440" cy="113" r="3.5" fill="#2D7A4F"/>
+        <circle cx="140" cy="141" r="3.5" fill="#B5752A"/><circle cx="290" cy="131" r="3.5" fill="#B5752A"/><circle cx="440" cy="123" r="3.5" fill="#B5752A"/>
+        <!-- Baseline -->
+        <line class="axis-line" x1="48" y1="160" x2="540" y2="160"/>
+        <text class="axis-text" x="140" y="175" text-anchor="middle">Trimestre 1</text>
+        <text class="axis-text" x="290" y="175" text-anchor="middle">Trimestre 2</text>
+        <text class="axis-text" x="440" y="175" text-anchor="middle">Trimestre 3</text>
+      </svg>
+    </div>
+    <div style="padding:0 16px 12px;font-size:11px;color:var(--syn-text-tertiary)">
+      ✦ <strong style="color:var(--syn-warning-text)">Dégradé AUTORISÉ ici uniquement</strong> — sous chaque courbe, de la couleur de la courbe à 0% d'opacité en bas · Chaque courbe a son propre dégradé
+    </div>
+  </div>
+
+  <div class="charts-grid">
+    <!-- GRAPHIQUE 3 — ANNEAU DE PERFORMANCE -->
+    <div class="chart-card">
+      <div class="chart-header">
+        <div><div class="chart-title">Type 3 — Anneau de Performance</div><div class="chart-sub">KPI multi-indicateurs · École Jean-Baptiste</div></div>
+        <span class="chart-badge original">Original SYNGESCO</span>
+      </div>
+      <div class="chart-body" style="display:flex;gap:20px;align-items:center">
+        <div>
+          <svg width="160" height="160" viewBox="0 0 160 160">
+            <!-- Track outer (Présence) r=70 -->
+            <circle cx="80" cy="80" r="68" fill="none" stroke="#EDF1F7" stroke-width="10"/>
+            <circle cx="80" cy="80" r="68" fill="none" stroke="#2563B8" stroke-width="10" stroke-linecap="round"
+              stroke-dasharray="369" stroke-dashoffset="48" transform="rotate(-90 80 80)"/>
+            <!-- Track mid (Paiements) r=54 -->
+            <circle cx="80" cy="80" r="54" fill="none" stroke="#EDF1F7" stroke-width="10"/>
+            <circle cx="80" cy="80" r="54" fill="none" stroke="#2D7A4F" stroke-width="10" stroke-linecap="round"
+              stroke-dasharray="339" stroke-dashoffset="129" transform="rotate(-90 80 80)"/>
+            <!-- Track inner (Réussite) r=40 -->
+            <circle cx="80" cy="80" r="40" fill="none" stroke="#EDF1F7" stroke-width="10"/>
+            <circle cx="80" cy="80" r="40" fill="none" stroke="#B5752A" stroke-width="10" stroke-linecap="round"
+              stroke-dasharray="251" stroke-dashoffset="65" transform="rotate(-90 80 80)"/>
+            <!-- Center text -->
+            <text x="80" y="75" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-size="22" font-weight="600" fill="#0F1724">87%</text>
+            <text x="80" y="92" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-size="9" fill="#6B7A8D">Présence</text>
+          </svg>
+        </div>
+        <div class="donut-kpi-list" style="flex:1">
+          <div class="kpi-row">
+            <div class="kpi-dot" style="background:#2563B8"></div>
+            <div class="kpi-label">Présence</div>
+            <div class="kpi-value">87%</div>
+          </div>
+          <div style="height:3px;background:#EDF1F7;border-radius:2px;margin:2px 0 8px"><div style="height:100%;width:87%;background:#2563B8;border-radius:2px"></div></div>
+          <div class="kpi-row">
+            <div class="kpi-dot" style="background:#2D7A4F"></div>
+            <div class="kpi-label">Paiements</div>
+            <div class="kpi-value">62%</div>
+          </div>
+          <div style="height:3px;background:#EDF1F7;border-radius:2px;margin:2px 0 8px"><div style="height:100%;width:62%;background:#2D7A4F;border-radius:2px"></div></div>
+          <div class="kpi-row">
+            <div class="kpi-dot" style="background:#B5752A"></div>
+            <div class="kpi-label">Réussite</div>
+            <div class="kpi-value">74%</div>
+          </div>
+          <div style="height:3px;background:#EDF1F7;border-radius:2px;margin:2px 0"><div style="height:100%;width:74%;background:#B5752A;border-radius:2px"></div></div>
+        </div>
+      </div>
+      <div style="padding:0 16px 12px;font-size:11px;color:var(--syn-text-tertiary)">Tableau de bord direction / Ministère — 3 KPI en un seul regard</div>
+    </div>
+
+    <!-- GRAPHIQUE 4 — RADAR INSTITUTIONNEL -->
+    <div class="chart-card">
+      <div class="chart-header">
+        <div><div class="chart-title">Type 4 — Radar Institutionnel</div><div class="chart-sub">6 domaines d'évaluation · Grille inspection M16</div></div>
+        <span class="chart-badge original">Original SYNGESCO</span>
+      </div>
+      <div class="chart-body" style="display:flex;gap:16px;align-items:center">
+        <svg width="200" height="200" viewBox="0 0 300 300">
+          <!-- Grid polygons -->
+          <polygon points="150,132 165.6,141 165.6,159 150,168 134.4,159 134.4,141" fill="none" stroke="#EDF1F7" stroke-width="1"/>
+          <polygon points="150,114 181.2,132 181.2,168 150,186 118.8,168 118.8,132" fill="none" stroke="#EDF1F7" stroke-width="1"/>
+          <polygon points="150,96 196.8,123 196.8,177 150,204 103.2,177 103.2,123" fill="none" stroke="#EDF1F7" stroke-width="1"/>
+          <polygon points="150,78 212.4,114 212.4,186 150,222 87.6,186 87.6,114" fill="none" stroke="#D8E2ED" stroke-width="1"/>
+          <polygon points="150,60 227.9,105 227.9,195 150,240 72.1,195 72.1,105" fill="none" stroke="#D8E2ED" stroke-width="1"/>
+          <!-- Axes -->
+          <line x1="150" y1="150" x2="150" y2="60" stroke="#D8E2ED" stroke-width="0.5"/>
+          <line x1="150" y1="150" x2="227.9" y2="105" stroke="#D8E2ED" stroke-width="0.5"/>
+          <line x1="150" y1="150" x2="227.9" y2="195" stroke="#D8E2ED" stroke-width="0.5"/>
+          <line x1="150" y1="150" x2="150" y2="240" stroke="#D8E2ED" stroke-width="0.5"/>
+          <line x1="150" y1="150" x2="72.1" y2="195" stroke="#D8E2ED" stroke-width="0.5"/>
+          <line x1="150" y1="150" x2="72.1" y2="105" stroke="#D8E2ED" stroke-width="0.5"/>
+          <!-- Data 1 (établissement A) : 80,72,85,60,68,78 -->
+          <polygon points="150,78 206.1,117.6 216.2,188.25 150,204 97,180.6 89.2,114.9"
+            fill="#2563B8" fill-opacity="0.12" stroke="#2563B8" stroke-width="1.5"/>
+          <!-- Data 2 (établissement B) : 65,88,70,80,55,62 -->
+          <polygon points="150,91.5 218.6,110.4 204.6,181.5 150,222 107.1,174.75 101.7,122.1"
+            fill="#2D7A4F" fill-opacity="0.10" stroke="#2D7A4F" stroke-width="1.5" stroke-dasharray="4 2"/>
+          <!-- Labels -->
+          <text x="150" y="50" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-size="9" fill="#3A4A5E">Administration</text>
+          <text x="238" y="100" text-anchor="start" font-family="Plus Jakarta Sans,sans-serif" font-size="9" fill="#3A4A5E">Pédagogie</text>
+          <text x="238" y="202" text-anchor="start" font-family="Plus Jakarta Sans,sans-serif" font-size="9" fill="#3A4A5E">Résultats</text>
+          <text x="150" y="256" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-size="9" fill="#3A4A5E">Présence</text>
+          <text x="62" y="202" text-anchor="end" font-family="Plus Jakarta Sans,sans-serif" font-size="9" fill="#3A4A5E">Infrastructure</text>
+          <text x="62" y="100" text-anchor="end" font-family="Plus Jakarta Sans,sans-serif" font-size="9" fill="#3A4A5E">Finance</text>
+        </svg>
+        <div style="font-size:10px;color:var(--syn-text-tertiary);display:flex;flex-direction:column;gap:8px">
+          <div style="display:flex;align-items:center;gap:6px"><div style="width:14px;height:2px;background:#2563B8;border-radius:1px"></div>Établissement A</div>
+          <div style="display:flex;align-items:center;gap:6px"><div style="width:14px;height:2px;background:#2D7A4F;border-radius:1px;border-top:1px dashed #2D7A4F"></div>Établissement B</div>
+          <div style="margin-top:6px;font-size:9px;line-height:1.5;max-width:100px;color:var(--syn-text-placeholder)">6 axes = 6 domaines d'inspection (MODULE 16)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- GRAPHIQUE 5 — HEATMAP MATRICIELLE -->
+    <div class="chart-card chart-full">
+      <div class="chart-header">
+        <div><div class="chart-title">Type 5 — Carte Thermique Matricielle</div><div class="chart-sub">Performance par département × indicateur · Vue nationale Ministère</div></div>
+        <span class="chart-badge original">Original SYNGESCO</span>
+      </div>
+      <div class="chart-body">
+        <table class="heatmap-table">
+          <tr>
+            <th></th>
+            <th>Présence</th><th>Résultats</th><th>Paiements</th><th>Inspections</th><th>Effectifs</th>
+          </tr>
+          <tr id="hmr-brz"><td class="hm-dept">Brazzaville</td><td><div class="hm-cell" style="background:#2563B8;color:#fff">87%</div></td><td><div class="hm-cell" style="background:#2563B8;color:#fff">74%</div></td><td><div class="hm-cell" style="background:#2563B8;color:#fff">82%</div></td><td><div class="hm-cell" style="background:#1A4FA0;color:#fff">91%</div></td><td><div class="hm-cell" style="background:#2563B8;color:#fff">88%</div></td></tr>
+          <tr id="hmr-pn"><td class="hm-dept">Pointe-Noire</td><td><div class="hm-cell" style="background:#2563B8;color:#fff">82%</div></td><td><div class="hm-cell" style="background:#2563B8;color:#fff">71%</div></td><td><div class="hm-cell" style="background:#2563B8;color:#fff">78%</div></td><td><div class="hm-cell" style="background:#2563B8;color:#fff">85%</div></td><td><div class="hm-cell" style="background:#2563B8;color:#fff">81%</div></td></tr>
+          <tr id="hmr-dol"><td class="hm-dept">Dolisie</td><td><div class="hm-cell" style="background:#4A87CE;color:#fff">74%</div></td><td><div class="hm-cell" style="background:#4A87CE;color:#fff">65%</div></td><td><div class="hm-cell" style="background:#7AABDF;color:#1A4FA0">61%</div></td><td><div class="hm-cell" style="background:#4A87CE;color:#fff">72%</div></td><td><div class="hm-cell" style="background:#4A87CE;color:#fff">69%</div></td></tr>
+          <tr id="hmr-nk"><td class="hm-dept">Nkayi</td><td><div class="hm-cell" style="background:#7AABDF;color:#1A4FA0">68%</div></td><td><div class="hm-cell" style="background:#ADC9EB;color:#4A87CE">58%</div></td><td><div class="hm-cell" style="background:#ADC9EB;color:#4A87CE">54%</div></td><td><div class="hm-cell" style="background:#7AABDF;color:#1A4FA0">66%</div></td><td><div class="hm-cell" style="background:#7AABDF;color:#1A4FA0">63%</div></td></tr>
+          <tr id="hmr-imp"><td class="hm-dept">Impfondo</td><td><div class="hm-cell" style="background:#ADC9EB;color:#4A87CE">61%</div></td><td><div class="hm-cell" style="background:#D6E4F5;color:#4A87CE">52%</div></td><td><div class="hm-cell" style="background:#D6E4F5;color:#4A87CE">48%</div></td><td><div class="hm-cell" style="background:#ADC9EB;color:#4A87CE">58%</div></td><td><div class="hm-cell" style="background:#ADC9EB;color:#4A87CE">55%</div></td></tr>
+          <tr id="hmr-ou"><td class="hm-dept">Ouesso</td><td><div class="hm-cell" style="background:#D6E4F5;color:#4A87CE">58%</div></td><td><div class="hm-cell" style="background:#EFF4FB;color:#4A87CE">49%</div></td><td><div class="hm-cell" style="background:#EFF4FB;color:#4A87CE">44%</div></td><td><div class="hm-cell" style="background:#D6E4F5;color:#4A87CE">54%</div></td><td><div class="hm-cell" style="background:#D6E4F5;color:#4A87CE">51%</div></td></tr>
+          <tr id="hmr-md"><td class="hm-dept">Madingou</td><td><div class="hm-cell" style="background:#7AABDF;color:#1A4FA0">71%</div></td><td><div class="hm-cell" style="background:#ADC9EB;color:#4A87CE">61%</div></td><td><div class="hm-cell" style="background:#ADC9EB;color:#4A87CE">57%</div></td><td><div class="hm-cell" style="background:#7AABDF;color:#1A4FA0">69%</div></td><td><div class="hm-cell" style="background:#7AABDF;color:#1A4FA0">65%</div></td></tr>
+          <tr id="hmr-sb"><td class="hm-dept">Sibiti</td><td><div class="hm-cell" style="background:#ADC9EB;color:#4A87CE">64%</div></td><td><div class="hm-cell" style="background:#D6E4F5;color:#4A87CE">55%</div></td><td><div class="hm-cell" style="background:#D6E4F5;color:#4A87CE">51%</div></td><td><div class="hm-cell" style="background:#ADC9EB;color:#4A87CE">62%</div></td><td><div class="hm-cell" style="background:#ADC9EB;color:#4A87CE">58%</div></td></tr>
+        </table>
+        <div style="display:flex;align-items:center;gap:6px;margin-top:12px;font-size:10px;color:var(--syn-text-tertiary)">
+          <span>Intensité :</span>
+          <div style="width:14px;height:10px;border-radius:2px;background:#EFF4FB;border:0.5px solid #D8E2ED"></div><span>40%</span>
+          <div style="width:14px;height:10px;border-radius:2px;background:#ADC9EB"></div><span>60%</span>
+          <div style="width:14px;height:10px;border-radius:2px;background:#4A87CE"></div><span>75%</span>
+          <div style="width:14px;height:10px;border-radius:2px;background:#2563B8"></div><span>85%</span>
+          <div style="width:14px;height:10px;border-radius:2px;background:#1A4FA0"></div><span>+90%</span>
+          <span style="margin-left:8px">— Palette syn-blue uniquement · 9 niveaux d'intensité · Outil de pilotage national Ministère</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 9. GRAIN ═══ -->
+<section id="grain">
+  <div class="sec-header">
+    <div class="sec-num">9</div>
+    <div>
+      <div class="sec-title">Grain de texture — Niveaux par composant</div>
+      <div class="sec-desc">Le grain est la signature visuelle de SYNGESCO. Il est prononcé sur les boutons et décroît selon l'importance du composant.</div>
+    </div>
+  </div>
+  <div class="grain-levels">
+    <div>
+      <div class="grain-demo" style="--before-opacity:0.17"><div class="grain-demo" style="background:#4A87CE;border-radius:4px"><div class="grain-name">Bouton principal</div><div class="grain-op">opacity 0.17</div></div></div>
+      <div style="font-size:10px;color:var(--syn-text-tertiary);text-align:center;margin-top:6px">Boutons primaires<br>Signature SYNGESCO</div>
+    </div>
+    <div>
+      <div class="grain-demo" style="background:#4A87CE;border-radius:4px;--grain-before:0.12"><div class="grain-name">Toast</div><div class="grain-op">opacity 0.12</div></div>
+      <div style="font-size:10px;color:var(--syn-text-tertiary);text-align:center;margin-top:6px">Toasts<br>Notifications push</div>
+    </div>
+    <div>
+      <div class="grain-demo" style="background:#2563B8;border-radius:6px"><div class="grain-name">Carte</div><div class="grain-op">opacity 0.055</div></div>
+      <div style="font-size:10px;color:var(--syn-text-tertiary);text-align:center;margin-top:6px">Cartes, panneaux<br>Éléments glass</div>
+    </div>
+    <div>
+      <div class="grain-demo" style="background:#4A87CE;border-radius:8px"><div class="grain-name">Input</div><div class="grain-op">opacity 0.04</div></div>
+      <div style="font-size:10px;color:var(--syn-text-tertiary);text-align:center;margin-top:6px">Champs de formulaire<br>Inputs actifs</div>
+    </div>
+    <div>
+      <div class="grain-demo bg-demo" style="border-radius:8px"><div class="grain-name">Fond page</div><div class="grain-op">opacity 0.028</div></div>
+      <div style="font-size:10px;color:var(--syn-text-tertiary);text-align:center;margin-top:6px">Background page<br>Brouillard atmosphérique</div>
+    </div>
+  </div>
+  <p class="prose" style="margin-top:16px"><strong>Technique :</strong> filtre SVG <code style="font-family:Courier New;background:var(--syn-bg-sunken);padding:1px 5px;border-radius:3px;font-size:11px">feTurbulence type="fractalNoise"</code> en pseudo-élément <code style="font-family:Courier New;background:var(--syn-bg-sunken);padding:1px 5px;border-radius:3px;font-size:11px">::after</code>. <code style="font-family:Courier New;background:var(--syn-bg-sunken);padding:1px 5px;border-radius:3px;font-size:11px">mix-blend-mode: overlay</code> en mode clair, <code style="font-family:Courier New;background:var(--syn-bg-sunken);padding:1px 5px;border-radius:3px;font-size:11px">screen</code> en mode sombre. L'opacité varie selon le composant (variable CSS <code style="font-family:Courier New;background:var(--syn-bg-sunken);padding:1px 5px;border-radius:3px;font-size:11px">--grain-op-*</code>).</p>
+</section>
+
+<!-- ═══ 10. GLASSMORPHISM ═══ -->
+<section id="glassmorphism">
+  <div class="sec-header">
+    <div class="sec-num">10</div>
+    <div>
+      <div class="sec-title">Glassmorphism — Verre poli</div>
+      <div class="sec-desc">Réservé à 3 composants uniquement. Pas de glassmorphism décoratif.</div>
+    </div>
+  </div>
+  <div class="glass-demo-wrap">
+    <div class="glass-elem">
+      <div style="font-size:10px;color:var(--syn-text-tertiary);margin-bottom:4px">Sidebar</div>
+      Glassmorphism + grain
+      <div class="glass-label">backdrop-filter: blur(14px)</div>
+    </div>
+    <div class="glass-elem">
+      <div style="font-size:10px;color:var(--syn-text-tertiary);margin-bottom:4px">Card</div>
+      Glassmorphism + grain
+      <div class="glass-label">bg: rgba(..., 0.72)</div>
+    </div>
+    <div class="glass-elem">
+      <div style="font-size:10px;color:var(--syn-text-tertiary);margin-bottom:4px">Toast</div>
+      Glassmorphism + grain
+      <div class="glass-label">border: 0.5px glass</div>
+    </div>
+  </div>
+  <table class="usage-table" style="margin-top:16px">
+    <tr><th>Composant</th><th>Fond</th><th>backdrop-filter</th><th>Bordure</th></tr>
+    <tr><td class="usage-ctx">Sidebar</td><td class="usage-token">--syn-bg-glass</td><td class="usage-token">blur(14px) saturate(1.4)</td><td class="usage-token">0.5px · --syn-border-default</td></tr>
+    <tr><td class="usage-ctx">Cartes (cards)</td><td class="usage-token">--syn-bg-glass</td><td class="usage-token">blur(14px) saturate(1.4)</td><td class="usage-token">0.5px · --syn-glass-border</td></tr>
+    <tr><td class="usage-ctx">Toasts</td><td class="usage-token">--syn-bg-glass</td><td class="usage-token">blur(12px)</td><td class="usage-token">0.5px · couleur sémantique</td></tr>
+    <tr><td class="usage-ctx">Topbar</td><td class="usage-token">--syn-bg-glass</td><td class="usage-token">blur(14px) saturate(1.4)</td><td class="usage-token">0.5px · --syn-border-default</td></tr>
+  </table>
+</section>
+
+<!-- ═══ 11. BORDER-RADIUS ═══ -->
+<section id="radius">
+  <div class="sec-header">
+    <div class="sec-num">11</div>
+    <div>
+      <div class="sec-title">Border-radius — Tableau des composants</div>
+      <div class="sec-desc">Minimum 4px partout. Pas de style pill généralisé. Maximum autorisé : 12px.</div>
+    </div>
+  </div>
+  <div class="radius-grid">
+    <div><div class="radius-demo" style="border-radius:4px"><div class="radius-val">4px</div><div class="radius-name">--syn-radius-xs</div></div><div style="font-size:10px;text-align:center;color:var(--syn-text-tertiary);margin-top:6px">Boutons · Badges · Inputs<br>Tags · Toasts · Chips</div></div>
+    <div><div class="radius-demo" style="border-radius:6px"><div class="radius-val">6px</div><div class="radius-name">--syn-radius-sm</div></div><div style="font-size:10px;text-align:center;color:var(--syn-text-tertiary);margin-top:6px">Petites cartes · Tooltips<br>Dropdowns · Separators</div></div>
+    <div><div class="radius-demo" style="border-radius:8px"><div class="radius-val">8px</div><div class="radius-name">--syn-radius-md</div></div><div style="font-size:10px;text-align:center;color:var(--syn-text-tertiary);margin-top:6px">Cartes standard · Toasts<br>Tableaux · Sections</div></div>
+    <div><div class="radius-demo" style="border-radius:10px"><div class="radius-val">10px</div><div class="radius-name">--syn-radius-lg</div></div><div style="font-size:10px;text-align:center;color:var(--syn-text-tertiary);margin-top:6px">Modales · Panneaux<br>Cartes larges</div></div>
+    <div><div class="radius-demo" style="border-radius:12px"><div class="radius-val">12px</div><div class="radius-name">--syn-radius-xl</div></div><div style="font-size:10px;text-align:center;color:var(--syn-text-tertiary);margin-top:6px">Drawers · Overlays<br>Maximum absolu</div></div>
+  </div>
+</section>
+
+<!-- ═══ 12. DÉGRADÉS ═══ -->
+<section id="degrades">
+  <div class="sec-header">
+    <div class="sec-num">12</div>
+    <div>
+      <div class="sec-title">Règle des dégradés — Un seul endroit autorisé</div>
+      <div class="sec-desc">Les dégradés sont interdits sur tous les composants UI sauf une exception unique et précise.</div>
+    </div>
+  </div>
+  <div class="grad-allowed">
+    <div>
+      <div>✓ AUTORISÉ — Dégradé sous les courbes (Line Chart uniquement)</div>
+      <div style="font-size:11px;margin-top:2px;font-weight:400">Chaque courbe a son propre dégradé de sa couleur. Direction verticale. Opacité : 22% en haut → 0% en bas du graphe. Discret et transparent.</div>
+    </div>
+  </div>
+  <div class="rule-block forbidden" style="margin-top:8px"><div><div class="rule-title">INTERDIT — Dégradés sur les boutons</div><div class="rule-detail">Même subtil. Même transparent. Le grain remplace le dégradé sur les boutons.</div></div></div>
+  <div class="rule-block forbidden"><div><div class="rule-title">INTERDIT — Dégradés sur les fonds et backgrounds</div><div class="rule-detail">Les backgrounds sont plats. Pas de gradient mesh, pas de dégradé de teinte.</div></div></div>
+  <div class="rule-block forbidden"><div><div class="rule-title">INTERDIT — Dégradés sur les cartes, headers, navbars</div><div class="rule-detail">Toutes les surfaces sont monochromes. L'atmosphère vient du grain, pas du dégradé.</div></div></div>
+  <div class="rule-block forbidden"><div><div class="rule-title">INTERDIT — Dégradés sur les graphiques en barres</div><div class="rule-detail">Les barres sont opaques et sans dégradé. Seules les courbes ont ce privilège.</div></div></div>
+</section>
+
+<!-- ═══ 13. INTERDICTIONS ═══ -->
+<section id="interdictions">
+  <div class="sec-header">
+    <div class="sec-num">13</div>
+    <div>
+      <div class="sec-title">Interdictions absolues &amp; Obligations</div>
+      <div class="sec-desc">Ces règles ne souffrent aucune exception. Toute déviation invalide la cohérence du design system.</div>
+    </div>
+  </div>
+
+  <div class="subsec-title">Interdictions — Ne jamais faire</div>
+  <div class="rule-block forbidden"><div><div class="rule-title">Jamais de couleur hexadécimale directe dans les composants</div><div class="rule-detail">Tout composant référence un token CSS (--syn-*). Jamais #2563B8 directement — toujours var(--syn-accent-mid).</div></div></div>
+  <div class="rule-block forbidden"><div><div class="rule-title">Jamais de border-radius supérieur à 12px sur les composants</div><div class="rule-detail">Le style pill (border-radius > 50%) est interdit en usage généralisé. Réservé aux avatars circulaires uniquement.</div></div></div>
+  <div class="rule-block forbidden"><div><div class="rule-title">Jamais d'ombre portée (box-shadow) sur les composants SYNGESCO</div><div class="rule-detail">SYNGESCO est ultra-flat. La profondeur vient du grain et de la superposition. Aucun box-shadow.</div></div></div>
+  <div class="rule-block forbidden"><div><div class="rule-title">Jamais de dégradé hors des courbes de graphiques</div><div class="rule-detail">Règle absolue. Voir Section 12 pour l'unique exception autorisée.</div></div></div>
+  <div class="rule-block forbidden"><div><div class="rule-title">Jamais de couleur sémantique vive (saturée) sur l'interface</div><div class="rule-detail">Les couleurs sémantiques sont désaturées. Pas de rouge #FF0000, pas de vert #00FF00.</div></div></div>
+  <div class="rule-block forbidden"><div><div class="rule-title">Jamais d'icônes ASCII ou émoji comme icônes d'interface</div><div class="rule-detail">Toutes les icônes sont des SVG Lucide (ou équivalent même qualité). Tailles : 16px / 20px / 24px.</div></div></div>
+
+  <div class="subsec-title" style="margin-top:24px">Obligations — Toujours respecter</div>
+  <div class="rule-block required"><div><div class="rule-title">Grain obligatoire sur tous les boutons primaires</div><div class="rule-detail">C'est la signature visuelle SYNGESCO. opacity: 0.17 via pseudo-élément ::after, mix-blend-mode: overlay.</div></div></div>
+  <div class="rule-block required"><div><div class="rule-title">Plus Jakarta Sans — uniquement 3 graisses : 400, 500, 600</div><div class="rule-detail">Aucune autre graisse. Aucune autre police. Pas de 700, pas de 300.</div></div></div>
+  <div class="rule-block required"><div><div class="rule-title">Transitions 150–350ms : linear (micro) ou cubic-bezier défini (apparitions/disparitions)</div><div class="rule-detail">Utiliser --syn-timing (linear) pour les micro-interactions (hover, focus, boutons). Utiliser --syn-timing-appear et --syn-timing-dismiss (cubic-bezier) pour les apparitions et disparitions de composants. Jamais de spring élastique, jamais d’interpolation fantaisiste non définie dans CG-09.</div></div></div>
+  <div class="rule-block required"><div><div class="rule-title">Glassmorphism (backdrop-filter) sur sidebar, cartes et toasts uniquement</div><div class="rule-detail">Pas de glassmorphism décoratif sur des éléments non-listés.</div></div></div>
+  <div class="rule-block required"><div><div class="rule-title">Bordures à 0.5px — jamais 1px sauf exception documentée</div><div class="rule-detail">0.5px est la règle. Plus fin = plus élégant = plus SYNGESCO.</div></div></div>
+  <div class="rule-block warning"><div><div class="rule-title">Tokens sombre définis pour chaque token clair</div><div class="rule-detail">Le mode sombre n'est pas optionnel. Chaque token a sa valeur sombre documentée dans [data-theme="dark"].</div></div></div>
+</section>
+
+</main>
+</div>
+
+<!-- Feedback copie -->
+<div class="copy-feedback" id="copy-feedback">Token copié dans le presse-papiers</div>
+
+<script>
+// ── TOGGLE THEME ──
+function toggleTheme() {
+  const h = document.documentElement;
+  const dark = h.getAttribute('data-theme') === 'dark';
+  h.setAttribute('data-theme', dark ? 'light' : 'dark');
+  document.getElementById('lbl').textContent = dark ? 'Clair' : 'Sombre';
+}
+
+// ── COPY SWATCH ──
+function copySwatch(el, hex) {
+  navigator.clipboard.writeText(hex).catch(() => {});
+  el.classList.add('flash');
+  setTimeout(() => el.classList.remove('flash'), 1000);
+  showFeedback(hex + ' copié');
+}
+
+// ── COPY TOKEN ──
+function copyTok(el, tok) {
+  navigator.clipboard.writeText(tok).catch(() => {});
+  showFeedback('var(' + tok + ') copié');
+}
+
+// ── FEEDBACK ──
+function showFeedback(msg) {
+  const f = document.getElementById('copy-feedback');
+  f.textContent = msg;
+  f.classList.add('show');
+  setTimeout(() => f.classList.remove('show'), 1600);
+}
+
+// ── SCROLLSPY ──
+function scrollTo(id) {
+  document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+}
+
+const obs = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      document.querySelectorAll('.sb-item').forEach(i => i.classList.remove('active'));
+      const id = e.target.id;
+      const map = {
+        'philosophie':'philosophie','palette-bleue':'palette-bleue','palette-gris':'palette-gris',
+        'semantiques':'semantiques','tokens-clair':'tokens-clair','tokens-sombre':'tokens-sombre',
+        'usage':'usage','graphiques':'graphiques','grain':'grain',
+        'glassmorphism':'glassmorphism','radius':'radius','degrades':'degrades','interdictions':'interdictions'
+      };
+      if (map[id]) {
+        document.querySelector(`.sb-item[onclick*="${map[id]}"]`)?.classList.add('active');
+      }
+    }
+  });
+}, { threshold: 0.2, rootMargin: '-52px 0px 0px 0px' });
+document.querySelectorAll('section[id]').forEach(s => obs.observe(s));
+</script>
+</body>
+</html>

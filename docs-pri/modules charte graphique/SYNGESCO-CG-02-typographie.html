@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CG-02 — Typographie · SYNGESCO Design System</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --syn-blue-50:#EFF4FB;--syn-blue-100:#D6E4F5;--syn-blue-200:#ADC9EB;
+  --syn-blue-300:#7AABDF;--syn-blue-400:#4A87CE;--syn-blue-500:#2563B8;
+  --syn-blue-600:#1A4FA0;--syn-blue-700:#1A3A6C;--syn-blue-800:#122A52;--syn-blue-900:#0B1C38;
+  --syn-gray-50:#F7F9FC;--syn-gray-100:#EDF1F7;--syn-gray-200:#D8E2ED;
+  --syn-gray-300:#B8C9DB;--syn-gray-400:#8A9BB0;--syn-gray-500:#6B7A8D;
+  --syn-gray-600:#4A5568;--syn-gray-700:#3A4A5E;--syn-gray-800:#1E2D42;--syn-gray-900:#0F1724;
+  --syn-success-bg:#EDF7F1;--syn-success-border:#A8D5B8;--syn-success-text:#2D7A4F;--syn-success-main:#2D7A4F;
+  --syn-error-bg:#FAEAEA;--syn-error-border:#E8AAAA;--syn-error-text:#B44343;--syn-error-main:#B44343;
+  --syn-warning-bg:#FEF6E8;--syn-warning-border:#F0C878;--syn-warning-text:#B5752A;--syn-warning-main:#B5752A;
+  --syn-info-bg:#EFF4FB;--syn-info-border:#ADC9EB;--syn-info-text:#2563B8;--syn-info-main:#2563B8;
+  --syn-bg-page:#F0F4F8;--syn-bg-surface:#FFFFFF;--syn-bg-elevated:#FFFFFF;
+  --syn-bg-sunken:#EDF1F7;--syn-bg-glass:rgba(255,255,255,0.72);--syn-bg-overlay:rgba(15,23,36,0.48);
+  --syn-text-primary:#0F1724;--syn-text-secondary:#3A4A5E;--syn-text-tertiary:#6B7A8D;
+  --syn-text-placeholder:#8A9BB0;--syn-text-disabled:#B8C9DB;--syn-text-inverse:#FFFFFF;
+  --syn-text-accent:#2563B8;--syn-text-accent-mid:#4A87CE;
+  --syn-border-subtle:#EDF1F7;--syn-border-default:#D8E2ED;--syn-border-strong:#B8C9DB;
+  --syn-border-accent:#4A87CE;--syn-border-focus:#4A87CE;
+  --syn-accent:#4A87CE;--syn-accent-hover:#2563B8;--syn-accent-active:#1A4FA0;
+  --syn-accent-subtle:#EFF4FB;--syn-accent-mid:#2563B8;--syn-accent-text:#FFFFFF;
+  --syn-glass-blur:blur(14px) saturate(1.4);--syn-glass-border:rgba(255,255,255,0.30);
+  --syn-radius-xs:4px;--syn-radius-sm:6px;--syn-radius-md:8px;--syn-radius-lg:10px;--syn-radius-xl:12px;
+  --syn-dur-fast:150ms;--syn-dur-normal:200ms;--syn-timing:linear;
+  --grain-url:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='256' height='256' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  --grain-op-btn:0.17;--grain-op-card:0.055;--grain-op-bg:0.028;
+
+  /* ── TOKENS TYPOGRAPHIQUES SYNGESCO ── */
+  --syn-font-family:'Plus Jakarta Sans',system-ui,sans-serif;
+  --syn-font-mono:'Courier New',Courier,monospace;
+  --syn-weight-regular:400;
+  --syn-weight-medium:500;
+  --syn-weight-semi:600;
+  --syn-text-xs:10px;   --syn-lh-xs:1.6;   --syn-ls-xs:0.05em;
+  --syn-text-sm:11px;   --syn-lh-sm:1.55;  --syn-ls-sm:0.04em;
+  --syn-text-base:12px; --syn-lh-base:1.5; --syn-ls-base:0em;
+  --syn-text-md:13px;   --syn-lh-md:1.6;   --syn-ls-md:0em;
+  --syn-text-lg:14px;   --syn-lh-lg:1.5;   --syn-ls-lg:0em;
+  --syn-text-xl:16px;   --syn-lh-xl:1.5;   --syn-ls-xl:-0.01em;
+  --syn-text-2xl:18px;  --syn-lh-2xl:1.4;  --syn-ls-2xl:-0.01em;
+  --syn-text-3xl:22px;  --syn-lh-3xl:1.3;  --syn-ls-3xl:-0.02em;
+  --syn-text-4xl:28px;  --syn-lh-4xl:1.2;  --syn-ls-4xl:-0.02em;
+  --syn-text-5xl:36px;  --syn-lh-5xl:1.1;  --syn-ls-5xl:-0.03em;
+  --syn-ls-label:0.06em;
+  --syn-ls-caps:0.08em;
+}
+[data-theme="dark"] {
+  --syn-bg-page:#0D1117;--syn-bg-surface:#161B22;--syn-bg-elevated:#1C2230;
+  --syn-bg-sunken:#0A0E14;--syn-bg-glass:rgba(22,27,34,0.78);--syn-bg-overlay:rgba(0,0,0,0.65);
+  --syn-text-primary:#E6EDF3;--syn-text-secondary:#8B949E;--syn-text-tertiary:#6E7681;
+  --syn-text-placeholder:#484F58;--syn-text-disabled:#30363D;--syn-text-inverse:#0D1117;
+  --syn-text-accent:#7AABDF;--syn-text-accent-mid:#4A87CE;
+  --syn-border-subtle:#21262D;--syn-border-default:#30363D;--syn-border-strong:#484F58;
+  --syn-border-accent:#4A87CE;--syn-border-focus:#7AABDF;
+  --syn-accent:#4A87CE;--syn-accent-hover:#7AABDF;--syn-accent-active:#2563B8;
+  --syn-accent-subtle:rgba(26,58,108,0.35);--syn-accent-mid:#2563B8;--syn-accent-text:#FFFFFF;
+  --syn-glass-border:rgba(255,255,255,0.07);
+  --syn-success-bg:rgba(45,122,79,0.12);--syn-success-border:#1A5C32;--syn-success-text:#4ADE80;
+  --syn-error-bg:rgba(180,67,67,0.12);--syn-error-border:#5C1A1A;--syn-error-text:#F87171;
+  --syn-warning-bg:rgba(181,117,42,0.12);--syn-warning-border:#5C3A0D;--syn-warning-text:#FBBF24;
+  --syn-info-bg:rgba(37,99,184,0.12);--syn-info-border:#4A87CE;--syn-info-text:#7AABDF;
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{font-size:16px;scroll-behavior:smooth}
+body{
+  font-family:var(--syn-font-family);font-size:13px;line-height:1.6;
+  color:var(--syn-text-primary);background:var(--syn-bg-page);
+  transition:background var(--syn-dur-normal) var(--syn-timing),color var(--syn-dur-normal) var(--syn-timing);
+}
+body::after{
+  content:'';position:fixed;inset:0;
+  background-image:var(--grain-url);background-size:256px 256px;background-repeat:repeat;
+  opacity:var(--grain-op-bg);pointer-events:none;z-index:0;mix-blend-mode:multiply;
+}
+[data-theme="dark"] body::after{mix-blend-mode:screen;opacity:calc(var(--grain-op-bg)*1.8)}
+a{color:inherit;text-decoration:none}
+
+/* ── NAVBAR ── */
+.navbar{
+  position:fixed;top:0;left:0;right:0;height:52px;
+  background:var(--syn-bg-glass);
+  backdrop-filter:var(--syn-glass-blur);-webkit-backdrop-filter:var(--syn-glass-blur);
+  border-bottom:0.5px solid var(--syn-border-default);
+  display:flex;align-items:center;padding:0 24px;z-index:200;gap:0;
+}
+.navbar::after{content:'';position:absolute;inset:0;background-image:var(--grain-url);background-size:256px 256px;opacity:calc(var(--grain-op-card)*0.8);mix-blend-mode:overlay;pointer-events:none;}
+[data-theme="dark"] .navbar::after{mix-blend-mode:screen}
+.nav-back{font-size:12px;color:var(--syn-text-tertiary);display:flex;align-items:center;gap:5px}
+.nav-back svg{width:14px;height:14px;stroke:currentColor;stroke-width:1.5;fill:none}
+.nav-sep{width:0.5px;height:16px;background:var(--syn-border-default);margin:0 12px}
+.nav-pill{font-size:10px;font-weight:500;background:var(--syn-accent-subtle);color:var(--syn-text-accent-mid);border:0.5px solid var(--syn-info-border);border-radius:var(--syn-radius-xs);padding:2px 8px}
+.nav-title{font-size:13px;font-weight:600;color:var(--syn-text-primary)}
+.ns{flex:1}
+.toggle-wrap{display:flex;align-items:center;gap:8px}
+.toggle-label{font-size:11px;color:var(--syn-text-tertiary)}
+.toggle-btn{width:40px;height:22px;background:var(--syn-bg-sunken);border:0.5px solid var(--syn-border-default);border-radius:99px;cursor:pointer;position:relative;transition:background var(--syn-dur-normal) var(--syn-timing);outline:none}
+.toggle-btn::before{content:'';position:absolute;top:3px;left:3px;width:14px;height:14px;border-radius:50%;background:var(--syn-accent);transition:transform var(--syn-dur-fast) var(--syn-timing)}
+[data-theme="dark"] .toggle-btn::before{transform:translateX(18px)}
+
+/* ── LAYOUT ── */
+.layout{display:flex;padding-top:52px;min-height:100vh;position:relative;z-index:1}
+
+/* ── SIDEBAR ── */
+.sidebar{
+  width:208px;flex-shrink:0;
+  position:fixed;top:52px;left:0;bottom:0;overflow-y:auto;scrollbar-width:thin;
+  padding:24px 12px;
+  background:var(--syn-bg-glass);
+  backdrop-filter:var(--syn-glass-blur);-webkit-backdrop-filter:var(--syn-glass-blur);
+  border-right:0.5px solid var(--syn-border-default);
+}
+.sidebar::after{content:'';position:absolute;inset:0;background-image:var(--grain-url);background-size:256px 256px;opacity:calc(var(--grain-op-card)*1.1);mix-blend-mode:overlay;pointer-events:none}
+[data-theme="dark"] .sidebar::after{mix-blend-mode:screen}
+.sb-group-label{font-size:10px;font-weight:500;color:var(--syn-text-placeholder);letter-spacing:0.07em;text-transform:uppercase;padding:0 8px;margin:20px 0 6px}
+.sb-group-label:first-child{margin-top:0}
+.sb-item{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:var(--syn-radius-xs);font-size:12px;color:var(--syn-text-secondary);transition:background var(--syn-dur-fast) var(--syn-timing),color var(--syn-dur-fast) var(--syn-timing);cursor:pointer}
+.sb-item:hover{background:var(--syn-accent-subtle);color:var(--syn-text-accent)}
+.sb-item.active{background:var(--syn-accent-subtle);color:var(--syn-accent);font-weight:500}
+.sb-num{width:16px;height:16px;border-radius:3px;background:var(--syn-accent-subtle);color:var(--syn-text-accent-mid);font-size:9px;font-weight:600;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.sb-item.active .sb-num{background:var(--syn-accent-mid);color:white}
+
+/* ── CONTENT ── */
+.content{flex:1;margin-left:208px;padding:40px 48px 80px;max-width:1000px}
+section{padding-top:8px;margin-bottom:56px;scroll-margin-top:72px}
+section:last-child{margin-bottom:0}
+
+/* ── SECTION HEADER ── */
+.sec-header{display:flex;align-items:flex-start;gap:14px;margin-bottom:24px;padding-bottom:16px;border-bottom:0.5px solid var(--syn-border-subtle)}
+.sec-num{width:32px;height:32px;border-radius:var(--syn-radius-sm);background:var(--syn-accent);color:white;font-size:12px;font-weight:600;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px;position:relative;overflow:hidden}
+.sec-num::after{content:'';position:absolute;inset:0;background-image:var(--grain-url);background-size:128px 128px;opacity:var(--grain-op-btn);mix-blend-mode:overlay;pointer-events:none}
+[data-theme="dark"] .sec-num::after{mix-blend-mode:screen}
+.sec-title{font-size:18px;font-weight:600;color:var(--syn-text-primary);letter-spacing:-0.01em;margin-bottom:4px}
+.sec-desc{font-size:12.5px;color:var(--syn-text-secondary);line-height:1.6;max-width:620px}
+
+/* ── PROSE ── */
+.prose{font-size:13px;color:var(--syn-text-secondary);line-height:1.7;margin-bottom:16px;max-width:680px}
+.prose strong{color:var(--syn-text-primary);font-weight:500}
+.subsec-title{font-size:13px;font-weight:600;color:var(--syn-text-primary);margin-bottom:10px;margin-top:20px}
+code{font-family:var(--syn-font-mono);background:var(--syn-bg-sunken);padding:1px 5px;border-radius:3px;font-size:11px;color:var(--syn-text-accent-mid)}
+
+/* ── SPECIMEN CARD ── */
+.specimen-card{
+  background:var(--syn-bg-glass);
+  backdrop-filter:var(--syn-glass-blur);-webkit-backdrop-filter:var(--syn-glass-blur);
+  border:0.5px solid var(--syn-border-default);
+  border-radius:var(--syn-radius-lg);
+  padding:40px 48px;
+  position:relative;overflow:hidden;
+  margin-bottom:20px;
+}
+.specimen-card::after{content:'';position:absolute;inset:0;background-image:var(--grain-url);background-size:256px 256px;opacity:var(--grain-op-card);mix-blend-mode:overlay;pointer-events:none}
+[data-theme="dark"] .specimen-card::after{mix-blend-mode:screen}
+.spec-tag{font-size:10px;font-weight:500;color:var(--syn-text-tertiary);letter-spacing:var(--syn-ls-caps);text-transform:uppercase;margin-bottom:16px}
+.spec-wordmark{
+  font-size:52px;font-weight:600;color:var(--syn-accent);
+  letter-spacing:-0.03em;line-height:1;margin-bottom:8px;
+}
+[data-theme="dark"] .spec-wordmark{color:var(--syn-text-accent)}
+.spec-subtitle{font-size:18px;font-weight:400;color:var(--syn-text-secondary);letter-spacing:-0.01em;margin-bottom:32px}
+.spec-divider{height:0.5px;background:var(--syn-border-default);margin:24px 0}
+.spec-row{margin-bottom:12px}
+.spec-label{font-size:10px;font-weight:500;color:var(--syn-text-placeholder);letter-spacing:var(--syn-ls-caps);text-transform:uppercase;margin-bottom:4px}
+.spec-chars{font-size:16px;color:var(--syn-text-secondary);line-height:1.4;letter-spacing:0.01em;font-weight:400}
+.spec-nums{font-size:22px;font-weight:500;color:var(--syn-text-primary);letter-spacing:-0.01em}
+.spec-special{font-size:14px;color:var(--syn-text-tertiary);letter-spacing:0.02em}
+
+/* ── TROIS GRAISSES ── */
+.weights-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.weight-card{
+  background:var(--syn-bg-surface);border:0.5px solid var(--syn-border-default);
+  border-radius:var(--syn-radius-md);padding:24px 20px;
+  position:relative;overflow:hidden;
+}
+.weight-card::after{content:'';position:absolute;inset:0;background-image:var(--grain-url);background-size:128px 128px;opacity:calc(var(--grain-op-card)*0.8);mix-blend-mode:overlay;pointer-events:none}
+[data-theme="dark"] .weight-card::after{mix-blend-mode:screen}
+.weight-tag{
+  font-size:10px;font-weight:500;letter-spacing:var(--syn-ls-caps);text-transform:uppercase;
+  color:var(--syn-text-tertiary);margin-bottom:14px;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.weight-val{font-size:10px;font-family:var(--syn-font-mono);color:var(--syn-text-accent-mid);background:var(--syn-accent-subtle);padding:2px 6px;border-radius:3px}
+.weight-demo{font-size:32px;line-height:1.1;color:var(--syn-text-primary);letter-spacing:-0.02em;margin-bottom:12px}
+.weight-sentence{font-size:13px;line-height:1.55;color:var(--syn-text-secondary);margin-bottom:10px}
+.weight-label-demo{font-size:11px;letter-spacing:var(--syn-ls-label);text-transform:uppercase;color:var(--syn-text-tertiary);margin-bottom:6px}
+.weight-caption{font-size:10px;color:var(--syn-text-placeholder);line-height:1.5}
+.weight-use{
+  margin-top:14px;padding-top:12px;border-top:0.5px solid var(--syn-border-subtle);
+  font-size:11px;color:var(--syn-text-tertiary);line-height:1.5;
+}
+.weight-use strong{color:var(--syn-text-secondary);font-weight:500}
+
+/* ── ÉCHELLE TYPOGRAPHIQUE ── */
+.scale-table{width:100%;border-collapse:collapse}
+.scale-table th{font-size:10px;font-weight:500;color:var(--syn-text-tertiary);letter-spacing:0.06em;text-transform:uppercase;padding:8px 12px;border-bottom:0.5px solid var(--syn-border-default);text-align:left;background:var(--syn-bg-sunken)}
+.scale-table td{padding:10px 12px;border-bottom:0.5px solid var(--syn-border-subtle);vertical-align:middle}
+.scale-table tr:last-child td{border-bottom:none}
+.scale-table tr:hover td{background:var(--syn-accent-subtle)}
+.scale-preview{color:var(--syn-text-primary);line-height:1.2}
+.scale-token{font-family:var(--syn-font-mono);font-size:11px;color:var(--syn-text-accent-mid)}
+.scale-meta{font-size:11px;color:var(--syn-text-tertiary);font-family:var(--syn-font-mono)}
+.scale-usage{font-size:11.5px;color:var(--syn-text-secondary);line-height:1.4}
+.scale-badge{display:inline-block;font-size:9px;font-weight:500;padding:2px 6px;border-radius:3px;margin-right:4px}
+.badge-400{background:var(--syn-bg-sunken);color:var(--syn-text-tertiary);border:0.5px solid var(--syn-border-default)}
+.badge-500{background:var(--syn-accent-subtle);color:var(--syn-text-accent-mid);border:0.5px solid var(--syn-info-border)}
+.badge-600{background:var(--syn-accent);color:white;border:0.5px solid var(--syn-accent)}
+
+/* ── TOKEN TABLE ── */
+.token-table{width:100%;border-collapse:collapse}
+.token-table th{font-size:10px;font-weight:500;color:var(--syn-text-tertiary);letter-spacing:0.06em;text-transform:uppercase;padding:6px 10px;border-bottom:0.5px solid var(--syn-border-default);text-align:left;background:var(--syn-bg-sunken)}
+.token-table td{padding:7px 10px;border-bottom:0.5px solid var(--syn-border-subtle);vertical-align:middle}
+.token-table tr:hover td{background:var(--syn-accent-subtle)}
+.token-table tr:last-child td{border-bottom:none}
+.tok-name{font-family:var(--syn-font-mono);font-size:11px;color:var(--syn-text-accent-mid);cursor:pointer}
+.tok-name:hover{color:var(--syn-accent)}
+.tok-val{font-family:var(--syn-font-mono);font-size:11px;color:var(--syn-text-secondary)}
+.tok-desc{font-size:11.5px;color:var(--syn-text-tertiary)}
+
+/* ── USAGE TABLE ── */
+.usage-table{width:100%;border-collapse:collapse;border:0.5px solid var(--syn-border-default);border-radius:var(--syn-radius-md);overflow:hidden}
+.usage-table th{background:var(--syn-bg-sunken);font-size:10px;font-weight:500;color:var(--syn-text-tertiary);text-transform:uppercase;letter-spacing:0.06em;padding:8px 12px;text-align:left}
+.usage-table td{padding:8px 12px;border-top:0.5px solid var(--syn-border-subtle);font-size:12px;vertical-align:middle}
+.usage-table tr:hover td{background:var(--syn-accent-subtle)}
+.usage-ctx{font-weight:500;color:var(--syn-text-primary)}
+.usage-token{font-family:var(--syn-font-mono);font-size:11px;color:var(--syn-text-accent-mid)}
+
+/* ── INTERLIGNAGE ── */
+.lh-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.lh-card{background:var(--syn-bg-surface);border:0.5px solid var(--syn-border-default);border-radius:var(--syn-radius-md);padding:20px;position:relative;overflow:hidden}
+.lh-card::after{content:'';position:absolute;inset:0;background-image:var(--grain-url);background-size:128px 128px;opacity:calc(var(--grain-op-card)*0.7);mix-blend-mode:overlay;pointer-events:none}
+[data-theme="dark"] .lh-card::after{mix-blend-mode:screen}
+.lh-label{font-size:10px;font-weight:500;color:var(--syn-text-tertiary);letter-spacing:0.06em;text-transform:uppercase;margin-bottom:12px;display:flex;justify-content:space-between}
+.lh-val{font-size:10px;font-family:var(--syn-font-mono);color:var(--syn-text-accent-mid);background:var(--syn-accent-subtle);padding:2px 6px;border-radius:3px}
+.lh-text{color:var(--syn-text-primary);font-size:13px}
+.lh-lines{display:flex;flex-direction:column;position:relative}
+.lh-line-highlight{position:absolute;left:0;right:0;background:rgba(37,99,184,0.06);border-bottom:0.5px dashed rgba(37,99,184,0.2);pointer-events:none}
+.lh-context{font-size:10.5px;color:var(--syn-text-tertiary);margin-top:10px;line-height:1.4}
+
+/* ── LETTERSPACING ── */
+.ls-demo-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:16px}
+.ls-card{background:var(--syn-bg-surface);border:0.5px solid var(--syn-border-default);border-radius:var(--syn-radius-md);padding:16px 20px;position:relative;overflow:hidden}
+.ls-card::after{content:'';position:absolute;inset:0;background-image:var(--grain-url);background-size:128px 128px;opacity:calc(var(--grain-op-card)*0.7);mix-blend-mode:overlay;pointer-events:none}
+[data-theme="dark"] .ls-card::after{mix-blend-mode:screen}
+.ls-token{font-size:10px;font-family:var(--syn-font-mono);color:var(--syn-text-accent-mid);margin-bottom:3px}
+.ls-val{font-size:9px;color:var(--syn-text-tertiary);margin-bottom:10px}
+.ls-demo{font-size:18px;font-weight:600;color:var(--syn-text-primary)}
+.ls-desc{font-size:10.5px;color:var(--syn-text-tertiary);margin-top:8px;line-height:1.4}
+
+/* ── INTERFACE EXAMPLES ── */
+.examples-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.ex-card{background:var(--syn-bg-surface);border:0.5px solid var(--syn-border-default);border-radius:var(--syn-radius-md);overflow:hidden;position:relative}
+.ex-card::after{content:'';position:absolute;inset:0;background-image:var(--grain-url);background-size:256px 256px;opacity:calc(var(--grain-op-card)*0.9);mix-blend-mode:overlay;pointer-events:none;z-index:10}
+[data-theme="dark"] .ex-card::after{mix-blend-mode:screen}
+.ex-full{grid-column:1/-1}
+.ex-header{padding:10px 14px;border-bottom:0.5px solid var(--syn-border-subtle);font-size:10px;font-weight:500;color:var(--syn-text-tertiary);letter-spacing:0.05em;text-transform:uppercase;background:var(--syn-bg-sunken)}
+.ex-body{padding:16px}
+
+/* Interface components dans les exemples */
+.demo-page-header{padding:0 0 16px;border-bottom:0.5px solid var(--syn-border-subtle)}
+.demo-breadcrumb{font-size:11px;color:var(--syn-text-tertiary);margin-bottom:8px;display:flex;align-items:center;gap:4px}
+.demo-breadcrumb span{color:var(--syn-text-placeholder)}
+.demo-h1{font-size:22px;font-weight:600;color:var(--syn-text-primary);letter-spacing:-0.02em;line-height:1.3;margin-bottom:4px}
+.demo-page-desc{font-size:13px;color:var(--syn-text-secondary)}
+.demo-table-row{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:0.5px solid var(--syn-border-subtle)}
+.demo-table-row:last-child{border-bottom:none}
+.demo-cell-primary{font-size:13px;font-weight:500;color:var(--syn-text-primary);flex:2}
+.demo-cell-secondary{font-size:12px;color:var(--syn-text-secondary);flex:1}
+.demo-cell-meta{font-size:11px;color:var(--syn-text-tertiary);flex:1}
+.demo-cell-badge{flex:1}
+.demo-stat-card{display:flex;flex-direction:column;gap:4px;padding:14px;background:var(--syn-bg-surface);border:0.5px solid var(--syn-border-default);border-radius:var(--syn-radius-md)}
+.demo-stat-label{font-size:11px;font-weight:500;color:var(--syn-text-tertiary);letter-spacing:0.04em;text-transform:uppercase}
+.demo-stat-value{font-size:28px;font-weight:600;color:var(--syn-text-primary);letter-spacing:-0.02em;line-height:1}
+.demo-stat-trend{font-size:11px;color:var(--syn-success-text);font-weight:500}
+.demo-stat-desc{font-size:11px;color:var(--syn-text-placeholder)}
+.demo-stats-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.demo-form-group{margin-bottom:14px}
+.demo-label{font-size:12px;font-weight:500;color:var(--syn-text-secondary);margin-bottom:5px;display:block}
+.demo-input{
+  width:100%;padding:7px 10px;
+  background:var(--syn-bg-surface);
+  border:0.5px solid var(--syn-border-default);
+  border-radius:var(--syn-radius-xs);
+  font-family:var(--syn-font-family);font-size:13px;
+  color:var(--syn-text-primary);outline:none;
+}
+.demo-input::placeholder{color:var(--syn-text-placeholder)}
+.demo-input.focused{border-color:var(--syn-border-accent)}
+.demo-helper{font-size:11px;color:var(--syn-text-tertiary);margin-top:4px}
+.demo-nav-item{display:flex;align-items:center;gap:8px;padding:7px 10px;border-radius:var(--syn-radius-xs);margin-bottom:2px}
+.demo-nav-item.active{background:var(--syn-accent-subtle)}
+.demo-nav-icon{width:14px;height:14px;flex-shrink:0;opacity:0.7}
+.demo-nav-icon svg{width:100%;height:100%;stroke:currentColor;stroke-width:1.5;fill:none}
+.demo-nav-label{font-size:13px;font-weight:500}
+.demo-nav-label.active{color:var(--syn-accent);font-weight:500}
+.demo-nav-label.inactive{color:var(--syn-text-secondary);font-weight:400}
+.demo-nav-badge{margin-left:auto;font-size:10px;font-weight:600;background:var(--syn-accent);color:white;border-radius:99px;padding:1px 6px;min-width:18px;text-align:center}
+.demo-nav-section{font-size:10px;font-weight:500;color:var(--syn-text-placeholder);letter-spacing:0.07em;text-transform:uppercase;padding:8px 10px 4px}
+.demo-toast{padding:10px 14px;background:var(--syn-bg-glass);backdrop-filter:blur(12px);border:0.5px solid var(--syn-success-border);border-radius:var(--syn-radius-md);display:flex;align-items:flex-start;gap:10px;margin-bottom:8px}
+.demo-toast-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0;margin-top:3px}
+.demo-toast-title{font-size:12px;font-weight:600;color:var(--syn-text-primary)}
+.demo-toast-desc{font-size:11px;color:var(--syn-text-tertiary);margin-top:1px}
+.demo-toast-time{font-size:10px;color:var(--syn-text-placeholder);margin-left:auto;flex-shrink:0;padding-top:2px}
+
+/* ── RÈGLES ── */
+.rule-block{padding:10px 14px;border-radius:var(--syn-radius-sm);font-size:12px;margin-bottom:6px;display:flex;align-items:flex-start;gap:10px}
+.rule-block::before{content:'';width:2.5px;min-height:16px;border-radius:2px;flex-shrink:0;margin-top:1px}
+.rule-block.forbidden{background:var(--syn-error-bg);color:var(--syn-error-text)}
+.rule-block.forbidden::before{background:var(--syn-error-main)}
+.rule-block.required{background:var(--syn-success-bg);color:var(--syn-success-text)}
+.rule-block.required::before{background:var(--syn-success-main)}
+.rule-block.warning{background:var(--syn-warning-bg);color:var(--syn-warning-text)}
+.rule-block.warning::before{background:var(--syn-warning-main)}
+.rule-title{font-weight:600}
+.rule-detail{font-size:11px;margin-top:2px;opacity:0.85}
+
+.copy-feedback{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--syn-bg-elevated);color:var(--syn-text-primary);border:0.5px solid var(--syn-border-default);border-radius:var(--syn-radius-md);padding:8px 16px;font-size:12px;font-weight:500;z-index:999;opacity:0;transition:opacity var(--syn-dur-fast) var(--syn-timing);pointer-events:none;backdrop-filter:blur(8px)}
+.copy-feedback.show{opacity:1}
+</style>
+</head>
+<body>
+
+<nav class="navbar">
+  <a class="nav-back" href="index.html">
+    <svg viewBox="0 0 16 16"><polyline points="10 3 5 8 10 13"/></svg>Design System
+  </a>
+  <div class="nav-sep"></div>
+  <span class="nav-pill">CG-02</span>&nbsp;&nbsp;
+  <span class="nav-title">Typographie</span>
+  <div class="ns"></div>
+  <div class="toggle-wrap">
+    <span class="toggle-label" id="lbl">Clair</span>
+    <button class="toggle-btn" onclick="toggleTheme()" aria-label="Basculer thème"></button>
+  </div>
+</nav>
+
+<div class="layout">
+
+<aside class="sidebar">
+  <div class="sb-group-label">Police</div>
+  <div class="sb-item active" onclick="goTo('specimen')"><div class="sb-num">1</div>Spécimen</div>
+  <div class="sb-item" onclick="goTo('graisses')"><div class="sb-num">2</div>Les 3 graisses</div>
+
+  <div class="sb-group-label">Échelle</div>
+  <div class="sb-item" onclick="goTo('echelle')"><div class="sb-num">3</div>Échelle complète</div>
+  <div class="sb-item" onclick="goTo('tokens')"><div class="sb-num">4</div>Tokens CSS</div>
+
+  <div class="sb-group-label">Paramètres</div>
+  <div class="sb-item" onclick="goTo('interlignage')"><div class="sb-num">5</div>Interlignage</div>
+  <div class="sb-item" onclick="goTo('letterspacing')"><div class="sb-num">6</div>Letterspacing</div>
+
+  <div class="sb-group-label">Application</div>
+  <div class="sb-item" onclick="goTo('exemples')"><div class="sb-num">7</div>Interfaces SYNGESCO</div>
+  <div class="sb-item" onclick="goTo('regles')"><div class="sb-num">8</div>Règles</div>
+</aside>
+
+<main class="content">
+
+<!-- ═══ 1. SPÉCIMEN ═══ -->
+<section id="specimen">
+  <div class="sec-header">
+    <div class="sec-num">1</div>
+    <div>
+      <div class="sec-title">Spécimen — Plus Jakarta Sans</div>
+      <div class="sec-desc">Police unique de SYNGESCO. Humaniste, lisible à toute taille, pensée pour les interfaces institutionnelles complexes.</div>
+    </div>
+  </div>
+
+  <div class="specimen-card">
+    <div class="spec-tag">Police principale · SYNGESCO Design System · CG-02</div>
+    <div class="spec-wordmark">SYNGESCO</div>
+    <div class="spec-subtitle">Système National de Gestion Scolaire du Congo</div>
+    <div class="spec-divider"></div>
+    <div class="spec-row">
+      <div class="spec-label">Capitales</div>
+      <div class="spec-chars">A B C D E F G H I J K L M N O P Q R S T U V W X Y Z</div>
+    </div>
+    <div class="spec-row" style="margin-top:8px">
+      <div class="spec-label">Bas de casse</div>
+      <div class="spec-chars">a b c d e f g h i j k l m n o p q r s t u v w x y z</div>
+    </div>
+    <div class="spec-row" style="margin-top:8px">
+      <div class="spec-label">Chiffres & Symboles</div>
+      <div class="spec-nums">0 1 2 3 4 5 6 7 8 9</div>
+    </div>
+    <div class="spec-row" style="margin-top:8px">
+      <div class="spec-label">Caractères spéciaux & Diacritiques</div>
+      <div class="spec-special">É È Ê Ë À Â Î Ô Ù Û Ç œ æ · , . : ; ! ? ( ) / @ # % &amp; + = — – « »</div>
+    </div>
+    <div class="spec-divider"></div>
+    <div style="font-size:13px;color:var(--syn-text-secondary);line-height:1.65">
+      <strong style="color:var(--syn-text-primary)">Justification du choix :</strong> Plus Jakarta Sans offre une lisibilité exceptionnelle à petite taille (11-13px) — critique pour les tableaux de données SYNGESCO. Sa personnalité humaniste (formes légèrement organiques) crée de la chaleur sans sacrifier l'autorité institutionnelle. Contrairement à Inter ou DM Sans, elle supporte parfaitement les diacritiques français et les caractères spéciaux des langues locales congolaises.
+    </div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px">
+    <div style="background:var(--syn-bg-surface);border:0.5px solid var(--syn-border-default);border-radius:var(--syn-radius-md);padding:16px;text-align:center">
+      <div style="font-size:11px;color:var(--syn-text-tertiary);margin-bottom:8px;letter-spacing:0.05em;text-transform:uppercase">Source</div>
+      <div style="font-size:13px;font-weight:500;color:var(--syn-text-primary)">Google Fonts</div>
+      <div style="font-size:11px;color:var(--syn-text-tertiary);margin-top:2px">Open Source (OFL)</div>
+    </div>
+    <div style="background:var(--syn-bg-surface);border:0.5px solid var(--syn-border-default);border-radius:var(--syn-radius-md);padding:16px;text-align:center">
+      <div style="font-size:11px;color:var(--syn-text-tertiary);margin-bottom:8px;letter-spacing:0.05em;text-transform:uppercase">Graisses chargées</div>
+      <div style="font-size:13px;font-weight:500;color:var(--syn-text-primary)">400 · 500 · 600</div>
+      <div style="font-size:11px;color:var(--syn-text-tertiary);margin-top:2px">3 uniquement</div>
+    </div>
+    <div style="background:var(--syn-bg-surface);border:0.5px solid var(--syn-border-default);border-radius:var(--syn-radius-md);padding:16px;text-align:center">
+      <div style="font-size:11px;color:var(--syn-text-tertiary);margin-bottom:8px;letter-spacing:0.05em;text-transform:uppercase">Fallback</div>
+      <div style="font-size:13px;font-weight:500;color:var(--syn-text-primary)">system-ui</div>
+      <div style="font-size:11px;color:var(--syn-text-tertiary);margin-top:2px">Offline / zones rurales</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 2. LES 3 GRAISSES ═══ -->
+<section id="graisses">
+  <div class="sec-header">
+    <div class="sec-num">2</div>
+    <div>
+      <div class="sec-title">Les 3 graisses autorisées</div>
+      <div class="sec-desc">SYNGESCO n'utilise que 3 graisses. Pas de 300 (trop fin), pas de 700 (trop lourd). La hiérarchie s'exprime par la taille et la couleur, pas par l'accumulation de graisses.</div>
+    </div>
+  </div>
+
+  <div class="weights-grid">
+
+    <!-- 400 Regular -->
+    <div class="weight-card">
+      <div class="weight-tag">Regular <span class="weight-val">font-weight: 400</span></div>
+      <div class="weight-demo" style="font-weight:400">Élève</div>
+      <div class="weight-sentence" style="font-weight:400">L'apprenant Ngoma Jean-Baptiste est inscrit en classe de Terminale A au Lycée de Bacongo pour l'année scolaire 2025–2026.</div>
+      <div class="weight-label-demo" style="font-weight:400">Métadonnée système</div>
+      <div class="weight-caption" style="font-weight:400">Dernière synchronisation : 14h32 · Bacongo · Brazzaville</div>
+      <div class="weight-use"><strong>Utilisé pour :</strong> Corps de texte long, descriptions, contenu de tableau, helper text, timestamps, captions, métadonnées.</div>
+    </div>
+
+    <!-- 500 Medium -->
+    <div class="weight-card">
+      <div class="weight-tag">Medium <span class="weight-val">font-weight: 500</span></div>
+      <div class="weight-demo" style="font-weight:500">Résultats</div>
+      <div class="weight-sentence" style="font-weight:500">La moyenne générale du trimestre 2 est de 14,8/20 pour la classe de 4ème B.</div>
+      <div class="weight-label-demo" style="font-weight:500">Label de formulaire</div>
+      <div class="weight-caption" style="font-weight:500;color:var(--syn-text-secondary)">Nom complet de l'apprenant</div>
+      <div class="weight-use"><strong>Utilisé pour :</strong> Labels de formulaire, items de navigation, sous-titres de cartes, valeurs importantes, badges de statut.</div>
+    </div>
+
+    <!-- 600 Semibold -->
+    <div class="weight-card">
+      <div class="weight-tag">Semibold <span class="weight-val">font-weight: 600</span></div>
+      <div class="weight-demo" style="font-weight:600">91%</div>
+      <div class="weight-sentence" style="font-weight:600">Taux de présence moyen — Année 2025–2026</div>
+      <div class="weight-label-demo" style="font-weight:500">Titre de page</div>
+      <div class="weight-caption" style="font-weight:600;color:var(--syn-text-primary);font-size:18px;letter-spacing:-0.01em">Tableau de bord</div>
+      <div class="weight-use"><strong>Utilisé pour :</strong> Titres de page, titres de section, KPI et chiffres clés, wormark SYNGESCO, boutons, valeurs de dashboard.</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══ 3. ÉCHELLE TYPOGRAPHIQUE ═══ -->
+<section id="echelle">
+  <div class="sec-header">
+    <div class="sec-num">3</div>
+    <div>
+      <div class="sec-title">Échelle typographique complète</div>
+      <div class="sec-desc">10 niveaux de taille. Chaque niveau a un token, une taille, un interlignage, un letterspacing et une graisse recommandée.</div>
+    </div>
+  </div>
+
+  <table class="scale-table">
+    <tr>
+      <th style="width:30%">Aperçu</th>
+      <th>Token</th>
+      <th>Taille</th>
+      <th>Lh / Ls</th>
+      <th>Graisse</th>
+      <th>Usage dans SYNGESCO</th>
+    </tr>
+    <tr>
+      <td><div class="scale-preview" style="font-size:36px;font-weight:600;letter-spacing:-0.03em;line-height:1">87%</div></td>
+      <td><span class="scale-token">--syn-text-5xl</span></td>
+      <td class="scale-meta">36px</td>
+      <td class="scale-meta">1.1 / -0.03</td>
+      <td><span class="scale-badge badge-600">600</span></td>
+      <td class="scale-usage">Grands KPI nationaux, écrans d'indicateur Ministère</td>
+    </tr>
+    <tr>
+      <td><div class="scale-preview" style="font-size:28px;font-weight:600;letter-spacing:-0.02em;line-height:1.1">1 248</div></td>
+      <td><span class="scale-token">--syn-text-4xl</span></td>
+      <td class="scale-meta">28px</td>
+      <td class="scale-meta">1.2 / -0.02</td>
+      <td><span class="scale-badge badge-600">600</span></td>
+      <td class="scale-usage">Valeurs de dashboard, statistiques importantes</td>
+    </tr>
+    <tr>
+      <td><div class="scale-preview" style="font-size:22px;font-weight:600;letter-spacing:-0.02em;line-height:1.2">Tableau de bord</div></td>
+      <td><span class="scale-token">--syn-text-3xl</span></td>
+      <td class="scale-meta">22px</td>
+      <td class="scale-meta">1.3 / -0.02</td>
+      <td><span class="scale-badge badge-600">600</span></td>
+      <td class="scale-usage">Titres de page (H1), grandes valeurs analytiques</td>
+    </tr>
+    <tr>
+      <td><div class="scale-preview" style="font-size:18px;font-weight:600;letter-spacing:-0.01em;line-height:1.3">Résultats Scolaires</div></td>
+      <td><span class="scale-token">--syn-text-2xl</span></td>
+      <td class="scale-meta">18px</td>
+      <td class="scale-meta">1.4 / -0.01</td>
+      <td><span class="scale-badge badge-500">500</span><span class="scale-badge badge-600">600</span></td>
+      <td class="scale-usage">Titres de section (H2), titres de cartes importantes</td>
+    </tr>
+    <tr>
+      <td><div class="scale-preview" style="font-size:16px;font-weight:500;letter-spacing:-0.01em;line-height:1.4">Gestion des absences</div></td>
+      <td><span class="scale-token">--syn-text-xl</span></td>
+      <td class="scale-meta">16px</td>
+      <td class="scale-meta">1.5 / -0.01</td>
+      <td><span class="scale-badge badge-500">500</span><span class="scale-badge badge-600">600</span></td>
+      <td class="scale-usage">Sous-titres (H3), valeurs clés de cartes, noms d'établissements</td>
+    </tr>
+    <tr>
+      <td><div class="scale-preview" style="font-size:14px;font-weight:400;letter-spacing:0;line-height:1.4">Lycée de Bacongo — 6ème A</div></td>
+      <td><span class="scale-token">--syn-text-lg</span></td>
+      <td class="scale-meta">14px</td>
+      <td class="scale-meta">1.5 / 0</td>
+      <td><span class="scale-badge badge-400">400</span><span class="scale-badge badge-500">500</span></td>
+      <td class="scale-usage">Interface standard — items de navigation, valeurs de tableau</td>
+    </tr>
+    <tr>
+      <td><div class="scale-preview" style="font-size:13px;font-weight:400;letter-spacing:0;line-height:1.5">L'apprenant a obtenu une moyenne de 14,8/20 ce trimestre.</div></td>
+      <td><span class="scale-token">--syn-text-md</span></td>
+      <td class="scale-meta">13px</td>
+      <td class="scale-meta">1.6 / 0</td>
+      <td><span class="scale-badge badge-400">400</span><span class="scale-badge badge-500">500</span></td>
+      <td class="scale-usage">Corps de texte standard, descriptions, contenu principal</td>
+    </tr>
+    <tr>
+      <td><div class="scale-preview" style="font-size:12px;font-weight:400;letter-spacing:0;line-height:1.5">Nom complet de l'apprenant</div></td>
+      <td><span class="scale-token">--syn-text-base</span></td>
+      <td class="scale-meta">12px</td>
+      <td class="scale-meta">1.5 / 0</td>
+      <td><span class="scale-badge badge-400">400</span><span class="scale-badge badge-500">500</span></td>
+      <td class="scale-usage">Labels de formulaire, corps compact, texte de badge</td>
+    </tr>
+    <tr>
+      <td><div class="scale-preview" style="font-size:11px;font-weight:400;letter-spacing:0.04em;line-height:1.5">Dernière mise à jour · 14h32</div></td>
+      <td><span class="scale-token">--syn-text-sm</span></td>
+      <td class="scale-meta">11px</td>
+      <td class="scale-meta">1.55 / 0.04</td>
+      <td><span class="scale-badge badge-400">400</span><span class="scale-badge badge-500">500</span></td>
+      <td class="scale-usage">Métadonnées, labels secondaires, texte de badge, helper text</td>
+    </tr>
+    <tr>
+      <td><div class="scale-preview" style="font-size:10px;font-weight:500;letter-spacing:0.05em;text-transform:uppercase;line-height:1.6">MODULE · APPRENANTS</div></td>
+      <td><span class="scale-token">--syn-text-xs</span></td>
+      <td class="scale-meta">10px</td>
+      <td class="scale-meta">1.6 / 0.05</td>
+      <td><span class="scale-badge badge-400">400</span><span class="scale-badge badge-500">500</span></td>
+      <td class="scale-usage">Labels de navigation, timestamps, section headers, numéros de version</td>
+    </tr>
+  </table>
+</section>
+
+<!-- ═══ 4. TOKENS CSS ═══ -->
+<section id="tokens">
+  <div class="sec-header">
+    <div class="sec-num">4</div>
+    <div>
+      <div class="sec-title">Tokens typographiques CSS</div>
+      <div class="sec-desc">Toutes les propriétés typographiques sont tokenisées. Cliquer sur un token pour le copier.</div>
+    </div>
+  </div>
+
+  <div style="margin-bottom:20px">
+    <div style="font-size:11px;font-weight:500;color:var(--syn-text-secondary);letter-spacing:0.06em;text-transform:uppercase;margin-bottom:8px;padding-bottom:6px;border-bottom:0.5px solid var(--syn-border-subtle)">Police</div>
+    <table class="token-table">
+      <tr><th>Token</th><th>Valeur</th><th>Usage</th></tr>
+      <tr><td><span class="tok-name" onclick="copyTok(this,'--syn-font-family')">--syn-font-family</span></td><td class="tok-val">'Plus Jakarta Sans', system-ui, sans-serif</td><td class="tok-desc">Police principale — tous les éléments UI</td></tr>
+      <tr><td><span class="tok-name" onclick="copyTok(this,'--syn-font-mono')">--syn-font-mono</span></td><td class="tok-val">'Courier New', Courier, monospace</td><td class="tok-desc">Tokens CSS, valeurs hex, code inline, identifiants</td></tr>
+    </table>
+  </div>
+
+  <div style="margin-bottom:20px">
+    <div style="font-size:11px;font-weight:500;color:var(--syn-text-secondary);letter-spacing:0.06em;text-transform:uppercase;margin-bottom:8px;padding-bottom:6px;border-bottom:0.5px solid var(--syn-border-subtle)">Graisses</div>
+    <table class="token-table">
+      <tr><th>Token</th><th>Valeur</th><th>Usage</th></tr>
+      <tr><td><span class="tok-name" onclick="copyTok(this,'--syn-weight-regular')">--syn-weight-regular</span></td><td class="tok-val">400</td><td class="tok-desc">Corps de texte, descriptions, metadata</td></tr>
+      <tr><td><span class="tok-name" onclick="copyTok(this,'--syn-weight-medium')">--syn-weight-medium</span></td><td class="tok-val">500</td><td class="tok-desc">Labels, navigation, sous-titres, boutons secondaires</td></tr>
+      <tr><td><span class="tok-name" onclick="copyTok(this,'--syn-weight-semi')">--syn-weight-semi</span></td><td class="tok-val">600</td><td class="tok-desc">Titres, KPI, wordmark, boutons primaires</td></tr>
+    </table>
+  </div>
+
+  <div>
+    <div style="font-size:11px;font-weight:500;color:var(--syn-text-secondary);letter-spacing:0.06em;text-transform:uppercase;margin-bottom:8px;padding-bottom:6px;border-bottom:0.5px solid var(--syn-border-subtle)">Tailles, interlignage, letterspacing (10 niveaux)</div>
+    <table class="token-table">
+      <tr><th>Token taille</th><th>px</th><th>Line-height</th><th>Letterspacing</th></tr>
+      <tr><td><span class="tok-name" onclick="copyTok(this,'--syn-text-xs')">--syn-text-xs</span></td><td class="tok-val">10px</td><td class="tok-val">1.6</td><td class="tok-val">0.05em</td></tr>
+      <tr><td><span class="tok-name" onclick="copyTok(this,'--syn-text-sm')">--syn-text-sm</span></td><td class="tok-val">11px</td><td class="tok-val">1.55</td><td class="tok-val">0.04em</td></tr>
+      <tr><td><span class="tok-name" onclick="copyTok(this,'--syn-text-base')">--syn-text-base</span></td><td class="tok-val">12px</td><td class="tok-val">1.5</td><td class="tok-val">0em</td></tr>
+      <tr><td><span class="tok-name" onclick="copyTok(this,'--syn-text-md')">--syn-text-md</span></td><td class="tok-val">13px</td><td class="tok-val">1.6</td><td class="tok-val">0em</td></tr>
+      <tr><td><span class="tok-name" onclick="copyTok(this,'--syn-text-lg')">--syn-text-lg</span></td><td class="tok-val">14px</td><td class="tok-val">1.5</td><td class="tok-val">0em</td></tr>
+      <tr><td><span class="tok-name" onclick="copyTok(this,'--syn-text-xl')">--syn-text-xl</span></td><td class="tok-val">16px</td><td class="tok-val">1.5</td><td class="tok-val">-0.01em</td></tr>
+      <tr><td><span class="tok-name" onclick="copyTok(this,'--syn-text-2xl')">--syn-text-2xl</span></td><td class="tok-val">18px</td><td class="tok-val">1.4</td><td class="tok-val">-0.01em</td></tr>
+      <tr><td><span class="tok-name" onclick="copyTok(this,'--syn-text-3xl')">--syn-text-3xl</span></td><td class="tok-val">22px</td><td class="tok-val">1.3</td><td class="tok-val">-0.02em</td></tr>
+      <tr><td><span class="tok-name" onclick="copyTok(this,'--syn-text-4xl')">--syn-text-4xl</span></td><td class="tok-val">28px</td><td class="tok-val">1.2</td><td class="tok-val">-0.02em</td></tr>
+      <tr><td><span class="tok-name" onclick="copyTok(this,'--syn-text-5xl')">--syn-text-5xl</span></td><td class="tok-val">36px</td><td class="tok-val">1.1</td><td class="tok-val">-0.03em</td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- ═══ 5. INTERLIGNAGE ═══ -->
+<section id="interlignage">
+  <div class="sec-header">
+    <div class="sec-num">5</div>
+    <div>
+      <div class="sec-title">Interlignage — Line-height</div>
+      <div class="sec-desc">L'interlignage diminue à mesure que la taille augmente. Les grands titres sont plus denses, le corps de texte est aéré.</div>
+    </div>
+  </div>
+
+  <div class="lh-grid">
+    <div class="lh-card">
+      <div class="lh-label">Corps de texte <span class="lh-val">1.6</span></div>
+      <div class="lh-text" style="line-height:1.6;font-size:13px">L'apprenant a été absent 3 jours ce mois. Les parents ont été notifiés par SMS dès la première absence non justifiée selon les règles établies par l'établissement.</div>
+      <div class="lh-context">Usage : paragraphes, descriptions, toasts, helper text. Respiration maximale pour la lecture.</div>
+    </div>
+    <div class="lh-card">
+      <div class="lh-label">Navigation / labels <span class="lh-val">1.5</span></div>
+      <div class="lh-text" style="line-height:1.5;font-size:14px">Tableau de bord<br>Gestion des apprenants<br>Suivi des absences<br>Résultats scolaires<br>Paiements et frais</div>
+      <div class="lh-context">Usage : items de navigation, labels de formulaire, lignes de tableau, boutons multi-lignes.</div>
+    </div>
+    <div class="lh-card">
+      <div class="lh-label">Grands titres <span class="lh-val">1.1 – 1.3</span></div>
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <div class="lh-text" style="line-height:1.3;font-size:22px;font-weight:600;letter-spacing:-0.02em">Statistiques<br>Nationales</div>
+        <div class="lh-text" style="line-height:1.1;font-size:36px;font-weight:600;letter-spacing:-0.03em">91%</div>
+      </div>
+      <div class="lh-context">Usage : titres H1-H2, KPI numériques. Plus serré = plus d'impact visuel.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 6. LETTERSPACING ═══ -->
+<section id="letterspacing">
+  <div class="sec-header">
+    <div class="sec-num">6</div>
+    <div>
+      <div class="sec-title">Letterspacing — Espacement de lettres</div>
+      <div class="sec-desc">La règle est inverse à la taille : plus le texte est grand, plus il est resserré. Plus il est petit et en capitales, plus il est espacé.</div>
+    </div>
+  </div>
+
+  <div class="ls-demo-grid">
+    <div class="ls-card">
+      <div class="ls-token">--syn-ls-caps · --syn-text-xs</div>
+      <div class="ls-val">0.08em · 10px · uppercase</div>
+      <div class="ls-demo" style="font-size:10px;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:var(--syn-text-tertiary)">MODULE APPRENANTS</div>
+      <div class="ls-desc">Labels de navigation de section, titres de groupe dans la sidebar. Espacement maximal pour les lettres en majuscule à petite taille.</div>
+    </div>
+    <div class="ls-card">
+      <div class="ls-token">--syn-ls-label</div>
+      <div class="ls-val">0.06em · 11-12px</div>
+      <div class="ls-demo" style="font-size:11px;font-weight:500;letter-spacing:0.06em;text-transform:uppercase;color:var(--syn-text-tertiary)">Taux de présence</div>
+      <div class="ls-desc">Headers de tableau, labels de formulaire en uppercase. Espacement modéré pour les petits textes courants.</div>
+    </div>
+    <div class="ls-card">
+      <div class="ls-token">--syn-ls-sm / --syn-ls-base</div>
+      <div class="ls-val">0.04em → 0em · 11-14px</div>
+      <div class="ls-demo" style="font-size:13px;font-weight:400;letter-spacing:0;color:var(--syn-text-secondary)">L'apprenant Ngoma Jean-Baptiste</div>
+      <div class="ls-desc">Corps de texte standard et navigation. Letterspacing neutre ou quasi-neutre pour la lisibilité maximale.</div>
+    </div>
+    <div class="ls-card">
+      <div class="ls-token">--syn-ls-xl → --syn-ls-5xl</div>
+      <div class="ls-val">-0.01em → -0.03em · 16-36px</div>
+      <div class="ls-demo" style="font-size:28px;font-weight:600;letter-spacing:-0.02em">1 248</div>
+      <div class="ls-desc">Grands titres et KPI. Le resserrement négatif compense l'écartement naturel des caractères à grande taille, créant une cohésion optique.</div>
+    </div>
+  </div>
+
+  <p class="prose"><strong>Règle mnémotechnique :</strong> texte minuscule → espacer (+). Texte majuscule à petite taille → espacer (++). Corps de texte → neutre (0). Titre → resserrer (–). Grand titre / KPI → fortement resserrer (– –).</p>
+</section>
+
+<!-- ═══ 7. EXEMPLES INTERFACES ═══ -->
+<section id="exemples">
+  <div class="sec-header">
+    <div class="sec-num">7</div>
+    <div>
+      <div class="sec-title">Typographie dans les interfaces SYNGESCO</div>
+      <div class="sec-desc">6 composants réels annotés — chaque élément de texte utilise les tokens corrects.</div>
+    </div>
+  </div>
+
+  <div class="examples-grid">
+
+    <!-- En-tête de page -->
+    <div class="ex-card ex-full">
+      <div class="ex-header">En-tête de page — Hiérarchie complète</div>
+      <div class="ex-body">
+        <div class="demo-page-header">
+          <div class="demo-breadcrumb">
+            <span>Ministère</span>
+            <span>›</span><span>Brazzaville</span>
+            <span>›</span><span>Lycée de Bacongo</span>
+            <span style="color:var(--syn-text-secondary)">›</span><span style="color:var(--syn-text-secondary)">Résultats</span>
+          </div>
+          <div class="demo-h1">Résultats scolaires 2025–2026</div>
+          <div class="demo-page-desc">Suivi des moyennes et bulletins · 847 apprenants inscrits · Dernière mise à jour 14h32</div>
+        </div>
+        <div style="margin-top:16px;display:flex;gap:8px;flex-wrap:wrap">
+          <div style="font-size:10px;font-weight:500;color:var(--syn-text-tertiary)">breadcrumb: text-xs/400/tertiary</div>
+          <div style="font-size:10px;color:var(--syn-border-strong)">·</div>
+          <div style="font-size:10px;font-weight:500;color:var(--syn-text-tertiary)">H1: text-3xl/600/primary/-0.02em</div>
+          <div style="font-size:10px;color:var(--syn-border-strong)">·</div>
+          <div style="font-size:10px;font-weight:500;color:var(--syn-text-tertiary)">desc: text-md/400/secondary</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Dashboard stats -->
+    <div class="ex-card ex-full">
+      <div class="ex-header">Bloc de statistiques — KPI Dashboard</div>
+      <div class="ex-body">
+        <div class="demo-stats-row">
+          <div class="demo-stat-card">
+            <div class="demo-stat-label">Taux de présence</div>
+            <div class="demo-stat-value">87%</div>
+            <div class="demo-stat-trend">↑ +3.2% vs mois précédent</div>
+            <div class="demo-stat-desc">847 élèves · Lycée de Bacongo</div>
+          </div>
+          <div class="demo-stat-card">
+            <div class="demo-stat-label">Moyenne générale</div>
+            <div class="demo-stat-value">14,8</div>
+            <div class="demo-stat-trend" style="color:var(--syn-warning-text)">→ Stable T2</div>
+            <div class="demo-stat-desc">Sur 20 · Toutes classes</div>
+          </div>
+          <div class="demo-stat-card">
+            <div class="demo-stat-label">Recouvrement frais</div>
+            <div class="demo-stat-value">62%</div>
+            <div class="demo-stat-trend" style="color:var(--syn-error-text)">↓ -4.1% · 312 arriérés</div>
+            <div class="demo-stat-desc">2 145 000 FCFA collectés</div>
+          </div>
+        </div>
+        <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">
+          <div style="font-size:10px;font-weight:500;color:var(--syn-text-tertiary)">label: text-sm/500/tertiary/caps/0.04em</div>
+          <div style="font-size:10px;color:var(--syn-border-strong)">·</div>
+          <div style="font-size:10px;font-weight:500;color:var(--syn-text-tertiary)">value: text-4xl/600/primary/-0.02em</div>
+          <div style="font-size:10px;color:var(--syn-border-strong)">·</div>
+          <div style="font-size:10px;font-weight:500;color:var(--syn-text-tertiary)">trend: text-sm/500/semantic</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Table -->
+    <div class="ex-card">
+      <div class="ex-header">Ligne de tableau — Apprenants</div>
+      <div class="ex-body" style="padding:12px 16px">
+        <div style="display:flex;gap:10px;padding:7px 0;border-bottom:0.5px solid var(--syn-border-subtle);font-size:10px;font-weight:500;color:var(--syn-text-tertiary);letter-spacing:0.06em;text-transform:uppercase">
+          <div style="flex:2">Apprenant</div><div style="flex:1">Classe</div><div style="flex:1">Moyenne</div><div style="flex:1">Statut</div>
+        </div>
+        <div class="demo-table-row">
+          <div class="demo-cell-primary">Ngoma Jean-Baptiste</div>
+          <div class="demo-cell-secondary">Terminale A</div>
+          <div style="flex:1;font-size:13px;font-weight:600;color:var(--syn-success-text)">15,4</div>
+          <div class="demo-cell-badge"><span style="font-size:10px;font-weight:500;background:var(--syn-success-bg);color:var(--syn-success-text);border:0.5px solid var(--syn-success-border);border-radius:4px;padding:2px 7px">Admis</span></div>
+        </div>
+        <div class="demo-table-row">
+          <div class="demo-cell-primary">Mouamba Carine</div>
+          <div class="demo-cell-secondary">4ème B</div>
+          <div style="flex:1;font-size:13px;font-weight:600;color:var(--syn-warning-text)">10,2</div>
+          <div class="demo-cell-badge"><span style="font-size:10px;font-weight:500;background:var(--syn-warning-bg);color:var(--syn-warning-text);border:0.5px solid var(--syn-warning-border);border-radius:4px;padding:2px 7px">Vigilance</span></div>
+        </div>
+        <div class="demo-table-row" style="border-bottom:none">
+          <div class="demo-cell-primary">Loemba Patrick</div>
+          <div class="demo-cell-secondary">6ème C</div>
+          <div style="flex:1;font-size:13px;font-weight:600;color:var(--syn-error-text)">7,8</div>
+          <div class="demo-cell-badge"><span style="font-size:10px;font-weight:500;background:var(--syn-error-bg);color:var(--syn-error-text);border:0.5px solid var(--syn-error-border);border-radius:4px;padding:2px 7px">À risque</span></div>
+        </div>
+        <div style="margin-top:12px;font-size:10px;color:var(--syn-text-tertiary)">header: text-xs/500/tertiary/caps · nom: text-lg/500/primary · valeur: text-lg/600/semantic</div>
+      </div>
+    </div>
+
+    <!-- Formulaire -->
+    <div class="ex-card">
+      <div class="ex-header">Formulaire — Labels & Helper text</div>
+      <div class="ex-body">
+        <div class="demo-form-group">
+          <label class="demo-label">Nom complet de l'apprenant</label>
+          <input class="demo-input focused" type="text" placeholder="Ex : Ngoma Jean-Baptiste" readonly>
+          <div class="demo-helper">Nom de famille suivi du prénom, tel qu'il figure sur le document d'identité.</div>
+        </div>
+        <div class="demo-form-group">
+          <label class="demo-label">Date de naissance</label>
+          <input class="demo-input" type="text" placeholder="JJ / MM / AAAA" readonly>
+        </div>
+        <div style="margin-top:4px;font-size:10px;color:var(--syn-text-tertiary)">label: text-base/500/secondary · input: text-md/400/primary · helper: text-sm/400/tertiary</div>
+      </div>
+    </div>
+
+    <!-- Navigation sidebar -->
+    <div class="ex-card">
+      <div class="ex-header">Sidebar — Navigation</div>
+      <div class="ex-body" style="padding:12px">
+        <div class="demo-nav-section">Pédagogie</div>
+        <div class="demo-nav-item active">
+          <div class="demo-nav-icon" style="color:var(--syn-accent)"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></div>
+          <div class="demo-nav-label active" style="color:var(--syn-accent)">Tableau de bord</div>
+        </div>
+        <div class="demo-nav-item">
+          <div class="demo-nav-icon" style="color:var(--syn-text-tertiary)"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/></svg></div>
+          <div class="demo-nav-label inactive">Apprenants</div>
+          <div class="demo-nav-badge">24</div>
+        </div>
+        <div class="demo-nav-item">
+          <div class="demo-nav-icon" style="color:var(--syn-text-tertiary)"><svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
+          <div class="demo-nav-label inactive">Résultats</div>
+        </div>
+        <div class="demo-nav-section" style="margin-top:8px">Administration</div>
+        <div class="demo-nav-item">
+          <div class="demo-nav-icon" style="color:var(--syn-text-tertiary)"><svg viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg></div>
+          <div class="demo-nav-label inactive">Paiements</div>
+        </div>
+        <div style="margin-top:12px;font-size:10px;color:var(--syn-text-tertiary)">section: text-xs/500/placeholder/caps · item: text-lg/500 · badge: text-xs/600</div>
+      </div>
+    </div>
+
+    <!-- Toasts -->
+    <div class="ex-card">
+      <div class="ex-header">Toasts — Hiérarchie dans les notifications</div>
+      <div class="ex-body">
+        <div class="demo-toast">
+          <div class="demo-toast-dot" style="background:var(--syn-success-main)"></div>
+          <div style="flex:1">
+            <div class="demo-toast-title">Bulletin publié avec succès</div>
+            <div class="demo-toast-desc">6ème A · Trimestre 2 · 32 bulletins disponibles</div>
+          </div>
+          <div class="demo-toast-time">il y a 2min</div>
+        </div>
+        <div class="demo-toast" style="border-color:var(--syn-error-border)">
+          <div class="demo-toast-dot" style="background:var(--syn-error-main)"></div>
+          <div style="flex:1">
+            <div class="demo-toast-title">Synchronisation échouée</div>
+            <div class="demo-toast-desc">Connexion perdue · Données sauvegardées localement</div>
+          </div>
+          <div class="demo-toast-time">14h31</div>
+        </div>
+        <div style="margin-top:8px;font-size:10px;color:var(--syn-text-tertiary)">title: text-base/600/primary · desc: text-sm/400/tertiary · time: text-xs/400/placeholder</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══ 8. RÈGLES ═══ -->
+<section id="regles">
+  <div class="sec-header">
+    <div class="sec-num">8</div>
+    <div>
+      <div class="sec-title">Règles typographiques absolues</div>
+      <div class="sec-desc">Ces règles garantissent la cohérence typographique sur l'ensemble de SYNGESCO.</div>
+    </div>
+  </div>
+
+  <div style="margin-bottom:24px">
+    <div class="subsec-title">Interdictions</div>
+    <div class="rule-block forbidden"><div><div class="rule-title">Jamais d'autre police que Plus Jakarta Sans sur l'interface</div><div class="rule-detail">Même pour les titres. Même pour les accroches. La seule exception est la police monospace (Courier New) pour les valeurs de code et tokens CSS.</div></div></div>
+    <div class="rule-block forbidden"><div><div class="rule-title">Jamais de graisse 300 (thin) ou 700 (bold)</div><div class="rule-detail">300 est trop fin et illisible à petite taille sur les écrans d'entrée de gamme. 700 est trop lourd et casse l'élégance institutionnelle de SYNGESCO.</div></div></div>
+    <div class="rule-block forbidden"><div><div class="rule-title">Jamais de taille en dessous de 13px sur desktop (14px sur mobile)</div><div class="rule-detail">13px est le minimum absolu sur desktop, 14px sur mobile. Conforme WCAG 2.1 AA. En dessous, le texte est illisible sur les écrans basse résolution (cibles : établissements en zones rurales congolaises).</div></div></div>
+    <div class="rule-block forbidden"><div><div class="rule-title">Jamais d'italique en usage général de l'interface</div><div class="rule-detail">L'italique est réservé aux citations de texte officiel (circulaires, textes de loi). Pas d'italique sur les labels, boutons, navigation, tableaux.</div></div></div>
+    <div class="rule-block forbidden"><div><div class="rule-title">Jamais de text-transform: uppercase sur du texte de taille supérieure à 13px</div><div class="rule-detail">Les majuscules forcées sur grands textes brisent la lisibilité et l'autorité typographique. Réservé aux labels de section (10-12px).</div></div></div>
+    <div class="rule-block forbidden"><div><div class="rule-title">Jamais de font-weight: 600 sur le corps de texte</div><div class="rule-detail">Le semibold crée de la tension visuelle sur les longs paragraphes. Le corps de texte est toujours en 400 ou 500 maximum.</div></div></div>
+  </div>
+
+  <div>
+    <div class="subsec-title">Obligations</div>
+    <div class="rule-block required"><div><div class="rule-title">Letter-spacing négatif obligatoire sur tout texte ≥ 16px</div><div class="rule-detail">-0.01em à 16-18px, -0.02em à 22-28px, -0.03em à 36px+. Cette règle est non-négociable pour la qualité optique des grands titres.</div></div></div>
+    <div class="rule-block required"><div><div class="rule-title">Letter-spacing positif obligatoire sur tout texte uppercase ≤ 12px</div><div class="rule-detail">+0.05em à 10px, +0.06em à 11-12px. Les capitales à petite taille sont illisibles sans espacement.</div></div></div>
+    <div class="rule-block required"><div><div class="rule-title">Line-height ≥ 1.5 pour tout texte de corps (≤ 14px)</div><div class="rule-detail">Critique pour l'accessibilité et la lisibilité des tableaux de données denses dans SYNGESCO.</div></div></div>
+    <div class="rule-block required"><div><div class="rule-title">Toutes les tailles de texte via les tokens CSS --syn-text-*</div><div class="rule-detail">Jamais de taille en pixels hardcodée dans un composant. Toujours var(--syn-text-md), var(--syn-text-lg), etc.</div></div></div>
+    <div class="rule-block warning"><div><div class="rule-title">Vérifier les ratios de contraste WCAG AA pour chaque combinaison texte/fond</div><div class="rule-detail">Minimum 4.5:1 pour le texte normal, 3:1 pour le grand texte (≥ 18px). Les tokens SYNGESCO sont calibrés mais vérifier après chaque personnalisation.</div></div></div>
+  </div>
+</section>
+
+</main>
+</div>
+
+<div class="copy-feedback" id="copy-feedback">Token copié</div>
+
+<script>
+function toggleTheme(){const h=document.documentElement;const d=h.getAttribute('data-theme')==='dark';h.setAttribute('data-theme',d?'light':'dark');document.getElementById('lbl').textContent=d?'Clair':'Sombre'}
+function goTo(id){document.getElementById(id)?.scrollIntoView({behavior:'smooth'})}
+function copyTok(el,tok){navigator.clipboard.writeText(tok).catch(()=>{});showFeedback('var('+tok+') copié')}
+function showFeedback(msg){const f=document.getElementById('copy-feedback');f.textContent=msg;f.classList.add('show');setTimeout(()=>f.classList.remove('show'),1600)}
+const obs=new IntersectionObserver((entries)=>{entries.forEach(e=>{if(e.isIntersecting){document.querySelectorAll('.sb-item').forEach(i=>i.classList.remove('active'));const map={specimen:'specimen',graisses:'graisses',echelle:'echelle',tokens:'tokens',interlignage:'interlignage',letterspacing:'letterspacing',exemples:'exemples',regles:'regles'};const k=map[e.target.id];if(k)document.querySelector(`.sb-item[onclick*="${k}"]`)?.classList.add('active')}})},{threshold:0.2,rootMargin:'-52px 0px 0px 0px'});
+document.querySelectorAll('section[id]').forEach(s=>obs.observe(s));
+</script>
+</body>
+</html>

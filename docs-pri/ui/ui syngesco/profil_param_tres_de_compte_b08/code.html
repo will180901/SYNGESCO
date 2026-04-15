@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+
+<html class="light" lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-error": "#ffffff",
+                    "surface-bright": "#f6f9ff",
+                    "error": "#ba1a1a",
+                    "primary-fixed": "#d3e4ff",
+                    "on-surface": "#131d24",
+                    "on-tertiary-fixed-variant": "#5f4100",
+                    "on-tertiary": "#ffffff",
+                    "inverse-primary": "#a2c9ff",
+                    "surface-container": "#e5effa",
+                    "surface-dim": "#d1dbe6",
+                    "surface": "#f6f9ff",
+                    "primary-container": "#3777bd",
+                    "secondary-container": "#cadeff",
+                    "inverse-surface": "#28313a",
+                    "on-tertiary-fixed": "#271900",
+                    "on-surface-variant": "#414751",
+                    "on-secondary-fixed-variant": "#344863",
+                    "on-error-container": "#93000a",
+                    "on-primary-container": "#fdfcff",
+                    "on-primary-fixed-variant": "#004882",
+                    "surface-variant": "#dae4ef",
+                    "surface-container-lowest": "#ffffff",
+                    "tertiary-fixed-dim": "#f9bc4b",
+                    "on-secondary-fixed": "#041c35",
+                    "on-primary-fixed": "#001c38",
+                    "inverse-on-surface": "#e8f2fd",
+                    "tertiary-fixed": "#ffdeaa",
+                    "tertiary-container": "#9a6c00",
+                    "on-secondary": "#ffffff",
+                    "on-tertiary-container": "#fffbff",
+                    "secondary": "#4b607c",
+                    "on-background": "#131d24",
+                    "surface-tint": "#1660a5",
+                    "surface-container-low": "#ecf5ff",
+                    "outline": "#727782",
+                    "surface-container-highest": "#dae4ef",
+                    "primary-fixed-dim": "#a2c9ff",
+                    "on-secondary-container": "#4e627e",
+                    "error-container": "#ffdad6",
+                    "secondary-fixed": "#d3e4ff",
+                    "surface-container-high": "#dfe9f4",
+                    "on-primary": "#ffffff",
+                    "background": "#f6f9ff",
+                    "outline-variant": "#c1c7d2",
+                    "secondary-fixed-dim": "#b3c8e8",
+                    "tertiary": "#7a5500",
+                    "primary": "#115ea2"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "fontFamily": {
+                    "headline": ["Plus Jakarta Sans"],
+                    "body": ["Plus Jakarta Sans"],
+                    "label": ["Plus Jakarta Sans"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .grain-overlay {
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+            opacity: 0.03;
+            pointer-events: none;
+        }
+        .hairline-border {
+            border: 0.5px solid #c1c7d2;
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased min-h-screen">
+<!-- Signature Texture -->
+<div class="grain-overlay fixed inset-0 z-[100]"></div>
+<!-- SideNavBar -->
+<nav class="fixed left-0 top-0 h-full w-[280px] bg-slate-50 dark:bg-slate-950 border-r border-slate-200/50 dark:border-slate-800/50 flex flex-col h-full py-8 px-4 z-40">
+<div class="mb-10 px-4">
+<h1 class="text-lg font-bold text-blue-900 dark:text-white font-headline tracking-tight">SYNGESCO</h1>
+<p class="text-xs font-medium text-slate-500 uppercase tracking-widest mt-1">Portail Institutionnel</p>
+</div>
+<div class="space-y-1">
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:text-blue-600 hover:bg-slate-100 dark:hover:bg-slate-800/50 transition-all duration-200 ease-in-out font-plus-jakarta text-sm font-medium" href="#">
+<span class="material-symbols-outlined text-[20px]">dashboard</span>
+<span>Tableau de bord</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 bg-blue-50 dark:bg-blue-900/20 text-blue-700 dark:text-blue-300 border-r-4 border-blue-700 transition-all duration-200 ease-in-out font-plus-jakarta text-sm font-medium" href="#">
+<span class="material-symbols-outlined text-[20px]">person</span>
+<span>Profil</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:text-blue-600 hover:bg-slate-100 dark:hover:bg-slate-800/50 transition-all duration-200 ease-in-out font-plus-jakarta text-sm font-medium" href="#">
+<span class="material-symbols-outlined text-[20px]">shield</span>
+<span>Sécurité</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:text-blue-600 hover:bg-slate-100 dark:hover:bg-slate-800/50 transition-all duration-200 ease-in-out font-plus-jakarta text-sm font-medium" href="#">
+<span class="material-symbols-outlined text-[20px]">notifications</span>
+<span>Notifications</span>
+</a>
+</div>
+<div class="mt-auto px-4">
+<div class="p-4 bg-surface-container-low hairline-border rounded-lg">
+<p class="text-[10px] font-bold text-outline uppercase tracking-tighter">Support Technique</p>
+<button class="mt-2 text-xs font-semibold text-primary hover:underline flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px]">help_center</span>
+                    Besoin d'aide ?
+                </button>
+</div>
+</div>
+</nav>
+<!-- Main Content Area -->
+<main class="ml-[280px] min-h-screen">
+<!-- Top Navigation -->
+<header class="h-16 px-8 flex items-center justify-between bg-slate-50/80 backdrop-blur-md sticky top-0 z-30 border-b border-slate-200/50">
+<div class="flex items-center gap-3 text-xs font-medium text-slate-500">
+<span class="hover:text-primary transition-colors cursor-pointer">Lycée de Bacongo</span>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<span class="text-on-surface">Profil</span>
+</div>
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-outline">search</span>
+<span class="text-sm text-outline font-medium">Rechercher...</span>
+</div>
+<div class="flex items-center gap-4 border-l border-outline-variant pl-6">
+<span class="material-symbols-outlined text-slate-500 hover:text-primary cursor-pointer">help</span>
+<span class="material-symbols-outlined text-slate-500 hover:text-primary cursor-pointer">settings</span>
+<div class="w-8 h-8 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center text-xs font-bold">
+                        DK
+                    </div>
+</div>
+</div>
+</header>
+<!-- Content Canvas -->
+<div class="p-10 max-w-5xl mx-auto">
+<!-- Profile Header Card -->
+<section class="bg-surface-container-lowest hairline-border p-8 mb-8 flex items-center justify-between">
+<div class="flex items-center gap-8">
+<div class="relative group">
+<div class="w-24 h-24 bg-primary text-on-primary flex items-center justify-center text-3xl font-bold hairline-border shadow-none">
+                            DK
+                        </div>
+<button class="absolute -bottom-2 -right-2 w-8 h-8 bg-surface-container-highest hairline-border flex items-center justify-center hover:bg-primary hover:text-white transition-all">
+<span class="material-symbols-outlined text-[18px]">photo_camera</span>
+</button>
+</div>
+<div>
+<h2 class="text-2xl font-bold text-on-surface tracking-tight font-headline">Directeur Kimba</h2>
+<div class="flex items-center gap-2 mt-1">
+<span class="px-2 py-0.5 bg-secondary-container text-on-secondary-container text-[10px] font-bold uppercase tracking-wider rounded-sm">DirecteurÉcole</span>
+<span class="text-outline text-xs">•</span>
+<span class="text-outline text-xs font-medium">ID: SK-2024-089</span>
+</div>
+<p class="text-sm text-outline mt-3 flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px]">location_on</span>
+                            Brazzaville, République du Congo
+                        </p>
+</div>
+</div>
+<div class="flex flex-col items-end gap-2">
+<button class="px-6 py-2.5 bg-primary text-on-primary text-sm font-semibold hover:bg-primary-container transition-all flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">save</span>
+                        Enregistrer les modifications
+                    </button>
+<p class="text-[10px] text-outline font-medium">Dernière connexion: Aujourd'hui à 08:42</p>
+</div>
+</section>
+<!-- Tabs Navigation -->
+<div class="flex gap-8 mb-8 border-b border-outline-variant">
+<button class="pb-4 text-sm font-bold text-primary border-b-2 border-primary flex items-center gap-2">
+<span class="material-symbols-outlined text-[20px]">info</span>
+                    Informations
+                </button>
+<button class="pb-4 text-sm font-medium text-outline hover:text-on-surface flex items-center gap-2 transition-colors">
+<span class="material-symbols-outlined text-[20px]">security</span>
+                    Sécurité
+                </button>
+<button class="pb-4 text-sm font-medium text-outline hover:text-on-surface flex items-center gap-2 transition-colors">
+<span class="material-symbols-outlined text-[20px]">notifications_active</span>
+                    Notifications
+                </button>
+</div>
+<!-- Tab Content: Informations -->
+<div class="grid grid-cols-12 gap-8">
+<!-- Editable Section -->
+<div class="col-span-8 bg-surface-container-lowest hairline-border p-8">
+<h3 class="text-sm font-bold text-on-surface uppercase tracking-wider mb-6">Détails Personnels</h3>
+<form class="space-y-6">
+<div class="grid grid-cols-2 gap-6">
+<div class="space-y-2">
+<label class="text-[10px] font-bold text-outline uppercase tracking-tighter">Prénom</label>
+<input class="w-full bg-surface-container-low border-none focus:ring-1 focus:ring-primary text-sm font-medium h-11 px-4" type="text" value="Kimba"/>
+</div>
+<div class="space-y-2">
+<label class="text-[10px] font-bold text-outline uppercase tracking-tighter">Nom</label>
+<input class="w-full bg-surface-container-low border-none focus:ring-1 focus:ring-primary text-sm font-medium h-11 px-4" type="text" value="Directeur"/>
+</div>
+</div>
+<div class="space-y-2">
+<label class="text-[10px] font-bold text-outline uppercase tracking-tighter">Email Professionnel</label>
+<input class="w-full bg-surface-container-low border-none focus:ring-1 focus:ring-primary text-sm font-medium h-11 px-4" type="email" value="kimba.directeur@syngesco.cg"/>
+</div>
+<div class="space-y-2">
+<label class="text-[10px] font-bold text-outline uppercase tracking-tighter">Téléphone</label>
+<input class="w-full bg-surface-container-low border-none focus:ring-1 focus:ring-primary text-sm font-medium h-11 px-4" type="tel" value="+242 06 600 00 00"/>
+</div>
+</form>
+</div>
+<!-- Read-only/Sidebar Section -->
+<div class="col-span-4 space-y-6">
+<div class="bg-surface-container-high hairline-border p-6">
+<h3 class="text-xs font-bold text-on-surface uppercase tracking-wider mb-4">Accès Système</h3>
+<div class="space-y-4">
+<div class="space-y-1">
+<label class="text-[10px] font-bold text-outline uppercase tracking-tighter">Identifiant</label>
+<div class="flex items-center justify-between p-3 bg-surface-container-lowest hairline-border rounded-sm">
+<span class="text-xs font-bold text-slate-500">DKIMBA89</span>
+<span class="material-symbols-outlined text-[16px] text-outline">lock</span>
+</div>
+</div>
+<div class="space-y-1">
+<label class="text-[10px] font-bold text-outline uppercase tracking-tighter">Rôle assigné</label>
+<div class="flex items-center justify-between p-3 bg-surface-container-lowest hairline-border rounded-sm">
+<span class="text-xs font-bold text-slate-500">Directeur d'Établissement</span>
+<span class="material-symbols-outlined text-[16px] text-outline">lock</span>
+</div>
+</div>
+</div>
+<p class="text-[10px] text-outline mt-6 leading-relaxed italic">Ces paramètres sont gérés par l'administrateur système et ne peuvent pas être modifiés par l'utilisateur.</p>
+</div>
+<div class="p-6 hairline-border bg-tertiary-container/10 border-tertiary-container/20">
+<div class="flex items-start gap-3">
+<span class="material-symbols-outlined text-tertiary-container">info</span>
+<div>
+<h4 class="text-xs font-bold text-tertiary-container mb-1">Mise à jour requise</h4>
+<p class="text-[11px] text-on-surface-variant font-medium">Veuillez vérifier votre numéro de téléphone pour la double authentification.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Danger Zone -->
+<div class="mt-12 pt-8 border-t border-outline-variant">
+<div class="flex items-center justify-between">
+<div>
+<h3 class="text-sm font-bold text-error">Zone de gestion</h3>
+<p class="text-xs text-outline font-medium mt-1">Actions liées à l'intégrité de votre compte institutionnel.</p>
+</div>
+<button class="px-5 py-2 border border-error text-error text-xs font-bold hover:bg-error/5 transition-colors">
+                        Désactiver mon accès temporairement
+                    </button>
+</div>
+</div>
+</div>
+</main>
+</body></html>

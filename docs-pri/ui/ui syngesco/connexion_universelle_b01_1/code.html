@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+
+<html class="light" lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-tertiary-container": "#fffbff",
+                      "tertiary-container": "#9a6c00",
+                      "on-secondary": "#ffffff",
+                      "surface-container-lowest": "#ffffff",
+                      "tertiary-fixed": "#ffdeaa",
+                      "tertiary-fixed-dim": "#f9bc4b",
+                      "on-secondary-fixed": "#041c35",
+                      "on-primary-fixed": "#001c38",
+                      "inverse-on-surface": "#e8f2fd",
+                      "surface-container-highest": "#dae4ef",
+                      "surface-tint": "#1660a5",
+                      "secondary": "#4b607c",
+                      "on-background": "#131d24",
+                      "surface-container-low": "#ecf5ff",
+                      "outline": "#727782",
+                      "primary-fixed-dim": "#a2c9ff",
+                      "on-secondary-container": "#4e627e",
+                      "error-container": "#ffdad6",
+                      "surface-container-high": "#dfe9f4",
+                      "secondary-fixed": "#d3e4ff",
+                      "secondary-fixed-dim": "#b3c8e8",
+                      "tertiary": "#7a5500",
+                      "primary": "#115ea2",
+                      "outline-variant": "#c1c7d2",
+                      "on-primary": "#ffffff",
+                      "background": "#f6f9ff",
+                      "on-error": "#ffffff",
+                      "surface-bright": "#f6f9ff",
+                      "surface-container": "#e5effa",
+                      "surface-dim": "#d1dbe6",
+                      "error": "#ba1a1a",
+                      "on-tertiary-fixed-variant": "#5f4100",
+                      "on-tertiary": "#ffffff",
+                      "inverse-primary": "#a2c9ff",
+                      "primary-fixed": "#d3e4ff",
+                      "on-surface": "#131d24",
+                      "on-surface-variant": "#414751",
+                      "on-secondary-fixed-variant": "#344863",
+                      "on-error-container": "#93000a",
+                      "secondary-container": "#cadeff",
+                      "surface": "#f6f9ff",
+                      "primary-container": "#3777bd",
+                      "on-tertiary-fixed": "#271900",
+                      "inverse-surface": "#28313a",
+                      "on-primary-fixed-variant": "#004882",
+                      "surface-variant": "#dae4ef",
+                      "on-primary-container": "#fdfcff"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "fontFamily": {
+                      "headline": ["Plus Jakarta Sans"],
+                      "body": ["Plus Jakarta Sans"],
+                      "label": ["Plus Jakarta Sans"]
+              }
+            },
+          },
+        }
+    </script>
+<style>
+        .grain-overlay {
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+            opacity: 0.03;
+            pointer-events: none;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .hairline-border {
+            border: 0.5px solid #c1c7d2;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body min-h-screen flex flex-col antialiased">
+<div class="grain-overlay fixed inset-0 z-[9999]"></div>
+<!-- Navigation Suppressed for Linear/Transactional Flow (Login) -->
+<main class="flex-grow flex items-center justify-center px-4 py-12 relative overflow-hidden">
+<!-- Background Elements for Institutional Feel -->
+<div class="absolute inset-0 z-0">
+<div class="absolute top-[-10%] right-[-5%] w-[400px] h-[400px] bg-primary/5 rounded-full blur-3xl"></div>
+<div class="absolute bottom-[-10%] left-[-5%] w-[400px] h-[400px] bg-secondary/5 rounded-full blur-3xl"></div>
+</div>
+<!-- Glassmorphism Login Card -->
+<div class="w-full max-w-[400px] z-10">
+<div class="bg-surface/80 backdrop-blur-xl hairline-border rounded-lg p-8 shadow-sm">
+<!-- Brand Header -->
+<div class="flex flex-col items-center mb-10">
+<div class="mb-2">
+<h1 class="text-2xl font-bold tracking-tight text-primary font-headline">SYNGESCO</h1>
+<div class="h-[2px] w-8 bg-tertiary-fixed-dim mx-auto mt-1"></div>
+</div>
+</div>
+<!-- Form -->
+<form class="space-y-6">
+<div>
+<label class="block text-[11px] font-bold uppercase tracking-[0.05em] text-on-surface-variant mb-2">Identifiant</label>
+<div class="relative">
+<input class="w-full h-[44px] bg-surface-container-lowest hairline-border rounded-lg px-4 text-sm focus:ring-0 focus:border-primary focus:bg-surface-container-low transition-all outline-none" placeholder="Entrez votre identifiant" type="text"/>
+</div>
+</div>
+<div>
+<div class="flex justify-between items-center mb-2">
+<label class="block text-[11px] font-bold uppercase tracking-[0.05em] text-on-surface-variant">Mot de passe</label>
+</div>
+<div class="relative">
+<input class="w-full h-[44px] bg-surface-container-lowest hairline-border rounded-lg px-4 text-sm focus:ring-0 focus:border-primary focus:bg-surface-container-low transition-all outline-none" placeholder="••••••••" type="password"/>
+<button class="absolute right-3 top-1/2 -translate-y-1/2 text-outline hover:text-primary transition-colors" type="button">
+<span class="material-symbols-outlined text-[20px]">visibility</span>
+</button>
+</div>
+<div class="flex justify-end mt-2">
+<a class="text-[11px] font-semibold text-primary hover:underline transition-all" href="#">Mot de passe oublié ?</a>
+</div>
+</div>
+<div class="pt-2">
+<button class="w-full h-[40px] bg-primary text-white font-semibold text-sm rounded-lg hover:bg-primary-container active:scale-[0.98] transition-all relative overflow-hidden shadow-sm" type="submit">
+<div class="grain-overlay absolute inset-0 opacity-20"></div>
+<span class="relative z-10">Se connecter</span>
+</button>
+</div>
+</form>
+<!-- Help Link -->
+<div class="mt-8 pt-6 border-t-[0.5px] border-outline-variant/30 text-center">
+<p class="text-[12px] text-on-surface-variant">Besoin d'assistance ? <a class="text-primary font-semibold hover:underline" href="#">Contactez le support</a></p>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer Component (Mapped from JSON) -->
+<footer class="fixed bottom-0 w-full bg-transparent border-t-[0.5px] border-outline-variant/30 flex flex-col md:flex-row justify-between items-center px-8 py-4 z-50">
+<div class="flex flex-col md:flex-row items-center gap-4">
+<span class="text-[11px] font-semibold uppercase tracking-[0.05em] text-on-surface/60 font-headline">
+                © 2024 SYNGESCO - Système National de Gestion Scolaire. République du Congo.
+            </span>
+</div>
+<div class="flex gap-6 mt-2 md:mt-0">
+<a class="text-[11px] font-semibold uppercase tracking-[0.05em] text-on-surface/60 hover:text-primary transition-colors font-headline" href="#">Mentions Légales</a>
+<a class="text-[11px] font-semibold uppercase tracking-[0.05em] text-on-surface/60 hover:text-primary transition-colors font-headline" href="#">Confidentialité</a>
+<a class="text-[11px] font-semibold uppercase tracking-[0.05em] text-on-surface/60 hover:text-primary transition-colors font-headline" href="#">Support Technique</a>
+</div>
+</footer>
+</body></html>

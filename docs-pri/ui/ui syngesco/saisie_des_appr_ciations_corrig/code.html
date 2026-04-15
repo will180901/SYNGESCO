@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+
+<html class="light" lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SYNGESCO - Saisie des Appréciations</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary-fixed": "#d3e4ff",
+                        "error": "#ba1a1a",
+                        "secondary-fixed": "#d3e4ff",
+                        "primary-fixed-dim": "#a2c9ff",
+                        "outline": "#727782",
+                        "on-surface-variant": "#414751",
+                        "tertiary-fixed-dim": "#f9bc4b",
+                        "primary-container": "#3777bd",
+                        "on-secondary-container": "#4e627e",
+                        "surface-tint": "#1660a5",
+                        "inverse-primary": "#a2c9ff",
+                        "primary": "#115ea2",
+                        "surface": "#f6f9ff",
+                        "surface-container-lowest": "#ffffff",
+                        "outline-variant": "#c1c7d2",
+                        "on-secondary": "#ffffff",
+                        "surface-bright": "#f6f9ff",
+                        "on-secondary-fixed-variant": "#344863",
+                        "on-error": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "on-primary-fixed-variant": "#004882",
+                        "tertiary": "#7a5500",
+                        "secondary-container": "#cadeff",
+                        "surface-variant": "#dae4ef",
+                        "surface-container-highest": "#dae4ef",
+                        "on-primary": "#ffffff",
+                        "tertiary-container": "#9a6c00",
+                        "secondary-fixed-dim": "#b3c8e8",
+                        "surface-container-high": "#dfe9f4",
+                        "on-error-container": "#93000a",
+                        "surface-container-low": "#ecf5ff",
+                        "on-tertiary-fixed": "#271900",
+                        "surface-dim": "#d1dbe6",
+                        "surface-container": "#e5effa",
+                        "on-primary-container": "#fdfcff",
+                        "on-surface": "#131d24",
+                        "on-primary-fixed": "#001c38",
+                        "tertiary-fixed": "#ffdeaa",
+                        "on-tertiary-container": "#fffbff",
+                        "on-tertiary-fixed-variant": "#5f4100",
+                        "on-background": "#131d24",
+                        "secondary": "#4b607c",
+                        "on-secondary-fixed": "#041c35",
+                        "inverse-on-surface": "#e8f2fd",
+                        "background": "#f6f9ff",
+                        "inverse-surface": "#28313a",
+                        "on-tertiary": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["Plus Jakarta Sans"],
+                        "body": ["Plus Jakarta Sans"],
+                        "label": ["Plus Jakarta Sans"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #f6f9ff;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+            background-repeat: repeat;
+            background-size: 200px 200px;
+            background-blend-mode: overlay;
+            opacity: 0.97;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .hairline-border { border: 0.5px solid #c1c7d2; }
+        .hairline-b { border-bottom: 0.5px solid #c1c7d2; }
+        .hairline-r { border-right: 0.5px solid #c1c7d2; }
+        ::-webkit-scrollbar { width: 4px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #c1c7d2; border-radius: 10px; }
+    </style>
+</head>
+<body class="text-on-surface antialiased overflow-hidden">
+<!-- SideNavBar (Width 208px as requested) -->
+<aside class="fixed left-0 top-0 bottom-0 w-[208px] bg-slate-50/90 backdrop-blur-xl hairline-r z-50 flex flex-col py-8 px-4">
+<div class="mb-10 px-2">
+<h1 class="text-xl font-extrabold text-blue-900 tracking-tight">SYNGESCO</h1>
+<p class="text-[10px] uppercase tracking-widest text-slate-500 font-semibold mt-1">République du Congo</p>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-3 px-4 py-2.5 text-slate-600 hover:translate-x-1 transition-transform duration-200 text-sm font-medium" href="#">
+<span class="material-symbols-outlined text-[20px]">dashboard</span>
+<span>Tableau de bord</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2.5 bg-blue-50 text-blue-700 rounded-lg font-semibold hairline-border transition-transform duration-200 text-sm" href="#">
+<span class="material-symbols-outlined text-[20px]">edit_note</span>
+<span>Saisie des appréciations</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2.5 text-slate-600 hover:translate-x-1 transition-transform duration-200 text-sm font-medium" href="#">
+<span class="material-symbols-outlined text-[20px]">assignment_turned_in</span>
+<span>Suivi des bulletins</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2.5 text-slate-600 hover:translate-x-1 transition-transform duration-200 text-sm font-medium" href="#">
+<span class="material-symbols-outlined text-[20px]">account_tree</span>
+<span>Workflows de validation</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2.5 text-slate-600 hover:translate-x-1 transition-transform duration-200 text-sm font-medium" href="#">
+<span class="material-symbols-outlined text-[20px]">picture_as_pdf</span>
+<span>Archives PDF</span>
+</a>
+</nav>
+<div class="mt-auto space-y-1">
+<button class="w-full mb-4 px-4 py-2.5 bg-primary text-white text-xs font-bold uppercase tracking-wider rounded transition-all active:scale-95">
+                Générer QR Codes
+            </button>
+<a class="flex items-center gap-3 px-4 py-2 text-slate-500 text-sm" href="#">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+<span>Paramètres</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2 text-slate-500 text-sm" href="#">
+<span class="material-symbols-outlined text-[20px]">logout</span>
+<span>Déconnexion</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="ml-[208px] min-h-screen flex flex-col">
+<!-- TopNavBar (Height 52px as requested) -->
+<header class="fixed top-0 right-0 left-[208px] h-[52px] bg-white/80 backdrop-blur-md hairline-b z-40 flex justify-between items-center px-6">
+<div class="flex items-center gap-4">
+<div class="text-blue-800 font-bold tracking-tight text-lg">SYNGESCO</div>
+<div class="h-4 w-[0.5px] bg-slate-300"></div>
+<div class="text-xs font-medium text-slate-500">Saisie des appréciations • 2023-2024</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="flex gap-2">
+<button class="p-1.5 text-slate-500 hover:bg-slate-50 transition-colors rounded">
+<span class="material-symbols-outlined text-[20px]">notifications</span>
+</button>
+<button class="p-1.5 text-slate-500 hover:bg-slate-50 transition-colors rounded">
+<span class="material-symbols-outlined text-[20px]">help_outline</span>
+</button>
+</div>
+<button class="px-4 py-1.5 bg-primary text-white text-xs font-semibold rounded transition-all active:scale-95">
+                    Publier les bulletins
+                </button>
+<div class="w-8 h-8 rounded-full overflow-hidden hairline-border">
+<img alt="Avatar" data-alt="portrait photo of a professional male administrator in his 40s with a warm and authoritative look" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCfo7Ejcj2oaRyZITF2Ig-PNKnTXyG6uDQCWs32kzTeGx66-qIKH11FEVi29nbWHB47rlzMheccca0AWr6vqa0CuXD4tt9qtdUWkIqQvE83C87K-w-6Ft2gDt3-yD55V3YsRG6kVhKBQzM1CdDKSiG79a3z4DcR_GaLuTGh58AheWH1MCV1MLn9oPQIanMK-HBXObChJ5PaY0gj_ai7LzM5lhQp2g6F456eyeJt8SSd5G4kr3dnRTx9qrf1l4aQA5Ugsbf4M4FnruIe"/>
+</div>
+</div>
+</header>
+<!-- Content Canvas -->
+<div class="mt-[52px] p-8 flex-1 overflow-y-auto">
+<div class="max-w-6xl mx-auto space-y-8">
+<!-- Section 1: Selection Filters -->
+<section class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<div class="space-y-1.5">
+<label class="text-[10px] font-bold text-slate-500 uppercase tracking-widest px-1">Classe</label>
+<div class="relative">
+<select class="w-full bg-surface-container-lowest hairline-border px-4 py-2.5 text-sm focus:ring-1 focus:ring-primary focus:border-primary appearance-none outline-none">
+<option>Terminale C - A</option>
+<option>Terminale C - B</option>
+<option>Première S - A</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-2.5 text-slate-400 pointer-events-none">expand_more</span>
+</div>
+</div>
+<div class="space-y-1.5">
+<label class="text-[10px] font-bold text-slate-500 uppercase tracking-widest px-1">Matière</label>
+<div class="relative">
+<select class="w-full bg-surface-container-lowest hairline-border px-4 py-2.5 text-sm focus:ring-1 focus:ring-primary focus:border-primary appearance-none outline-none">
+<option>Mathématiques</option>
+<option>Physique-Chimie</option>
+<option>Philosophie</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-2.5 text-slate-400 pointer-events-none">expand_more</span>
+</div>
+</div>
+<div class="space-y-1.5">
+<label class="text-[10px] font-bold text-slate-500 uppercase tracking-widest px-1">Période</label>
+<div class="relative">
+<select class="w-full bg-surface-container-lowest hairline-border px-4 py-2.5 text-sm focus:ring-1 focus:ring-primary focus:border-primary appearance-none outline-none">
+<option>1er Trimestre</option>
+<option>2ème Trimestre</option>
+<option>3ème Trimestre</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-2.5 text-slate-400 pointer-events-none">expand_more</span>
+</div>
+</div>
+</section>
+<!-- Section 2: Global Appreciation -->
+<section class="bg-surface-container-lowest hairline-border p-6 space-y-4">
+<div class="flex justify-between items-end">
+<div>
+<h2 class="text-sm font-bold text-blue-900 uppercase tracking-tight">Appréciation globale de la classe</h2>
+<p class="text-xs text-slate-500 mt-0.5">Note générale pour l'ensemble du groupe pédagogique.</p>
+</div>
+<span class="text-[10px] font-bold text-slate-400 uppercase tracking-tighter">142 / 500 caractères</span>
+</div>
+<textarea class="w-full min-h-[100px] bg-surface-container-low hairline-border p-4 text-sm focus:ring-0 focus:border-primary outline-none resize-none" placeholder="Saisissez ici l'appréciation globale pour le bulletin de classe...">Excellent groupe. Les élèves font preuve d'une grande maturité et d'un engagement constant dans les activités de recherche mathématique.</textarea>
+</section>
+<!-- Section 3: Students Table -->
+<section class="bg-surface-container-lowest hairline-border overflow-hidden">
+<div class="px-6 py-4 hairline-b bg-slate-50/50 flex justify-between items-center">
+<h2 class="text-sm font-bold text-blue-900 uppercase tracking-tight">Appréciations Individuelles</h2>
+<div class="flex gap-4">
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-green-500"></div>
+<span class="text-[10px] font-bold text-slate-500">32 Complétés</span>
+</div>
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-amber-500"></div>
+<span class="text-[10px] font-bold text-slate-500">4 En attente</span>
+</div>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="hairline-b bg-surface-container-low">
+<th class="px-6 py-3 text-[10px] font-bold text-slate-500 uppercase tracking-widest">Nom &amp; Prénom</th>
+<th class="px-6 py-3 text-[10px] font-bold text-slate-500 uppercase tracking-widest text-center w-24">Moyenne</th>
+<th class="px-6 py-3 text-[10px] font-bold text-slate-500 uppercase tracking-widest">Appréciation individuelle</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-100">
+<tr class="hover:bg-slate-50 transition-colors">
+<td class="px-6 py-4">
+<div class="text-sm font-semibold text-slate-800">MBEMBA Guy-Roland</div>
+<div class="text-[10px] text-slate-400">ID: 2023-TRM-042</div>
+</td>
+<td class="px-6 py-4 text-center">
+<span class="text-sm font-bold text-primary">16.45</span>
+</td>
+<td class="px-6 py-4">
+<input class="w-full bg-transparent border-0 border-b border-transparent focus:border-primary focus:ring-0 text-sm py-1 placeholder-slate-300" type="text" value="Excellent travail. Très bon esprit d'analyse."/>
+</td>
+</tr>
+<tr class="hover:bg-slate-50 transition-colors">
+<td class="px-6 py-4">
+<div class="text-sm font-semibold text-slate-800">OKOYA Marie-Louise</div>
+<div class="text-[10px] text-slate-400">ID: 2023-TRM-089</div>
+</td>
+<td class="px-6 py-4 text-center">
+<span class="text-sm font-bold text-primary">14.12</span>
+</td>
+<td class="px-6 py-4">
+<input class="w-full bg-transparent border-0 border-b border-transparent focus:border-primary focus:ring-0 text-sm py-1 placeholder-slate-300" type="text" value="Ensemble satisfaisant, poursuivez vos efforts."/>
+</td>
+</tr>
+<tr class="hover:bg-slate-50 transition-colors">
+<td class="px-6 py-4">
+<div class="text-sm font-semibold text-slate-800">MAKOSSO Jean-Pierre</div>
+<div class="text-[10px] text-slate-400">ID: 2023-TRM-112</div>
+</td>
+<td class="px-6 py-4 text-center">
+<span class="text-sm font-bold text-primary">09.50</span>
+</td>
+<td class="px-6 py-4">
+<input class="w-full bg-transparent border-0 border-b border-amber-300 focus:border-primary focus:ring-0 text-sm py-1 placeholder-amber-400" placeholder="Saisir l'appréciation..." type="text"/>
+</td>
+</tr>
+<tr class="hover:bg-slate-50 transition-colors">
+<td class="px-6 py-4">
+<div class="text-sm font-semibold text-slate-800">TCHISSAMBOU Grâce</div>
+<div class="text-[10px] text-slate-400">ID: 2023-TRM-156</div>
+</td>
+<td class="px-6 py-4 text-center">
+<span class="text-sm font-bold text-primary">12.80</span>
+</td>
+<td class="px-6 py-4">
+<input class="w-full bg-transparent border-0 border-b border-transparent focus:border-primary focus:ring-0 text-sm py-1 placeholder-slate-300" type="text" value="Des bases solides, participez plus en classe."/>
+</td>
+</tr>
+<tr class="hover:bg-slate-50 transition-colors">
+<td class="px-6 py-4">
+<div class="text-sm font-semibold text-slate-800">MOUSSA Aminata</div>
+<div class="text-[10px] text-slate-400">ID: 2023-TRM-201</div>
+</td>
+<td class="px-6 py-4 text-center">
+<span class="text-sm font-bold text-primary">18.00</span>
+</td>
+<td class="px-6 py-4">
+<input class="w-full bg-transparent border-0 border-b border-transparent focus:border-primary focus:ring-0 text-sm py-1 placeholder-slate-300" type="text" value="Élève brillante. Félicitations du conseil."/>
+</td>
+</tr>
+<tr class="hover:bg-slate-50 transition-colors">
+<td class="px-6 py-4">
+<div class="text-sm font-semibold text-slate-800">LOUBASSOU Prince</div>
+<div class="text-[10px] text-slate-400">ID: 2023-TRM-033</div>
+</td>
+<td class="px-6 py-4 text-center">
+<span class="text-sm font-bold text-primary">11.15</span>
+</td>
+<td class="px-6 py-4">
+<input class="w-full bg-transparent border-0 border-b border-amber-300 focus:border-primary focus:ring-0 text-sm py-1 placeholder-amber-400" placeholder="Saisir l'appréciation..." type="text"/>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<!-- Floating Action Bar for Submission -->
+<div class="flex justify-end gap-3 pb-8">
+<button class="px-6 py-2.5 text-sm font-bold text-slate-600 uppercase tracking-wider hairline-border bg-white hover:bg-slate-50 transition-all active:scale-95">
+                        Brouillon
+                    </button>
+<button class="px-8 py-2.5 text-sm font-bold text-white uppercase tracking-wider bg-primary rounded shadow-sm hover:brightness-110 transition-all active:scale-95">
+                        Enregistrer et Valider
+                    </button>
+</div>
+</div>
+</div>
+</main>
+<!-- Grain Overlay -->
+<div class="fixed inset-0 pointer-events-none z-[60] opacity-[0.03] mix-blend-overlay">
+<svg viewbox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+<filter id="noiseFilter2">
+<feturbulence basefrequency="0.65" numoctaves="3" stitchtiles="stitch" type="fractalNoise"></feturbulence>
+</filter>
+<rect filter="url(#noiseFilter2)" height="100%" width="100%"></rect>
+</svg>
+</div>
+</body></html>

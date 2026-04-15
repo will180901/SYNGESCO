@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+
+<html class="light" lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SYNGESCO | Messagerie Institutionnelle</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-background": "#131d24",
+                    "error-container": "#ffdad6",
+                    "tertiary-fixed": "#ffdeaa",
+                    "surface": "#f6f9ff",
+                    "primary-fixed": "#d3e4ff",
+                    "secondary": "#4b607c",
+                    "surface-container": "#e5effa",
+                    "background": "#f6f9ff",
+                    "surface-container-low": "#ecf5ff",
+                    "on-tertiary": "#ffffff",
+                    "on-secondary": "#ffffff",
+                    "inverse-surface": "#28313a",
+                    "tertiary": "#7a5500",
+                    "on-primary": "#ffffff",
+                    "inverse-on-surface": "#e8f2fd",
+                    "secondary-fixed": "#d3e4ff",
+                    "on-error": "#ffffff",
+                    "surface-variant": "#dae4ef",
+                    "surface-bright": "#f6f9ff",
+                    "on-surface-variant": "#414751",
+                    "on-primary-fixed-variant": "#004882",
+                    "on-secondary-fixed": "#041c35",
+                    "inverse-primary": "#a2c9ff",
+                    "on-error-container": "#93000a",
+                    "surface-container-highest": "#dae4ef",
+                    "primary-fixed-dim": "#a2c9ff",
+                    "outline": "#727782",
+                    "surface-container-high": "#dfe9f4",
+                    "outline-variant": "#c1c7d2",
+                    "primary": "#115ea2",
+                    "surface-tint": "#1660a5",
+                    "on-primary-fixed": "#001c38",
+                    "secondary-container": "#cadeff",
+                    "on-tertiary-fixed-variant": "#5f4100",
+                    "primary-fixed-dim": "#a2c9ff",
+                    "primary-container": "#3777bd",
+                    "on-tertiary-container": "#fffbff",
+                    "on-surface": "#131d24",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-dim": "#d1dbe6",
+                    "on-tertiary-fixed": "#271900",
+                    "on-primary-container": "#fdfcff",
+                    "on-secondary-fixed-variant": "#344863",
+                    "secondary-fixed-dim": "#b3c8e8",
+                    "on-secondary-container": "#4e627e",
+                    "tertiary-fixed-dim": "#f9bc4b",
+                    "tertiary-container": "#9a6c00",
+                    "error": "#ba1a1a"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "fontFamily": {
+                    "headline": ["Plus Jakarta Sans"],
+                    "body": ["Plus Jakarta Sans"],
+                    "label": ["Plus Jakarta Sans"]
+            }
+          },
+        },
+      }
+    </script>
+<style>.material-symbols-outlined {
+    font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
+    vertical-align: middle
+    }
+.grainy-overlay {
+    background-image: url(https://lh3.googleusercontent.com/aida-public/AB6AXuB4v5mIzDJiFl5mw-a3Ht9sIIWbnJqEF1XDwCYoptvRYtd_8g4OjC_4DIemn9PXaRCN5aUULM44bUFuiiWw-kVuQ5B55fOwOgront_9CD6B6DBpXtVWnF_Im5DrYXUVQPJ5LNiRkK-tMRTwF8fi9eg1oB0Dkba0nTVELLXQFId8y3ENUNKwdyIOUCH4zltGQdZR0yjy0QmQpcY6DLN08DpduqWjzeYGJaF0sDksUItJ4Yp7idNK4KMEvYbmJS0cYfI7eEwjBAl3quqL);
+    opacity: 0.03;
+    pointer-events: none
+    }
+.custom-scrollbar::-webkit-scrollbar {
+    width: 4px
+    }
+.custom-scrollbar::-webkit-scrollbar-track {
+    background: transparent
+    }
+.custom-scrollbar::-webkit-scrollbar-thumb {
+    background: #c1c7d2;
+    border-radius: 10px
+    }</style>
+</head>
+<body class="bg-surface text-on-surface font-body selection:bg-primary-fixed selection:text-on-primary-fixed">
+<div class="fixed inset-0 grainy-overlay z-50"></div>
+<!-- TopNavBar Implementation from JSON -->
+<header class="bg-[#f6f9ff]/80 dark:bg-slate-900/80 backdrop-blur-md h-[52px] w-full border-b sticky top-0 z-40 border-b-[0.5px] border-[#c1c7d2]/50 flex items-center justify-between px-6 w-full">
+<div class="flex items-center gap-8">
+<span class="text-lg font-semibold tracking-tighter text-[#115ea2] dark:text-blue-400">SYNGESCO</span>
+<nav class="hidden md:flex items-center gap-6 font-['Plus_Jakarta_Sans'] text-sm font-medium tracking-tight">
+<a class="text-slate-500 hover:text-[#115ea2] transition-colors active:scale-95 duration-150" href="#">Audit</a>
+<a class="text-slate-500 hover:text-[#115ea2] transition-colors active:scale-95 duration-150" href="#">Sync</a>
+<a class="text-slate-500 hover:text-[#115ea2] transition-colors active:scale-95 duration-150" href="#">Tasks</a>
+<a class="text-slate-500 hover:text-[#115ea2] transition-colors active:scale-95 duration-150" href="#">Versions</a>
+<a class="text-[#115ea2] border-b-2 border-[#115ea2] pb-1 active:scale-95 duration-150" href="#">Message</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-slate-500 hover:text-[#115ea2] transition-colors">notifications</button>
+<button class="material-symbols-outlined text-slate-500 hover:text-[#115ea2] transition-colors">settings</button>
+<div class="w-8 h-8 rounded-full overflow-hidden border border-outline-variant">
+<img alt="Superviseur Profile" class="w-full h-full object-cover" data-alt="Professional portrait of a middle-aged male supervisor with a kind expression, wearing a neutral business suit, clean bright office background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB8kZacDR_qqcKKZcG-SOK0GN_Voeszrndgvm0Dzi_ZHXoJqJeo_u4mC1yzxCy3MHFA1L8TeutgKsARr4tepwASe4G5KqTz73Ow6CVs8rS3LE2eETsdb_zSojj1Ok7prvvUSigX8dNlJiY5CeYCXL9R1zmPcWlZwXcJDJbgZFRM3lgTzUJnQS_Jxy31rKoCX6Z7K0CBa2r9919cK933us5QAW0OKoT4tMo8R_ERx7YsVWx79_fDac66jZR88O44-_pvZPh9oQ4F03q8"/>
+</div>
+</div>
+</header>
+<div class="flex h-[calc(100vh-52px)] overflow-hidden">
+<!-- SideNavBar Implementation from JSON -->
+<aside class="hidden lg:flex w-[280px] flex-col h-full p-4 gap-2 border-r-[0.5px] border-[#c1c7d2]/30 bg-[#f6f9ff]/70 backdrop-blur-xl font-['Plus_Jakarta_Sans'] text-[13px] font-medium">
+<div class="mb-6 px-2">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 bg-primary rounded-lg flex items-center justify-center text-white font-bold">S</div>
+<div>
+<h2 class="text-xl font-bold tracking-tighter text-[#115ea2] leading-none">National Portal</h2>
+<p class="text-[10px] text-slate-500 uppercase tracking-widest mt-1">Supervision Desk</p>
+</div>
+</div>
+</div>
+<button class="flex items-center gap-3 p-3 w-full text-slate-600 hover:bg-[#115ea2]/5 transition-all active:translate-x-1 duration-200">
+<span class="material-symbols-outlined" data-icon="history_edu">history_edu</span>
+<span>Journal d'audit</span>
+</button>
+<button class="flex items-center gap-3 p-3 w-full text-slate-600 hover:bg-[#115ea2]/5 transition-all active:translate-x-1 duration-200">
+<span class="material-symbols-outlined" data-icon="map">map</span>
+<span>Supervision</span>
+</button>
+<button class="flex items-center gap-3 p-3 w-full text-slate-600 hover:bg-[#115ea2]/5 transition-all active:translate-x-1 duration-200">
+<span class="material-symbols-outlined" data-icon="event_upcoming">event_upcoming</span>
+<span>Planification</span>
+</button>
+<button class="flex items-center gap-3 p-3 w-full text-slate-600 hover:bg-[#115ea2]/5 transition-all active:translate-x-1 duration-200">
+<span class="material-symbols-outlined" data-icon="system_update">system_update</span>
+<span>Versions</span>
+</button>
+<button class="flex items-center gap-3 p-3 w-full bg-[#115ea2]/10 text-[#115ea2] rounded-md font-semibold active:translate-x-1 duration-200">
+<span class="material-symbols-outlined" data-icon="split_screen">splitscreen</span>
+<span>Messagerie</span>
+</button>
+<div class="mt-auto pt-4 border-t border-outline-variant/30 flex flex-col gap-1">
+<button class="flex items-center gap-3 p-3 w-full text-slate-600 hover:bg-[#115ea2]/5 transition-all">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+<span>Aide</span>
+</button>
+<button class="flex items-center gap-3 p-3 w-full text-slate-600 hover:bg-[#115ea2]/5 transition-all">
+<span class="material-symbols-outlined" data-icon="contact_support">contact_support</span>
+<span>Support</span>
+</button>
+<button class="mt-4 w-full bg-primary text-white py-2.5 rounded-lg font-semibold hover:bg-primary-container transition-colors shadow-sm">
+                    New Alert
+                </button>
+</div>
+</aside>
+<!-- Main Content (Messenger Split View) -->
+<main class="flex-1 flex overflow-hidden">
+<!-- Conversation List -->
+<section class="w-full md:w-[360px] flex-shrink-0 border-r-[0.5px] border-outline-variant/30 flex flex-col bg-surface-container-lowest">
+<div class="p-4 border-b border-outline-variant/20">
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-sm">search</span>
+<input class="w-full bg-surface-container-low border-none focus:ring-1 focus:ring-primary rounded-lg pl-10 py-2 text-sm" placeholder="Rechercher une conversation..." type="text"/>
+</div>
+</div>
+<div class="flex-1 overflow-y-auto custom-scrollbar">
+<!-- Conversation Active -->
+<div class="flex items-center gap-3 p-4 bg-primary-fixed/30 border-l-4 border-primary cursor-pointer transition-colors">
+<div class="relative flex-shrink-0">
+<img alt="Avatar Expert" class="w-12 h-12 rounded-full object-cover grayscale-[0.2]" data-alt="Close up portrait of a senior consultant with salt and pepper hair in a minimalist architectural office setting, soft professional lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBca1hKgJUEzk5Km8i-nWFYdgeNzAJ6Dj7dWW9weAomL-hTd9md4EQ7NiplTovHvINhmxg4qSMv2bSz4ysMvKZAazQliv8Ux_UgJ_-yszRpKAkvdDcyNo67a7KNav2_NBMhOP4Nhu12wh1_tuAQ4UggMAKKfx5XvxrrJKiqqjuOvhJtMD1gsZLkuBR65JX2O-6_8-uH68yh2RHAkVbGfn9PurB_4KIbLIW69HwnU-iX68Si3khT1Mw3HgMbWX35GlsDH93gxQs9XyqP"/>
+<span class="absolute bottom-0 right-0 w-3 h-3 bg-green-500 border-2 border-white rounded-full"></span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-baseline">
+<h3 class="text-sm font-semibold text-on-surface truncate">Jean-Luc Kabila</h3>
+<span class="text-[10px] text-primary font-bold">14:02</span>
+</div>
+<p class="text-xs text-on-surface-variant font-medium truncate">Directeur des Opérations</p>
+<p class="text-xs text-primary font-medium truncate mt-0.5 italic">"Le rapport final est-il validé ?"</p>
+</div>
+</div>
+<!-- Conversation Items -->
+<div class="flex items-center gap-3 p-4 hover:bg-surface-container transition-colors cursor-pointer border-b border-outline-variant/10">
+<div class="flex-shrink-0">
+<img alt="Avatar Inspecteur" class="w-12 h-12 rounded-full object-cover" data-alt="Young professional woman in a crisp white shirt against a neutral gray background, warm studio lighting, highly detailed" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCYORhtpMpsR3ybFsY-UNG3oGLg_xBNzqEe7QX_u-SAU3JmcsdtsZdS7-c4FVeYP0vj75hYs8efaCqnTswBP1BtHlL_MOP27u7xwFuo_zRP_rONmc13sXZJeGOFDhEN82bFLMdMrVv_oNQ06sfm9zIvyTMrX8jlvQei7a8a8yUby554gihBoH0xDUTCEqh5d2WdtQjyamvJYfkTQ7-KwAaYJzRCOLIiYeR5627wqGygAMLBq8qQU3E_v7JL6_JVX42VETiROifwx62k"/>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-baseline">
+<h3 class="text-sm font-semibold text-on-surface truncate">Marie Mwamba</h3>
+<span class="text-[10px] text-outline">12:45</span>
+</div>
+<p class="text-xs text-on-surface-variant truncate">Inspectrice Régionale</p>
+<p class="text-xs text-outline truncate mt-0.5">Documents joints pour la phase 2...</p>
+</div>
+</div>
+<div class="flex items-center gap-3 p-4 hover:bg-surface-container transition-colors cursor-pointer border-b border-outline-variant/10">
+<div class="flex-shrink-0">
+<div class="w-12 h-12 rounded-full bg-secondary-container flex items-center justify-center text-on-secondary-container font-bold text-sm">GA</div>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-baseline">
+<h3 class="text-sm font-semibold text-on-surface truncate">Groupe Audit Sud</h3>
+<span class="text-[10px] text-outline">Hier</span>
+</div>
+<p class="text-xs text-on-surface-variant truncate">Congo Central - Audit</p>
+<p class="text-xs text-outline truncate mt-0.5">Yannick: Mise à jour effectuée.</p>
+</div>
+</div>
+<div class="flex items-center gap-3 p-4 hover:bg-surface-container transition-colors cursor-pointer border-b border-outline-variant/10">
+<div class="flex-shrink-0">
+<img alt="Avatar Finance" class="w-12 h-12 rounded-full object-cover" data-alt="Portrait of a female finance executive with glasses, thoughtful expression, corporate minimalist aesthetic, soft daylight" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA0vesVHlQ7KEmQSHnUgM9WsSh4k_FsYQbeR5O3HQZA9sa4Rpce7jvLZmYLrPAppFR_EwrWulKfNgIBCfD82dDT9DRGCB1Wf6JSulkevnhWJxCmORVI-4jsDx6Ex5wCaBJeaX_JoYL5PT1ohiC3nZMZYdx6y8m3-wM6gnCABAvkNmfHTcW74-DJ1jHnFSg0Mdt3nGomqWFnQwqmIS8yFsE34ZRAj_zH7R5RkuGCwc5Tc6qP3H_dvNTGVkYPS6KAh-WtYyPXlijFnmpk"/>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-baseline">
+<h3 class="text-sm font-semibold text-on-surface truncate">Thérèse Luvumu</h3>
+<span class="text-[10px] text-outline">Hier</span>
+</div>
+<p class="text-xs text-on-surface-variant truncate">Cellule de Planification</p>
+<p class="text-xs text-outline truncate mt-0.5">La réunion est confirmée pour lundi.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Chat Content -->
+<section class="hidden md:flex flex-1 flex-col bg-surface">
+<!-- Chat Header -->
+<div class="h-[64px] flex items-center justify-between px-6 border-b border-outline-variant/30 bg-surface/50 backdrop-blur-sm">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full overflow-hidden border border-outline-variant/20">
+<img alt="Active Avatar" class="w-full h-full object-cover" data-alt="Senior male executive with a focused look, high quality photography, soft depth of field" src="https://lh3.googleusercontent.com/aida-public/AB6AXuACTsHuViTs9cLmBXckqag34qriBwrXWMc5CVTYuIMOf684SEZmKnBtkXgyw7Fhn7j_5g0N7Stjm4IvQNl0eOMBc1pSGsk1DdrpnQ5M0Me0zbVKpzNoi4Cr0Qf54ar-spu87g1aYUzUpqZwItMuHPhl8FUlebJK5e2Md9kbud4UN4MDvopzTrcf-fb9GSw0yC_Y3M8c4vtq6xcXjKLY72396o2oKhANTH0KZcqDisR93WszS_yBpGacoBlIW8I_MAbQrBw7O_3XC4sK"/>
+</div>
+<div>
+<h2 class="text-sm font-bold text-on-surface leading-tight">Jean-Luc Kabila</h2>
+<p class="text-[11px] text-primary font-medium flex items-center gap-1">
+<span class="w-1.5 h-1.5 bg-green-500 rounded-full"></span> En ligne
+                            </p>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-outline hover:text-primary transition-colors">call</button>
+<button class="material-symbols-outlined text-outline hover:text-primary transition-colors">videocam</button>
+<div class="w-[1px] h-6 bg-outline-variant/30"></div>
+<button class="material-symbols-outlined text-outline hover:text-primary transition-colors">info</button>
+</div>
+</div>
+<!-- Chat Feed -->
+<div class="flex-1 overflow-y-auto p-6 flex flex-col gap-6 custom-scrollbar bg-[linear-gradient(to_bottom,#f6f9ff,#ecf5ff)]">
+<div class="flex justify-center">
+<span class="px-3 py-1 bg-surface-container-high rounded-full text-[10px] font-bold text-on-surface-variant uppercase tracking-wider">Aujourd'hui</span>
+</div>
+<!-- Message In -->
+<div class="flex items-end gap-3 max-w-[80%]">
+<img alt="Avatar" class="w-8 h-8 rounded-full" data-alt="Small avatar of a professional man" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCgynNe_Ct8cwk6jysNLk4eymDahVK_HPRLpeFGWAaUDw3yks-_EqEgJxaTmcm0LnbodQ4bkVL-H7uEO11UQyDWvxYnZr2fw3Xa8tWiItnwEUx0-9N84vSu1C5xXWuyDkhycfOexilA_Cw2MHqmYoLw4YEg8aC0b7EZOejxfOfIiIrdTT0HdTq_4EoD_jXH6UTIQiOB-1Dx2eBXSyTHJpcHPq8vG10ARZZX-pO5nlQiveH-BeKIhDew8aVqgGCAsNIpadrMVDOY8y3E"/>
+<div class="bg-surface-container-lowest border border-outline-variant/20 p-4 rounded-xl rounded-bl-none shadow-sm">
+<p class="text-sm text-on-surface leading-relaxed">Bonjour, j'ai bien reçu la documentation relative à l'audit de la zone Sud. Avez-vous pu finaliser les annexes financières ?</p>
+<span class="text-[9px] text-outline block mt-2 font-medium">13:45</span>
+</div>
+</div>
+<!-- Message Out -->
+<div class="flex items-end gap-3 max-w-[80%] self-end flex-row-reverse">
+<div class="w-8 h-8 rounded-full bg-primary-container flex items-center justify-center text-white text-[10px] font-bold">ME</div>
+<div class="bg-primary text-white p-4 rounded-xl rounded-br-none shadow-sm">
+<p class="text-sm leading-relaxed">Bonjour Jean-Luc. Oui, les annexes sont en cours de signature électronique. Je devrais pouvoir vous les envoyer d'ici la fin de journée.</p>
+<div class="flex items-center justify-end gap-1 mt-2">
+<span class="text-[9px] text-white/70 font-medium">13:52</span>
+<span class="material-symbols-outlined text-[12px]" style="font-variation-settings: 'FILL' 1;">done_all</span>
+</div>
+</div>
+</div>
+<!-- Message In (Follow up) -->
+<div class="flex items-end gap-3 max-w-[80%]">
+<img alt="Avatar" class="w-8 h-8 rounded-full" data-alt="Small avatar of a professional man" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB8SMs_kxc_Pt6C_S9tbRPnyT-lKBx5QNI436cKZuV0tSbE40adVKP4Xv8DPD4nDALGT9Rm7x6ZJ928Oro3_rwMKvGgACLN3CJK5pl2wRfnhHPXqiXhLF6WXsX_UbTcr4PBANIFyQWKpUXthzcZ-IxKtkuSX97Kq1HfvXkBB0_aZe7PDwFkgUrJ1IgVM9WNR3BvZFB5WpTAYvNVv6zvK_-D3gjFNqkxXYcZHKf8LNnUVqnDAPg8Yzl4k2EgOaw7huLnvhtdkPUofVfG"/>
+<div class="bg-surface-container-lowest border border-outline-variant/20 p-4 rounded-xl rounded-bl-none shadow-sm">
+<p class="text-sm text-on-surface font-semibold italic">Le rapport final est-il validé ?</p>
+<p class="text-sm text-on-surface leading-relaxed mt-1">C'est une priorité pour la présentation au ministère demain.</p>
+<span class="text-[9px] text-outline block mt-2 font-medium">14:02</span>
+</div>
+</div>
+<!-- File attachment preview -->
+<div class="flex items-end gap-3 max-w-[80%] self-end flex-row-reverse">
+<div class="w-8 h-8 rounded-full bg-primary-container"></div>
+<div class="bg-surface-container-low border border-primary/20 p-3 rounded-xl shadow-sm flex items-center gap-4">
+<div class="w-10 h-10 bg-primary/10 flex items-center justify-center rounded-lg text-primary">
+<span class="material-symbols-outlined">description</span>
+</div>
+<div class="pr-4">
+<p class="text-xs font-bold text-on-surface">Audit_Zone_Sud_Draft_V2.pdf</p>
+<p class="text-[10px] text-outline">4.2 MB • Brouillon</p>
+</div>
+<button class="material-symbols-outlined text-primary">download</button>
+</div>
+</div>
+</div>
+<!-- Chat Input -->
+<div class="p-6 bg-surface-container-lowest border-t border-outline-variant/30">
+<div class="flex items-end gap-4 bg-surface-container-low rounded-xl p-2 border border-outline-variant/20 focus-within:border-primary transition-all">
+<button class="p-2 text-outline hover:text-primary transition-colors material-symbols-outlined">add_circle</button>
+<textarea class="flex-1 bg-transparent border-none focus:ring-0 text-sm resize-none py-2 px-1 placeholder:text-outline-variant/70" placeholder="Écrivez votre message institutionnel..." rows="1"></textarea>
+<div class="flex items-center gap-1 pb-1 pr-1">
+<button class="p-2 text-outline hover:text-primary transition-colors material-symbols-outlined">sentiment_satisfied</button>
+<button class="w-10 h-10 bg-primary text-white flex items-center justify-center rounded-lg shadow-sm hover:bg-primary-container transition-colors active:scale-95">
+<span class="material-symbols-outlined">send</span>
+</button>
+</div>
+</div>
+<div class="mt-2 flex items-center justify-between px-2">
+<p class="text-[10px] text-outline font-medium">Appuyez sur Entrée pour envoyer</p>
+<div class="flex items-center gap-4">
+<button class="text-[10px] font-bold text-primary flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">lock</span> Chiffrement de bout en bout
+                             </button>
+</div>
+</div>
+</div>
+</section>
+<!-- Detail Sidebar (Desktop only) -->
+<section class="hidden xl:flex w-[300px] flex-col border-l border-outline-variant/30 bg-surface-container-lowest">
+<div class="p-8 flex flex-col items-center text-center">
+<div class="w-24 h-24 rounded-full p-1 border-2 border-primary-fixed mb-4">
+<img alt="Large Profile" class="w-full h-full object-cover rounded-full" data-alt="Professional portrait of Jean-Luc Kabila, high quality executive headshot" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCPItT7oVkcgdE_UyrJfQ4FS8G7QZXssOOwWPpv0oYWUHMliqDcP1pFHKca_F9xEFIS6WNt3w6oG5gTTNsoI43YfUo7WAgKnhmuNHiBD0q6gdOLiEG9l8dUwobDxBOE69oEoFysLWLLEvsYCnPyvQCZCfuTsEUqms_denUAO3AMYVQmfYlnpPIwT7KWIB4cV48WK2v06MI2F9usKdpFIzokgjQj8ZDtumGVwnSAv1vy_H2FumoWtIDTg0Jp646DwE0UmKoBO0v5YP0v"/>
+</div>
+<h3 class="text-base font-bold text-on-surface">Jean-Luc Kabila</h3>
+<p class="text-xs text-primary font-semibold mt-1">Directeur des Opérations</p>
+<p class="text-xs text-on-surface-variant mt-2 px-4">Supervision stratégique des audits nationaux et coordination régionale.</p>
+</div>
+<div class="flex-1 overflow-y-auto px-6 py-2 custom-scrollbar">
+<div class="mb-6">
+<h4 class="text-[10px] font-bold text-outline uppercase tracking-widest mb-4">Informations</h4>
+<div class="space-y-4">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-outline text-sm">mail</span>
+<span class="text-xs font-medium text-on-surface-variant">jkabila@syngesco.gouv.cd</span>
+</div>
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-outline text-sm">apartment</span>
+<span class="text-xs font-medium text-on-surface-variant">Siège Social, Kinshasa</span>
+</div>
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-outline text-sm">schedule</span>
+<span class="text-xs font-medium text-on-surface-variant">08:00 - 17:30 (CAT)</span>
+</div>
+</div>
+</div>
+<div>
+<h4 class="text-[10px] font-bold text-outline uppercase tracking-widest mb-4">Médias Partagés</h4>
+<div class="grid grid-cols-3 gap-2">
+<div class="aspect-square bg-surface-container rounded-lg overflow-hidden border border-outline-variant/10">
+<img class="w-full h-full object-cover opacity-80 hover:opacity-100 transition-opacity cursor-pointer" data-alt="A dashboard with charts and graphs on a laptop screen, analytical and clean" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAI7sZ-dtSXooh-H_4q1NbTzXlnhTn3MQxr8PFMjGEBnbEIGM_VfmTu2sgOAT10u4_vWmaOw_i6IdL-3Cy2APgQcks3pqKPuANBNLh-JNGGAr08hQKMOZgomO2XZmN73ghtpF5GDPvyyA2SwXTbCcv8dDafs_KUlGuwjiyn0TUWUBHKWR_QVVlB0gFRHwlfLYFEzK4SzllEy6nA1wbQ_X5yhu8APNYDTXxgRqSbRjtrgFiWoXFDNQUmcOiNv7BE-zSaaEMtwk_HQSRj"/>
+</div>
+<div class="aspect-square bg-surface-container rounded-lg overflow-hidden border border-outline-variant/10">
+<img class="w-full h-full object-cover opacity-80 hover:opacity-100 transition-opacity cursor-pointer" data-alt="People collaborating around a wooden table in a bright office environment" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBH7SL_GcM95B5wClvFl421lus8_4WMcVrFiaah4RnGnbJ93CZotQ9M-RQqjERNaEJ5U-d4oB9dSrNY8htlLsQdr6ePphDjWynymRTZlOvvRMLp0-_P3iXnN8ci2evasnoa8-u4GAyckWt9dmAq90EuieP3ZVxwjlUlT95GQrdMWCVX_xfC5D_KR7sHIhEkBX6R-pCeO3XQCajTpLswqunkaHvL2bOpAYZDhrUEla9tr-axt67gOEsc5WP4gexVHosMy17NINvTZeLn"/>
+</div>
+<div class="aspect-square bg-surface-container rounded-lg overflow-hidden border border-outline-variant/10">
+<img class="w-full h-full object-cover opacity-80 hover:opacity-100 transition-opacity cursor-pointer" data-alt="Modern server room with glowing blue lights and complex wiring" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBAlRYuhZfU7WpZxeEiDNJdDFDdp_qtyEYpBjCjoBBrG8-e9m1KglH6KHfeHIf90WHXj12oN_Zkh5fBFLtoWtMp24z6ZilAfQuq-GyxzKA9TwuC3KAMOidHiiKwRcWqDjWDht-Ic2qRk_6gG9pwU7PrU3qBBheAFhvbMDGshAwqwgiGlY2KgcsXUh9QSy1ICX8ppr0KMCh2ogB-1Cg0rcByUStfaqdfKaQlKUbeqYxlXHrUjBS0iibjWs75PrWlnl0hpSlMfvJb32ge"/>
+</div>
+</div>
+<button class="w-full mt-4 py-2 border border-outline-variant/30 text-[11px] font-bold text-primary rounded-lg hover:bg-primary/5 transition-colors">Voir tout le contenu</button>
+</div>
+</div>
+<div class="p-6 border-t border-outline-variant/30 flex flex-col gap-2">
+<button class="w-full py-2.5 flex items-center justify-center gap-2 text-xs font-bold text-error border border-error/20 rounded-lg hover:bg-error/5 transition-colors">
+<span class="material-symbols-outlined text-sm">block</span> Bloquer le contact
+                    </button>
+</div>
+</section>
+</main>
+</div>
+</body></html>

@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                "on-surface": "#131d24",
+                "error": "#ba1a1a",
+                "on-tertiary-container": "#fffbff",
+                "surface": "#f6f9ff",
+                "error-container": "#ffdad6",
+                "primary-fixed-dim": "#a2c9ff",
+                "on-secondary-fixed": "#041c35",
+                "background": "#f6f9ff",
+                "on-primary-fixed-variant": "#004882",
+                "outline": "#727782",
+                "on-error-container": "#93000a",
+                "primary": "#115ea2",
+                "on-surface-variant": "#414751",
+                "primary-fixed": "#d3e4ff",
+                "on-tertiary": "#ffffff",
+                "on-error": "#ffffff",
+                "primary-container": "#3777bd",
+                "inverse-surface": "#28313a",
+                "surface-container-highest": "#dae4ef",
+                "surface-container-high": "#dfe9f4",
+                "secondary-fixed": "#d3e4ff",
+                "tertiary-container": "#9a6c00",
+                "tertiary-fixed": "#ffdeaa",
+                "on-tertiary-fixed": "#271900",
+                "tertiary-fixed-dim": "#f9bc4b",
+                "surface-tint": "#1660a5",
+                "inverse-primary": "#a2c9ff",
+                "secondary": "#4b607c",
+                "on-primary-fixed": "#001c38",
+                "on-secondary": "#ffffff",
+                "on-secondary-fixed-variant": "#344863",
+                "on-secondary-container": "#4e627e",
+                "surface-variant": "#dae4ef",
+                "surface-bright": "#f6f9ff",
+                "outline-variant": "#c1c7d2",
+                "on-tertiary-fixed-variant": "#5f4100",
+                "surface-container": "#e5effa",
+                "on-background": "#131d24",
+                "on-primary": "#ffffff",
+                "surface-dim": "#d1dbe6",
+                "surface-container-lowest": "#ffffff",
+                "surface-container-low": "#ecf5ff",
+                "on-primary-container": "#fdfcff",
+                "inverse-on-surface": "#e8f2fd",
+                "tertiary": "#7a5500",
+                "secondary-fixed-dim": "#b3c8e8",
+                "secondary-container": "#cadeff"
+            },
+            "borderRadius": {
+                "DEFAULT": "0.125rem",
+                "lg": "0.25rem",
+                "xl": "0.5rem",
+                "full": "0.75rem"
+            },
+            "fontFamily": {
+                "headline": ["Plus Jakarta Sans"],
+                "body": ["Plus Jakarta Sans"],
+                "label": ["Plus Jakarta Sans"]
+            }
+          },
+        },
+      }
+    </script>
+<style>@keyframes shimmer {
+    0% {
+        background-position: -200% 0;
+        } 100% {
+        background-position: 200% 0;
+        }
+    }
+.skeleton {
+    background: linear-gradient(90deg, #e2e8f0 25%, #f1f5f9 50%, #e2e8f0 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.4s infinite linear
+    }
+.grain-overlay {
+    background-image: url(https://lh3.googleusercontent.com/aida-public/AB6AXuBaZXUGtcBRyj_HH3tCcgau5ZoeVjRQNU73Xq8mUIpPIAkVFkPcbNXc3En3Pi9uvReuWXi6hbL11portiKAzV-8P9sHqJSH52RsWwq-CfaucL4EGFvTx4z2tYfh7SJbePPjx-oU6msiLrIpBPb5Id220Odyl-rhuv13knPyshWW_lZCE6jlz3irodlWrciulwrFMRDXP7b_WVTL9Bqnvgv8aAj8c4PLyfQx8zhhPlvo4twJMCBRwNF9yrQeaVrv9qaRY7R7umoDUS3H);
+    opacity: 0.03;
+    pointer-events: none
+    }
+.material-symbols-outlined {
+    font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24
+    }</style>
+</head>
+<body class="bg-surface font-body text-on-surface selection:bg-primary/10">
+<div class="fixed inset-0 grain-overlay z-[60]"></div>
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 h-screen w-[208px] z-50 bg-slate-50 border-r-[0.5px] border-slate-200 flex flex-col py-4 font-['Plus_Jakarta_Sans'] text-[13px] font-medium transition-all duration-200 ease-in-out">
+<div class="px-6 mb-8">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded bg-blue-700 flex items-center justify-center text-white">
+<span class="material-symbols-outlined text-[20px]">school</span>
+</div>
+<div>
+<h1 class="text-base font-bold text-slate-900 leading-none">DRC National School</h1>
+<p class="text-[10px] text-slate-500 mt-1 uppercase tracking-wider">Admin Portal</p>
+</div>
+</div>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-3 px-6 py-2.5 text-blue-700 border-r-2 border-blue-700 bg-blue-50/50 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">dashboard</span>
+<span>Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-6 py-2.5 text-slate-600 hover:bg-slate-100 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">group</span>
+<span>Students</span>
+</a>
+<a class="flex items-center gap-3 px-6 py-2.5 text-slate-600 hover:bg-slate-100 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">school</span>
+<span>Faculty</span>
+</a>
+<a class="flex items-center gap-3 px-6 py-2.5 text-slate-600 hover:bg-slate-100 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">menu_book</span>
+<span>Academics</span>
+</a>
+<a class="flex items-center gap-3 px-6 py-2.5 text-slate-600 hover:bg-slate-100 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">payments</span>
+<span>Finance</span>
+</a>
+<a class="flex items-center gap-3 px-6 py-2.5 text-slate-600 hover:bg-slate-100 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">analytics</span>
+<span>Reports</span>
+</a>
+</nav>
+<div class="mt-auto space-y-1">
+<a class="flex items-center gap-3 px-6 py-2.5 text-slate-600 hover:bg-slate-100 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">contact_support</span>
+<span>Support</span>
+</a>
+<a class="flex items-center gap-3 px-6 py-2.5 text-slate-600 hover:bg-slate-100 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">logout</span>
+<span>Logout</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="ml-[208px] min-h-screen flex flex-col">
+<!-- TopNavBar -->
+<header class="h-[52px] w-full sticky top-0 z-40 bg-slate-50/80 backdrop-blur-md border-b-[0.5px] border-slate-200 flex items-center justify-between px-6 font-['Plus_Jakarta_Sans'] font-medium text-sm">
+<div class="flex items-center gap-8 flex-1">
+<span class="text-lg font-semibold tracking-tight text-slate-900">AcademiaERP</span>
+<div class="relative w-full max-w-xs">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-[18px]">search</span>
+<input class="w-full bg-slate-100/50 border-none rounded-lg pl-10 pr-4 py-1.5 text-xs focus:ring-1 focus:ring-blue-500/30 transition-all" placeholder="Search..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-1">
+<button class="p-2 text-slate-500 hover:bg-slate-100 rounded-lg active:scale-95 transition-colors duration-150">
+<span class="material-symbols-outlined text-[20px]">notifications</span>
+</button>
+<button class="p-2 text-slate-500 hover:bg-slate-100 rounded-lg active:scale-95 transition-colors duration-150">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+</button>
+<button class="p-2 text-slate-500 hover:bg-slate-100 rounded-lg active:scale-95 transition-colors duration-150">
+<span class="material-symbols-outlined text-[20px]">help</span>
+</button>
+</div>
+<div class="h-8 w-px bg-slate-200 mx-2"></div>
+<div class="flex items-center gap-3">
+<div class="text-right hidden sm:block">
+<p class="text-xs font-semibold text-slate-900 leading-none">Admin User</p>
+<p class="text-[10px] text-slate-500 mt-1">Super Admin</p>
+</div>
+<img alt="Administrator Profile" class="w-8 h-8 rounded-full object-cover border-[0.5px] border-slate-200" data-alt="professional headshot of an administrator in a clean modern office setting with soft natural lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDYGI6wZyy4pFZzCGwbULM7OH7SoH1Sr95RkN_h8hC09C-p-GLpr064EYNyEbLlQfCqdsyz8kgGdHA5CKS658gAbmkfJuvgXnBfBqFxq5do3agnB5Hbn-ysp88not7IPjnS92NbC8IR1YupZ2j0kWy42tdaEdJCva7xKxtXvvR6AA8xJA5O7xPC9HT6kmm6LiK6s428608TxhplPlp-YO0kA7nIAzQGve1kSOvuIELJ_GcMVVrCj3C939PweOcw9hQYHFQLqeVfL-aj"/>
+</div>
+</div>
+</header>
+<!-- Viewport Container -->
+<div class="flex-1 p-8 space-y-8 bg-surface-container-low">
+<!-- Page Header Skeleton -->
+<div class="flex justify-between items-end mb-2">
+<div class="space-y-2">
+<div class="skeleton h-8 w-48 rounded-lg"></div>
+<div class="skeleton h-4 w-64 rounded-lg"></div>
+</div>
+<div class="skeleton h-10 w-32 rounded-lg"></div>
+</div>
+<!-- KPI Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+<!-- Card 1 -->
+<div class="bg-surface-container-lowest p-5 rounded-xl border-[0.5px] border-outline-variant space-y-4">
+<div class="flex justify-between items-start">
+<div class="skeleton w-10 h-10 rounded-lg"></div>
+<div class="skeleton w-16 h-4 rounded-full"></div>
+</div>
+<div class="space-y-2">
+<div class="skeleton h-4 w-24 rounded"></div>
+<div class="skeleton h-8 w-32 rounded"></div>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="bg-surface-container-lowest p-5 rounded-xl border-[0.5px] border-outline-variant space-y-4">
+<div class="flex justify-between items-start">
+<div class="skeleton w-10 h-10 rounded-lg"></div>
+<div class="skeleton w-16 h-4 rounded-full"></div>
+</div>
+<div class="space-y-2">
+<div class="skeleton h-4 w-24 rounded"></div>
+<div class="skeleton h-8 w-28 rounded"></div>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="bg-surface-container-lowest p-5 rounded-xl border-[0.5px] border-outline-variant space-y-4">
+<div class="flex justify-between items-start">
+<div class="skeleton w-10 h-10 rounded-lg"></div>
+<div class="skeleton w-16 h-4 rounded-full"></div>
+</div>
+<div class="space-y-2">
+<div class="skeleton h-4 w-24 rounded"></div>
+<div class="skeleton h-8 w-36 rounded"></div>
+</div>
+</div>
+<!-- Card 4 -->
+<div class="bg-surface-container-lowest p-5 rounded-xl border-[0.5px] border-outline-variant space-y-4">
+<div class="flex justify-between items-start">
+<div class="skeleton w-10 h-10 rounded-lg"></div>
+<div class="skeleton w-16 h-4 rounded-full"></div>
+</div>
+<div class="space-y-2">
+<div class="skeleton h-4 w-24 rounded"></div>
+<div class="skeleton h-8 w-20 rounded"></div>
+</div>
+</div>
+</div>
+<!-- Data Table Skeleton -->
+<div class="bg-surface-container-lowest rounded-xl border-[0.5px] border-outline-variant overflow-hidden">
+<div class="p-6 border-b-[0.5px] border-outline-variant flex justify-between items-center bg-surface-container-lowest">
+<div class="skeleton h-6 w-40 rounded"></div>
+<div class="flex gap-2">
+<div class="skeleton h-8 w-24 rounded"></div>
+<div class="skeleton h-8 w-8 rounded"></div>
+</div>
+</div>
+<div class="p-0">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low/50">
+<th class="px-6 py-4"><div class="skeleton h-4 w-4 rounded"></div></th>
+<th class="px-6 py-4"><div class="skeleton h-4 w-32 rounded"></div></th>
+<th class="px-6 py-4"><div class="skeleton h-4 w-24 rounded"></div></th>
+<th class="px-6 py-4"><div class="skeleton h-4 w-20 rounded"></div></th>
+<th class="px-6 py-4"><div class="skeleton h-4 w-28 rounded"></div></th>
+<th class="px-6 py-4 text-right"><div class="skeleton h-4 w-12 ml-auto rounded"></div></th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/30">
+<!-- Skeleton Rows -->
+<tr class="hover:bg-surface-container-low transition-colors duration-150">
+<td class="px-6 py-4"><div class="skeleton h-4 w-4 rounded"></div></td>
+<td class="px-6 py-4"><div class="skeleton h-4 w-48 rounded"></div></td>
+<td class="px-6 py-4"><div class="skeleton h-4 w-20 rounded"></div></td>
+<td class="px-6 py-4"><div class="skeleton h-4 w-16 rounded"></div></td>
+<td class="px-6 py-4"><div class="skeleton h-6 w-24 rounded-full"></div></td>
+<td class="px-6 py-4"><div class="skeleton h-8 w-8 ml-auto rounded-lg"></div></td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors duration-150">
+<td class="px-6 py-4"><div class="skeleton h-4 w-4 rounded"></div></td>
+<td class="px-6 py-4"><div class="skeleton h-4 w-40 rounded"></div></td>
+<td class="px-6 py-4"><div class="skeleton h-4 w-24 rounded"></div></td>
+<td class="px-6 py-4"><div class="skeleton h-4 w-16 rounded"></div></td>
+<td class="px-6 py-4"><div class="skeleton h-6 w-20 rounded-full"></div></td>
+<td class="px-6 py-4"><div class="skeleton h-8 w-8 ml-auto rounded-lg"></div></td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors duration-150">
+<td class="px-6 py-4"><div class="skeleton h-4 w-4 rounded"></div></td>
+<td class="px-6 py-4"><div class="skeleton h-4 w-52 rounded"></div></td>
+<td class="px-6 py-4"><div class="skeleton h-4 w-20 rounded"></div></td>
+<td class="px-6 py-4"><div class="skeleton h-4 w-16 rounded"></div></td>
+<td class="px-6 py-4"><div class="skeleton h-6 w-24 rounded-full"></div></td>
+<td class="px-6 py-4"><div class="skeleton h-8 w-8 ml-auto rounded-lg"></div></td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors duration-150">
+<td class="px-6 py-4"><div class="skeleton h-4 w-4 rounded"></div></td>
+<td class="px-6 py-4"><div class="skeleton h-4 w-36 rounded"></div></td>
+<td class="px-6 py-4"><div class="skeleton h-4 w-24 rounded"></div></td>
+<td class="px-6 py-4"><div class="skeleton h-4 w-16 rounded"></div></td>
+<td class="px-6 py-4"><div class="skeleton h-6 w-24 rounded-full"></div></td>
+<td class="px-6 py-4"><div class="skeleton h-8 w-8 ml-auto rounded-lg"></div></td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors duration-150">
+<td class="px-6 py-4"><div class="skeleton h-4 w-4 rounded"></div></td>
+<td class="px-6 py-4"><div class="skeleton h-4 w-44 rounded"></div></td>
+<td class="px-6 py-4"><div class="skeleton h-4 w-20 rounded"></div></td>
+<td class="px-6 py-4"><div class="skeleton h-4 w-16 rounded"></div></td>
+<td class="px-6 py-4"><div class="skeleton h-6 w-20 rounded-full"></div></td>
+<td class="px-6 py-4"><div class="skeleton h-8 w-8 ml-auto rounded-lg"></div></td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors duration-150">
+<td class="px-6 py-4"><div class="skeleton h-4 w-4 rounded"></div></td>
+<td class="px-6 py-4"><div class="skeleton h-4 w-48 rounded"></div></td>
+<td class="px-6 py-4"><div class="skeleton h-4 w-20 rounded"></div></td>
+<td class="px-6 py-4"><div class="skeleton h-4 w-16 rounded"></div></td>
+<td class="px-6 py-4"><div class="skeleton h-6 w-24 rounded-full"></div></td>
+<td class="px-6 py-4"><div class="skeleton h-8 w-8 ml-auto rounded-lg"></div></td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors duration-150">
+<td class="px-6 py-4"><div class="skeleton h-4 w-4 rounded"></div></td>
+<td class="px-6 py-4"><div class="skeleton h-4 w-40 rounded"></div></td>
+<td class="px-6 py-4"><div class="skeleton h-4 w-24 rounded"></div></td>
+<td class="px-6 py-4"><div class="skeleton h-4 w-16 rounded"></div></td>
+<td class="px-6 py-4"><div class="skeleton h-6 w-20 rounded-full"></div></td>
+<td class="px-6 py-4"><div class="skeleton h-8 w-8 ml-auto rounded-lg"></div></td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors duration-150">
+<td class="px-6 py-4"><div class="skeleton h-4 w-4 rounded"></div></td>
+<td class="px-6 py-4"><div class="skeleton h-4 w-52 rounded"></div></td>
+<td class="px-6 py-4"><div class="skeleton h-4 w-20 rounded"></div></td>
+<td class="px-6 py-4"><div class="skeleton h-4 w-16 rounded"></div></td>
+<td class="px-6 py-4"><div class="skeleton h-6 w-24 rounded-full"></div></td>
+<td class="px-6 py-4"><div class="skeleton h-8 w-8 ml-auto rounded-lg"></div></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="p-4 border-t-[0.5px] border-outline-variant flex justify-center bg-surface-container-lowest">
+<div class="skeleton h-8 w-64 rounded-lg"></div>
+</div>
+</div>
+</div>
+</main>
+</body></html>

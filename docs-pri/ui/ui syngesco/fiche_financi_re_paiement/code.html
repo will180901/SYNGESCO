@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+
+<html class="light" lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SYNGESCO - Fiche Individuelle</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-surface": "#131d24",
+                    "background": "#f6f9ff",
+                    "secondary-container": "#cadeff",
+                    "on-primary-fixed": "#001c38",
+                    "on-primary-container": "#fdfcff",
+                    "on-primary": "#ffffff",
+                    "inverse-on-surface": "#e8f2fd",
+                    "on-secondary-container": "#4e627e",
+                    "on-tertiary-container": "#fffbff",
+                    "surface-container-highest": "#dae4ef",
+                    "on-secondary-fixed": "#041c35",
+                    "surface-variant": "#dae4ef",
+                    "surface-dim": "#d1dbe6",
+                    "secondary-fixed-dim": "#b3c8e8",
+                    "on-secondary-fixed-variant": "#344863",
+                    "primary": "#115ea2",
+                    "tertiary-fixed-dim": "#f9bc4b",
+                    "surface-container-high": "#dfe9f4",
+                    "on-tertiary-fixed": "#271900",
+                    "inverse-primary": "#a2c9ff",
+                    "on-error-container": "#93000a",
+                    "secondary-fixed": "#d3e4ff",
+                    "surface": "#f6f9ff",
+                    "surface-tint": "#1660a5",
+                    "outline-variant": "#c1c7d2",
+                    "on-background": "#131d24",
+                    "on-tertiary": "#ffffff",
+                    "on-secondary": "#ffffff",
+                    "surface-container": "#e5effa",
+                    "secondary": "#4b607c",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-bright": "#f6f9ff",
+                    "inverse-surface": "#28313a",
+                    "tertiary-fixed": "#ffdeaa",
+                    "primary-fixed-dim": "#a2c9ff",
+                    "on-primary-fixed-variant": "#004882",
+                    "primary-fixed": "#d3e4ff",
+                    "on-tertiary-fixed-variant": "#5f4100",
+                    "error-container": "#ffdad6",
+                    "on-surface-variant": "#414751",
+                    "tertiary": "#7a5500",
+                    "surface-container-low": "#ecf5ff",
+                    "tertiary-container": "#9a6c00",
+                    "primary-container": "#3777bd",
+                    "on-error": "#ffffff",
+                    "error": "#ba1a1a",
+                    "outline": "#727782"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "fontFamily": {
+                    "headline": ["Plus Jakarta Sans"],
+                    "body": ["Plus Jakarta Sans"],
+                    "label": ["Plus Jakarta Sans"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .grain-overlay {
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+            opacity: 0.03;
+            pointer-events: none;
+        }
+        .hairline { border: 0.5px solid #c1c7d280; }
+        .sidebar-active { position: relative; }
+        .sidebar-active::after {
+            content: '';
+            position: absolute;
+            right: 0;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background-color: #115ea2;
+        }
+    </style>
+</head>
+<body class="bg-surface-container-low text-on-surface min-h-screen">
+<div class="fixed inset-0 grain-overlay z-50"></div>
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 h-full w-[208px] bg-[#f6f9ff] border-r border-[#c1c7d2]/30 flex flex-col py-4 z-40">
+<div class="px-6 mb-8">
+<h1 class="text-xl font-bold text-[#115ea2] tracking-tight">SYNGESCO</h1>
+<p class="text-[10px] uppercase tracking-[0.2em] text-slate-500 font-semibold mt-1">Module Financier</p>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center px-6 py-2.5 text-slate-600 hover:bg-blue-50 transition-all group" href="#">
+<span class="material-symbols-outlined mr-3 text-[20px]">dashboard</span>
+<span class="text-[13px] font-medium tracking-wide">Tableau de bord</span>
+</a>
+<a class="flex items-center px-6 py-2.5 text-slate-600 hover:bg-blue-50 transition-all group" href="#">
+<span class="material-symbols-outlined mr-3 text-[20px]">payments</span>
+<span class="text-[13px] font-medium tracking-wide">Grille Tarifaire</span>
+</a>
+<a class="flex items-center px-6 py-2.5 text-slate-600 hover:bg-blue-50 transition-all group" href="#">
+<span class="material-symbols-outlined mr-3 text-[20px]">groups</span>
+<span class="text-[13px] font-medium tracking-wide">Situation par Classe</span>
+</a>
+<a class="flex items-center px-6 py-2.5 text-[#115ea2] bg-blue-50/50 sidebar-active transition-all group" href="#">
+<span class="material-symbols-outlined mr-3 text-[20px]" style="font-variation-settings: 'FILL' 1;">person_search</span>
+<span class="text-[13px] font-bold tracking-wide">Fiches Individuelles</span>
+</a>
+<a class="flex items-center px-6 py-2.5 text-slate-600 hover:bg-blue-50 transition-all group" href="#">
+<span class="material-symbols-outlined mr-3 text-[20px]">receipt_long</span>
+<span class="text-[13px] font-medium tracking-wide">Historique Reçus</span>
+</a>
+<a class="flex items-center px-6 py-2.5 text-slate-600 hover:bg-blue-50 transition-all group" href="#">
+<span class="material-symbols-outlined mr-3 text-[20px]">analytics</span>
+<span class="text-[13px] font-medium tracking-wide">Rapports Synthèse</span>
+</a>
+</nav>
+<div class="mt-auto px-6 space-y-1">
+<a class="flex items-center py-2 text-slate-600 hover:text-[#115ea2] transition-colors" href="#">
+<span class="material-symbols-outlined mr-3 text-[20px]">settings</span>
+<span class="text-[13px] font-medium">Paramètres</span>
+</a>
+<a class="flex items-center py-2 text-slate-600 hover:text-error transition-colors" href="#">
+<span class="material-symbols-outlined mr-3 text-[20px]">logout</span>
+<span class="text-[13px] font-medium">Déconnexion</span>
+</a>
+</div>
+</aside>
+<!-- TopNavBar -->
+<header class="fixed top-0 right-0 w-[calc(100%-208px)] h-[52px] bg-[#f6f9ff]/80 backdrop-blur-md border-b border-[#c1c7d2]/30 flex justify-between items-center px-6 z-30">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-slate-400">search</span>
+<span class="text-slate-400 text-sm font-medium">Rechercher un apprenant...</span>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 hover:bg-slate-100 rounded-full transition-colors">
+<span class="material-symbols-outlined text-slate-600">notifications</span>
+</button>
+<div class="flex items-center gap-2 pl-2 border-l border-slate-200">
+<span class="text-sm font-semibold text-slate-700">Admin_Finances</span>
+<span class="material-symbols-outlined text-slate-600">account_circle</span>
+</div>
+</div>
+</header>
+<!-- Main Content Area -->
+<main class="ml-[208px] pt-[52px] min-h-screen p-8">
+<!-- Breadcrumb & Header -->
+<div class="flex justify-between items-end mb-8">
+<div>
+<nav class="flex items-center gap-2 text-xs text-slate-500 font-semibold uppercase tracking-wider mb-2">
+<span>Finances</span>
+<span class="material-symbols-outlined text-xs">chevron_right</span>
+<span>Apprenants</span>
+<span class="material-symbols-outlined text-xs">chevron_right</span>
+<span class="text-primary">Fiche Individuelle</span>
+</nav>
+<h2 class="text-3xl font-bold text-on-surface tracking-tight">KABAMBA MUKENDI Jean</h2>
+<p class="text-slate-500 font-medium">Matricule: SY-2023-0442 • Classe: 3ème Humanités Techniques</p>
+</div>
+<div class="flex gap-3">
+<button class="px-4 py-2 hairline bg-surface-container-lowest text-on-surface-variant font-semibold text-sm hover:bg-surface-container-high transition-colors flex items-center gap-2 rounded-lg">
+<span class="material-symbols-outlined text-[20px]">print</span>
+                    Imprimer Fiche
+                </button>
+</div>
+</div>
+<div class="grid grid-cols-12 gap-6">
+<!-- Left Panel: Situation Détaillée -->
+<div class="col-span-7 space-y-6">
+<!-- Bento Grid: Main Stats -->
+<div class="grid grid-cols-3 gap-4">
+<div class="bg-surface-container-lowest hairline p-5 rounded-xl">
+<span class="text-[10px] font-bold text-slate-400 uppercase tracking-widest block mb-1">Total Dû</span>
+<span class="text-2xl font-extrabold text-on-surface">1,250,000</span>
+<span class="text-[10px] font-bold text-slate-400 ml-1">FCFA</span>
+</div>
+<div class="bg-surface-container-lowest hairline p-5 rounded-xl">
+<span class="text-[10px] font-bold text-slate-400 uppercase tracking-widest block mb-1">Total Payé</span>
+<span class="text-2xl font-extrabold text-primary">850,000</span>
+<span class="text-[10px] font-bold text-slate-400 ml-1">FCFA</span>
+</div>
+<div class="bg-white hairline p-5 rounded-xl">
+<span class="text-[10px] font-bold text-slate-400 uppercase tracking-widest block mb-1">Solde Restant</span>
+<span class="text-2xl font-extrabold text-error">400,000</span>
+<span class="text-[10px] font-bold text-error/60 ml-1">FCFA</span>
+</div>
+</div>
+<!-- Detailed Table -->
+<div class="bg-surface-container-lowest hairline rounded-xl overflow-hidden">
+<div class="px-6 py-4 border-b border-outline-variant/30 flex justify-between items-center">
+<h3 class="font-bold text-sm tracking-wide text-on-surface uppercase">Situation par Catégorie</h3>
+<span class="px-2 py-0.5 bg-error-container text-on-error-container text-[10px] font-extrabold rounded uppercase">En retard</span>
+</div>
+<table class="w-full text-sm text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low/50">
+<th class="px-6 py-3 font-semibold text-slate-500 uppercase text-[11px] tracking-wider">Catégorie</th>
+<th class="px-6 py-3 font-semibold text-slate-500 uppercase text-[11px] tracking-wider text-right">Montant Dû</th>
+<th class="px-6 py-3 font-semibold text-slate-500 uppercase text-[11px] tracking-wider text-right">Payé</th>
+<th class="px-6 py-3 font-semibold text-slate-500 uppercase text-[11px] tracking-wider text-right">Restant</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/20">
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="px-6 py-4 font-semibold text-on-surface">Frais d'Inscription</td>
+<td class="px-6 py-4 text-right tabular-nums">150,000</td>
+<td class="px-6 py-4 text-right tabular-nums text-primary font-medium">150,000</td>
+<td class="px-6 py-4 text-right tabular-nums font-bold text-slate-400">0</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="px-6 py-4 font-semibold text-on-surface">Minerval - 1er Trimestre</td>
+<td class="px-6 py-4 text-right tabular-nums">400,000</td>
+<td class="px-6 py-4 text-right tabular-nums text-primary font-medium">400,000</td>
+<td class="px-6 py-4 text-right tabular-nums font-bold text-slate-400">0</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="px-6 py-4 font-semibold text-on-surface">Minerval - 2ème Trimestre</td>
+<td class="px-6 py-4 text-right tabular-nums">400,000</td>
+<td class="px-6 py-4 text-right tabular-nums text-primary font-medium">300,000</td>
+<td class="px-6 py-4 text-right tabular-nums font-extrabold text-error">100,000</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="px-6 py-4 font-semibold text-on-surface">Minerval - 3ème Trimestre</td>
+<td class="px-6 py-4 text-right tabular-nums">300,000</td>
+<td class="px-6 py-4 text-right tabular-nums text-primary font-medium">0</td>
+<td class="px-6 py-4 text-right tabular-nums font-extrabold text-error">300,000</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Last Transactions -->
+<div class="space-y-3">
+<h3 class="font-bold text-xs tracking-[0.15em] text-slate-500 uppercase ml-1">Derniers paiements</h3>
+<div class="bg-surface-container-lowest hairline rounded-xl p-4 flex items-center justify-between">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-lg bg-blue-50 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">account_balance_wallet</span>
+</div>
+<div>
+<p class="font-bold text-sm">Versement Mobile Money</p>
+<p class="text-[11px] text-slate-400 font-medium">12 Oct 2023 • Reçu #RE-9902</p>
+</div>
+</div>
+<div class="text-right">
+<p class="font-bold text-sm text-primary">+ 150,000 FCFA</p>
+<p class="text-[11px] text-slate-400 uppercase font-bold tracking-tight">Espèces</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Panel: Enregistrement de Paiement -->
+<div class="col-span-5">
+<div class="sticky top-[80px]">
+<div class="bg-surface-container-lowest hairline rounded-xl overflow-hidden">
+<div class="bg-primary/5 px-6 py-5 border-b border-primary/10">
+<h3 class="font-bold text-lg text-primary tracking-tight">Enregistrer un paiement</h3>
+<p class="text-xs text-slate-500 font-medium mt-0.5">Veuillez renseigner les détails de la transaction</p>
+</div>
+<form class="p-6 space-y-5">
+<div>
+<label class="block text-[11px] font-bold text-slate-500 uppercase tracking-widest mb-1.5 ml-1">Montant FCFA</label>
+<div class="relative">
+<input class="w-full bg-surface-container-low border-none focus:ring-1 focus:ring-primary h-[48px] px-4 rounded-lg font-bold text-lg text-on-surface placeholder:text-slate-300" placeholder="0.00" type="number"/>
+<div class="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 font-bold text-sm">FCFA</div>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div>
+<label class="block text-[11px] font-bold text-slate-500 uppercase tracking-widest mb-1.5 ml-1">Date</label>
+<input class="w-full bg-surface-container-low border-none focus:ring-1 focus:ring-primary h-[48px] px-4 rounded-lg font-medium text-sm text-on-surface" type="date" value="2023-11-23"/>
+</div>
+<div>
+<label class="block text-[11px] font-bold text-slate-500 uppercase tracking-widest mb-1.5 ml-1">Mode</label>
+<select class="w-full bg-surface-container-low border-none focus:ring-1 focus:ring-primary h-[48px] px-4 rounded-lg font-medium text-sm text-on-surface appearance-none">
+<option>Espèces</option>
+<option>Chèque</option>
+<option>Mobile Money</option>
+</select>
+</div>
+</div>
+<div>
+<label class="block text-[11px] font-bold text-slate-500 uppercase tracking-widest mb-1.5 ml-1">Nom du Payeur</label>
+<input class="w-full bg-surface-container-low border-none focus:ring-1 focus:ring-primary h-[48px] px-4 rounded-lg font-medium text-sm text-on-surface placeholder:text-slate-400" placeholder="Ex: Mme MUKENDI Marie" type="text"/>
+</div>
+<div>
+<label class="block text-[11px] font-bold text-slate-500 uppercase tracking-widest mb-1.5 ml-1">Observations (Optionnel)</label>
+<textarea class="w-full bg-surface-container-low border-none focus:ring-1 focus:ring-primary px-4 py-3 rounded-lg font-medium text-sm text-on-surface placeholder:text-slate-400" placeholder="Notes complémentaires..." rows="2"></textarea>
+</div>
+<div class="pt-4">
+<button class="w-full bg-primary text-white h-[52px] rounded-lg font-bold text-sm uppercase tracking-widest hover:bg-[#0d4a82] active:scale-[0.98] transition-all flex items-center justify-center gap-3" type="submit">
+<span class="material-symbols-outlined text-[20px]">task_alt</span>
+                                    Enregistrer le paiement
+                                </button>
+<p class="text-center text-[10px] text-slate-400 mt-4 font-medium italic">
+                                    Une notification de confirmation sera envoyée au parent après validation.
+                                </p>
+</div>
+</form>
+</div>
+<!-- Quick Summary Card -->
+<div class="mt-6 p-6 bg-surface-container-low hairline rounded-xl border-dashed border-primary/30 flex items-start gap-4">
+<div class="mt-1">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">info</span>
+</div>
+<p class="text-xs text-slate-600 leading-relaxed">
+                            L'apprenant est actuellement éligible pour les examens du 2ème trimestre, sous réserve du paiement du solde restant de <strong class="text-error font-bold">100,000 FCFA</strong> sur cette tranche.
+                        </p>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Visual Polish: Surface Detail -->
+<div class="fixed bottom-8 right-8 pointer-events-none opacity-20">
+<h1 class="text-7xl font-extrabold text-primary select-none pointer-events-none tracking-tighter">SYNGESCO</h1>
+</div>
+</body></html>

@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+
+<html class="light" lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary-fixed": "#001c38",
+                        "surface-container-low": "#ecf5ff",
+                        "on-primary": "#ffffff",
+                        "primary-fixed": "#d3e4ff",
+                        "surface-container": "#e5effa",
+                        "on-primary-container": "#fdfcff",
+                        "on-tertiary": "#ffffff",
+                        "on-background": "#131d24",
+                        "on-tertiary-container": "#fffbff",
+                        "surface-tint": "#1660a5",
+                        "on-primary-fixed-variant": "#004882",
+                        "tertiary-fixed": "#ffdeaa",
+                        "on-tertiary-fixed-variant": "#5f4100",
+                        "on-surface-variant": "#414751",
+                        "on-secondary": "#ffffff",
+                        "tertiary": "#7a5500",
+                        "tertiary-container": "#9a6c00",
+                        "secondary-container": "#cadeff",
+                        "on-tertiary-fixed": "#271900",
+                        "inverse-on-surface": "#e8f2fd",
+                        "on-secondary-fixed": "#041c35",
+                        "on-secondary-container": "#4e627e",
+                        "tertiary-fixed-dim": "#f9bc4b",
+                        "surface-variant": "#dae4ef",
+                        "on-error-container": "#93000a",
+                        "inverse-surface": "#28313a",
+                        "surface-container-high": "#dfe9f4",
+                        "secondary-fixed": "#d3e4ff",
+                        "on-secondary-fixed-variant": "#344863",
+                        "surface": "#f6f9ff",
+                        "primary-fixed-dim": "#a2c9ff",
+                        "outline-variant": "#c1c7d2",
+                        "error-container": "#ffdad6",
+                        "primary-container": "#3777bd",
+                        "error": "#ba1a1a",
+                        "outline": "#727782",
+                        "on-surface": "#131d24",
+                        "surface-bright": "#f6f9ff",
+                        "secondary": "#4b607c",
+                        "on-error": "#ffffff",
+                        "surface-dim": "#d1dbe6",
+                        "background": "#f6f9ff",
+                        "surface-container-highest": "#dae4ef",
+                        "inverse-primary": "#a2c9ff",
+                        "primary": "#115ea2",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary-fixed-dim": "#b3c8e8"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["Plus Jakarta Sans"],
+                        "body": ["Plus Jakarta Sans"],
+                        "label": ["Plus Jakarta Sans"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #f6f9ff;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.03'/%3E%3C/svg%3E");
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-header {
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="text-on-surface antialiased">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 flex justify-between items-center px-4 h-14 bg-blue-50/80 dark:bg-slate-900/80 backdrop-blur-md border-b-[0.5px] border-slate-300/50 dark:border-slate-700/50">
+<div class="flex items-center gap-3">
+<button class="flex items-center justify-center w-10 h-10 rounded-lg hover:bg-blue-100/50 transition-all active:scale-95">
+<span class="material-symbols-outlined text-blue-700">arrow_back</span>
+</button>
+<h1 class="plus-jakarta-sans font-semibold tracking-tight text-blue-700 text-lg">Scolarité</h1>
+</div>
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded-full bg-blue-200 border-[0.5px] border-outline-variant overflow-hidden">
+<img alt="Profile" class="w-full h-full object-cover" data-alt="Close up portrait of a young student boy smiling in a classroom setting with soft morning light" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBzN47eoQgBAdkvCeT-34mV6vS1JW1t2eNn-qweFoK9-kcQCPhyPcslMkFNjnMBthu-2b5LGfThHKSqjq5vpDq9ykDgMtOcDBk_KBvv3yQj719n3LzZUM5xibb3J5q2tFKYMQldHQd1yJbOoTDgJABNFC28v_a-6gOfBclm2uF_zrcOCo4qKn3WyObNHhhryG3DObi4nMc9p57KqwzzV048_N7z4Lz8M2-x7ZBbcSICyZNdcxbY18ZmDyiDND3Lph7KKr8Rad9v43rD"/>
+</div>
+<button class="flex items-center justify-center w-10 h-10 rounded-lg hover:bg-blue-100/50 transition-all active:scale-95">
+<span class="material-symbols-outlined text-blue-700">notifications</span>
+</button>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="pt-20 pb-12 px-4 max-w-4xl mx-auto space-y-6">
+<!-- Header Section -->
+<header class="space-y-1">
+<p class="text-[10px] font-bold uppercase tracking-[0.1em] text-blue-700">Relevé de notes</p>
+<h2 class="text-2xl font-bold tracking-tight text-on-surface">Notes et bulletins</h2>
+<p class="text-sm text-outline">Année scolaire 2023-2024 • Classe de 3ème A</p>
+</header>
+<!-- Trimestres Tabs (Institutional Editorial Style) -->
+<div class="flex gap-2 p-1 bg-surface-container-low rounded-xl border-[0.5px] border-outline-variant/30">
+<button class="flex-1 py-2 text-sm font-semibold rounded-lg bg-blue-100 dark:bg-blue-900/40 text-blue-700 border-[0.5px] border-blue-200/50">T1</button>
+<button class="flex-1 py-2 text-sm font-semibold rounded-lg text-slate-500 hover:bg-blue-50 transition-all">T2</button>
+<button class="flex-1 py-2 text-sm font-semibold rounded-lg text-slate-500 hover:bg-blue-50 transition-all">T3</button>
+</div>
+<!-- Bento Layout: Overall Stats & Table -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+<!-- Summary Card -->
+<div class="md:col-span-1 bg-surface-container-lowest border-[0.5px] border-outline-variant rounded-xl p-5 flex flex-col justify-between">
+<div>
+<span class="text-[10px] font-bold uppercase tracking-wider text-outline">Moyenne Générale</span>
+<div class="flex items-baseline gap-1 mt-1">
+<span class="text-4xl font-extrabold tracking-tighter text-blue-700">16.42</span>
+<span class="text-lg font-medium text-outline">/20</span>
+</div>
+</div>
+<div class="mt-8 space-y-3">
+<div class="flex justify-between items-center text-sm">
+<span class="text-outline">Rang</span>
+<span class="font-bold text-on-surface">3ème / 32</span>
+</div>
+<div class="flex justify-between items-center text-sm">
+<span class="text-outline">Absences</span>
+<span class="font-bold text-error">2h injustifiées</span>
+</div>
+<div class="pt-3 border-t-[0.5px] border-outline-variant/30">
+<div class="flex items-center gap-2 text-primary">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">workspace_premium</span>
+<span class="text-xs font-bold uppercase tracking-wide">Félicitations</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Grades Table (Ultra-Flat Architectural Precision) -->
+<div class="md:col-span-2 bg-surface-container-lowest border-[0.5px] border-outline-variant rounded-xl overflow-hidden">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low border-b-[0.5px] border-outline-variant/50">
+<th class="px-4 py-3 text-[10px] font-bold uppercase tracking-wider text-outline">Matière</th>
+<th class="px-4 py-3 text-[10px] font-bold uppercase tracking-wider text-outline text-center">Note/20</th>
+<th class="px-4 py-3 text-[10px] font-bold uppercase tracking-wider text-outline text-center">Coeff</th>
+<th class="px-4 py-3 text-[10px] font-bold uppercase tracking-wider text-outline text-right">Rang</th>
+</tr>
+</thead>
+<tbody class="divide-y-[0.5px] divide-outline-variant/30">
+<tr class="hover:bg-blue-50/30 transition-colors group">
+<td class="px-4 py-3">
+<div class="text-sm font-semibold text-on-surface">Mathématiques</div>
+<div class="text-[10px] text-outline">M. Kabange</div>
+</td>
+<td class="px-4 py-3 text-center">
+<span class="text-sm font-bold text-on-surface">17.5</span>
+</td>
+<td class="px-4 py-3 text-center text-sm text-outline">5</td>
+<td class="px-4 py-3 text-right text-sm font-medium">1er</td>
+</tr>
+<tr class="hover:bg-blue-50/30 transition-colors group">
+<td class="px-4 py-3">
+<div class="text-sm font-semibold text-on-surface">Français</div>
+<div class="text-[10px] text-outline">Mme. Diallo</div>
+</td>
+<td class="px-4 py-3 text-center">
+<span class="text-sm font-bold text-on-surface">14.0</span>
+</td>
+<td class="px-4 py-3 text-center text-sm text-outline">4</td>
+<td class="px-4 py-3 text-right text-sm font-medium">12ème</td>
+</tr>
+<tr class="hover:bg-blue-50/30 transition-colors group">
+<td class="px-4 py-3">
+<div class="text-sm font-semibold text-on-surface">Physique-Chimie</div>
+<div class="text-[10px] text-outline">M. Tshimanga</div>
+</td>
+<td class="px-4 py-3 text-center">
+<span class="text-sm font-bold text-on-surface">19.0</span>
+</td>
+<td class="px-4 py-3 text-center text-sm text-outline">3</td>
+<td class="px-4 py-3 text-right text-sm font-medium">1er</td>
+</tr>
+<tr class="hover:bg-blue-50/30 transition-colors group">
+<td class="px-4 py-3">
+<div class="text-sm font-semibold text-on-surface">Histoire-Géo</div>
+<div class="text-[10px] text-outline">Mme. Ilunga</div>
+</td>
+<td class="px-4 py-3 text-center">
+<span class="text-sm font-bold text-on-surface">15.5</span>
+</td>
+<td class="px-4 py-3 text-center text-sm text-outline">3</td>
+<td class="px-4 py-3 text-right text-sm font-medium">5ème</td>
+</tr>
+<tr class="hover:bg-blue-50/30 transition-colors group">
+<td class="px-4 py-3">
+<div class="text-sm font-semibold text-on-surface">Anglais</div>
+<div class="text-[10px] text-outline">M. Smith</div>
+</td>
+<td class="px-4 py-3 text-center">
+<span class="text-sm font-bold text-on-surface">16.0</span>
+</td>
+<td class="px-4 py-3 text-center text-sm text-outline">2</td>
+<td class="px-4 py-3 text-right text-sm font-medium">8ème</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<!-- Bulletins Officiels Section -->
+<section class="space-y-4">
+<h3 class="text-sm font-bold uppercase tracking-wider text-outline flex items-center gap-2">
+<span class="material-symbols-outlined text-base">folder_shared</span>
+                Bulletins officiels
+            </h3>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+<!-- PDF Download Card 1 -->
+<div class="group bg-surface-container-lowest border-[0.5px] border-outline-variant rounded-xl p-4 flex items-center justify-between hover:border-primary/50 transition-all cursor-pointer">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded bg-red-50 flex items-center justify-center text-red-600">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">picture_as_pdf</span>
+</div>
+<div>
+<p class="text-sm font-semibold text-on-surface">Bulletin - 1er Trimestre</p>
+<p class="text-[10px] text-outline">PDF • 1.2 MB • Signé</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline group-hover:text-primary transition-colors">download</span>
+</div>
+<!-- PDF Download Card 2 -->
+<div class="bg-surface-container-low/50 border-[0.5px] border-outline-variant border-dashed rounded-xl p-4 flex items-center justify-between opacity-60">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded bg-slate-200 flex items-center justify-center text-slate-400">
+<span class="material-symbols-outlined">lock</span>
+</div>
+<div>
+<p class="text-sm font-semibold text-on-surface">Bulletin - 2ème Trimestre</p>
+<p class="text-[10px] text-outline">Disponible le 15 Mars</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline">hourglass_empty</span>
+</div>
+</div>
+</section>
+<!-- Trend Analysis Visualization (Simple Glassmorphism) -->
+<section class="bg-primary/5 rounded-xl border-[0.5px] border-primary/20 p-5 relative overflow-hidden">
+<div class="absolute top-0 right-0 p-4 opacity-10 pointer-events-none">
+<span class="material-symbols-outlined text-6xl" style="font-variation-settings: 'wght' 700;">trending_up</span>
+</div>
+<h3 class="text-sm font-bold text-primary flex items-center gap-2">
+<span class="material-symbols-outlined text-base">insights</span>
+                Analyse de progression
+            </h3>
+<p class="mt-2 text-sm text-on-surface/80 leading-relaxed max-w-lg">
+                La moyenne de <strong>Jean-Pierre</strong> a augmenté de <strong>1.2 points</strong> par rapport au relevé intermédiaire. Une excellente implication est notée dans les matières scientifiques.
+            </p>
+<div class="mt-4 flex gap-4">
+<div class="flex items-center gap-1.5">
+<div class="w-2 h-2 rounded-full bg-primary"></div>
+<span class="text-[10px] font-bold uppercase text-outline">Science: +12%</span>
+</div>
+<div class="flex items-center gap-1.5">
+<div class="w-2 h-2 rounded-full bg-tertiary"></div>
+<span class="text-[10px] font-bold uppercase text-outline">Lettres: stable</span>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 w-full z-50 flex justify-around items-center px-2 py-3 pb-safe bg-blue-50/80 dark:bg-slate-900/80 backdrop-blur-md border-t-[0.5px] border-slate-300/50 dark:border-slate-700/50">
+<a class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 hover:text-blue-600 transition-transform duration-200 scale-95" href="#">
+<span class="material-symbols-outlined">newspaper</span>
+<span class="plus-jakarta-sans text-[10px] font-semibold uppercase tracking-wider mt-1">Actualités</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-blue-100 dark:bg-blue-900/40 text-blue-700 dark:text-blue-200 rounded-lg px-3 py-1 scale-95 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">grade</span>
+<span class="plus-jakarta-sans text-[10px] font-semibold uppercase tracking-wider mt-1">Notes</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 hover:text-blue-600 transition-transform duration-200 scale-95" href="#">
+<span class="material-symbols-outlined">event_busy</span>
+<span class="plus-jakarta-sans text-[10px] font-semibold uppercase tracking-wider mt-1">Absences</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 hover:text-blue-600 transition-transform duration-200 scale-95" href="#">
+<span class="material-symbols-outlined">payments</span>
+<span class="plus-jakarta-sans text-[10px] font-semibold uppercase tracking-wider mt-1">Paiements</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 hover:text-blue-600 transition-transform duration-200 scale-95" href="#">
+<span class="material-symbols-outlined">chat</span>
+<span class="plus-jakarta-sans text-[10px] font-semibold uppercase tracking-wider mt-1">Messages</span>
+</a>
+</nav>
+</body></html>

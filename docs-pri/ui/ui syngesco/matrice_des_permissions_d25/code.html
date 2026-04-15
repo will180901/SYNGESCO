@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+
+<html class="light" lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SYNGESCO - Matrice des Permissions RBAC</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                "surface-tint": "#1660a5",
+                "on-primary-fixed-variant": "#004882",
+                "on-surface-variant": "#414751",
+                "tertiary-fixed": "#ffdeaa",
+                "on-tertiary-fixed-variant": "#5f4100",
+                "tertiary-container": "#9a6c00",
+                "tertiary": "#7a5500",
+                "on-secondary": "#ffffff",
+                "on-tertiary-fixed": "#271900",
+                "inverse-on-surface": "#e8f2fd",
+                "secondary-container": "#cadeff",
+                "surface-container-low": "#ecf5ff",
+                "on-primary": "#ffffff",
+                "on-primary-fixed": "#001c38",
+                "on-primary-container": "#fdfcff",
+                "surface-container": "#e5effa",
+                "primary-fixed": "#d3e4ff",
+                "on-tertiary-container": "#fffbff",
+                "on-tertiary": "#ffffff",
+                "on-background": "#131d24",
+                "outline": "#727782",
+                "on-surface": "#131d24",
+                "surface-dim": "#d1dbe6",
+                "background": "#f6f9ff",
+                "secondary": "#4b607c",
+                "on-error": "#ffffff",
+                "surface-bright": "#f6f9ff",
+                "surface-container-highest": "#dae4ef",
+                "inverse-primary": "#a2c9ff",
+                "secondary-fixed-dim": "#b3c8e8",
+                "surface-container-lowest": "#ffffff",
+                "primary": "#115ea2",
+                "on-error-container": "#93000a",
+                "inverse-surface": "#28313a",
+                "tertiary-fixed-dim": "#f9bc4b",
+                "surface-variant": "#dae4ef",
+                "on-secondary-container": "#4e627e",
+                "on-secondary-fixed": "#041c35",
+                "surface": "#f6f9ff",
+                "secondary-fixed": "#d3e4ff",
+                "on-secondary-fixed-variant": "#344863",
+                "surface-container-high": "#dfe9f4",
+                "error": "#ba1a1a",
+                "primary-container": "#3777bd",
+                "primary-fixed-dim": "#a2c9ff",
+                "outline-variant": "#c1c7d2",
+                "error-container": "#ffdad6"
+            },
+            "borderRadius": {
+                "DEFAULT": "0.125rem",
+                "lg": "0.25rem",
+                "xl": "0.5rem",
+                "full": "0.75rem"
+            },
+            "fontFamily": {
+                "headline": ["Plus Jakarta Sans"],
+                "body": ["Plus Jakarta Sans"],
+                "label": ["Plus Jakarta Sans"]
+            }
+          },
+        },
+      }
+    </script>
+<style>body {
+    font-family: "Plus Jakarta Sans", sans-serif
+    }
+.grain-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.03;
+    background-image: url(https://lh3.googleusercontent.com/aida-public/AB6AXuA4iDOo3XQr7G94q_rqD3vKOOLevNRYsN-ynPUzFvFzQauWp1gARAls5RXxxqcv61stPB8oB0-pMBMHDoF0JpBiN71pr-Z1-tE1G2n_oee4WRsQkokTlpYoh-XDCVv7jaGIBBTNDLagECGrgfkHdFbTJf0GwrFfNbD3Eh6KPmwTF9NPpb3Vs5Fd6XINHHA9eIp375pS4xg_ypvvhvjbSZ8gzQeldDQmoKpAtBVh-O3MA098juiMueQLCyVQrsREwvb8Bg0tF-gaIxPU)
+    }
+.matrix-cell-border {
+    border: 0.5px solid #c1c7d2
+    }
+.hairline {
+    border-width: 0.5px
+    }
+::-webkit-scrollbar {
+    width: 4px;
+    height: 4px
+    }
+::-webkit-scrollbar-track {
+    background: transparent
+    }
+::-webkit-scrollbar-thumb {
+    background: #c1c7d2;
+    border-radius: 10px
+    }</style>
+</head>
+<body class="bg-surface-container-low text-on-surface selection:bg-primary-container selection:text-on-primary-container">
+<div class="grain-overlay"></div>
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 bottom-0 w-[280px] bg-slate-50/80 dark:bg-slate-950/80 backdrop-blur-xl border-r border-slate-200 dark:border-slate-800 flex flex-col h-full p-4 gap-y-2 z-50">
+<div class="flex items-center gap-3 px-2 py-4 mb-4">
+<div class="w-10 h-10 bg-primary flex items-center justify-center rounded-lg shadow-sm">
+<span class="material-symbols-outlined text-white" style="font-variation-settings: 'FILL' 1;">security</span>
+</div>
+<div>
+<h1 class="text-xl font-black text-blue-700 dark:text-blue-400 leading-none">SYNGESCO</h1>
+<p class="text-[10px] font-semibold uppercase tracking-[0.15em] text-slate-500 mt-1">Supervision Nationale</p>
+</div>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-3 px-3 py-2.5 text-slate-600 dark:text-slate-400 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 rounded-md hover:translate-x-1 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">dashboard</span>
+<span class="text-[11px] font-semibold uppercase tracking-wider">Vue d'ensemble</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-slate-600 dark:text-slate-400 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 rounded-md hover:translate-x-1 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">warning</span>
+<span class="text-[11px] font-semibold uppercase tracking-wider">Alertes Scolaires</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-slate-600 dark:text-slate-400 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 rounded-md hover:translate-x-1 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">group</span>
+<span class="text-[11px] font-semibold uppercase tracking-wider">Gestion Utilisateurs</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 bg-blue-50 dark:bg-blue-900/20 text-blue-700 dark:text-blue-400 font-semibold rounded-md hover:translate-x-1 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">security</span>
+<span class="text-[11px] font-semibold uppercase tracking-wider">Rôles &amp; Permissions</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-slate-600 dark:text-slate-400 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 rounded-md hover:translate-x-1 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">analytics</span>
+<span class="text-[11px] font-semibold uppercase tracking-wider">Rapports Nationaux</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-slate-600 dark:text-slate-400 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 rounded-md hover:translate-x-1 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">tune</span>
+<span class="text-[11px] font-semibold uppercase tracking-wider">Paramètres</span>
+</a>
+</nav>
+<div class="mt-auto border-t border-slate-200 dark:border-slate-800 pt-4 space-y-1">
+<a class="flex items-center gap-3 px-3 py-2.5 text-slate-600 dark:text-slate-400 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 rounded-md transition-all" href="#">
+<span class="material-symbols-outlined text-[20px]">help</span>
+<span class="text-[11px] font-semibold uppercase tracking-wider">Aide</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-error hover:bg-error/10 rounded-md transition-all" href="#">
+<span class="material-symbols-outlined text-[20px]">logout</span>
+<span class="text-[11px] font-semibold uppercase tracking-wider">Déconnexion</span>
+</a>
+</div>
+</aside>
+<!-- TopNavBar -->
+<header class="fixed top-0 right-0 left-[280px] h-[52px] z-40 bg-white/70 dark:bg-slate-900/70 backdrop-blur-md border-b border-slate-200/50 dark:border-slate-800/50 flex items-center justify-between px-6">
+<div class="flex items-center gap-8">
+<span class="text-lg font-bold tracking-tight text-slate-900 dark:text-white uppercase">Système</span>
+<nav class="hidden md:flex items-center gap-6">
+<a class="text-sm font-normal text-slate-500 hover:text-slate-900 transition-colors" href="#">Dashboard</a>
+<a class="text-sm font-normal text-slate-500 hover:text-slate-900 transition-colors" href="#">Configurations</a>
+<a class="text-sm font-semibold text-blue-700 border-b-2 border-blue-700 pb-1" href="#">Système</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 text-slate-500 hover:bg-slate-100/50 rounded-full transition-colors active:scale-95">
+<span class="material-symbols-outlined text-[20px]">notifications</span>
+</button>
+<button class="p-2 text-slate-500 hover:bg-slate-100/50 rounded-full transition-colors active:scale-95">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+</button>
+<div class="h-8 w-8 rounded-full overflow-hidden border border-slate-200">
+<img alt="Profil Administrateur" class="h-full w-full object-cover" data-alt="portrait of a professional administrator in a suit with a neutral confident expression and soft studio lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDAaJerDnBEvUNd6rwzhZmOHPWZlA8dkFS1b7dIJpohnrkBkcLCdj-WpgLnVt24kVBObdDypm6lpUkzUrKnCoQBsX9ZvYvar8eMsGCUC8HA1JdfCoDsco4jjvlKjFTnbvxaO9YxHyazoOVr8dzUpg6_nV1HUUmXCLIeV74RS7qZc4EH1-tOpx6Te4CBcKHfV3OUxN0d1zwCLCDUHyALuDOH_77Uo-6meB0UQadyo5BxM1e9zvJEv_KGMjj101bU4kzHQPKNIsM-_MhT"/>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="ml-[280px] pt-[52px] min-h-screen">
+<div class="p-8 space-y-8">
+<!-- Header Section -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+<div>
+<div class="flex items-center gap-2 mb-2">
+<span class="px-2 py-0.5 bg-blue-100 text-blue-800 text-[10px] font-bold uppercase tracking-wider rounded">v2.4.0-stable</span>
+<span class="text-slate-400 text-xs font-medium">Dernière mise à jour : il y a 2 heures</span>
+</div>
+<h2 class="text-3xl font-extrabold text-on-surface tracking-tight mb-1">Matrice des Permissions</h2>
+<p class="text-slate-500 text-sm">Vue globale et immuable du Role-Based Access Control (RBAC) national.</p>
+</div>
+<div class="flex gap-3">
+<div class="flex items-center px-4 py-2 bg-yellow-50 border border-yellow-200 rounded-lg text-yellow-800 text-xs font-medium">
+<span class="material-symbols-outlined text-sm mr-2">info</span>
+                        Lecture seule active pendant la maintenance
+                    </div>
+</div>
+</div>
+<!-- Permission Matrix Table -->
+<div class="bg-surface-container-lowest rounded-xl hairline overflow-hidden shadow-sm">
+<div class="overflow-x-auto">
+<table class="w-full border-collapse">
+<thead>
+<tr class="bg-surface-container">
+<th class="p-4 text-left sticky left-0 z-10 bg-surface-container hairline border-b text-[11px] font-bold uppercase tracking-widest text-slate-600 w-64">
+                                    Modules Système (23)
+                                </th>
+<!-- 8 Rôles -->
+<th class="p-4 text-center border-l hairline border-b text-[11px] font-bold uppercase tracking-widest text-slate-600">Admin National</th>
+<th class="p-4 text-center border-l hairline border-b text-[11px] font-bold uppercase tracking-widest text-slate-600">Inspecteur Régional</th>
+<th class="p-4 text-center border-l hairline border-b text-[11px] font-bold uppercase tracking-widest text-slate-600">Directeur École</th>
+<th class="p-4 text-center border-l hairline border-b text-[11px] font-bold uppercase tracking-widest text-slate-600">Comptable</th>
+<th class="p-4 text-center border-l hairline border-b text-[11px] font-bold uppercase tracking-widest text-slate-600">Secrétaire</th>
+<th class="p-4 text-center border-l hairline border-b text-[11px] font-bold uppercase tracking-widest text-slate-600">Enseignant</th>
+<th class="p-4 text-center border-l hairline border-b text-[11px] font-bold uppercase tracking-widest text-slate-600">Auditeur Externe</th>
+<th class="p-4 text-center border-l hairline border-b text-[11px] font-bold uppercase tracking-widest text-slate-600">Support IT</th>
+</tr>
+</thead>
+<tbody class="divide-y-[0.5px] divide-slate-200">
+<!-- Loop for 23 modules (example of first few lines) -->
+<!-- Row 1 -->
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="p-4 sticky left-0 z-10 bg-white group-hover:bg-inherit hairline border-r font-semibold text-sm text-slate-900">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-sm text-slate-400">inventory</span>
+                                        Gestion des Stocks
+                                    </div>
+</td>
+<td class="p-4 text-center border-l hairline">
+<div class="flex justify-center gap-1">
+<span class="w-5 h-5 flex items-center justify-center rounded text-[10px] font-bold bg-green-100 text-green-700">C</span>
+<span class="w-5 h-5 flex items-center justify-center rounded text-[10px] font-bold bg-blue-100 text-blue-700">R</span>
+<span class="w-5 h-5 flex items-center justify-center rounded text-[10px] font-bold bg-orange-100 text-orange-700">U</span>
+<span class="w-5 h-5 flex items-center justify-center rounded text-[10px] font-bold bg-red-100 text-red-700">D</span>
+</div>
+</td>
+<td class="p-4 text-center border-l hairline">
+<div class="flex justify-center gap-1">
+<span class="w-5 h-5 flex items-center justify-center rounded text-[10px] font-bold bg-blue-100 text-blue-700">R</span>
+</div>
+</td>
+<td class="p-4 text-center border-l hairline">
+<div class="flex justify-center gap-1">
+<span class="w-5 h-5 flex items-center justify-center rounded text-[10px] font-bold bg-green-100 text-green-700">C</span>
+<span class="w-5 h-5 flex items-center justify-center rounded text-[10px] font-bold bg-blue-100 text-blue-700">R</span>
+<span class="w-5 h-5 flex items-center justify-center rounded text-[10px] font-bold bg-orange-100 text-orange-700">U</span>
+</div>
+</td>
+<td class="p-4 text-center border-l hairline"><span class="w-5 h-5 inline-flex items-center justify-center rounded text-[10px] font-bold bg-blue-100 text-blue-700">R</span></td>
+<td class="p-4 text-center border-l hairline"><span class="w-5 h-5 inline-flex items-center justify-center rounded text-[10px] font-bold bg-blue-100 text-blue-700">R</span></td>
+<td class="p-4 text-center border-l hairline">—</td>
+<td class="p-4 text-center border-l hairline"><span class="w-5 h-5 inline-flex items-center justify-center rounded text-[10px] font-bold bg-blue-100 text-blue-700">R</span></td>
+<td class="p-4 text-center border-l hairline">—</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="p-4 sticky left-0 z-10 bg-white group-hover:bg-inherit hairline border-r font-semibold text-sm text-slate-900">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-sm text-slate-400">payments</span>
+                                        Paiements Inscriptions
+                                    </div>
+</td>
+<td class="p-4 text-center border-l hairline">
+<div class="flex justify-center gap-1">
+<span class="w-5 h-5 flex items-center justify-center rounded text-[10px] font-bold bg-blue-100 text-blue-700">R</span>
+</div>
+</td>
+<td class="p-4 text-center border-l hairline">—</td>
+<td class="p-4 text-center border-l hairline">
+<div class="flex justify-center gap-1">
+<span class="w-5 h-5 flex items-center justify-center rounded text-[10px] font-bold bg-blue-100 text-blue-700">R</span>
+</div>
+</td>
+<td class="p-4 text-center border-l hairline">
+<div class="flex justify-center gap-1">
+<span class="w-5 h-5 flex items-center justify-center rounded text-[10px] font-bold bg-green-100 text-green-700">C</span>
+<span class="w-5 h-5 flex items-center justify-center rounded text-[10px] font-bold bg-blue-100 text-blue-700">R</span>
+<span class="w-5 h-5 flex items-center justify-center rounded text-[10px] font-bold bg-orange-100 text-orange-700">U</span>
+</div>
+</td>
+<td class="p-4 text-center border-l hairline">—</td>
+<td class="p-4 text-center border-l hairline">—</td>
+<td class="p-4 text-center border-l hairline"><span class="w-5 h-5 inline-flex items-center justify-center rounded text-[10px] font-bold bg-blue-100 text-blue-700">R</span></td>
+<td class="p-4 text-center border-l hairline">—</td>
+</tr>
+<!-- Repeating Module Logic for 23 rows (abbreviated for the demo but following the design) -->
+<!-- Sample Content rows to simulate the list size -->
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="p-4 sticky left-0 z-10 bg-white group-hover:bg-inherit hairline border-r font-semibold text-sm text-slate-900">Bulletins &amp; Notes</td>
+<td class="p-4 text-center border-l hairline text-blue-600 font-bold text-[10px]">C R U D</td>
+<td class="p-4 text-center border-l hairline text-blue-600 font-bold text-[10px]">R</td>
+<td class="p-4 text-center border-l hairline text-blue-600 font-bold text-[10px]">R</td>
+<td class="p-4 text-center border-l hairline">—</td>
+<td class="p-4 text-center border-l hairline text-blue-600 font-bold text-[10px]">R</td>
+<td class="p-4 text-center border-l hairline text-blue-600 font-bold text-[10px]">C R U</td>
+<td class="p-4 text-center border-l hairline text-blue-600 font-bold text-[10px]">R</td>
+<td class="p-4 text-center border-l hairline">—</td>
+</tr>
+<!-- More rows following same logic... -->
+<tr class="bg-surface-container-low/30 italic text-slate-400">
+<td class="p-3 text-center text-xs" colspan="9">... 20 autres modules administratifs listés ...</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Bento Layout for Bottom Sections -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+<!-- Active Exception Permissions Section -->
+<div class="lg:col-span-2 space-y-4">
+<div class="flex items-center justify-between">
+<h3 class="text-xl font-bold text-slate-900 tracking-tight flex items-center gap-2">
+<span class="material-symbols-outlined text-blue-600">notification_important</span>
+                            Permissions exceptionnelles actives
+                        </h3>
+<span class="text-xs font-semibold text-slate-400">4 dérogations en cours</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<!-- Exception Card 1 -->
+<div class="bg-white p-4 rounded-xl hairline shadow-sm hover:border-primary/30 transition-all">
+<div class="flex items-start justify-between mb-3">
+<div class="flex items-center gap-3">
+<img class="w-10 h-10 rounded-full border" data-alt="close up of a professional male employee with glasses in an office setting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCmJrF3vCZo0u2zUpkHmHB5kr_4cJ4q4GEZOdV36ASySjcZmjFqS9OhaoXsIAWXbQ7NWjiM80lJOakZgPSuYvouqKC-G-CmlRFOjwLXNA4rEFWbzdrSXr8RSRJxRQQyaHrEjQDfddgIMGniWRwGoCHKPzCFMfW2yEZLbnqfaf3m_0fZuEvzzbzWtnXhC9qufvxXp6YSmBiJwZSf5vEO6d5uB_et912rQrS59ff_x8EHHdc8T0pZrmKuR14q9ZI4g_uBe0LhzSpEkbWq"/>
+<div>
+<p class="font-bold text-sm text-slate-900">Jean-Pierre Mukendi</p>
+<p class="text-[10px] text-slate-500 uppercase font-semibold">Inspecteur Katanga</p>
+</div>
+</div>
+<span class="px-2 py-0.5 bg-orange-100 text-orange-700 text-[10px] font-bold rounded">EXP: 48h</span>
+</div>
+<div class="bg-surface-container-low p-2 rounded text-xs space-y-1">
+<div class="flex justify-between">
+<span class="text-slate-500">Module :</span>
+<span class="font-bold">Finances Centrales</span>
+</div>
+<div class="flex justify-between">
+<span class="text-slate-500">Permission :</span>
+<span class="font-bold text-orange-700">Delete [D]</span>
+</div>
+</div>
+</div>
+<!-- Exception Card 2 -->
+<div class="bg-white p-4 rounded-xl hairline shadow-sm hover:border-primary/30 transition-all">
+<div class="flex items-start justify-between mb-3">
+<div class="flex items-center gap-3">
+<img class="w-10 h-10 rounded-full border" data-alt="professional woman portrait with natural lighting in a corporate environment" src="https://lh3.googleusercontent.com/aida-public/AB6AXuABNb4fRCQHxw5dcFMOmubU8iqphK_m4bJG8EUMw7A0z1hQPOV6TwCgVhoqAvNZYlgrybC8pdSsid6U3JurMMJ_gKyZOwHJUeMogMrnbvwcbDJcDmefaXP92Zcg8kRTcQcb39I9liS8N9-Qe9_XLubaBrsUCPd0JyKTfdUgXSeE3BxbdqEJV051S_gYOYh0n_gzZ3NPQDsyWznNtI3FDcRTDprK6TJQfcO8ZMWPlCexedMS79n9aWxlkcDYCjw20G0tBq7YYzWziC1y"/>
+<div>
+<p class="font-bold text-sm text-slate-900">Sarah Tshibanda</p>
+<p class="text-[10px] text-slate-500 uppercase font-semibold">DSI Adjoint</p>
+</div>
+</div>
+<span class="px-2 py-0.5 bg-blue-100 text-blue-700 text-[10px] font-bold rounded">PERMANENT</span>
+</div>
+<div class="bg-surface-container-low p-2 rounded text-xs space-y-1">
+<div class="flex justify-between">
+<span class="text-slate-500">Module :</span>
+<span class="font-bold">Configuration Serveurs</span>
+</div>
+<div class="flex justify-between">
+<span class="text-slate-500">Permission :</span>
+<span class="font-bold text-blue-700">Full Access</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Legend & Summary Section -->
+<div class="space-y-4">
+<h3 class="text-xl font-bold text-slate-900 tracking-tight">Légende</h3>
+<div class="bg-white p-5 rounded-xl hairline shadow-sm space-y-6">
+<div class="space-y-3">
+<div class="flex items-center gap-3">
+<span class="w-6 h-6 flex items-center justify-center rounded bg-green-100 text-green-700 text-[11px] font-black">C</span>
+<div>
+<p class="text-xs font-bold text-slate-900">CREATE</p>
+<p class="text-[10px] text-slate-500">Création de nouvelles entrées</p>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<span class="w-6 h-6 flex items-center justify-center rounded bg-blue-100 text-blue-700 text-[11px] font-black">R</span>
+<div>
+<p class="text-xs font-bold text-slate-900">READ</p>
+<p class="text-[10px] text-slate-500">Lecture seule des données</p>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<span class="w-6 h-6 flex items-center justify-center rounded bg-orange-100 text-orange-700 text-[11px] font-black">U</span>
+<div>
+<p class="text-xs font-bold text-slate-900">UPDATE</p>
+<p class="text-[10px] text-slate-500">Modification d'entrées existantes</p>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<span class="w-6 h-6 flex items-center justify-center rounded bg-red-100 text-red-700 text-[11px] font-black">D</span>
+<div>
+<p class="text-xs font-bold text-slate-900">DELETE</p>
+<p class="text-[10px] text-slate-500">Suppression définitive de données</p>
+</div>
+</div>
+</div>
+<div class="pt-6 border-t border-slate-100">
+<p class="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-3">Audit Log</p>
+<div class="flex items-center gap-2 text-xs text-slate-600 mb-2">
+<div class="w-1.5 h-1.5 rounded-full bg-blue-500"></div>
+<span>Matrice validée par l'Audit Interne</span>
+</div>
+<div class="flex items-center gap-2 text-xs text-slate-600">
+<div class="w-1.5 h-1.5 rounded-full bg-slate-300"></div>
+<span>Signature numérique : #SY-RBAC-2024</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer Status Bar -->
+<footer class="ml-[280px] bg-slate-900 text-slate-400 px-8 py-3 flex items-center justify-between text-[11px] font-medium border-t border-slate-800">
+<div class="flex items-center gap-6">
+<span class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                Serveur Principal Opérationnel
+            </span>
+<span>Uptime: 99.98%</span>
+</div>
+<div class="flex items-center gap-4">
+<span>© 2024 SYNGESCO - République Démocratique du Congo</span>
+<span class="text-slate-600">|</span>
+<span>Droit de regard exclusif à l'Administration Centrale</span>
+</div>
+</footer>
+</body></html>

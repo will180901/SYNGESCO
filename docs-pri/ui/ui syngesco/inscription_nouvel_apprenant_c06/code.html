@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+
+<html class="light" lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SYNGESCO - Inscription Nouvel Apprenant</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary": "#7a5500",
+                        "on-tertiary": "#ffffff",
+                        "secondary-fixed": "#d3e4ff",
+                        "on-tertiary-container": "#fffbff",
+                        "on-error-container": "#93000a",
+                        "surface-tint": "#1660a5",
+                        "secondary-container": "#cadeff",
+                        "on-tertiary-fixed-variant": "#5f4100",
+                        "on-secondary-fixed": "#041c35",
+                        "on-error": "#ffffff",
+                        "primary-fixed-dim": "#a2c9ff",
+                        "surface-variant": "#dae4ef",
+                        "surface-container-low": "#ecf5ff",
+                        "on-primary-container": "#fdfcff",
+                        "tertiary-fixed-dim": "#f9bc4b",
+                        "secondary": "#4b607c",
+                        "primary": "#115ea2",
+                        "on-background": "#131d24",
+                        "on-surface-variant": "#414751",
+                        "on-primary-fixed-variant": "#004882",
+                        "surface-bright": "#f6f9ff",
+                        "outline-variant": "#c1c7d2",
+                        "on-primary": "#ffffff",
+                        "surface": "#f6f9ff",
+                        "error-container": "#ffdad6",
+                        "on-secondary": "#ffffff",
+                        "on-secondary-container": "#4e627e",
+                        "primary-fixed": "#d3e4ff",
+                        "on-surface": "#131d24",
+                        "on-secondary-fixed-variant": "#344863",
+                        "surface-container": "#e5effa",
+                        "inverse-primary": "#a2c9ff",
+                        "surface-container-highest": "#dae4ef",
+                        "primary-container": "#3777bd",
+                        "error": "#ba1a1a",
+                        "background": "#f6f9ff",
+                        "tertiary-fixed": "#ffdeaa",
+                        "tertiary-container": "#9a6c00",
+                        "surface-container-lowest": "#ffffff",
+                        "inverse-surface": "#28313a",
+                        "secondary-fixed-dim": "#b3c8e8",
+                        "inverse-on-surface": "#e8f2fd",
+                        "surface-container-high": "#dfe9f4",
+                        "surface-dim": "#d1dbe6",
+                        "on-primary-fixed": "#001c38",
+                        "outline": "#727782",
+                        "on-tertiary-fixed": "#271900"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["Plus Jakarta Sans"],
+                        "body": ["Plus Jakarta Sans"],
+                        "label": ["Plus Jakarta Sans"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #f6f9ff;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+            background-attachment: fixed;
+            background-repeat: repeat;
+            opacity: 1;
+        }
+        .grain-overlay {
+            pointer-events: none;
+            position: fixed;
+            inset: 0;
+            z-index: 99;
+            opacity: 0.03;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .custom-scrollbar::-webkit-scrollbar { width: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #c1c7d2; border-radius: 10px; }
+    </style>
+</head>
+<body class="text-on-surface antialiased overflow-hidden">
+<div class="grain-overlay"></div>
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 bottom-0 w-[208px] bg-[#f6f9ff] dark:bg-slate-900 border-r border-[#c1c7d2]/50 dark:border-slate-800/50 border-[0.5px] z-50 flex flex-col h-full py-6">
+<div class="px-6 mb-10">
+<h1 class="text-2xl font-semibold text-[#115ea2] dark:text-blue-400 tracking-tight">SYNGESCO</h1>
+<p class="text-[10px] font-bold uppercase tracking-[0.1em] text-slate-500 mt-1">Système de Gestion</p>
+</div>
+<nav class="flex-1 px-3 space-y-1">
+<div class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all rounded cursor-pointer group">
+<span class="material-symbols-outlined text-[20px]" data-icon="dashboard">dashboard</span>
+<span class="text-[0.875rem] tracking-tight">Vue d'ensemble</span>
+</div>
+<div class="flex items-center gap-3 px-3 py-2 bg-white dark:bg-slate-800 text-[#115ea2] font-semibold border-r-2 border-[#115ea2] transition-all cursor-pointer scale-[0.99]">
+<span class="material-symbols-outlined text-[20px]" data-icon="admin_panel_settings">admin_panel_settings</span>
+<span class="text-[0.875rem] tracking-tight">Gestion Administrative</span>
+</div>
+<div class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all rounded cursor-pointer group">
+<span class="material-symbols-outlined text-[20px]" data-icon="groups">groups</span>
+<span class="text-[0.875rem] tracking-tight">Ressources Humaines</span>
+</div>
+<div class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all rounded cursor-pointer group">
+<span class="material-symbols-outlined text-[20px]" data-icon="payments">payments</span>
+<span class="text-[0.875rem] tracking-tight">Finances</span>
+</div>
+<div class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all rounded cursor-pointer group">
+<span class="material-symbols-outlined text-[20px]" data-icon="how_to_reg">how_to_reg</span>
+<span class="text-[0.875rem] tracking-tight">Inscriptions</span>
+</div>
+<div class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all rounded cursor-pointer group">
+<span class="material-symbols-outlined text-[20px]" data-icon="settings">settings</span>
+<span class="text-[0.875rem] tracking-tight">Paramètres</span>
+</div>
+</nav>
+<div class="px-6 mt-auto">
+<div class="flex items-center gap-3 p-2 bg-surface-container-low border-[0.5px] border-outline-variant/30 rounded-lg">
+<div class="w-8 h-8 rounded bg-primary-container flex items-center justify-center text-on-primary-container font-bold text-xs">AD</div>
+<div class="flex-1 overflow-hidden">
+<p class="text-[11px] font-bold truncate">Admin Principal</p>
+<p class="text-[10px] text-slate-500 truncate">ID: SY-2024-01</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- TopNavBar -->
+<header class="fixed top-0 right-0 left-[208px] h-[52px] z-40 bg-[#f6f9ff]/80 dark:bg-slate-950/80 backdrop-blur-md border-b border-[#c1c7d2]/50 dark:border-slate-800/50 border-[0.5px] flex justify-between items-center px-6">
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-2 text-slate-500 text-xs">
+<span>Inscription</span>
+<span class="material-symbols-outlined text-sm">chevron_right</span>
+<span class="text-[#115ea2] font-semibold">Nouvel Apprenant</span>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<nav class="flex items-center gap-6">
+<a class="text-slate-500 hover:text-[#115ea2] text-[13px] font-medium transition-colors" href="#">Dashboard</a>
+<a class="text-slate-500 hover:text-[#115ea2] text-[13px] font-medium transition-colors" href="#">Reports</a>
+<a class="text-slate-500 hover:text-[#115ea2] text-[13px] font-medium transition-colors" href="#">Settings</a>
+</nav>
+<div class="h-4 w-[1px] bg-outline-variant/50"></div>
+<div class="flex items-center gap-3 text-slate-600">
+<button class="p-1 hover:bg-slate-100 rounded transition-colors active:scale-[0.98]">
+<span class="material-symbols-outlined text-[22px]" data-icon="notifications">notifications</span>
+</button>
+<button class="p-1 hover:bg-slate-100 rounded transition-colors active:scale-[0.98]">
+<span class="material-symbols-outlined text-[22px]" data-icon="account_circle">account_circle</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="ml-[208px] pt-[52px] h-screen overflow-y-auto custom-scrollbar bg-surface-container-low">
+<div class="max-w-5xl mx-auto p-10">
+<!-- Page Header -->
+<div class="flex items-end justify-between mb-10">
+<div>
+<h2 class="text-3xl font-semibold tracking-tight text-[#115ea2]">Inscription Apprenant</h2>
+<p class="text-slate-500 mt-1 font-medium">Formulaire d'enregistrement institutionnel officiel</p>
+</div>
+<div class="bg-surface-container-lowest border-[0.5px] border-outline-variant/50 p-4 px-6 rounded-lg text-right">
+<p class="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1">INA GÉNÉRÉ (Lecture seule)</p>
+<p class="text-2xl font-mono font-bold text-primary tracking-tighter">INA-2024-00892</p>
+</div>
+</div>
+<!-- Stepper -->
+<div class="grid grid-cols-3 gap-1 mb-12">
+<div class="group relative">
+<div class="h-1 bg-primary rounded-full mb-3"></div>
+<div class="flex items-center gap-3">
+<span class="w-6 h-6 rounded-full bg-primary text-white text-[10px] flex items-center justify-center font-bold">01</span>
+<span class="text-[11px] font-bold uppercase tracking-wider text-primary">État Civil</span>
+</div>
+</div>
+<div class="group relative opacity-40">
+<div class="h-1 bg-outline-variant rounded-full mb-3"></div>
+<div class="flex items-center gap-3">
+<span class="w-6 h-6 rounded-full bg-outline text-white text-[10px] flex items-center justify-center font-bold">02</span>
+<span class="text-[11px] font-bold uppercase tracking-wider">Inscription Scolaire</span>
+</div>
+</div>
+<div class="group relative opacity-40">
+<div class="h-1 bg-outline-variant rounded-full mb-3"></div>
+<div class="flex items-center gap-3">
+<span class="w-6 h-6 rounded-full bg-outline text-white text-[10px] flex items-center justify-center font-bold">03</span>
+<span class="text-[11px] font-bold uppercase tracking-wider">Contacts Parents</span>
+</div>
+</div>
+</div>
+<!-- Registration Form Area (Step 1 Active) -->
+<div class="bg-surface-container-lowest border-[0.5px] border-outline-variant/50 rounded-xl p-10 relative overflow-hidden">
+<!-- Watermark Background Texture -->
+<div class="absolute inset-0 opacity-[0.02] pointer-events-none flex items-center justify-center">
+<span class="material-symbols-outlined text-[400px]" data-icon="school">school</span>
+</div>
+<form class="relative z-10">
+<!-- Step 1: État Civil -->
+<section>
+<div class="flex items-center justify-between mb-8 border-b border-outline-variant/20 pb-4">
+<h3 class="text-lg font-bold text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-primary" data-icon="person">person</span>
+                                Informations d'État Civil
+                            </h3>
+<button class="flex items-center gap-2 px-4 py-2 border-[0.5px] border-primary text-primary text-xs font-bold rounded uppercase tracking-tighter hover:bg-primary/5 transition-colors active:scale-95" type="button">
+<span class="material-symbols-outlined text-sm" data-icon="search_check">search_check</span>
+                                Vérifier Doublon
+                            </button>
+</div>
+<div class="grid grid-cols-12 gap-8">
+<div class="col-span-4">
+<div class="aspect-square bg-surface-container-high border-[0.5px] border-dashed border-outline-variant rounded-lg flex flex-col items-center justify-center text-slate-400 group cursor-pointer hover:border-primary/50 transition-all">
+<span class="material-symbols-outlined text-4xl mb-2 group-hover:text-primary" data-icon="add_a_photo">add_a_photo</span>
+<p class="text-[10px] font-bold uppercase tracking-tighter">Photo Identité</p>
+</div>
+<p class="text-[10px] text-slate-400 mt-2 text-center">Format JPG/PNG max 2Mo</p>
+</div>
+<div class="col-span-8 grid grid-cols-2 gap-6">
+<div class="space-y-1.5">
+<label class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Nom</label>
+<input class="w-full bg-surface-container-low border-[0.5px] border-outline-variant/50 rounded p-3 text-sm focus:ring-0 focus:border-primary transition-colors placeholder:text-slate-300" placeholder="Entrez le nom" type="text"/>
+</div>
+<div class="space-y-1.5">
+<label class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Post-nom</label>
+<input class="w-full bg-surface-container-low border-[0.5px] border-outline-variant/50 rounded p-3 text-sm focus:ring-0 focus:border-primary transition-colors placeholder:text-slate-300" placeholder="Entrez le post-nom" type="text"/>
+</div>
+<div class="space-y-1.5">
+<label class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Prénom</label>
+<input class="w-full bg-surface-container-low border-[0.5px] border-outline-variant/50 rounded p-3 text-sm focus:ring-0 focus:border-primary transition-colors placeholder:text-slate-300" placeholder="Entrez le prénom" type="text"/>
+</div>
+<div class="space-y-1.5">
+<label class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Genre</label>
+<select class="w-full bg-surface-container-low border-[0.5px] border-outline-variant/50 rounded p-3 text-sm focus:ring-0 focus:border-primary transition-colors appearance-none">
+<option>Masculin</option>
+<option>Féminin</option>
+</select>
+</div>
+<div class="space-y-1.5">
+<label class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Date de Naissance</label>
+<input class="w-full bg-surface-container-low border-[0.5px] border-outline-variant/50 rounded p-3 text-sm focus:ring-0 focus:border-primary transition-colors" type="date"/>
+</div>
+<div class="space-y-1.5">
+<label class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Lieu de Naissance</label>
+<input class="w-full bg-surface-container-low border-[0.5px] border-outline-variant/50 rounded p-3 text-sm focus:ring-0 focus:border-primary transition-colors placeholder:text-slate-300" placeholder="Ville ou Localité" type="text"/>
+</div>
+</div>
+</div>
+<!-- Divider for Sub-sections -->
+<div class="h-[0.5px] bg-outline-variant/20 my-10"></div>
+<div class="grid grid-cols-2 gap-8">
+<div class="space-y-1.5">
+<label class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Nationalité</label>
+<select class="w-full bg-surface-container-low border-[0.5px] border-outline-variant/50 rounded p-3 text-sm focus:ring-0 focus:border-primary transition-colors">
+<option>Congolaise (RDC)</option>
+<option>Béninoise</option>
+<option>Camerounaise</option>
+<option>Autres</option>
+</select>
+</div>
+<div class="space-y-1.5">
+<label class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Adresse de Résidence</label>
+<input class="w-full bg-surface-container-low border-[0.5px] border-outline-variant/50 rounded p-3 text-sm focus:ring-0 focus:border-primary transition-colors placeholder:text-slate-300" placeholder="N°, Rue, Quartier, Commune" type="text"/>
+</div>
+</div>
+</section>
+<!-- Navigation Action -->
+<div class="mt-16 flex items-center justify-between border-t border-outline-variant/20 pt-8">
+<button class="px-6 py-3 text-slate-400 font-bold text-xs uppercase tracking-widest hover:text-slate-600 transition-colors disabled:opacity-30" disabled="" type="button">
+                            Annuler
+                        </button>
+<div class="flex gap-4">
+<button class="flex items-center gap-2 px-8 py-3 bg-primary text-white font-bold text-xs uppercase tracking-widest rounded transition-all active:scale-95 shadow-lg shadow-primary/10" type="submit">
+                                Suivant
+                                <span class="material-symbols-outlined text-sm" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+</div>
+</form>
+</div>
+<!-- Info Cards (Asymmetric Bento) -->
+<div class="grid grid-cols-12 gap-6 mt-12">
+<div class="col-span-8 bg-surface-container-high/50 p-6 rounded-xl border-[0.5px] border-outline-variant/30 flex gap-6 items-center">
+<div class="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined" data-icon="info">info</span>
+</div>
+<div>
+<h4 class="text-sm font-bold text-on-surface">Guide d'Enregistrement</h4>
+<p class="text-xs text-slate-500 leading-relaxed mt-1">
+                            L'INA (Identifiant Numérique d'Apprenant) est généré automatiquement par le système national. 
+                            Assurez-vous de vérifier les doublons avant de valider cette première étape pour éviter les conflits de base de données.
+                        </p>
+</div>
+</div>
+<div class="col-span-4 relative overflow-hidden group rounded-xl border-[0.5px] border-outline-variant/30">
+<img alt="Bureau administratif" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="Modern minimalist office space with school supplies, organized notebooks, and a digital tablet on a clean white desk with soft daylight" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDAqswr3OyQZdzfASojSFioyRBP4fTuJtVz_Hg4wGOathhGUr9S1Cd9kARo6Yol1vpucsM0kQMCDfze3MFHhJIDA8IERyDnueVuGTcSTAMinlqx3mIlaXuecP7sPlLiFUzjhlDI3PvSqXBOmxxlBOecoguUQ9g7hc84xAxd2MYNBr_czdAK22Gx1EUs2mrImMHCOFJLzmBgc8wZSCIakC9d6iaLeRlBUO9Wvc14uGgfLyxd8dxAYPd2zacVgEruTs5psVLl6biEdCAe"/>
+<div class="absolute inset-0 bg-gradient-to-t from-[#115ea2]/80 to-transparent flex items-end p-6">
+<div class="text-white">
+<p class="text-[10px] font-bold uppercase tracking-widest opacity-80">Documentation</p>
+<h4 class="text-sm font-bold">Règlement Intérieur 2024</h4>
+</div>
+</div>
+</div>
+</div>
+<!-- Auxiliary Actions Floating Group (Not a standard FAB, more of a floating utility) -->
+<div class="fixed bottom-8 right-8 flex flex-col gap-3">
+<button class="w-12 h-12 rounded-full bg-white border-[0.5px] border-outline-variant shadow-xl flex items-center justify-center text-primary hover:bg-primary hover:text-white transition-all active:scale-90" title="Support en ligne">
+<span class="material-symbols-outlined" data-icon="help_outline">help_outline</span>
+</button>
+<button class="w-12 h-12 rounded-full bg-white border-[0.5px] border-outline-variant shadow-xl flex items-center justify-center text-slate-600 hover:bg-slate-50 transition-all active:scale-90" title="Imprimer le brouillon">
+<span class="material-symbols-outlined" data-icon="print">print</span>
+</button>
+</div>
+</div>
+</main>
+<script>
+        // Placeholder for step logic or verification UI interactions
+        // (Active Step 1 Visual Implementation)
+    </script>
+</body></html>

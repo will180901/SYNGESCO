@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+
+<html class="light" lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Suivi des recommandations (D19) - SYNGESCO</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-image: radial-gradient(at 0% 0%, rgba(17, 94, 162, 0.03) 0, transparent 50%), 
+                              radial-gradient(at 50% 0%, rgba(17, 94, 162, 0.01) 0, transparent 50%);
+        }
+        .grain {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 9999;
+            opacity: 0.03;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3Map%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        }
+        .glass {
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .hairline {
+            border: 0.5px solid #c1c7d2;
+        }
+        .hairline-r {
+            border-right: 0.5px solid rgba(193, 199, 210, 0.5);
+        }
+        .hairline-b {
+            border-bottom: 0.5px solid rgba(193, 199, 210, 0.5);
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-primary-fixed-variant": "#004882",
+                      "on-secondary-fixed": "#041c35",
+                      "background": "#f6f9ff",
+                      "primary": "#115ea2",
+                      "outline": "#727782",
+                      "on-error-container": "#93000a",
+                      "surface": "#f6f9ff",
+                      "on-tertiary-container": "#fffbff",
+                      "on-surface": "#131d24",
+                      "error": "#ba1a1a",
+                      "primary-fixed-dim": "#a2c9ff",
+                      "error-container": "#ffdad6",
+                      "tertiary-fixed": "#ffdeaa",
+                      "tertiary-container": "#9a6c00",
+                      "surface-container-highest": "#dae4ef",
+                      "surface-container-high": "#dfe9f4",
+                      "secondary-fixed": "#d3e4ff",
+                      "inverse-surface": "#28313a",
+                      "tertiary-fixed-dim": "#f9bc4b",
+                      "surface-tint": "#1660a5",
+                      "inverse-primary": "#a2c9ff",
+                      "on-tertiary-fixed": "#271900",
+                      "primary-fixed": "#d3e4ff",
+                      "on-surface-variant": "#414751",
+                      "primary-container": "#3777bd",
+                      "on-tertiary": "#ffffff",
+                      "on-error": "#ffffff",
+                      "on-tertiary-fixed-variant": "#5f4100",
+                      "outline-variant": "#c1c7d2",
+                      "surface-bright": "#f6f9ff",
+                      "surface-variant": "#dae4ef",
+                      "surface-container": "#e5effa",
+                      "secondary": "#4b607c",
+                      "on-secondary-container": "#4e627e",
+                      "on-secondary-fixed-variant": "#344863",
+                      "on-secondary": "#ffffff",
+                      "on-primary-fixed": "#001c38",
+                      "tertiary": "#7a5500",
+                      "secondary-fixed-dim": "#b3c8e8",
+                      "secondary-container": "#cadeff",
+                      "surface-container-low": "#ecf5ff",
+                      "surface-dim": "#d1dbe6",
+                      "surface-container-lowest": "#ffffff",
+                      "on-primary": "#ffffff",
+                      "on-background": "#131d24",
+                      "inverse-on-surface": "#e8f2fd",
+                      "on-primary-container": "#fdfcff"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "fontFamily": {
+                      "headline": ["Plus Jakarta Sans"],
+                      "body": ["Plus Jakarta Sans"],
+                      "label": ["Plus Jakarta Sans"]
+              }
+            },
+          }
+        }
+      </script>
+</head>
+<body class="bg-surface-container-low text-on-surface min-h-screen">
+<div class="grain"></div>
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 h-screen w-[280px] bg-white/80 backdrop-blur-md border-r-[0.5px] border-slate-300/50 flex flex-col py-6 px-4 z-50 font-['Plus_Jakarta_Sans'] font-medium text-sm tracking-tight">
+<div class="mb-10 px-4">
+<div class="flex items-center gap-3 mb-1">
+<div class="w-8 h-8 bg-primary flex items-center justify-center rounded">
+<span class="material-symbols-outlined text-white text-xl">account_balance</span>
+</div>
+<h1 class="text-lg font-semibold text-blue-800 uppercase tracking-wider">MINISTÈRE DE L'ENSEIGNEMENT</h1>
+</div>
+<p class="text-[10px] text-slate-500 font-bold tracking-widest uppercase ml-11">Supervision Nationale</p>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 hover:bg-blue-50/50 transition-colors rounded-lg group" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span>Tableau de bord</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-blue-700 font-bold border-r-2 border-blue-700 bg-blue-50/30 rounded-lg" href="#">
+<span class="material-symbols-outlined">school</span>
+<span>Établissements</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 hover:bg-blue-50/50 transition-colors rounded-lg group" href="#">
+<span class="material-symbols-outlined">analytics</span>
+<span>Statistiques</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 hover:bg-blue-50/50 transition-colors rounded-lg group" href="#">
+<span class="material-symbols-outlined">group</span>
+<span>Personnel</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 hover:bg-blue-50/50 transition-colors rounded-lg group" href="#">
+<span class="material-symbols-outlined">payments</span>
+<span>Budget</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 hover:bg-blue-50/50 transition-colors rounded-lg group" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span>Paramètres</span>
+</a>
+</nav>
+<div class="mt-auto pt-6 space-y-1 border-t border-slate-100">
+<button class="w-full flex items-center justify-center gap-2 bg-primary text-white py-2.5 rounded-lg font-semibold text-xs uppercase tracking-wide hover:opacity-90 active:scale-[0.98] transition-all">
+<span class="material-symbols-outlined text-sm">add</span>
+                Nouvelle Enquête
+            </button>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 hover:bg-blue-50/50 transition-colors rounded-lg mt-4" href="#">
+<span class="material-symbols-outlined">help</span>
+<span>Support</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 hover:bg-blue-50/50 transition-colors rounded-lg" href="#">
+<span class="material-symbols-outlined">logout</span>
+<span>Déconnexion</span>
+</a>
+</div>
+</aside>
+<!-- TopNavBar -->
+<header class="fixed top-0 right-0 h-[52px] left-[280px] bg-white/80 backdrop-blur-md border-b-[0.5px] border-slate-300/50 flex justify-between items-center px-8 z-40">
+<div class="flex items-center gap-8">
+<span class="text-sm font-bold text-slate-800">Portail de Supervision</span>
+<nav class="flex gap-6 font-['Plus_Jakarta_Sans'] font-normal text-xs uppercase tracking-widest h-full">
+<a class="h-full flex items-center text-slate-400 hover:text-blue-600 transition-colors" href="#">Aperçu</a>
+<a class="h-full flex items-center text-blue-700 border-b border-blue-700" href="#">Rapports</a>
+<a class="h-full flex items-center text-slate-400 hover:text-blue-600 transition-colors" href="#">Archives</a>
+</nav>
+</div>
+<div class="flex items-center gap-6">
+<div class="relative">
+<span class="material-symbols-outlined text-slate-400 cursor-pointer hover:text-blue-600 transition-colors">notifications</span>
+<span class="absolute top-0 right-0 w-2 h-2 bg-error rounded-full border-2 border-white"></span>
+</div>
+<span class="material-symbols-outlined text-slate-400 cursor-pointer hover:text-blue-600 transition-colors">history</span>
+<button class="bg-primary text-white px-4 py-1.5 rounded text-[10px] font-bold uppercase tracking-widest active:opacity-80 transition-all">Exporter</button>
+<div class="w-8 h-8 rounded-full overflow-hidden border border-slate-200">
+<img alt="Profil Administrateur" class="w-full h-full object-cover" data-alt="Professional headshot of a middle-aged administrator in a formal suit against a clean studio background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCzL2qnzv-yNLuHSUv-3fSxkBWnMea9opS3lSleZ-G-MG8DtG7LawaTdQNDLdsDvJJCmn1KrtL6grfqe2HM8qX2FJC61DLYFD25WJz5xQz2tZbGw9cduDCMRTGjH6c_mRaIlTy20kulLEpbBxUBUwyrHMtdZoaTooaT0n2vMlShb8Cy9NIDclKSLxWo6CjqE-FN4pTegxL6SIQA3m6JRv1icKz8BMQwK9sEvrChKRPLtTGWugtJcJsH1Bs_jDsoLYDhDkvIO4MwxhxD"/>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="ml-[280px] pt-[72px] p-8">
+<!-- Dashboard Header -->
+<div class="mb-10 flex justify-between items-end">
+<div>
+<p class="text-[11px] font-bold text-primary uppercase tracking-[0.2em] mb-2">Direction du Suivi-Évaluation</p>
+<h2 class="text-3xl font-bold text-on-surface tracking-tight">Suivi des recommandations (D19)</h2>
+<p class="text-on-surface-variant text-sm mt-1 max-w-2xl opacity-70">Tableau de bord centralisé pour le monitoring des actions correctives issues des enquêtes de terrain en République du Congo.</p>
+</div>
+<div class="flex gap-3">
+<div class="bg-white p-3 px-6 rounded hairline flex flex-col gap-1 min-w-[140px]">
+<span class="text-[10px] uppercase font-bold tracking-wider text-slate-400">Total Actions</span>
+<span class="text-2xl font-bold text-on-surface">1,284</span>
+</div>
+<div class="bg-white p-3 px-6 rounded hairline flex flex-col gap-1 min-w-[140px]">
+<span class="text-[10px] uppercase font-bold tracking-wider text-error">En retard</span>
+<span class="text-2xl font-bold text-error">42</span>
+</div>
+</div>
+</div>
+<!-- Filters Section -->
+<div class="bg-surface-container-lowest hairline rounded-xl p-4 mb-6 flex flex-wrap items-center gap-4">
+<div class="flex flex-col gap-1.5 flex-1 min-w-[200px]">
+<label class="text-[10px] font-bold uppercase tracking-widest text-slate-500 px-1">Établissement</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-lg">search</span>
+<input class="w-full bg-surface-container-low border-0 text-sm py-2.5 pl-10 pr-4 rounded-lg focus:ring-1 focus:ring-primary" placeholder="Rechercher une école..." type="text"/>
+</div>
+</div>
+<div class="flex flex-col gap-1.5 min-w-[160px]">
+<label class="text-[10px] font-bold uppercase tracking-widest text-slate-500 px-1">Priorité</label>
+<select class="bg-surface-container-low border-0 text-sm py-2.5 px-4 rounded-lg focus:ring-1 focus:ring-primary appearance-none cursor-pointer">
+<option>Toutes les priorités</option>
+<option>Urgent</option>
+<option>Important</option>
+<option>Normal</option>
+</select>
+</div>
+<div class="flex flex-col gap-1.5 min-w-[160px]">
+<label class="text-[10px] font-bold uppercase tracking-widest text-slate-500 px-1">Statut</label>
+<select class="bg-surface-container-low border-0 text-sm py-2.5 px-4 rounded-lg focus:ring-1 focus:ring-primary appearance-none cursor-pointer">
+<option>Tous les statuts</option>
+<option>En attente de plan</option>
+<option>Soumis</option>
+<option>Validé</option>
+<option>Clôturé</option>
+</select>
+</div>
+<div class="flex flex-col gap-1.5 min-w-[160px]">
+<label class="text-[10px] font-bold uppercase tracking-widest text-slate-500 px-1">Domaine</label>
+<select class="bg-surface-container-low border-0 text-sm py-2.5 px-4 rounded-lg focus:ring-1 focus:ring-primary appearance-none cursor-pointer">
+<option>Tous les domaines</option>
+<option>Pédagogie</option>
+<option>Infrastructure</option>
+<option>Gestion Financière</option>
+<option>Ressources Humaines</option>
+</select>
+</div>
+<button class="mt-5 bg-surface-container-highest hover:bg-surface-variant text-on-surface-variant p-2.5 rounded-lg transition-colors hairline flex items-center justify-center">
+<span class="material-symbols-outlined">filter_list</span>
+</button>
+</div>
+<!-- Recommendations Table -->
+<div class="bg-surface-container-lowest hairline rounded-xl overflow-hidden shadow-sm">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low/50 hairline-b">
+<th class="px-6 py-4 text-[11px] font-bold uppercase tracking-widest text-slate-500">Établissement</th>
+<th class="px-6 py-4 text-[11px] font-bold uppercase tracking-widest text-slate-500">Date Rapport</th>
+<th class="px-6 py-4 text-[11px] font-bold uppercase tracking-widest text-slate-500">Domaine</th>
+<th class="px-6 py-4 text-[11px] font-bold uppercase tracking-widest text-slate-500 text-center">Priorité</th>
+<th class="px-6 py-4 text-[11px] font-bold uppercase tracking-widest text-slate-500">Échéance</th>
+<th class="px-6 py-4 text-[11px] font-bold uppercase tracking-widest text-slate-500">Statut</th>
+<th class="px-6 py-4 text-[11px] font-bold uppercase tracking-widest text-slate-500 text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-100">
+<!-- Row 1: Urgent Overdue -->
+<tr class="hover:bg-surface-container-low/30 transition-colors group">
+<td class="px-6 py-5">
+<div class="flex flex-col">
+<span class="text-sm font-bold text-on-surface">Lycée Chaminade</span>
+<span class="text-[11px] text-slate-400">Brazzaville, Arr. 1</span>
+</div>
+</td>
+<td class="px-6 py-5 text-sm text-on-surface-variant">12 Oct 2023</td>
+<td class="px-6 py-5">
+<span class="text-xs bg-blue-50 text-blue-700 px-2 py-0.5 rounded border border-blue-100 font-medium">Pédagogie</span>
+</td>
+<td class="px-6 py-5 text-center">
+<span class="text-[10px] font-black uppercase text-error-container bg-error px-2 py-1 rounded">Urgent</span>
+</td>
+<td class="px-6 py-5">
+<div class="flex flex-col gap-1">
+<span class="text-sm text-on-surface-variant">15 Jan 2024</span>
+<span class="flex items-center gap-1 text-[9px] font-bold uppercase text-error">
+<span class="material-symbols-outlined text-[12px]">warning</span> Deadline exceeded
+                                </span>
+</div>
+</td>
+<td class="px-6 py-5">
+<div class="flex items-center gap-2">
+<span class="w-1.5 h-1.5 rounded-full bg-slate-300"></span>
+<span class="text-xs font-medium text-slate-600">En attente de plan</span>
+</div>
+</td>
+<td class="px-6 py-5 text-right">
+<button class="material-symbols-outlined text-slate-400 hover:text-primary transition-colors">more_vert</button>
+</td>
+</tr>
+<!-- Row 2: Important Submitted -->
+<tr class="hover:bg-surface-container-low/30 transition-colors group">
+<td class="px-6 py-5">
+<div class="flex flex-col">
+<span class="text-sm font-bold text-on-surface">CEG Agostino Neto</span>
+<span class="text-[11px] text-slate-400">Talangaï</span>
+</div>
+</td>
+<td class="px-6 py-5 text-sm text-on-surface-variant">28 Nov 2023</td>
+<td class="px-6 py-5">
+<span class="text-xs bg-amber-50 text-amber-700 px-2 py-0.5 rounded border border-amber-100 font-medium">Infrastructure</span>
+</td>
+<td class="px-6 py-5 text-center">
+<span class="text-[10px] font-black uppercase text-amber-700 bg-amber-100 px-2 py-1 rounded">Important</span>
+</td>
+<td class="px-6 py-5 text-sm text-on-surface-variant">30 Mars 2024</td>
+<td class="px-6 py-5">
+<div class="flex items-center gap-2">
+<span class="w-1.5 h-1.5 rounded-full bg-blue-500"></span>
+<span class="text-xs font-medium text-blue-700">Soumis</span>
+</div>
+</td>
+<td class="px-6 py-5 text-right">
+<button class="material-symbols-outlined text-slate-400 hover:text-primary transition-colors">more_vert</button>
+</td>
+</tr>
+<!-- Row 3: Normal Validated -->
+<tr class="hover:bg-surface-container-low/30 transition-colors group">
+<td class="px-6 py-5">
+<div class="flex flex-col">
+<span class="text-sm font-bold text-on-surface">École Primaire 15 Août</span>
+<span class="text-[11px] text-slate-400">Pointe-Noire</span>
+</div>
+</td>
+<td class="px-6 py-5 text-sm text-on-surface-variant">05 Dec 2023</td>
+<td class="px-6 py-5">
+<span class="text-xs bg-teal-50 text-teal-700 px-2 py-0.5 rounded border border-teal-100 font-medium">Gestion</span>
+</td>
+<td class="px-6 py-5 text-center">
+<span class="text-[10px] font-black uppercase text-slate-600 bg-slate-100 px-2 py-1 rounded">Normal</span>
+</td>
+<td class="px-6 py-5 text-sm text-on-surface-variant">10 Mai 2024</td>
+<td class="px-6 py-5">
+<div class="flex items-center gap-2">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+<span class="text-xs font-medium text-emerald-700">Validé</span>
+</div>
+</td>
+<td class="px-6 py-5 text-right">
+<button class="material-symbols-outlined text-slate-400 hover:text-primary transition-colors">more_vert</button>
+</td>
+</tr>
+<!-- Row 4: Urgent Validated -->
+<tr class="hover:bg-surface-container-low/30 transition-colors group">
+<td class="px-6 py-5">
+<div class="flex flex-col">
+<span class="text-sm font-bold text-on-surface">Lycée de la Révolution</span>
+<span class="text-[11px] text-slate-400">Ouenzé</span>
+</div>
+</td>
+<td class="px-6 py-5 text-sm text-on-surface-variant">14 Jan 2024</td>
+<td class="px-6 py-5">
+<span class="text-xs bg-purple-50 text-purple-700 px-2 py-0.5 rounded border border-purple-100 font-medium">RH</span>
+</td>
+<td class="px-6 py-5 text-center">
+<span class="text-[10px] font-black uppercase text-error-container bg-error px-2 py-1 rounded">Urgent</span>
+</td>
+<td class="px-6 py-5 text-sm text-on-surface-variant">15 Juin 2024</td>
+<td class="px-6 py-5">
+<div class="flex items-center gap-2">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+<span class="text-xs font-medium text-primary">Clôturé</span>
+</div>
+</td>
+<td class="px-6 py-5 text-right">
+<button class="material-symbols-outlined text-slate-400 hover:text-primary transition-colors">more_vert</button>
+</td>
+</tr>
+<!-- Row 5: Normal Pending -->
+<tr class="hover:bg-surface-container-low/30 transition-colors group">
+<td class="px-6 py-5">
+<div class="flex flex-col">
+<span class="text-sm font-bold text-on-surface">Lycée Victor Augagneur</span>
+<span class="text-[11px] text-slate-400">Pointe-Noire</span>
+</div>
+</td>
+<td class="px-6 py-5 text-sm text-on-surface-variant">20 Jan 2024</td>
+<td class="px-6 py-5">
+<span class="text-xs bg-blue-50 text-blue-700 px-2 py-0.5 rounded border border-blue-100 font-medium">Pédagogie</span>
+</td>
+<td class="px-6 py-5 text-center">
+<span class="text-[10px] font-black uppercase text-slate-600 bg-slate-100 px-2 py-1 rounded">Normal</span>
+</td>
+<td class="px-6 py-5 text-sm text-on-surface-variant">01 Juillet 2024</td>
+<td class="px-6 py-5">
+<div class="flex items-center gap-2">
+<span class="w-1.5 h-1.5 rounded-full bg-slate-300"></span>
+<span class="text-xs font-medium text-slate-600">En attente de plan</span>
+</div>
+</td>
+<td class="px-6 py-5 text-right">
+<button class="material-symbols-outlined text-slate-400 hover:text-primary transition-colors">more_vert</button>
+</td>
+</tr>
+</tbody>
+</table>
+<!-- Pagination/Footer of Table -->
+<div class="bg-surface-container-low/20 hairline-t px-6 py-4 flex items-center justify-between">
+<span class="text-xs text-slate-500">Affichage de 5 sur 1,284 recommandations</span>
+<div class="flex gap-2">
+<button class="p-1.5 hairline rounded hover:bg-white transition-colors disabled:opacity-30" disabled="">
+<span class="material-symbols-outlined text-sm">chevron_left</span>
+</button>
+<button class="px-3 py-1 bg-primary text-white text-xs font-bold rounded">1</button>
+<button class="px-3 py-1 bg-white hairline text-slate-600 text-xs font-bold rounded hover:bg-slate-50">2</button>
+<button class="px-3 py-1 bg-white hairline text-slate-600 text-xs font-bold rounded hover:bg-slate-50">3</button>
+<button class="p-1.5 bg-white hairline rounded hover:bg-slate-50 transition-colors">
+<span class="material-symbols-outlined text-sm">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Analytical Bento Grid Snippet (High-end pattern) -->
+<div class="mt-8 grid grid-cols-1 md:grid-cols-3 gap-6">
+<div class="md:col-span-2 bg-surface-container-lowest hairline rounded-xl p-6 relative overflow-hidden">
+<div class="flex justify-between items-start mb-6">
+<div>
+<h3 class="text-sm font-bold text-on-surface uppercase tracking-wider mb-1">Performance par Département</h3>
+<p class="text-xs text-slate-400">Taux de résolution des recommandations prioritaires</p>
+</div>
+<span class="text-xs font-bold text-emerald-600 bg-emerald-50 px-2 py-1 rounded">+12% vs mois dernier</span>
+</div>
+<div class="h-[120px] flex items-end gap-4 px-2">
+<div class="flex-1 flex flex-col gap-2 items-center group">
+<div class="w-full bg-slate-100 rounded-t-sm h-full relative overflow-hidden">
+<div class="absolute bottom-0 w-full bg-primary opacity-80 h-[85%] group-hover:h-[90%] transition-all"></div>
+</div>
+<span class="text-[9px] font-bold text-slate-400 uppercase">Brazza</span>
+</div>
+<div class="flex-1 flex flex-col gap-2 items-center group">
+<div class="w-full bg-slate-100 rounded-t-sm h-full relative overflow-hidden">
+<div class="absolute bottom-0 w-full bg-primary opacity-80 h-[72%] group-hover:h-[77%] transition-all"></div>
+</div>
+<span class="text-[9px] font-bold text-slate-400 uppercase">Pointe-N</span>
+</div>
+<div class="flex-1 flex flex-col gap-2 items-center group">
+<div class="w-full bg-slate-100 rounded-t-sm h-full relative overflow-hidden">
+<div class="absolute bottom-0 w-full bg-primary opacity-80 h-[45%] group-hover:h-[50%] transition-all"></div>
+</div>
+<span class="text-[9px] font-bold text-slate-400 uppercase">Niari</span>
+</div>
+<div class="flex-1 flex flex-col gap-2 items-center group">
+<div class="w-full bg-slate-100 rounded-t-sm h-full relative overflow-hidden">
+<div class="absolute bottom-0 w-full bg-primary opacity-80 h-[58%] group-hover:h-[63%] transition-all"></div>
+</div>
+<span class="text-[9px] font-bold text-slate-400 uppercase">Plateaux</span>
+</div>
+<div class="flex-1 flex flex-col gap-2 items-center group">
+<div class="w-full bg-slate-100 rounded-t-sm h-full relative overflow-hidden">
+<div class="absolute bottom-0 w-full bg-primary opacity-80 h-[92%] group-hover:h-[97%] transition-all"></div>
+</div>
+<span class="text-[9px] font-bold text-slate-400 uppercase">Sangha</span>
+</div>
+</div>
+</div>
+<div class="bg-primary p-6 rounded-xl relative overflow-hidden">
+<div class="absolute top-0 right-0 w-32 h-32 bg-white/10 rounded-full -mr-10 -mt-10 blur-2xl"></div>
+<div class="relative z-10">
+<span class="text-[10px] font-bold text-white/60 uppercase tracking-[0.2em]">Alerte Critique</span>
+<h3 class="text-white text-lg font-bold mt-2 leading-tight">Mise à jour requise pour le Lycée de Mpila</h3>
+<p class="text-white/70 text-xs mt-3">Le plan d'action pour le domaine "Infrastructure" n'a pas été soumis malgré l'échéance dépassée de 12 jours.</p>
+<button class="mt-8 w-full bg-white text-primary py-2.5 rounded-lg text-xs font-bold uppercase tracking-wider hover:bg-blue-50 transition-colors">Agir maintenant</button>
+</div>
+</div>
+</div>
+</main>
+<!-- Map Context Decorator -->
+<div class="fixed bottom-8 right-8 pointer-events-none opacity-20 hidden lg:block">
+<div class="w-48 h-48 hairline rounded-full bg-white glass p-4 flex items-center justify-center">
+<img alt="Republic of Congo Map" class="w-full grayscale brightness-125" data-alt="Stylized map outline of the Republic of the Congo on a minimalist blueprint background" data-location="Republic of the Congo" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCirR-yAFVmAs-RyECwcAOuY_ngLr3wm4JA30Rsl4K68nLJralnxfxfGlSoTR02LrvYfWh5U4HEuATuNadX_Xn4eLRtWY-s-ElM3f5oI-2_arigKmDoxNpyck3x7eKkiUWQ56kqI8GpCMsLtw_V10PiLI11hHwUmNcevc8wUVvzGWPuw2zfCiuR4hr61Yx0r5KLaHS8FiXADYA2iEi4hl84aNFGQTtSxIsCK1A4wNsVTENR-0gK4QOagWl-ejhvXjomnGUYQtj3WUtn"/>
+</div>
+</div>
+</body></html>

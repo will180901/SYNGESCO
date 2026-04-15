@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+
+<html class="light" lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                "on-tertiary-container": "#fffbff",
+                "surface": "#f6f9ff",
+                "surface-container": "#e5effa",
+                "primary-fixed-dim": "#a2c9ff",
+                "outline-variant": "#c1c7d2",
+                "inverse-on-surface": "#e8f2fd",
+                "tertiary-container": "#9a6c00",
+                "surface-tint": "#1660a5",
+                "on-tertiary-fixed-variant": "#5f4100",
+                "error-container": "#ffdad6",
+                "secondary-fixed-dim": "#b3c8e8",
+                "secondary-fixed": "#d3e4ff",
+                "surface-container-low": "#ecf5ff",
+                "on-tertiary-fixed": "#271900",
+                "on-secondary-fixed-variant": "#344863",
+                "on-secondary": "#ffffff",
+                "tertiary-fixed-dim": "#f9bc4b",
+                "secondary-container": "#cadeff",
+                "on-background": "#131d24",
+                "tertiary-fixed": "#ffdeaa",
+                "on-primary": "#ffffff",
+                "tertiary": "#7a5500",
+                "inverse-primary": "#a2c9ff",
+                "on-surface": "#131d24",
+                "surface-container-highest": "#dae4ef",
+                "primary-fixed": "#d3e4ff",
+                "on-surface-variant": "#414751",
+                "inverse-surface": "#28313a",
+                "surface-container-lowest": "#ffffff",
+                "error": "#ba1a1a",
+                "on-tertiary": "#ffffff",
+                "background": "#f6f9ff",
+                "surface-dim": "#d1dbe6",
+                "surface-container-high": "#dfe9f4",
+                "on-error": "#ffffff",
+                "primary-container": "#3777bd",
+                "on-primary-fixed": "#001c38",
+                "surface-variant": "#dae4ef",
+                "secondary": "#4b607c",
+                "surface-bright": "#f6f9ff",
+                "primary": "#115ea2",
+                "on-secondary-fixed": "#041c35",
+                "on-primary-container": "#fdfcff",
+                "outline": "#727782",
+                "on-secondary-container": "#4e627e",
+                "on-primary-fixed-variant": "#004882",
+                "on-error-container": "#93000a"
+            },
+            "borderRadius": {
+                "DEFAULT": "0.125rem",
+                "lg": "0.25rem",
+                "xl": "0.5rem",
+                "full": "0.75rem"
+            },
+            "fontFamily": {
+                "headline": ["Plus Jakarta Sans"],
+                "body": ["Plus Jakarta Sans"],
+                "label": ["Plus Jakarta Sans"]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #f6f9ff;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+            background-attachment: fixed;
+            background-repeat: repeat;
+            opacity: 1;
+        }
+        .grain-overlay {
+            pointer-events: none;
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 99;
+            opacity: 0.03;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        }
+        .glass-panel {
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .hairline-border {
+            border: 0.5px solid #c1c7d2;
+        }
+    </style>
+</head>
+<body class="text-on-surface selection:bg-primary-container selection:text-on-primary-container">
+<div class="grain-overlay"></div>
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 bottom-0 w-[280px] bg-slate-50/90 dark:bg-slate-950/90 backdrop-blur-xl border-r border-slate-200/50 dark:border-slate-800/50 flex flex-col h-full py-8 px-4 z-50">
+<div class="mb-10 px-4">
+<h1 class="text-xl font-extrabold text-blue-900 dark:text-blue-100 tracking-tight">SYNGESCO Admin</h1>
+<p class="text-xs text-slate-500 font-medium uppercase tracking-widest mt-1">Phase 3: Bulletins</p>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 hover:translate-x-1 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-['Plus_Jakarta_Sans'] text-sm tracking-wide">Tableau de bord</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 hover:translate-x-1 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="edit_note">edit_note</span>
+<span class="font-['Plus_Jakarta_Sans'] text-sm tracking-wide">Saisie des appréciations</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 bg-blue-50 dark:bg-blue-900/20 text-blue-700 dark:text-blue-300 rounded-lg font-semibold" href="#">
+<span class="material-symbols-outlined" data-icon="assignment_turned_in">assignment_turned_in</span>
+<span class="font-['Plus_Jakarta_Sans'] text-sm tracking-wide">Suivi des bulletins</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 hover:translate-x-1 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="account_tree">account_tree</span>
+<span class="font-['Plus_Jakarta_Sans'] text-sm tracking-wide">Workflows de validation</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 hover:translate-x-1 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="picture_as_pdf">picture_as_pdf</span>
+<span class="font-['Plus_Jakarta_Sans'] text-sm tracking-wide">Archives PDF</span>
+</a>
+</nav>
+<div class="mt-auto space-y-4">
+<button class="w-full py-3 px-4 bg-primary text-white text-sm font-semibold rounded-lg hover:opacity-90 transition-all flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[18px]" data-icon="qr_code_2">qr_code_2</span>
+                Générer QR Codes
+            </button>
+<div class="pt-4 border-t border-slate-200/50">
+<a class="flex items-center gap-3 px-4 py-2 text-slate-500 text-sm hover:text-blue-600 transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="settings">settings</span>
+                    Paramètres
+                </a>
+<a class="flex items-center gap-3 px-4 py-2 text-slate-500 text-sm hover:text-error transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="logout">logout</span>
+                    Déconnexion
+                </a>
+</div>
+</div>
+</aside>
+<!-- Main Content Shell -->
+<main class="ml-[280px] min-h-screen flex flex-col">
+<!-- TopNavBar -->
+<header class="fixed top-0 right-0 left-[280px] h-16 z-40 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 flex justify-between items-center px-8">
+<div class="flex items-center gap-6">
+<div class="relative">
+<span class="absolute inset-y-0 left-3 flex items-center text-slate-400">
+<span class="material-symbols-outlined text-[20px]" data-icon="search">search</span>
+</span>
+<input class="pl-10 pr-4 py-1.5 bg-surface-container-low border-none rounded-full text-sm focus:ring-1 focus:ring-primary w-64" placeholder="Rechercher un élève..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 text-slate-500 hover:bg-slate-50 rounded-full transition-colors relative">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full border-2 border-white"></span>
+</button>
+<button class="p-2 text-slate-500 hover:bg-slate-50 rounded-full transition-colors">
+<span class="material-symbols-outlined" data-icon="help_outline">help_outline</span>
+</button>
+<div class="h-8 w-[0.5px] bg-slate-200 mx-2"></div>
+<button class="bg-primary text-white px-4 py-2 rounded-lg text-sm font-medium hover:opacity-90 active:scale-95 duration-150">
+                    Publier les bulletins
+                </button>
+<div class="w-8 h-8 rounded-full overflow-hidden border border-slate-200">
+<img alt="Avatar de l'utilisateur" class="w-full h-full object-cover" data-alt="professional portrait of a school director in a formal suit, neutral background, studio lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBSSd90Kb17gsj2bWLu0-vEhQGK9lWQw3N2aOIKI93l8PLlp9WCeKsXyJ34ZcMWEHWY7FARhWMJXsSNJFVhkEyXlUL4GmSm8y_TZ3MzE0-fBcU5BHFa2LC3d2F1TlTsVi0iD-6I8efl3sGzpbpxnFyEn1PrwZ7SwSHsUbigpAKzIM2v2i6KFk2ZDh1CW-mG1BCtY18ZD0JW4011tNhsnzphFyu7lv7Fs5W23a2WnPlhaN9GsCXHtEbjY9kgF0zuzB_WYU0tSodLeoH1"/>
+</div>
+</div>
+</header>
+<!-- Canvas Container -->
+<div class="mt-16 p-8 flex-1">
+<!-- Header Section -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+<div>
+<nav class="flex items-center gap-2 text-xs font-semibold text-slate-400 mb-2 tracking-widest uppercase">
+<span>Éducation</span>
+<span class="material-symbols-outlined text-[12px]" data-icon="chevron_right">chevron_right</span>
+<span>Validation</span>
+<span class="material-symbols-outlined text-[12px]" data-icon="chevron_right">chevron_right</span>
+<span class="text-primary">Bulletins</span>
+</nav>
+<h2 class="text-3xl font-extrabold text-on-surface tracking-tight">Validation des bulletins</h2>
+<p class="text-slate-500 mt-1">Gérez l'approbation finale des résultats académiques par classe.</p>
+</div>
+<div class="flex items-center gap-3">
+<div class="hairline-border bg-surface-container-lowest p-1 rounded-lg flex items-center">
+<span class="text-xs font-bold text-slate-400 px-3 py-1">CLASSE</span>
+<select class="border-none bg-transparent text-sm font-bold text-primary focus:ring-0 cursor-pointer pr-8">
+<option>6ème Primaire A</option>
+<option>6ème Primaire B</option>
+<option>5ème Primaire A</option>
+<option>1ère Secondaire</option>
+</select>
+</div>
+<button class="bg-primary text-white px-5 py-2.5 rounded-lg text-sm font-bold flex items-center gap-2 shadow-sm hover:shadow-md transition-all">
+<span class="material-symbols-outlined text-[18px]" data-icon="verified">verified</span>
+                        Valider tous les bulletins
+                    </button>
+</div>
+</div>
+<!-- Dashboard Stats Grid -->
+<div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+<div class="bg-surface-container-lowest hairline-border p-5 rounded-xl shadow-sm">
+<div class="flex justify-between items-start mb-4">
+<div class="p-2 bg-blue-50 text-blue-600 rounded-lg">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+</div>
+<span class="text-[10px] font-bold text-slate-400 uppercase tracking-tighter">Total Élèves</span>
+</div>
+<div class="text-2xl font-extrabold">32</div>
+<div class="text-xs text-slate-500 mt-1">Classe: 6ème A</div>
+</div>
+<div class="bg-surface-container-lowest hairline-border p-5 rounded-xl shadow-sm">
+<div class="flex justify-between items-start mb-4">
+<div class="p-2 bg-orange-50 text-orange-600 rounded-lg">
+<span class="material-symbols-outlined" data-icon="pending_actions">pending_actions</span>
+</div>
+<span class="text-[10px] font-bold text-slate-400 uppercase tracking-tighter">En attente</span>
+</div>
+<div class="text-2xl font-extrabold">08</div>
+<div class="text-xs text-orange-600 mt-1 font-medium">À réviser</div>
+</div>
+<div class="bg-surface-container-lowest hairline-border p-5 rounded-xl shadow-sm border-l-4 border-l-green-500">
+<div class="flex justify-between items-start mb-4">
+<div class="p-2 bg-green-50 text-green-600 rounded-lg">
+<span class="material-symbols-outlined" data-icon="task_alt">task_alt</span>
+</div>
+<span class="text-[10px] font-bold text-slate-400 uppercase tracking-tighter">Validés</span>
+</div>
+<div class="text-2xl font-extrabold">24</div>
+<div class="text-xs text-green-600 mt-1 font-medium">75% Complété</div>
+</div>
+<div class="bg-surface-container-lowest hairline-border p-5 rounded-xl shadow-sm">
+<div class="flex justify-between items-start mb-4">
+<div class="p-2 bg-purple-50 text-purple-600 rounded-lg">
+<span class="material-symbols-outlined" data-icon="monitoring">monitoring</span>
+</div>
+<span class="text-[10px] font-bold text-slate-400 uppercase tracking-tighter">Moy. Classe</span>
+</div>
+<div class="text-2xl font-extrabold">14.2</div>
+<div class="text-xs text-slate-500 mt-1">Base /20</div>
+</div>
+</div>
+<!-- Main Data Table Container -->
+<div class="bg-surface-container-lowest hairline-border rounded-xl shadow-sm overflow-hidden">
+<div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between">
+<h3 class="font-bold text-slate-800">Liste des bulletins</h3>
+<div class="flex items-center gap-2">
+<button class="p-2 text-slate-400 hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[20px]" data-icon="filter_list">filter_list</span>
+</button>
+<button class="p-2 text-slate-400 hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[20px]" data-icon="download">download</span>
+</button>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-slate-50/50 text-[11px] font-extrabold text-slate-400 uppercase tracking-widest border-b border-slate-100">
+<th class="px-6 py-4 font-extrabold">Rang</th>
+<th class="px-6 py-4 font-extrabold">Élève</th>
+<th class="px-6 py-4 font-extrabold text-center">Moyenne</th>
+<th class="px-6 py-4 font-extrabold">Appréciations</th>
+<th class="px-6 py-4 font-extrabold">Statut</th>
+<th class="px-6 py-4 font-extrabold text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-50">
+<!-- Row 1 -->
+<tr class="group hover:bg-blue-50/30 transition-colors cursor-pointer">
+<td class="px-6 py-4">
+<span class="w-8 h-8 flex items-center justify-center bg-yellow-100 text-yellow-800 font-bold rounded-full text-xs">1er</span>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-slate-100 flex-shrink-0 flex items-center justify-center overflow-hidden">
+<img alt="Portrait élève" class="w-full h-full object-cover" data-alt="close-up portrait of a young male student, neutral studio lighting, sharp focus" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBkGwZJLbAYGhf0jtRCVXb-wwcXS4PIo-yWeWM2F3U1a00OC0-RgPvaK909UVxvkhQDI1rShFGvEM0qRfDB6JPEzrE5wtVMfLw0oq7JyVyugjH0hAwdXIuwuwcU2nbEDrOSjiXPytrXhHNDItEWRyPcFXF-KLUV5lxmelfJf0dr-D1_ftEn0d5qewRAort5pqUdW001ZnUf4M0DG5mMA6vPqnXfLgAzmFoNdaCCLO9E5_A4X-EWqzPTEGsaYoj0mHXpoH9j38Uypb3Q"/>
+</div>
+<div>
+<div class="text-sm font-bold text-slate-900">MUKENDI Tshilombo Jean</div>
+<div class="text-[10px] text-slate-500 font-medium tracking-tight">ID: 2024-00129</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 text-center">
+<div class="text-sm font-extrabold text-primary">18.4/20</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex flex-wrap gap-1">
+<span class="px-2 py-0.5 bg-green-100 text-green-700 text-[10px] font-bold rounded-full">EXCELLENT</span>
+<span class="px-2 py-0.5 bg-blue-100 text-blue-700 text-[10px] font-bold rounded-full">DISCIPLINÉ</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2 text-green-600">
+<span class="material-symbols-outlined text-[18px]" data-icon="check_circle" data-weight="fill">check_circle</span>
+<span class="text-xs font-bold uppercase tracking-tight">Validé</span>
+</div>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="text-slate-400 hover:text-error transition-colors text-xs font-bold uppercase tracking-tighter flex items-center gap-1 ml-auto">
+<span class="material-symbols-outlined text-[16px]" data-icon="undo">undo</span>
+                                        Dépublier
+                                    </button>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="group hover:bg-blue-50/30 transition-colors cursor-pointer">
+<td class="px-6 py-4">
+<span class="w-8 h-8 flex items-center justify-center bg-slate-100 text-slate-600 font-bold rounded-full text-xs">2ème</span>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-slate-100 flex-shrink-0 flex items-center justify-center overflow-hidden">
+<img alt="Portrait élève" class="w-full h-full object-cover" data-alt="close-up portrait of a young female student, soft natural lighting, school setting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBT8SDY2Obw_F4F7LnwCiIxJYHEP4oOraP04nix9pWpg1kYcQw5fRk82A1N6puAtchxZZSqK3uYr0XAREzLONEcDsrd90pmjUbkCQ2Z4FLCaMu3PyqAF5PhVJNLrpJ6AxtvG4JckWrZcprsz3fSYPaLCkmdsep1Xz4I62AEA3ypNnhtPMf3FWdzY3DhXHXkF1am2ITPBwJdGViy54nqAF6az33Yxasemd-lwpoO_ud3TCmqPVvKsGyEdWVS78f4owy0HTLMH_-fvEhW"/>
+</div>
+<div>
+<div class="text-sm font-bold text-slate-900">KAPINGA Mutombo Sarah</div>
+<div class="text-[10px] text-slate-500 font-medium tracking-tight">ID: 2024-00431</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 text-center">
+<div class="text-sm font-extrabold text-primary">17.2/20</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex flex-wrap gap-1">
+<span class="px-2 py-0.5 bg-green-100 text-green-700 text-[10px] font-bold rounded-full">TRÈS BIEN</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2 text-orange-500">
+<span class="material-symbols-outlined text-[18px]" data-icon="hourglass_empty">hourglass_empty</span>
+<span class="text-xs font-bold uppercase tracking-tight">En attente</span>
+</div>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="text-primary hover:bg-primary/10 px-3 py-1.5 rounded-md transition-colors text-xs font-bold uppercase tracking-tighter">
+                                        Valider
+                                    </button>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="group hover:bg-blue-50/30 transition-colors cursor-pointer">
+<td class="px-6 py-4">
+<span class="w-8 h-8 flex items-center justify-center bg-slate-100 text-slate-600 font-bold rounded-full text-xs">3ème</span>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-slate-100 flex-shrink-0 flex items-center justify-center overflow-hidden">
+<img alt="Portrait élève" class="w-full h-full object-cover" data-alt="portrait of a primary school student boy, smiling, bright colorful background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDkoKFTZqesYPiq7tbxxXvzkZZGN8WfewApSZQMr2sXHRp7U9RKlkPkqqiVGXJZZa7mWuUNRRH4FmwYiuCzToigB6vcBPI-113QuUlwfAI_uFN_wbMw31V7yaY3OYbPWy3y5PUChVgQ6JA4Z1rc_8CbzVMFXK8oSrLa1wzm_vA9hiGfCC8HTjqjLlTUrlmlOanBKmIvLMsUOA9JMIcmQLMaIqVIZncHXMBPgJ4ISmd3tOn0Z7o-63pcMF_z9XdEYdEUvFcnyx13U-05"/>
+</div>
+<div>
+<div class="text-sm font-bold text-slate-900">BANTU Kanyinda David</div>
+<div class="text-[10px] text-slate-500 font-medium tracking-tight">ID: 2024-00102</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 text-center">
+<div class="text-sm font-extrabold text-primary">16.8/20</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex flex-wrap gap-1">
+<span class="px-2 py-0.5 bg-green-100 text-green-700 text-[10px] font-bold rounded-full">BIEN</span>
+<span class="px-2 py-0.5 bg-orange-100 text-orange-700 text-[10px] font-bold rounded-full">ABSENCE INJUSTIFIÉE</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2 text-orange-500">
+<span class="material-symbols-outlined text-[18px]" data-icon="hourglass_empty">hourglass_empty</span>
+<span class="text-xs font-bold uppercase tracking-tight">En attente</span>
+</div>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="text-primary hover:bg-primary/10 px-3 py-1.5 rounded-md transition-colors text-xs font-bold uppercase tracking-tighter">
+                                        Valider
+                                    </button>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="group hover:bg-blue-50/30 transition-colors cursor-pointer">
+<td class="px-6 py-4">
+<span class="w-8 h-8 flex items-center justify-center bg-slate-100 text-slate-600 font-bold rounded-full text-xs">4ème</span>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-slate-100 flex-shrink-0 flex items-center justify-center overflow-hidden">
+<img alt="Portrait élève" class="w-full h-full object-cover" data-alt="portrait of a school girl with braided hair, soft outdoor lighting, shallow depth of field" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCe4ljva2SIVLvwafc9P0K-BEcB0Nk0jSxYyL8-rUHK7qpac48F60zTbVQqmc6wMIxXESguePkIXhDHe-eZbMAfMqcZSAAG3oy_oASpsTfkWayi7e_FpnmKefPtSOU9hb5qRWkl9oIx-Je-fywvmZ58BNo34OtEtjvhXWQYGdaqV-4Uohfvmbe2K7WFErmVdkyEdws9H4WsaYHZqQp4BH1e2IUinyq0kP15T_HiQtg2ymSH0nvs7D4Axjnk-9NacPd6H5GipaAP0yrk"/>
+</div>
+<div>
+<div class="text-sm font-bold text-slate-900">NGOIE Kabuya Mariam</div>
+<div class="text-[10px] text-slate-500 font-medium tracking-tight">ID: 2024-00567</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 text-center">
+<div class="text-sm font-extrabold text-primary">15.5/20</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex flex-wrap gap-1">
+<span class="px-2 py-0.5 bg-green-100 text-green-700 text-[10px] font-bold rounded-full">SATISFAISANT</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2 text-green-600">
+<span class="material-symbols-outlined text-[18px]" data-icon="check_circle" data-weight="fill">check_circle</span>
+<span class="text-xs font-bold uppercase tracking-tight">Validé</span>
+</div>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="text-slate-400 hover:text-error transition-colors text-xs font-bold uppercase tracking-tighter flex items-center gap-1 ml-auto">
+<span class="material-symbols-outlined text-[16px]" data-icon="undo">undo</span>
+                                        Dépublier
+                                    </button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="px-6 py-4 bg-slate-50/50 border-t border-slate-100 flex items-center justify-between">
+<div class="text-[11px] font-bold text-slate-400 uppercase tracking-widest">Affichage 4 sur 32 élèves</div>
+<div class="flex items-center gap-4">
+<button class="p-1 text-slate-400 hover:text-primary disabled:opacity-30" disabled="">
+<span class="material-symbols-outlined" data-icon="chevron_left">chevron_left</span>
+</button>
+<div class="flex items-center gap-1">
+<span class="w-6 h-6 flex items-center justify-center bg-primary text-white text-[10px] font-bold rounded">1</span>
+<span class="w-6 h-6 flex items-center justify-center text-slate-500 text-[10px] font-bold rounded hover:bg-slate-200 cursor-pointer">2</span>
+<span class="w-6 h-6 flex items-center justify-center text-slate-500 text-[10px] font-bold rounded hover:bg-slate-200 cursor-pointer">3</span>
+</div>
+<button class="p-1 text-slate-400 hover:text-primary">
+<span class="material-symbols-outlined" data-icon="chevron_right">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Preview Drawer (Simulated) -->
+<div class="fixed top-0 right-0 h-full w-[450px] bg-white shadow-2xl z-[60] hairline-border transform transition-transform duration-300 translate-x-0 flex flex-col glass-panel">
+<div class="p-6 border-b border-slate-100 flex items-center justify-between bg-slate-50/50">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary" data-icon="visibility">visibility</span>
+<h4 class="font-extrabold text-lg text-on-surface tracking-tight">Aperçu du bulletin</h4>
+</div>
+<button class="p-2 hover:bg-slate-200 rounded-full transition-colors">
+<span class="material-symbols-outlined" data-icon="close">close</span>
+</button>
+</div>
+<div class="flex-1 overflow-y-auto p-8">
+<!-- Mini Bulletin Representation -->
+<div class="bg-white border-2 border-slate-900 p-6 shadow-sm min-h-[500px]">
+<div class="flex justify-between items-start border-b-2 border-slate-900 pb-4 mb-6">
+<div>
+<h5 class="text-xs font-black uppercase">SYNGESCO Academy</h5>
+<p class="text-[10px]">Province de Kinshasa</p>
+</div>
+<div class="text-right">
+<div class="w-12 h-12 bg-slate-100 border border-slate-900 flex items-center justify-center">
+<span class="text-[8px] font-black">LOGOTYPE</span>
+</div>
+</div>
+</div>
+<div class="text-center mb-6">
+<h6 class="text-sm font-black underline uppercase">Bulletin de Progrès</h6>
+<p class="text-[10px] mt-1 italic">Année Scolaire 2023-2024 - 1er Trimestre</p>
+</div>
+<div class="grid grid-cols-2 gap-4 mb-6 text-[10px]">
+<div>
+<p><span class="font-bold">Élève:</span> MUKENDI Tshilombo Jean</p>
+<p><span class="font-bold">Classe:</span> 6ème Primaire A</p>
+</div>
+<div class="text-right">
+<p><span class="font-bold">Matricule:</span> 2024-00129</p>
+<p><span class="font-bold">Place:</span> 1er / 32</p>
+</div>
+</div>
+<div class="space-y-3 mb-8">
+<div class="grid grid-cols-4 border-b border-slate-200 pb-1 text-[9px] font-bold uppercase text-slate-400">
+<div class="col-span-2">Branche</div>
+<div class="text-center">Points</div>
+<div class="text-right">Moy.</div>
+</div>
+<div class="grid grid-cols-4 text-[10px] py-1 border-b border-slate-50">
+<div class="col-span-2 font-bold">Mathématiques</div>
+<div class="text-center">48/50</div>
+<div class="text-right">9.6</div>
+</div>
+<div class="grid grid-cols-4 text-[10px] py-1 border-b border-slate-50">
+<div class="col-span-2 font-bold">Français</div>
+<div class="text-center">45/50</div>
+<div class="text-right">9.0</div>
+</div>
+<div class="grid grid-cols-4 text-[10px] py-1 border-b border-slate-50">
+<div class="col-span-2 font-bold">Sciences</div>
+<div class="text-center">19/20</div>
+<div class="text-right">9.5</div>
+</div>
+<div class="grid grid-cols-4 text-[10px] py-1 border-b border-slate-50">
+<div class="col-span-2 font-bold">Histoire-Géo</div>
+<div class="text-center">18/20</div>
+<div class="text-right">9.0</div>
+</div>
+</div>
+<div class="bg-slate-50 p-3 rounded hairline-border">
+<p class="text-[9px] font-bold text-slate-400 uppercase mb-1">Appréciation globale du Directeur</p>
+<p class="text-[11px] font-medium leading-relaxed italic text-slate-700">"Élève brillant et assidu. Des résultats exceptionnels dans toutes les matières. Continuez ainsi pour le second trimestre. Félicitations."</p>
+</div>
+</div>
+</div>
+<div class="p-6 border-t border-slate-100 flex gap-3">
+<button class="flex-1 py-2.5 bg-primary text-white text-sm font-bold rounded-lg hover:opacity-90 active:scale-95 transition-all">
+                Valider ce bulletin
+            </button>
+<button class="px-4 py-2.5 hairline-border text-slate-600 text-sm font-bold rounded-lg hover:bg-slate-50 active:scale-95 transition-all">
+                Signaler erreur
+            </button>
+</div>
+</div>
+</body></html>

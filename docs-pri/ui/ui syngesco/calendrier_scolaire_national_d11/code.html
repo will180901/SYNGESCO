@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+
+<html class="light" lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "surface-container-high": "#dfe9f4",
+                        "on-primary-container": "#fdfcff",
+                        "outline": "#727782",
+                        "surface-tint": "#1660a5",
+                        "on-background": "#131d24",
+                        "primary": "#115ea2",
+                        "on-tertiary-container": "#fffbff",
+                        "tertiary": "#7a5500",
+                        "surface-container-lowest": "#ffffff",
+                        "primary-fixed-dim": "#a2c9ff",
+                        "secondary-container": "#cadeff",
+                        "on-secondary": "#ffffff",
+                        "tertiary-fixed-dim": "#f9bc4b",
+                        "surface-dim": "#d1dbe6",
+                        "on-secondary-fixed-variant": "#344863",
+                        "on-tertiary-fixed-variant": "#5f4100",
+                        "secondary-fixed-dim": "#b3c8e8",
+                        "inverse-primary": "#a2c9ff",
+                        "on-error": "#ffffff",
+                        "surface-container-highest": "#dae4ef",
+                        "on-secondary-container": "#4e627e",
+                        "secondary": "#4b607c",
+                        "on-surface": "#131d24",
+                        "on-tertiary-fixed": "#271900",
+                        "tertiary-container": "#9a6c00",
+                        "on-primary-fixed": "#001c38",
+                        "on-secondary-fixed": "#041c35",
+                        "surface-container-low": "#ecf5ff",
+                        "on-tertiary": "#ffffff",
+                        "surface": "#f6f9ff",
+                        "surface-bright": "#f6f9ff",
+                        "error-container": "#ffdad6",
+                        "error": "#ba1a1a",
+                        "background": "#f6f9ff",
+                        "on-surface-variant": "#414751",
+                        "primary-fixed": "#d3e4ff",
+                        "surface-variant": "#dae4ef",
+                        "outline-variant": "#c1c7d2",
+                        "on-primary-fixed-variant": "#004882",
+                        "on-primary": "#ffffff",
+                        "primary-container": "#3777bd",
+                        "on-error-container": "#93000a",
+                        "inverse-surface": "#28313a",
+                        "tertiary-fixed": "#ffdeaa",
+                        "surface-container": "#e5effa",
+                        "inverse-on-surface": "#e8f2fd",
+                        "secondary-fixed": "#d3e4ff"
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    fontFamily: {
+                        "headline": ["Plus Jakarta Sans"],
+                        "body": ["Plus Jakarta Sans"],
+                        "label": ["Plus Jakarta Sans"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .grain-overlay {
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+            opacity: 0.03;
+            pointer-events: none;
+        }
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+        }
+        .hairline { border: 0.5px solid #c1c7d2; }
+    </style>
+</head>
+<body class="bg-surface text-on-background min-h-screen overflow-x-hidden">
+<div class="fixed inset-0 grain-overlay z-[60]"></div>
+<!-- Sidebar -->
+<aside class="fixed left-0 top-0 h-full w-[280px] border-r-[0.5px] border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md z-50 flex flex-col pt-20 pb-6">
+<div class="px-8 mb-8">
+<h1 class="text-xl font-bold text-slate-900 dark:text-slate-100 tracking-tight">SYNGESCO</h1>
+<p class="text-[10px] font-semibold tracking-widest uppercase text-slate-500 mt-1">National Supervision</p>
+</div>
+<nav class="flex-1 px-4 space-y-1">
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 hover:bg-slate-100/50 transition-all text-[13px] font-medium tracking-wide uppercase" href="#">
+<span class="material-symbols-outlined text-lg">dashboard</span>
+<span>Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 hover:bg-slate-100/50 transition-all text-[13px] font-medium tracking-wide uppercase" href="#">
+<span class="material-symbols-outlined text-lg">map</span>
+<span>School Mapping</span>
+</a>
+<!-- Active State -->
+<a class="flex items-center gap-3 px-4 py-3 text-blue-700 dark:text-blue-400 border-r-2 border-blue-700 bg-blue-50/50 dark:bg-blue-900/20 text-[13px] font-medium tracking-wide uppercase" href="#">
+<span class="material-symbols-outlined text-lg">calendar_today</span>
+<span>Academic Years</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 hover:bg-slate-100/50 transition-all text-[13px] font-medium tracking-wide uppercase" href="#">
+<span class="material-symbols-outlined text-lg">analytics</span>
+<span>Statistics</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 hover:bg-slate-100/50 transition-all text-[13px] font-medium tracking-wide uppercase" href="#">
+<span class="material-symbols-outlined text-lg">verified_user</span>
+<span>Inspections</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 hover:bg-slate-100/50 transition-all text-[13px] font-medium tracking-wide uppercase" href="#">
+<span class="material-symbols-outlined text-lg">group</span>
+<span>User Management</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 hover:bg-slate-100/50 transition-all text-[13px] font-medium tracking-wide uppercase" href="#">
+<span class="material-symbols-outlined text-lg">settings</span>
+<span>System Configuration</span>
+</a>
+</nav>
+</aside>
+<!-- Top Bar -->
+<header class="fixed top-0 w-full z-40 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md border-b-[0.5px] border-slate-200 dark:border-slate-800">
+<div class="flex justify-between items-center h-16 px-6 ml-[280px]">
+<div class="flex items-center gap-4">
+<span class="text-lg font-semibold tracking-tight text-slate-900">Configuration Calendrier Scolaire</span>
+<span class="bg-blue-100 text-blue-700 text-[10px] px-2 py-0.5 rounded-full font-bold uppercase tracking-wider">Session 2025-2026</span>
+</div>
+<div class="flex items-center gap-6">
+<div class="relative">
+<span class="material-symbols-outlined text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 text-lg">search</span>
+<input class="bg-surface-container-low border-none rounded-lg pl-10 pr-4 py-1.5 text-sm w-64 focus:ring-1 focus:ring-primary focus:bg-white transition-all outline-none" placeholder="Rechercher un événement..." type="text"/>
+</div>
+<div class="flex items-center gap-3 border-l-[0.5px] border-outline-variant pl-6">
+<span class="material-symbols-outlined text-slate-500 hover:text-primary cursor-pointer">notifications</span>
+<div class="w-8 h-8 rounded-full bg-primary-fixed flex items-center justify-center overflow-hidden border-[0.5px] border-outline-variant">
+<img alt="Admin" class="w-full h-full object-cover" data-alt="professional administrator profile portrait clean aesthetic minimalist" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCPJS6DIj3WcZzQPjxDyFZILNxodm0m8k-cZK10vnSROQvlWHGn-2Z0De-2oUnhaH1y9HbeCvn94s2OVCyiXmHmfXRlFspz_UmoocBbjU9wykKqrQGe4aotmIqUYVUiXyRfBbOs57pDT6fdQV-OKcJ8CfobBvTOcJK7kP6APgPhVy3XkckEVeK4sEdkXJONRk-2BtN1TSj0NvZuxyTMjnQ0_pzO70S_qhdytOY8uHq8a6BzVjO2SDEdO-BWD3MxGtJQdqFzUpttJSmc"/>
+</div>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="ml-[280px] pt-16 min-h-screen">
+<div class="p-8 flex gap-8">
+<!-- Calendar Section -->
+<div class="flex-1">
+<div class="bg-surface-container-lowest hairline rounded-xl p-6 mb-6">
+<div class="flex items-center justify-between mb-8">
+<div class="flex items-center gap-4">
+<h2 class="text-2xl font-bold tracking-tight">Janvier 2026</h2>
+<div class="flex gap-1">
+<button class="p-1 hover:bg-surface-container-high rounded transition-colors">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<button class="p-1 hover:bg-surface-container-high rounded transition-colors">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</div>
+<div class="flex gap-4">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+<span class="text-xs font-medium text-on-surface-variant">Jours Fériés</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-blue-500"></span>
+<span class="text-xs font-medium text-on-surface-variant">Vacances</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-amber-500"></span>
+<span class="text-xs font-medium text-on-surface-variant">Exceptions</span>
+</div>
+</div>
+</div>
+<div class="calendar-grid gap-[0.5px] bg-outline-variant hairline rounded-lg overflow-hidden">
+<!-- Days of week -->
+<div class="bg-surface-container py-3 text-center text-[11px] font-bold uppercase tracking-wider text-on-surface-variant">Lun</div>
+<div class="bg-surface-container py-3 text-center text-[11px] font-bold uppercase tracking-wider text-on-surface-variant">Mar</div>
+<div class="bg-surface-container py-3 text-center text-[11px] font-bold uppercase tracking-wider text-on-surface-variant">Mer</div>
+<div class="bg-surface-container py-3 text-center text-[11px] font-bold uppercase tracking-wider text-on-surface-variant">Jeu</div>
+<div class="bg-surface-container py-3 text-center text-[11px] font-bold uppercase tracking-wider text-on-surface-variant">Ven</div>
+<div class="bg-surface-container py-3 text-center text-[11px] font-bold uppercase tracking-wider text-on-surface-variant">Sam</div>
+<div class="bg-surface-container py-3 text-center text-[11px] font-bold uppercase tracking-wider text-on-surface-variant">Dim</div>
+<!-- Days (Mock for Jan 2026 starting Wed) -->
+<div class="bg-surface-dim min-h-[100px] p-2"></div>
+<div class="bg-surface-dim min-h-[100px] p-2"></div>
+<!-- Jan 1: Public Holiday -->
+<div class="bg-surface-container-lowest min-h-[100px] p-2 relative group hover:bg-surface-container-low transition-colors">
+<span class="text-sm font-semibold">1</span>
+<div class="mt-1">
+<div class="bg-emerald-100 text-emerald-700 text-[9px] px-1.5 py-0.5 rounded font-bold uppercase">Jour de l'An</div>
+</div>
+<div class="absolute bottom-2 right-2 w-1.5 h-1.5 rounded-full bg-emerald-500"></div>
+</div>
+<div class="bg-surface-container-lowest min-h-[100px] p-2 hover:bg-surface-container-low transition-colors"><span class="text-sm font-semibold">2</span></div>
+<div class="bg-surface-container-lowest min-h-[100px] p-2 hover:bg-surface-container-low transition-colors"><span class="text-sm font-semibold">3</span></div>
+<div class="bg-surface-container-lowest min-h-[100px] p-2 hover:bg-surface-container-low transition-colors"><span class="text-sm font-semibold">4</span></div>
+<div class="bg-surface-container-lowest min-h-[100px] p-2 hover:bg-surface-container-low transition-colors"><span class="text-sm font-semibold">5</span></div>
+<div class="bg-surface-container-lowest min-h-[100px] p-2 hover:bg-surface-container-low transition-colors"><span class="text-sm font-semibold">6</span></div>
+<div class="bg-surface-container-lowest min-h-[100px] p-2 hover:bg-surface-container-low transition-colors"><span class="text-sm font-semibold">7</span></div>
+<div class="bg-surface-container-lowest min-h-[100px] p-2 hover:bg-surface-container-low transition-colors"><span class="text-sm font-semibold">8</span></div>
+<div class="bg-surface-container-lowest min-h-[100px] p-2 hover:bg-surface-container-low transition-colors"><span class="text-sm font-semibold">9</span></div>
+<div class="bg-surface-container-lowest min-h-[100px] p-2 hover:bg-surface-container-low transition-colors"><span class="text-sm font-semibold">10</span></div>
+<div class="bg-surface-container-lowest min-h-[100px] p-2 hover:bg-surface-container-low transition-colors"><span class="text-sm font-semibold">11</span></div>
+<div class="bg-surface-container-lowest min-h-[100px] p-2 hover:bg-surface-container-low transition-colors"><span class="text-sm font-semibold">12</span></div>
+<!-- School Holidays Range Example -->
+<div class="bg-blue-50/30 min-h-[100px] p-2 border-l-2 border-blue-400">
+<span class="text-sm font-semibold">13</span>
+<div class="mt-1">
+<div class="bg-blue-100 text-blue-700 text-[9px] px-1.5 py-0.5 rounded font-bold uppercase">Vacances</div>
+</div>
+</div>
+<div class="bg-blue-50/30 min-h-[100px] p-2"><span class="text-sm font-semibold">14</span></div>
+<div class="bg-blue-50/30 min-h-[100px] p-2"><span class="text-sm font-semibold">15</span></div>
+<div class="bg-blue-50/30 min-h-[100px] p-2"><span class="text-sm font-semibold">16</span></div>
+<div class="bg-blue-50/30 min-h-[100px] p-2"><span class="text-sm font-semibold">17</span></div>
+<div class="bg-blue-50/30 min-h-[100px] p-2"><span class="text-sm font-semibold">18</span></div>
+<div class="bg-blue-50/30 min-h-[100px] p-2"><span class="text-sm font-semibold">19</span></div>
+<div class="bg-surface-container-lowest min-h-[100px] p-2 hover:bg-surface-container-low transition-colors"><span class="text-sm font-semibold">20</span></div>
+<div class="bg-surface-container-lowest min-h-[100px] p-2 hover:bg-surface-container-low transition-colors"><span class="text-sm font-semibold">21</span></div>
+<div class="bg-surface-container-lowest min-h-[100px] p-2 hover:bg-surface-container-low transition-colors"><span class="text-sm font-semibold">22</span></div>
+<!-- Exception Day -->
+<div class="bg-amber-50/30 min-h-[100px] p-2 border-b-2 border-amber-400">
+<span class="text-sm font-semibold">23</span>
+<div class="mt-1">
+<div class="bg-amber-100 text-amber-700 text-[9px] px-1.5 py-0.5 rounded font-bold uppercase">Journée Pédagogique</div>
+</div>
+</div>
+<div class="bg-surface-container-lowest min-h-[100px] p-2 hover:bg-surface-container-low transition-colors"><span class="text-sm font-semibold">24</span></div>
+<div class="bg-surface-container-lowest min-h-[100px] p-2 hover:bg-surface-container-low transition-colors"><span class="text-sm font-semibold">25</span></div>
+<div class="bg-surface-container-lowest min-h-[100px] p-2 hover:bg-surface-container-low transition-colors"><span class="text-sm font-semibold">26</span></div>
+<div class="bg-surface-container-lowest min-h-[100px] p-2 hover:bg-surface-container-low transition-colors"><span class="text-sm font-semibold">27</span></div>
+<div class="bg-surface-container-lowest min-h-[100px] p-2 hover:bg-surface-container-low transition-colors"><span class="text-sm font-semibold">28</span></div>
+<div class="bg-surface-container-lowest min-h-[100px] p-2 hover:bg-surface-container-low transition-colors"><span class="text-sm font-semibold">29</span></div>
+<div class="bg-surface-container-lowest min-h-[100px] p-2 hover:bg-surface-container-low transition-colors"><span class="text-sm font-semibold">30</span></div>
+<div class="bg-surface-container-lowest min-h-[100px] p-2 hover:bg-surface-container-low transition-colors"><span class="text-sm font-semibold">31</span></div>
+<div class="bg-surface-dim min-h-[100px] p-2"></div>
+<div class="bg-surface-dim min-h-[100px] p-2"></div>
+</div>
+</div>
+<!-- Quick Actions Grid -->
+<div class="grid grid-cols-3 gap-6">
+<div class="bg-surface-container-lowest hairline p-6 rounded-xl flex items-center gap-4 hover:bg-surface-container-low transition-all cursor-pointer group">
+<div class="w-12 h-12 bg-blue-50 rounded-lg flex items-center justify-center text-blue-600 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined">event_available</span>
+</div>
+<div>
+<h3 class="font-semibold text-on-surface">Ajouter Férié</h3>
+<p class="text-xs text-on-surface-variant">Définir une date nationale</p>
+</div>
+</div>
+<div class="bg-surface-container-lowest hairline p-6 rounded-xl flex items-center gap-4 hover:bg-surface-container-low transition-all cursor-pointer group">
+<div class="w-12 h-12 bg-emerald-50 rounded-lg flex items-center justify-center text-emerald-600 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined">holiday_village</span>
+</div>
+<div>
+<h3 class="font-semibold text-on-surface">Période Vacances</h3>
+<p class="text-xs text-on-surface-variant">Planifier une pause scolaire</p>
+</div>
+</div>
+<div class="bg-surface-container-lowest hairline p-6 rounded-xl flex items-center gap-4 hover:bg-surface-container-low transition-all cursor-pointer group">
+<div class="w-12 h-12 bg-amber-50 rounded-lg flex items-center justify-center text-amber-600 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined">report_problem</span>
+</div>
+<div>
+<h3 class="font-semibold text-on-surface">Exception</h3>
+<p class="text-xs text-on-surface-variant">Gérer un imprévu ou pont</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Sidebar List -->
+<div class="w-[380px] flex flex-col gap-6">
+<div class="bg-white hairline rounded-xl flex-1 flex flex-col overflow-hidden">
+<div class="p-5 border-b-[0.5px] border-outline-variant bg-surface-container-low">
+<h2 class="text-sm font-bold uppercase tracking-widest text-on-surface-variant">Événements de l'année 2025–2026</h2>
+<p class="text-[10px] font-medium text-slate-500 mt-1">14 événements programmés</p>
+</div>
+<div class="flex-1 overflow-y-auto p-2 space-y-1">
+<!-- Event Card -->
+<div class="group p-3 rounded-lg hover:bg-surface-container-high transition-colors hairline border-transparent hover:border-outline-variant">
+<div class="flex justify-between items-start mb-2">
+<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 uppercase tracking-tighter">Férié</span>
+<div class="opacity-0 group-hover:opacity-100 flex gap-2 transition-opacity">
+<button class="text-slate-400 hover:text-primary"><span class="material-symbols-outlined text-sm">edit</span></button>
+<button class="text-slate-400 hover:text-error"><span class="material-symbols-outlined text-sm">delete</span></button>
+</div>
+</div>
+<h4 class="text-sm font-semibold text-on-surface">Jour de l'An</h4>
+<div class="flex items-center gap-2 mt-1 text-on-surface-variant">
+<span class="material-symbols-outlined text-sm">calendar_month</span>
+<span class="text-xs">01 Janv. 2026</span>
+</div>
+</div>
+<!-- Event Card -->
+<div class="group p-3 rounded-lg hover:bg-surface-container-high transition-colors hairline border-transparent hover:border-outline-variant">
+<div class="flex justify-between items-start mb-2">
+<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-blue-100 text-blue-700 uppercase tracking-tighter">Vacances</span>
+<div class="opacity-0 group-hover:opacity-100 flex gap-2 transition-opacity">
+<button class="text-slate-400 hover:text-primary"><span class="material-symbols-outlined text-sm">edit</span></button>
+<button class="text-slate-400 hover:text-error"><span class="material-symbols-outlined text-sm">delete</span></button>
+</div>
+</div>
+<h4 class="text-sm font-semibold text-on-surface">Vacances de Noël</h4>
+<div class="flex items-center gap-2 mt-1 text-on-surface-variant">
+<span class="material-symbols-outlined text-sm">date_range</span>
+<span class="text-xs">20 Déc. 2025 — 05 Janv. 2026</span>
+</div>
+</div>
+<!-- Event Card -->
+<div class="group p-3 rounded-lg hover:bg-surface-container-high transition-colors hairline border-transparent hover:border-outline-variant">
+<div class="flex justify-between items-start mb-2">
+<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-700 uppercase tracking-tighter">Exception</span>
+<div class="opacity-0 group-hover:opacity-100 flex gap-2 transition-opacity">
+<button class="text-slate-400 hover:text-primary"><span class="material-symbols-outlined text-sm">edit</span></button>
+<button class="text-slate-400 hover:text-error"><span class="material-symbols-outlined text-sm">delete</span></button>
+</div>
+</div>
+<h4 class="text-sm font-semibold text-on-surface">Fête du Travail</h4>
+<div class="flex items-center gap-2 mt-1 text-on-surface-variant">
+<span class="material-symbols-outlined text-sm">calendar_month</span>
+<span class="text-xs">01 Mai 2026</span>
+</div>
+</div>
+<!-- Event Card -->
+<div class="group p-3 rounded-lg hover:bg-surface-container-high transition-colors hairline border-transparent hover:border-outline-variant">
+<div class="flex justify-between items-start mb-2">
+<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-blue-100 text-blue-700 uppercase tracking-tighter">Vacances</span>
+<div class="opacity-0 group-hover:opacity-100 flex gap-2 transition-opacity">
+<button class="text-slate-400 hover:text-primary"><span class="material-symbols-outlined text-sm">edit</span></button>
+<button class="text-slate-400 hover:text-error"><span class="material-symbols-outlined text-sm">delete</span></button>
+</div>
+</div>
+<h4 class="text-sm font-semibold text-on-surface">Fin de Session</h4>
+<div class="flex items-center gap-2 mt-1 text-on-surface-variant">
+<span class="material-symbols-outlined text-sm">date_range</span>
+<span class="text-xs">01 Juil. 2026 — 15 Sep. 2026</span>
+</div>
+</div>
+</div>
+<div class="p-4 border-t-[0.5px] border-outline-variant">
+<button class="w-full bg-primary text-white py-2.5 rounded-lg font-semibold text-sm flex items-center justify-center gap-2 hover:bg-primary/90 transition-all active:scale-[0.98]">
+<span class="material-symbols-outlined text-sm">add</span>
+                            Nouvel Événement
+                        </button>
+</div>
+</div>
+<!-- Export / Summary Card -->
+<div class="bg-surface-container hairline rounded-xl p-5">
+<h3 class="text-xs font-bold uppercase tracking-wider text-on-surface-variant mb-4">Résumé Statistique</h3>
+<div class="space-y-3">
+<div class="flex justify-between items-center text-sm">
+<span class="text-on-surface-variant">Total Jours de classe</span>
+<span class="font-bold">186</span>
+</div>
+<div class="flex justify-between items-center text-sm">
+<span class="text-on-surface-variant">Jours Fériés</span>
+<span class="font-bold">9</span>
+</div>
+<div class="flex justify-between items-center text-sm">
+<span class="text-on-surface-variant">Vacances (semaines)</span>
+<span class="font-bold">14</span>
+</div>
+<div class="pt-3 border-t border-outline-variant/30">
+<button class="text-primary text-[11px] font-bold uppercase tracking-widest flex items-center gap-1 hover:underline">
+<span class="material-symbols-outlined text-sm">download</span>
+                                Exporter PDF Officiel
+                            </button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Floating Action Button for global year switch -->
+<div class="fixed bottom-8 right-8 z-[100]">
+<button class="bg-on-background text-white p-4 rounded-full shadow-2xl hover:bg-on-background/90 transition-all active:scale-90 group relative">
+<span class="material-symbols-outlined">sync_alt</span>
+<span class="absolute right-full mr-4 top-1/2 -translate-y-1/2 bg-on-background text-white text-[10px] font-bold py-1.5 px-3 rounded-lg whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity">Changer d'Année</span>
+</button>
+</div>
+</body></html>

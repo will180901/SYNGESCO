@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+
+<html class="light" lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-background": "#131d24",
+                    "surface-container-high": "#dfe9f4",
+                    "on-primary": "#ffffff",
+                    "on-secondary-container": "#4e627e",
+                    "surface-container-low": "#ecf5ff",
+                    "primary-fixed": "#d3e4ff",
+                    "on-error-container": "#93000a",
+                    "surface-variant": "#dae4ef",
+                    "on-primary-fixed-variant": "#004882",
+                    "on-error": "#ffffff",
+                    "inverse-primary": "#a2c9ff",
+                    "outline": "#727782",
+                    "inverse-surface": "#28313a",
+                    "primary": "#115ea2",
+                    "on-secondary": "#ffffff",
+                    "error-container": "#ffdad6",
+                    "secondary-container": "#cadeff",
+                    "on-secondary-fixed-variant": "#344863",
+                    "background": "#f6f9ff",
+                    "tertiary-fixed-dim": "#f9bc4b",
+                    "surface": "#f6f9ff",
+                    "inverse-on-surface": "#e8f2fd",
+                    "tertiary-fixed": "#ffdeaa",
+                    "on-tertiary": "#ffffff",
+                    "tertiary-container": "#9a6c00",
+                    "on-surface": "#131d24",
+                    "secondary": "#4b607c",
+                    "on-tertiary-container": "#fffbff",
+                    "surface-bright": "#f6f9ff",
+                    "on-primary-fixed": "#001c38",
+                    "surface-dim": "#d1dbe6",
+                    "secondary-fixed-dim": "#b3c8e8",
+                    "surface-container-highest": "#dae4ef",
+                    "on-tertiary-fixed-variant": "#5f4100",
+                    "primary-container": "#3777bd",
+                    "on-tertiary-fixed": "#271900",
+                    "tertiary": "#7a5500",
+                    "primary-fixed-dim": "#a2c9ff",
+                    "outline-variant": "#c1c7d2",
+                    "on-surface-variant": "#414751",
+                    "on-secondary-fixed": "#041c35",
+                    "surface-tint": "#1660a5",
+                    "secondary-fixed": "#d3e4ff",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-container": "#e5effa",
+                    "on-primary-container": "#fdfcff",
+                    "error": "#ba1a1a"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "fontFamily": {
+                    "headline": ["Plus Jakarta Sans"],
+                    "body": ["Plus Jakarta Sans"],
+                    "label": ["Plus Jakarta Sans"]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; -webkit-font-smoothing: antialiased; }
+        .grain-overlay {
+            pointer-events: none;
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+            opacity: 0.03;
+        }
+        .ultra-flat-border { border: 0.5px solid #c1c7d2; }
+        .glass-header { border-bottom: 0.5px solid rgba(193, 199, 210, 0.4); }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface">
+<div class="grain-overlay"></div>
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-white/80 backdrop-blur-md flex justify-between items-center px-4 h-16 w-full glass-header">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg overflow-hidden ultra-flat-border flex items-center justify-center bg-white">
+<img class="w-8 h-8 object-contain" data-alt="Official institution crest or logo of a Congolese educational facility with professional blue and gold accents" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA90Zbcj4P67eF1EwacH8VjRaQozUQgq3NY_H8gnxs_q6YxkgCS0Bob45YfBsWDfaqfr6LsixiFuy_ArfKIpvkZKVHgKcD5h1yvFDl-WMNHdpp71zbkRx5Wws5SSLDHhApAnyZGMmAJ5kj46WDzjTg_uRfYUmnpIGEOvNciITm_1ZoPLgDSTcYroK8y2mWJTs7wQJ2iTE4kIOXNjkbyQykDnOwEiK6KmC9D69jnK3O7aAahBuykki0f6Nx9eQT8_Yehla7SO-mB2EwP"/>
+</div>
+<span class="text-xl font-bold tracking-tight text-blue-900 headline">SYNGESCO</span>
+</div>
+<div class="flex items-center gap-2">
+<button class="w-10 h-10 flex items-center justify-center text-slate-500 hover:bg-slate-100/50 rounded-lg transition-transform active:scale-98">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<div class="w-10 h-10 rounded-full ultra-flat-border overflow-hidden bg-surface-container-high">
+<img class="w-full h-full object-cover" data-alt="Headshot of a young male student in professional school attire, clean background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAE2DHBrzKfCPymhO-Zst923mrM47njbtGrm22-cT6c9CHv7_QqWyqcusWVeMPAOQcucl9qVrTN5tKG-1ftqRuXAskCVYDKueDwfhl_7ou-kGn2wY0po7YRQian6GlSSYsBWvUMUK8oOVEx5zScgh3q3xnsGL6Xf96YnH9LlTdB-S8EPY6AFc8_p35KIH-oW5FjE9g9zCjYHn1Bc-ZNQ7Qwvmv6gFHiWvqbuyNmgOz7RjmlcaFwZ3vaInva9GZ-5ja4LdyhcXeQtkQy"/>
+</div>
+</div>
+</header>
+<main class="pt-20 pb-24 px-4 max-w-5xl mx-auto space-y-6">
+<!-- Welcome Section -->
+<section class="space-y-1">
+<p class="text-[10px] font-semibold uppercase tracking-[0.05em] text-primary">Tableau de Bord</p>
+<h1 class="text-2xl font-bold tracking-tight text-on-surface">Bonjour, Mbemba J.</h1>
+</section>
+<!-- Bento Grid: Overview -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+<!-- GPA Card -->
+<div class="md:col-span-1 bg-surface-container-lowest ultra-flat-border p-6 rounded-xl flex flex-col justify-between">
+<div>
+<div class="flex justify-between items-start">
+<span class="text-[11px] font-semibold uppercase tracking-widest text-primary/70">Moyenne Générale</span>
+<span class="material-symbols-outlined text-primary text-xl" data-icon="auto_graph">auto_graph</span>
+</div>
+<div class="mt-4 flex items-baseline gap-1">
+<span class="text-5xl font-extrabold tracking-tighter text-blue-900">14,85</span>
+<span class="text-blue-500 font-semibold text-lg">/20</span>
+</div>
+</div>
+<div class="mt-6">
+<div class="h-1.5 w-full bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-primary w-[74%]"></div>
+</div>
+<p class="mt-2 text-xs text-on-surface-variant">Rang: <span class="font-bold">4ème</span> sur 32 élèves</p>
+</div>
+</div>
+<!-- Next Class Card -->
+<div class="md:col-span-2 bg-primary text-white p-6 rounded-xl relative overflow-hidden flex flex-col justify-between">
+<!-- Background Pattern -->
+<div class="absolute right-0 top-0 opacity-10 scale-150">
+<span class="material-symbols-outlined text-9xl" data-icon="calendar_today">calendar_today</span>
+</div>
+<div class="z-10">
+<span class="inline-flex items-center px-2 py-0.5 rounded bg-white/20 text-[10px] font-bold uppercase tracking-wider mb-4">Prochain Cours</span>
+<h2 class="text-2xl font-bold leading-tight">Mathématiques : Algèbre Supérieure</h2>
+<p class="text-white/80 text-sm mt-1">Avec M. Makosso — Salle B12</p>
+</div>
+<div class="z-10 mt-6 flex items-center gap-6">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-lg" data-icon="schedule">schedule</span>
+<span class="text-sm font-medium">10:30 — 12:30</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-lg" data-icon="timer">timer</span>
+<span class="text-sm font-medium">Commence dans 45 min</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Two Column Layout: Schedule & Recent Grades -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+<!-- Grades (Left) -->
+<div class="lg:col-span-7 space-y-4">
+<div class="flex justify-between items-center px-1">
+<h3 class="text-lg font-bold tracking-tight">Notes par Matière</h3>
+<button class="text-xs font-semibold text-primary hover:underline">Voir Bulletin</button>
+</div>
+<div class="bg-surface-container-lowest ultra-flat-border rounded-xl divide-y-[0.5px] divide-outline-variant/30">
+<!-- Subject Row -->
+<div class="p-4 flex items-center justify-between hover:bg-surface-container-low transition-colors">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded bg-blue-50 flex items-center justify-center text-primary ultra-flat-border">
+<span class="material-symbols-outlined" data-icon="functions">functions</span>
+</div>
+<div>
+<p class="text-sm font-bold">Mathématiques</p>
+<p class="text-[10px] text-on-surface-variant font-medium">Coef. 5 • 3 notes ce trimestre</p>
+</div>
+</div>
+<div class="text-right">
+<p class="text-base font-bold text-blue-900">16,5</p>
+<span class="text-[10px] text-green-600 font-bold uppercase">+1.2</span>
+</div>
+</div>
+<div class="p-4 flex items-center justify-between hover:bg-surface-container-low transition-colors">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded bg-slate-50 flex items-center justify-center text-slate-500 ultra-flat-border">
+<span class="material-symbols-outlined" data-icon="language">language</span>
+</div>
+<div>
+<p class="text-sm font-bold">Français</p>
+<p class="text-[10px] text-on-surface-variant font-medium">Coef. 4 • 2 notes ce trimestre</p>
+</div>
+</div>
+<div class="text-right">
+<p class="text-base font-bold text-blue-900">14,0</p>
+<span class="text-[10px] text-on-surface-variant font-bold uppercase">STABLE</span>
+</div>
+</div>
+<div class="p-4 flex items-center justify-between hover:bg-surface-container-low transition-colors">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded bg-orange-50 flex items-center justify-center text-orange-600 ultra-flat-border">
+<span class="material-symbols-outlined" data-icon="science">science</span>
+</div>
+<div>
+<p class="text-sm font-bold">Physique-Chimie</p>
+<p class="text-[10px] text-on-surface-variant font-medium">Coef. 4 • 4 notes ce trimestre</p>
+</div>
+</div>
+<div class="text-right">
+<p class="text-base font-bold text-blue-900">12,5</p>
+<span class="text-[10px] text-error font-bold uppercase">-0.5</span>
+</div>
+</div>
+<div class="p-4 flex items-center justify-between hover:bg-surface-container-low transition-colors">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded bg-emerald-50 flex items-center justify-center text-emerald-600 ultra-flat-border">
+<span class="material-symbols-outlined" data-icon="public">public</span>
+</div>
+<div>
+<p class="text-sm font-bold">Histoire-Géo</p>
+<p class="text-[10px] text-on-surface-variant font-medium">Coef. 2 • 2 notes ce trimestre</p>
+</div>
+</div>
+<div class="text-right">
+<p class="text-base font-bold text-blue-900">15,0</p>
+<span class="text-[10px] text-green-600 font-bold uppercase">+2.0</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Schedule / Calendar (Right) -->
+<div class="lg:col-span-5 space-y-4">
+<div class="flex justify-between items-center px-1">
+<h3 class="text-lg font-bold tracking-tight">Aujourd'hui</h3>
+<p class="text-xs font-medium text-on-surface-variant">24 Oct. 2023</p>
+</div>
+<div class="space-y-3">
+<!-- Schedule Item -->
+<div class="relative pl-6 py-2">
+<div class="absolute left-0 top-0 bottom-0 w-[2px] bg-outline-variant"></div>
+<div class="absolute left-[-4px] top-1/2 -translate-y-1/2 w-2.5 h-2.5 rounded-full bg-primary border-2 border-background"></div>
+<div class="bg-surface-container-lowest ultra-flat-border p-3 rounded-lg flex items-center justify-between">
+<div>
+<p class="text-[10px] font-bold text-primary uppercase">08:00 — 10:00</p>
+<p class="text-sm font-bold">Anglais (LV1)</p>
+<p class="text-[10px] text-on-surface-variant">Mme. Balouka • Labo 1</p>
+</div>
+<span class="material-symbols-outlined text-slate-300" data-icon="check_circle" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+</div>
+<div class="relative pl-6 py-2">
+<div class="absolute left-0 top-0 bottom-0 w-[2px] bg-primary"></div>
+<div class="absolute left-[-4px] top-1/2 -translate-y-1/2 w-2.5 h-2.5 rounded-full bg-primary ring-4 ring-primary/10"></div>
+<div class="bg-blue-50 ultra-flat-border border-primary/20 p-3 rounded-lg">
+<p class="text-[10px] font-bold text-primary uppercase">10:30 — 12:30</p>
+<p class="text-sm font-bold">Mathématiques</p>
+<p class="text-[10px] text-on-surface-variant">M. Makosso • Salle B12</p>
+</div>
+</div>
+<div class="relative pl-6 py-2">
+<div class="absolute left-0 top-0 bottom-0 w-[2px] bg-outline-variant"></div>
+<div class="absolute left-[-4px] top-1/2 -translate-y-1/2 w-2.5 h-2.5 rounded-full bg-outline-variant border-2 border-background"></div>
+<div class="bg-surface-container-lowest ultra-flat-border p-3 rounded-lg">
+<p class="text-[10px] font-bold text-on-surface-variant uppercase">14:00 — 16:00</p>
+<p class="text-sm font-bold">Physique</p>
+<p class="text-[10px] text-on-surface-variant">M. Taty • Amphi A</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Payments/Finance Status -->
+<section class="bg-surface-container-lowest ultra-flat-border p-6 rounded-xl flex flex-col md:flex-row md:items-center justify-between gap-4">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-green-50 text-green-700 flex items-center justify-center">
+<span class="material-symbols-outlined" data-icon="account_balance_wallet">account_balance_wallet</span>
+</div>
+<div>
+<h4 class="text-sm font-bold">Scolarité (Premier Trimestre)</h4>
+<p class="text-xs text-on-surface-variant">Statut de paiement : <span class="text-green-600 font-bold">À jour</span></p>
+</div>
+</div>
+<div class="flex flex-col items-start md:items-end">
+<p class="text-lg font-bold text-blue-900">75 000 FCFA</p>
+<p class="text-[10px] font-medium text-on-surface-variant uppercase tracking-tighter">Prochaine échéance : 05 Jan 2024</p>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center px-2 py-3 pb-safe bg-white/80 dark:bg-slate-950/80 backdrop-blur-md z-50 border-t-[0.5px] border-slate-200 dark:border-slate-800">
+<a class="flex flex-col items-center justify-center bg-blue-50 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 rounded-lg p-2 scale-95 transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="newspaper" style="font-variation-settings: 'FILL' 1;">newspaper</span>
+<span class="text-[9px] font-bold uppercase tracking-[0.05em] mt-1 label">Accueil</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 p-2 hover:text-blue-600 transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="school">school</span>
+<span class="text-[9px] font-bold uppercase tracking-[0.05em] mt-1 label">Portal</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 p-2 hover:text-blue-600 transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="description">description</span>
+<span class="text-[9px] font-bold uppercase tracking-[0.05em] mt-1 label">Requests</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 p-2 hover:text-blue-600 transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="text-[9px] font-bold uppercase tracking-[0.05em] mt-1 label">Profile</span>
+</a>
+</nav>
+</body></html>

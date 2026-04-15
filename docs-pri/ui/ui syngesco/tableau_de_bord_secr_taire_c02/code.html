@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+
+<html class="light" lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SYNGESCO - Tableau de bord Secrétaire</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary": "#ffffff",
+                        "surface-bright": "#f6f9ff",
+                        "tertiary-fixed": "#ffdeaa",
+                        "on-surface": "#131d24",
+                        "inverse-primary": "#a2c9ff",
+                        "on-tertiary-fixed-variant": "#5f4100",
+                        "on-tertiary-fixed": "#271900",
+                        "inverse-surface": "#28313a",
+                        "primary-container": "#3777bd",
+                        "on-error": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "surface-container-lowest": "#ffffff",
+                        "primary-fixed": "#d3e4ff",
+                        "secondary": "#4b607c",
+                        "primary": "#115ea2",
+                        "on-primary-fixed-variant": "#004882",
+                        "secondary-fixed": "#d3e4ff",
+                        "primary-fixed-dim": "#a2c9ff",
+                        "secondary-fixed-dim": "#b3c8e8",
+                        "on-primary-fixed": "#001c38",
+                        "surface-variant": "#dae4ef",
+                        "on-tertiary-container": "#fffbff",
+                        "tertiary-container": "#9a6c00",
+                        "inverse-on-surface": "#e8f2fd",
+                        "on-primary-container": "#fdfcff",
+                        "tertiary-fixed-dim": "#f9bc4b",
+                        "tertiary": "#7a5500",
+                        "on-secondary": "#ffffff",
+                        "on-secondary-fixed-variant": "#344863",
+                        "on-secondary-fixed": "#041c35",
+                        "on-background": "#131d24",
+                        "surface-container-high": "#dfe9f4",
+                        "surface-tint": "#1660a5",
+                        "surface-container-highest": "#dae4ef",
+                        "error": "#ba1a1a",
+                        "background": "#f6f9ff",
+                        "surface-container-low": "#ecf5ff",
+                        "surface-dim": "#d1dbe6",
+                        "surface-container": "#e5effa",
+                        "secondary-container": "#cadeff",
+                        "on-secondary-container": "#4e627e",
+                        "outline-variant": "#c1c7d2",
+                        "on-surface-variant": "#414751",
+                        "error-container": "#ffdad6",
+                        "surface": "#f6f9ff",
+                        "on-tertiary": "#ffffff",
+                        "outline": "#727782"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["Plus Jakarta Sans"],
+                        "body": ["Plus Jakarta Sans"],
+                        "label": ["Plus Jakarta Sans"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+            background-repeat: repeat;
+            background-size: 100px 100px;
+            opacity: 1;
+        }
+        .grain-overlay {
+            position: relative;
+        }
+        .grain-overlay::after {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+            opacity: 0.03;
+            pointer-events: none;
+            border-radius: inherit;
+        }
+        .glass-panel {
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .hairline-border {
+            border: 0.5px solid #c1c7d2;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface selection:bg-primary-fixed">
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 h-full w-[208px] bg-[#f6f9ff]/80 dark:bg-slate-950/90 glass-panel border-r-[0.5px] border-outline-variant z-40 flex flex-col py-4 gap-2 grain-overlay">
+<div class="px-6 mb-8">
+<h1 class="text-lg font-black text-[#115ea2] dark:text-blue-400 tracking-tight">SYNGESCO</h1>
+<p class="text-[10px] font-bold uppercase tracking-[0.05em] text-slate-500">Secrétariat Administration</p>
+</div>
+<nav class="flex-1 space-y-1">
+<!-- Active Tab: Tableau de bord -->
+<a class="flex items-center px-6 py-3 text-sm text-[#115ea2] dark:text-blue-300 font-semibold border-r-2 border-[#115ea2] bg-[#115ea2]/5 transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined mr-3" data-icon="dashboard">dashboard</span>
+<span>Tableau de bord</span>
+</a>
+<a class="flex items-center px-6 py-3 text-sm text-slate-500 dark:text-slate-400 hover:text-[#115ea2] hover:bg-[#115ea2]/5 dark:hover:bg-blue-900/20 transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined mr-3" data-icon="person_add">person_add</span>
+<span>Inscriptions</span>
+</a>
+<a class="flex items-center px-6 py-3 text-sm text-slate-500 dark:text-slate-400 hover:text-[#115ea2] hover:bg-[#115ea2]/5 dark:hover:bg-blue-900/20 transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined mr-3" data-icon="event_busy">event_busy</span>
+<span>Absences</span>
+</a>
+<a class="flex items-center px-6 py-3 text-sm text-slate-500 dark:text-slate-400 hover:text-[#115ea2] hover:bg-[#115ea2]/5 dark:hover:bg-blue-900/20 transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined mr-3" data-icon="payments">payments</span>
+<span>Finances</span>
+</a>
+<a class="flex items-center px-6 py-3 text-sm text-slate-500 dark:text-slate-400 hover:text-[#115ea2] hover:bg-[#115ea2]/5 dark:hover:bg-blue-900/20 transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined mr-3" data-icon="description">description</span>
+<span>Documents</span>
+</a>
+<a class="flex items-center px-6 py-3 text-sm text-slate-500 dark:text-slate-400 hover:text-[#115ea2] hover:bg-[#115ea2]/5 dark:hover:bg-blue-900/20 transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined mr-3" data-icon="calendar_month">calendar_month</span>
+<span>Calendrier</span>
+</a>
+</nav>
+<div class="mt-auto px-4 space-y-1">
+<a class="flex items-center px-2 py-2 text-xs text-slate-500 hover:text-[#115ea2] transition-colors" href="#">
+<span class="material-symbols-outlined text-sm mr-2" data-icon="help">help</span>
+<span>Aide</span>
+</a>
+<a class="flex items-center px-2 py-2 text-xs text-error hover:bg-error/5 transition-colors" href="#">
+<span class="material-symbols-outlined text-sm mr-2" data-icon="logout">logout</span>
+<span>Déconnexion</span>
+</a>
+</div>
+</aside>
+<!-- TopNavBar -->
+<header class="fixed top-0 right-0 left-[208px] h-[52px] bg-[#f6f9ff]/80 glass-panel border-b-[0.5px] border-outline-variant z-50 flex items-center justify-between px-6 grain-overlay">
+<div class="flex items-center gap-4">
+<span class="text-xl font-bold text-[#115ea2] tracking-tight">SYNGESCO</span>
+<div class="h-4 w-[0.5px] bg-outline-variant"></div>
+<span class="text-sm font-medium text-on-surface-variant">Lycée de Bacongo</span>
+</div>
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></div>
+<span class="text-[10px] font-semibold text-slate-500 uppercase tracking-wider">Synchronisé</span>
+</div>
+<button class="relative p-1.5 text-slate-600 hover:bg-slate-100 rounded-lg transition-colors">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="absolute top-1 right-1 w-2 h-2 bg-error rounded-full border border-white"></span>
+</button>
+<div class="flex items-center gap-3 pl-2 border-l border-outline-variant">
+<div class="text-right">
+<p class="text-[11px] font-bold text-on-surface leading-none">DK</p>
+<p class="text-[9px] text-slate-500 uppercase tracking-tighter">Secrétaire</p>
+</div>
+<img alt="Avatar Secrétaire" class="w-8 h-8 rounded-lg hairline-border" data-alt="Close up professional headshot of a Congolese woman secretary in a modern office environment, soft daylight" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDs4wHWr2IRZ8R0op4Ba7uWXMDhMvUyZww2HI7CA1G4vKYfge1PlGuMT_sDjiFDo3O32_mdQrwcNzpWoxvuu5-qVhqDNtRSxxESDf3K6Zieg28n3awnbfWLkwK0hceM3oVE0yLaoPNEnGEGP6C6W2cRwLie_5X3tLJosy9JVfGUSHa9DlPHglmjXsQy2IH3XSWQn8hgDDTycnJFjbwMA_URJzj_Hd_hmqeMqaIQF0KvlBSwKU4Qv6Q5C10n28si8okMhurOo5V9mQ9-"/>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="ml-[208px] mt-[52px] p-8 min-h-screen">
+<!-- Quick Actions Header -->
+<section class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+<button class="flex flex-col items-start p-6 bg-surface-container-lowest hairline-border rounded-xl grain-overlay hover:bg-surface-container-low transition-colors group">
+<div class="p-3 bg-primary-container/10 rounded-lg text-primary mb-4 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined !text-3xl" data-icon="person_add">person_add</span>
+</div>
+<h3 class="text-sm font-bold text-on-surface">Nouvelle inscription</h3>
+<p class="text-xs text-on-surface-variant mt-1">Enregistrer un nouvel élève pour l'année en cours</p>
+</button>
+<button class="flex flex-col items-start p-6 bg-surface-container-lowest hairline-border rounded-xl grain-overlay hover:bg-surface-container-low transition-colors group">
+<div class="p-3 bg-tertiary-container/10 rounded-lg text-tertiary mb-4 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined !text-3xl" data-icon="credit_card">credit_card</span>
+</div>
+<h3 class="text-sm font-bold text-on-surface">Enregistrer paiement</h3>
+<p class="text-xs text-on-surface-variant mt-1">Scolarité, frais d'examen ou activités</p>
+</button>
+<button class="flex flex-col items-start p-6 bg-surface-container-lowest hairline-border rounded-xl grain-overlay hover:bg-surface-container-low transition-colors group">
+<div class="p-3 bg-secondary-container/20 rounded-lg text-secondary mb-4 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined !text-3xl" data-icon="description">description</span>
+</div>
+<h3 class="text-sm font-bold text-on-surface">Générer document</h3>
+<p class="text-xs text-on-surface-variant mt-1">Certificats, relevés ou badges administratifs</p>
+</button>
+</section>
+<!-- Data Grid -->
+<div class="grid grid-cols-10 gap-8">
+<!-- Left Column: Tasks (60%) -->
+<div class="col-span-10 lg:col-span-6 space-y-8">
+<!-- Pending Enrollments -->
+<div class="bg-surface-container-lowest hairline-border rounded-xl grain-overlay">
+<div class="p-5 border-b-[0.5px] border-outline-variant flex justify-between items-center">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary" data-icon="assignment_ind">assignment_ind</span>
+<h2 class="text-sm font-bold text-on-surface uppercase tracking-wide">Inscriptions en attente</h2>
+</div>
+<span class="px-2 py-0.5 bg-primary/10 text-primary text-[10px] font-bold rounded-full">4 élèves</span>
+</div>
+<div class="divide-y-[0.5px] divide-outline-variant">
+<!-- Student Item -->
+<div class="p-4 flex items-center justify-between hover:bg-surface-container-low transition-colors">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center font-bold text-primary text-xs">MB</div>
+<div>
+<p class="text-sm font-semibold text-on-surface leading-none">MABIALA Bénédicte</p>
+<p class="text-xs text-on-surface-variant mt-1">Dossier complet • Inscription #2024-089</p>
+</div>
+</div>
+<button class="px-3 py-1.5 text-xs font-bold bg-primary text-on-primary rounded-lg hover:brightness-110 transition-all">Affecter classe</button>
+</div>
+<div class="p-4 flex items-center justify-between hover:bg-surface-container-low transition-colors">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center font-bold text-primary text-xs">ND</div>
+<div>
+<p class="text-sm font-semibold text-on-surface leading-none">NGOUABI Dieudonné</p>
+<p class="text-xs text-on-surface-variant mt-1">Dossier complet • Inscription #2024-092</p>
+</div>
+</div>
+<button class="px-3 py-1.5 text-xs font-bold bg-primary text-on-primary rounded-lg hover:brightness-110 transition-all">Affecter classe</button>
+</div>
+<div class="p-4 flex items-center justify-between hover:bg-surface-container-low transition-colors">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center font-bold text-primary text-xs">OK</div>
+<div>
+<p class="text-sm font-semibold text-on-surface leading-none">OKO Kévin</p>
+<p class="text-xs text-on-surface-variant mt-1">Dossier complet • Inscription #2024-095</p>
+</div>
+</div>
+<button class="px-3 py-1.5 text-xs font-bold bg-primary text-on-primary rounded-lg hover:brightness-110 transition-all">Affecter classe</button>
+</div>
+</div>
+<div class="p-3 bg-surface-container-low text-center">
+<button class="text-[11px] font-bold text-primary hover:underline">Voir tous les dossiers</button>
+</div>
+</div>
+<!-- Absences Validation -->
+<div class="bg-surface-container-lowest hairline-border rounded-xl grain-overlay">
+<div class="p-5 border-b-[0.5px] border-outline-variant flex justify-between items-center">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-error" data-icon="event_busy">event_busy</span>
+<h2 class="text-sm font-bold text-on-surface uppercase tracking-wide">Justificatifs à valider</h2>
+</div>
+</div>
+<div class="divide-y-[0.5px] divide-outline-variant">
+<!-- Absence Item -->
+<div class="p-4 flex items-center justify-between hover:bg-surface-container-low transition-colors">
+<div class="flex-1">
+<div class="flex items-center gap-2">
+<p class="text-sm font-semibold text-on-surface">TSIBA Marcelle</p>
+<span class="px-1.5 py-0.5 bg-slate-100 text-slate-600 text-[9px] font-bold rounded">2nde C</span>
+</div>
+<p class="text-xs text-on-surface-variant mt-1">Absence du 12/10 au 14/10 • Certificat Médical</p>
+</div>
+<div class="flex gap-2">
+<button class="p-2 text-error hover:bg-error/5 rounded-lg border-[0.5px] border-error/20 transition-colors">
+<span class="material-symbols-outlined" data-icon="close">close</span>
+</button>
+<button class="p-2 text-emerald-600 hover:bg-emerald-50 rounded-lg border-[0.5px] border-emerald-200 transition-colors">
+<span class="material-symbols-outlined" data-icon="check">check</span>
+</button>
+</div>
+</div>
+<div class="p-4 flex items-center justify-between hover:bg-surface-container-low transition-colors">
+<div class="flex-1">
+<div class="flex items-center gap-2">
+<p class="text-sm font-semibold text-on-surface">KOUMBA Yves</p>
+<span class="px-1.5 py-0.5 bg-slate-100 text-slate-600 text-[9px] font-bold rounded">Tle D1</span>
+</div>
+<p class="text-xs text-on-surface-variant mt-1">Retard du 14/10 • Mot parental</p>
+</div>
+<div class="flex gap-2">
+<button class="p-2 text-error hover:bg-error/5 rounded-lg border-[0.5px] border-error/20 transition-colors">
+<span class="material-symbols-outlined" data-icon="close">close</span>
+</button>
+<button class="p-2 text-emerald-600 hover:bg-emerald-50 rounded-lg border-[0.5px] border-emerald-200 transition-colors">
+<span class="material-symbols-outlined" data-icon="check">check</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column: Finances (40%) -->
+<div class="col-span-10 lg:col-span-4 space-y-8">
+<!-- Financial Stats -->
+<div class="bg-[#115ea2] rounded-xl p-6 grain-overlay text-white relative overflow-hidden">
+<div class="absolute -right-4 -bottom-4 opacity-10">
+<span class="material-symbols-outlined !text-[120px]" data-icon="account_balance_wallet">account_balance_wallet</span>
+</div>
+<p class="text-xs font-bold uppercase tracking-widest opacity-80 mb-2">Paiements du jour</p>
+<div class="flex items-baseline gap-2">
+<span class="text-3xl font-extrabold tracking-tight">185 000</span>
+<span class="text-sm font-bold opacity-80">FCFA</span>
+</div>
+<div class="mt-4 pt-4 border-t border-white/10 flex justify-between items-end">
+<div>
+<p class="text-[10px] opacity-70">Encaissé par :</p>
+<p class="text-xs font-semibold">Secrétariat Administration</p>
+</div>
+<div class="text-right">
+<p class="text-[10px] opacity-70">État :</p>
+<p class="text-xs font-bold text-emerald-400">Ouvert</p>
+</div>
+</div>
+</div>
+<!-- Recent Payments List -->
+<div class="bg-surface-container-lowest hairline-border rounded-xl grain-overlay">
+<div class="p-5 border-b-[0.5px] border-outline-variant flex items-center gap-3">
+<span class="material-symbols-outlined text-tertiary" data-icon="history">history</span>
+<h2 class="text-sm font-bold text-on-surface uppercase tracking-wide">Derniers encaissements</h2>
+</div>
+<div class="divide-y-[0.5px] divide-outline-variant">
+<!-- Transaction Item -->
+<div class="p-4 hover:bg-surface-container-low transition-colors">
+<div class="flex justify-between items-start mb-1">
+<p class="text-sm font-semibold text-on-surface">MAKOSSO Jean</p>
+<p class="text-[11px] font-bold text-on-surface">45 000 FCFA</p>
+</div>
+<div class="flex justify-between items-center">
+<p class="text-[10px] text-on-surface-variant">Scolarité • Tranche 1</p>
+<p class="text-[10px] font-medium text-slate-400 italic">10:45</p>
+</div>
+</div>
+<div class="p-4 hover:bg-surface-container-low transition-colors">
+<div class="flex justify-between items-start mb-1">
+<p class="text-sm font-semibold text-on-surface">MOUSSA Amina</p>
+<p class="text-[11px] font-bold text-on-surface">15 000 FCFA</p>
+</div>
+<div class="flex justify-between items-center">
+<p class="text-[10px] text-on-surface-variant">Frais de dossier</p>
+<p class="text-[10px] font-medium text-slate-400 italic">10:12</p>
+</div>
+</div>
+<div class="p-4 hover:bg-surface-container-low transition-colors">
+<div class="flex justify-between items-start mb-1">
+<p class="text-sm font-semibold text-on-surface">EBINA Fabrice</p>
+<p class="text-[11px] font-bold text-on-surface">65 000 FCFA</p>
+</div>
+<div class="flex justify-between items-center">
+<p class="text-[10px] text-on-surface-variant">Scolarité • Tranche 2</p>
+<p class="text-[10px] font-medium text-slate-400 italic">09:55</p>
+</div>
+</div>
+<div class="p-4 hover:bg-surface-container-low transition-colors">
+<div class="flex justify-between items-start mb-1">
+<p class="text-sm font-semibold text-on-surface">BOUANGA Sarah</p>
+<p class="text-[11px] font-bold text-on-surface">5 000 FCFA</p>
+</div>
+<div class="flex justify-between items-center">
+<p class="text-[10px] text-on-surface-variant">Certificat de scolarité</p>
+<p class="text-[10px] font-medium text-slate-400 italic">08:30</p>
+</div>
+</div>
+<div class="p-4 hover:bg-surface-container-low transition-colors">
+<div class="flex justify-between items-start mb-1">
+<p class="text-sm font-semibold text-on-surface">LEKAKA Paul</p>
+<p class="text-[11px] font-bold text-on-surface">55 000 FCFA</p>
+</div>
+<div class="flex justify-between items-center">
+<p class="text-[10px] text-on-surface-variant">Scolarité • Tranche 1</p>
+<p class="text-[10px] font-medium text-slate-400 italic">Hier</p>
+</div>
+</div>
+</div>
+<div class="p-3 border-t-[0.5px] border-outline-variant bg-surface-container-low">
+<button class="w-full py-2 bg-surface-container-lowest hairline-border rounded-lg text-xs font-bold text-[#115ea2] hover:bg-white transition-colors">
+                            Consulter le journal de caisse
+                        </button>
+</div>
+</div>
+</div>
+</div>
+</main>
+</body></html>

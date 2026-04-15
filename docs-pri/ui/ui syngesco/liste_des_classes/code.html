@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+
+<html class="light" lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "secondary-fixed": "#d3e4ff",
+                    "on-primary-fixed-variant": "#004882",
+                    "primary-fixed-dim": "#a2c9ff",
+                    "surface-container-lowest": "#ffffff",
+                    "primary-fixed": "#d3e4ff",
+                    "secondary": "#4b607c",
+                    "primary": "#115ea2",
+                    "primary-container": "#3777bd",
+                    "on-error": "#ffffff",
+                    "on-error-container": "#93000a",
+                    "surface-bright": "#f6f9ff",
+                    "on-primary": "#ffffff",
+                    "on-surface": "#131d24",
+                    "tertiary-fixed": "#ffdeaa",
+                    "on-tertiary-fixed-variant": "#5f4100",
+                    "inverse-primary": "#a2c9ff",
+                    "on-tertiary-fixed": "#271900",
+                    "inverse-surface": "#28313a",
+                    "on-secondary-container": "#4e627e",
+                    "secondary-container": "#cadeff",
+                    "outline-variant": "#c1c7d2",
+                    "on-surface-variant": "#414751",
+                    "error-container": "#ffdad6",
+                    "outline": "#727782",
+                    "surface": "#f6f9ff",
+                    "on-tertiary": "#ffffff",
+                    "surface-container-highest": "#dae4ef",
+                    "error": "#ba1a1a",
+                    "background": "#f6f9ff",
+                    "surface-dim": "#d1dbe6",
+                    "surface-container-low": "#ecf5ff",
+                    "surface-container": "#e5effa",
+                    "tertiary-fixed-dim": "#f9bc4b",
+                    "tertiary": "#7a5500",
+                    "on-secondary-fixed-variant": "#344863",
+                    "on-secondary-fixed": "#041c35",
+                    "on-secondary": "#ffffff",
+                    "on-background": "#131d24",
+                    "surface-tint": "#1660a5",
+                    "surface-container-high": "#dfe9f4",
+                    "on-primary-fixed": "#001c38",
+                    "secondary-fixed-dim": "#b3c8e8",
+                    "surface-variant": "#dae4ef",
+                    "on-tertiary-container": "#fffbff",
+                    "on-primary-container": "#fdfcff",
+                    "tertiary-container": "#9a6c00",
+                    "inverse-on-surface": "#e8f2fd"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "fontFamily": {
+                    "headline": ["Plus Jakarta Sans"],
+                    "body": ["Plus Jakarta Sans"],
+                    "label": ["Plus Jakarta Sans"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .fractal-grain {
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+            opacity: 0.03;
+            pointer-events: none;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .hairline-border { border: 0.5px solid rgba(193, 199, 210, 0.5); }
+    </style>
+</head>
+<body class="bg-surface-container-low text-on-surface min-h-screen">
+<div class="fixed inset-0 fractal-grain z-50"></div>
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 h-screen w-[280px] border-r-[0.5px] border-slate-300/50 dark:border-slate-700/50 bg-slate-50/80 dark:bg-slate-900/80 backdrop-blur-md z-40 flex flex-col py-6 px-4 font-['Plus_Jakarta_Sans'] text-sm font-medium tracking-tight">
+<div class="mb-10 px-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 bg-primary rounded flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined text-lg">school</span>
+</div>
+<div>
+<h1 class="text-xl font-semibold tracking-tighter text-blue-800 dark:text-blue-300">SYNGESCO</h1>
+<p class="text-[10px] uppercase tracking-[0.1em] text-slate-500 font-bold">Gestion Scolaire RDC</p>
+</div>
+</div>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-3 px-4 py-2.5 rounded-lg text-slate-500 dark:text-slate-400 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 transition-colors active:scale-[0.98] transition-transform duration-150" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+                Tableau de Bord
+            </a>
+<a class="flex items-center gap-3 px-4 py-2.5 rounded-lg text-blue-700 dark:text-blue-400 font-bold border-r-2 border-blue-700 dark:border-blue-400 bg-slate-200/50" href="#">
+<span class="material-symbols-outlined">group</span>
+                Élèves
+            </a>
+<a class="flex items-center gap-3 px-4 py-2.5 rounded-lg text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-100 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 transition-colors active:scale-[0.98] transition-transform duration-150" href="#">
+<span class="material-symbols-outlined">badge</span>
+                Personnel
+            </a>
+<a class="flex items-center gap-3 px-4 py-2.5 rounded-lg text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-100 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 transition-colors active:scale-[0.98] transition-transform duration-150" href="#">
+<span class="material-symbols-outlined">payments</span>
+                Finances
+            </a>
+<a class="flex items-center gap-3 px-4 py-2.5 rounded-lg text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-100 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 transition-colors active:scale-[0.98] transition-transform duration-150" href="#">
+<span class="material-symbols-outlined">analytics</span>
+                Rapports
+            </a>
+<a class="flex items-center gap-3 px-4 py-2.5 rounded-lg text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-100 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 transition-colors active:scale-[0.98] transition-transform duration-150" href="#">
+<span class="material-symbols-outlined">settings</span>
+                Paramètres
+            </a>
+</nav>
+<div class="mt-auto border-t border-slate-300/50 pt-4 space-y-1">
+<button class="w-full flex items-center gap-3 px-4 py-2.5 rounded-lg bg-primary text-on-primary font-semibold mb-4 active:scale-[0.98] transition-transform">
+<span class="material-symbols-outlined">add</span>
+                Nouvelle Inscription
+            </button>
+<a class="flex items-center gap-3 px-4 py-2.5 rounded-lg text-slate-500 hover:bg-slate-200/50 transition-colors" href="#">
+<span class="material-symbols-outlined">help</span>
+                Aide
+            </a>
+<a class="flex items-center gap-3 px-4 py-2.5 rounded-lg text-slate-500 hover:bg-slate-200/50 transition-colors" href="#">
+<span class="material-symbols-outlined">logout</span>
+                Déconnexion
+            </a>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="ml-[280px] min-h-screen">
+<!-- TopNavBar -->
+<header class="fixed top-0 right-0 left-[280px] h-[52px] border-b-[0.5px] border-slate-300/50 dark:border-slate-700/50 bg-slate-50/80 dark:bg-slate-900/80 backdrop-blur-md flex items-center justify-between px-6 z-40">
+<div class="flex items-center flex-1">
+<div class="relative w-full max-w-md">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-lg">search</span>
+<input class="w-full pl-10 pr-4 py-1.5 bg-surface-container-lowest border-none rounded-lg text-sm focus:ring-1 focus:ring-primary/20" placeholder="Rechercher une classe, un élève..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 text-slate-500 hover:bg-slate-100 rounded-full transition-colors relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full border-2 border-white"></span>
+</button>
+<button class="p-2 text-slate-500 hover:bg-slate-100 rounded-full transition-colors">
+<span class="material-symbols-outlined">history</span>
+</button>
+<div class="h-8 w-[0.5px] bg-slate-300 mx-2"></div>
+<div class="flex items-center gap-3">
+<div class="text-right">
+<p class="text-[10px] font-bold uppercase tracking-wider text-slate-500">Administrateur</p>
+<p class="text-xs font-semibold">M. Makosso</p>
+</div>
+<img class="w-8 h-8 rounded-full object-cover hairline-border" data-alt="professional portrait of a central african man in a business suit with a friendly expression" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBs0if63Ife4skv-cIDo7APDqIvRthG39r2nYDKKihRwiaDXKximcwOK617GeUfryXBod9pzMGEebqlLqrGpQNJzLocoITvh3LE75PMqfZFqIRyiMrGvXQ5RGCcFt54RUhgL0ht-PPci-NhQ4VGp5J_d4IrSuA4vqWUj_ieMFLEPMgzkrWOUL5w9PMYh91dxkrwwBHloXQ8RhukApaE_GDFWgUeaSlUnx0tvNgRi-k60dcuUoMm1HmGMrt4PuwJKD28CtRswxEP0SIf"/>
+</div>
+</div>
+</header>
+<!-- Page Header -->
+<div class="pt-[80px] px-8 pb-6 flex items-end justify-between">
+<div>
+<nav class="flex items-center gap-2 text-[10px] uppercase font-bold tracking-widest text-slate-500 mb-2">
+<span>Année Scolaire 2023-2024</span>
+<span class="material-symbols-outlined text-[12px]">chevron_right</span>
+<span class="text-primary">Organisation</span>
+</nav>
+<h2 class="text-3xl font-bold tracking-tight text-on-surface">Classes</h2>
+<p class="text-slate-500 text-sm mt-1">Gestion des effectifs et répartition pédagogique de l'établissement.</p>
+</div>
+<button class="bg-primary text-on-primary px-5 py-2.5 rounded-lg font-semibold text-sm flex items-center gap-2 active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-lg">add_circle</span>
+                Créer une classe
+            </button>
+</div>
+<!-- Content Area: Classes Table -->
+<div class="px-8 pb-12">
+<div class="bg-surface-container-lowest rounded-xl hairline-border overflow-hidden">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low/50 border-b-[0.5px] border-outline-variant">
+<th class="px-6 py-4 text-[11px] font-bold uppercase tracking-widest text-slate-500">Libellé</th>
+<th class="px-6 py-4 text-[11px] font-bold uppercase tracking-widest text-slate-500">Niveau</th>
+<th class="px-6 py-4 text-[11px] font-bold uppercase tracking-widest text-slate-500">Professeur Principal</th>
+<th class="px-6 py-4 text-[11px] font-bold uppercase tracking-widest text-slate-500">Effectif / Capacité</th>
+<th class="px-6 py-4 text-[11px] font-bold uppercase tracking-widest text-slate-500">Statut</th>
+<th class="px-6 py-4 text-[11px] font-bold uppercase tracking-widest text-slate-500 text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-100">
+<!-- Row 1: Over capacity -->
+<tr class="hover:bg-slate-50/80 transition-colors group">
+<td class="px-6 py-4">
+<div class="font-bold text-on-surface">6ème A</div>
+<div class="text-[10px] text-slate-400">ID: CL-2024-001</div>
+</td>
+<td class="px-6 py-4">
+<span class="text-sm font-medium">Premier Cycle</span>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<div class="w-7 h-7 rounded-full bg-blue-100 flex items-center justify-center text-blue-700 text-[10px] font-bold">BN</div>
+<span class="text-sm">B. N'Goma</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="w-full max-w-[140px]">
+<div class="flex justify-between text-[10px] mb-1 font-bold">
+<span class="text-error">52 / 50</span>
+<span class="text-error">104%</span>
+</div>
+<div class="h-1.5 w-full bg-slate-100 rounded-full overflow-hidden">
+<div class="h-full bg-error rounded-full" style="width: 100%"></div>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-error-container text-on-error-container text-[10px] font-bold uppercase tracking-tight">
+<span class="w-1.5 h-1.5 rounded-full bg-error"></span>
+                                    Sureffectif
+                                </span>
+</td>
+<td class="px-6 py-4 text-right">
+<div class="opacity-0 group-hover:opacity-100 transition-opacity flex justify-end gap-2">
+<button class="p-1.5 text-slate-400 hover:text-primary transition-colors"><span class="material-symbols-outlined text-lg">edit</span></button>
+<button class="p-1.5 text-slate-400 hover:text-primary transition-colors"><span class="material-symbols-outlined text-lg">visibility</span></button>
+<button class="p-1.5 text-slate-400 hover:text-error transition-colors"><span class="material-symbols-outlined text-lg">delete</span></button>
+</div>
+</td>
+</tr>
+<!-- Row 2: Normal -->
+<tr class="hover:bg-slate-50/80 transition-colors group">
+<td class="px-6 py-4">
+<div class="font-bold text-on-surface">3ème B</div>
+<div class="text-[10px] text-slate-400">ID: CL-2024-042</div>
+</td>
+<td class="px-6 py-4">
+<span class="text-sm font-medium">Premier Cycle</span>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<div class="w-7 h-7 rounded-full bg-teal-100 flex items-center justify-center text-teal-700 text-[10px] font-bold">MM</div>
+<span class="text-sm">M. Mabiala</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="w-full max-w-[140px]">
+<div class="flex justify-between text-[10px] mb-1 font-bold">
+<span class="text-slate-600">38 / 45</span>
+<span class="text-slate-400">84%</span>
+</div>
+<div class="h-1.5 w-full bg-slate-100 rounded-full overflow-hidden">
+<div class="h-full bg-primary rounded-full" style="width: 84%"></div>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-success-container text-teal-700 text-[10px] font-bold uppercase tracking-tight">
+<span class="w-1.5 h-1.5 rounded-full bg-teal-500"></span>
+                                    Optimal
+                                </span>
+</td>
+<td class="px-6 py-4 text-right">
+<div class="opacity-0 group-hover:opacity-100 transition-opacity flex justify-end gap-2">
+<button class="p-1.5 text-slate-400 hover:text-primary transition-colors"><span class="material-symbols-outlined text-lg">edit</span></button>
+<button class="p-1.5 text-slate-400 hover:text-primary transition-colors"><span class="material-symbols-outlined text-lg">visibility</span></button>
+<button class="p-1.5 text-slate-400 hover:text-error transition-colors"><span class="material-symbols-outlined text-lg">delete</span></button>
+</div>
+</td>
+</tr>
+<!-- Row 3: Warning Missing Subjects -->
+<tr class="hover:bg-slate-50/80 transition-colors group">
+<td class="px-6 py-4">
+<div class="font-bold text-on-surface">Terminale S</div>
+<div class="text-[10px] text-slate-400">ID: CL-2024-098</div>
+</td>
+<td class="px-6 py-4">
+<span class="text-sm font-medium">Second Cycle</span>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<div class="w-7 h-7 rounded-full bg-amber-100 flex items-center justify-center text-amber-700 text-[10px] font-bold">TK</div>
+<span class="text-sm">T. Kouka</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="w-full max-w-[140px]">
+<div class="flex justify-between text-[10px] mb-1 font-bold">
+<span class="text-slate-600">22 / 30</span>
+<span class="text-slate-400">73%</span>
+</div>
+<div class="h-1.5 w-full bg-slate-100 rounded-full overflow-hidden">
+<div class="h-full bg-primary rounded-full" style="width: 73%"></div>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex flex-col gap-1">
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed-variant text-[10px] font-bold uppercase tracking-tight">
+<span class="material-symbols-outlined text-[12px]">warning</span>
+                                        Déficit Matières
+                                    </span>
+<span class="text-[9px] text-slate-400 italic">Maths, Physique non couv.</span>
+</div>
+</td>
+<td class="px-6 py-4 text-right">
+<div class="opacity-0 group-hover:opacity-100 transition-opacity flex justify-end gap-2">
+<button class="p-1.5 text-slate-400 hover:text-primary transition-colors"><span class="material-symbols-outlined text-lg">edit</span></button>
+<button class="p-1.5 text-slate-400 hover:text-primary transition-colors"><span class="material-symbols-outlined text-lg">visibility</span></button>
+<button class="p-1.5 text-slate-400 hover:text-error transition-colors"><span class="material-symbols-outlined text-lg">delete</span></button>
+</div>
+</td>
+</tr>
+<!-- Row 4: Normal -->
+<tr class="hover:bg-slate-50/80 transition-colors group">
+<td class="px-6 py-4">
+<div class="font-bold text-on-surface">5ème C</div>
+<div class="text-[10px] text-slate-400">ID: CL-2024-015</div>
+</td>
+<td class="px-6 py-4">
+<span class="text-sm font-medium">Premier Cycle</span>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<div class="w-7 h-7 rounded-full bg-purple-100 flex items-center justify-center text-purple-700 text-[10px] font-bold">SL</div>
+<span class="text-sm">S. Loundou</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="w-full max-w-[140px]">
+<div class="flex justify-between text-[10px] mb-1 font-bold">
+<span class="text-slate-600">45 / 50</span>
+<span class="text-slate-400">90%</span>
+</div>
+<div class="h-1.5 w-full bg-slate-100 rounded-full overflow-hidden">
+<div class="h-full bg-primary rounded-full" style="width: 90%"></div>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-slate-100 text-slate-500 text-[10px] font-bold uppercase tracking-tight">
+<span class="w-1.5 h-1.5 rounded-full bg-slate-400"></span>
+                                    Stable
+                                </span>
+</td>
+<td class="px-6 py-4 text-right">
+<div class="opacity-0 group-hover:opacity-100 transition-opacity flex justify-end gap-2">
+<button class="p-1.5 text-slate-400 hover:text-primary transition-colors"><span class="material-symbols-outlined text-lg">edit</span></button>
+<button class="p-1.5 text-slate-400 hover:text-primary transition-colors"><span class="material-symbols-outlined text-lg">visibility</span></button>
+<button class="p-1.5 text-slate-400 hover:text-error transition-colors"><span class="material-symbols-outlined text-lg">delete</span></button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+<!-- Pagination / Footer of Table -->
+<div class="px-6 py-4 bg-slate-50/50 border-t border-slate-100 flex items-center justify-between">
+<p class="text-xs text-slate-500">Affichage de <span class="font-bold text-on-surface">4</span> sur <span class="font-bold text-on-surface">24</span> classes au total</p>
+<div class="flex items-center gap-1">
+<button class="p-2 rounded-lg hover:bg-slate-200 transition-colors disabled:opacity-30" disabled="">
+<span class="material-symbols-outlined text-lg">chevron_left</span>
+</button>
+<button class="w-8 h-8 rounded-lg bg-primary text-on-primary text-xs font-bold">1</button>
+<button class="w-8 h-8 rounded-lg hover:bg-slate-200 text-xs font-bold">2</button>
+<button class="w-8 h-8 rounded-lg hover:bg-slate-200 text-xs font-bold">3</button>
+<button class="p-2 rounded-lg hover:bg-slate-200 transition-colors">
+<span class="material-symbols-outlined text-lg">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Quick Stats Bento -->
+<div class="mt-8 grid grid-cols-1 md:grid-cols-3 gap-6">
+<div class="p-6 bg-surface-container-lowest rounded-xl hairline-border">
+<div class="flex items-center justify-between mb-4">
+<span class="material-symbols-outlined p-2 bg-blue-50 text-blue-700 rounded-lg">groups</span>
+<span class="text-[10px] font-bold text-teal-600 bg-teal-50 px-2 py-0.5 rounded">+4.2%</span>
+</div>
+<p class="text-slate-500 text-xs font-bold uppercase tracking-wider mb-1">Moyenne Élèves / Classe</p>
+<h3 class="text-2xl font-bold">42.5</h3>
+</div>
+<div class="p-6 bg-surface-container-lowest rounded-xl hairline-border">
+<div class="flex items-center justify-between mb-4">
+<span class="material-symbols-outlined p-2 bg-amber-50 text-amber-700 rounded-lg">priority_high</span>
+</div>
+<p class="text-slate-500 text-xs font-bold uppercase tracking-wider mb-1">Classes en Alerte</p>
+<h3 class="text-2xl font-bold text-error">03</h3>
+</div>
+<div class="p-6 bg-primary text-on-primary rounded-xl overflow-hidden relative group">
+<div class="absolute inset-0 fractal-grain"></div>
+<div class="relative z-10">
+<div class="flex items-center justify-between mb-4">
+<span class="material-symbols-outlined p-2 bg-white/20 text-white rounded-lg">space_dashboard</span>
+</div>
+<p class="text-white/70 text-xs font-bold uppercase tracking-wider mb-1">Capacité Totale Restante</p>
+<h3 class="text-2xl font-bold">128 places</h3>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Contextual FAB (Hidden on this view as per prompt, but template ready) -->
+</body></html>

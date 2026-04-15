@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+
+<html class="light" lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Statistiques Départementales | SYNGESCO</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-image: radial-gradient(#115ea205 1px, transparent 0);
+            background-size: 24px 24px;
+        }
+        .grain-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 9999;
+            opacity: 0.03;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface-container-high": "#dfe9f4",
+                      "on-primary-container": "#fdfcff",
+                      "outline": "#727782",
+                      "surface-tint": "#1660a5",
+                      "on-background": "#131d24",
+                      "primary": "#115ea2",
+                      "on-tertiary-container": "#fffbff",
+                      "tertiary": "#7a5500",
+                      "surface-container-lowest": "#ffffff",
+                      "primary-fixed-dim": "#a2c9ff",
+                      "secondary-container": "#cadeff",
+                      "on-secondary": "#ffffff",
+                      "tertiary-fixed-dim": "#f9bc4b",
+                      "surface-dim": "#d1dbe6",
+                      "on-secondary-fixed-variant": "#344863",
+                      "on-tertiary-fixed-variant": "#5f4100",
+                      "secondary-fixed-dim": "#b3c8e8",
+                      "inverse-primary": "#a2c9ff",
+                      "on-error": "#ffffff",
+                      "surface-container-highest": "#dae4ef",
+                      "on-secondary-container": "#4e627e",
+                      "secondary": "#4b607c",
+                      "on-surface": "#131d24",
+                      "on-tertiary-fixed": "#271900",
+                      "tertiary-container": "#9a6c00",
+                      "on-primary-fixed": "#001c38",
+                      "on-secondary-fixed": "#041c35",
+                      "surface-container-low": "#ecf5ff",
+                      "on-tertiary": "#ffffff",
+                      "surface": "#f6f9ff",
+                      "surface-bright": "#f6f9ff",
+                      "error-container": "#ffdad6",
+                      "error": "#ba1a1a",
+                      "background": "#f6f9ff",
+                      "on-surface-variant": "#414751",
+                      "primary-fixed": "#d3e4ff",
+                      "surface-variant": "#dae4ef",
+                      "outline-variant": "#c1c7d2",
+                      "on-primary-fixed-variant": "#004882",
+                      "on-primary": "#ffffff",
+                      "primary-container": "#3777bd",
+                      "on-error-container": "#93000a",
+                      "inverse-surface": "#28313a",
+                      "tertiary-fixed": "#ffdeaa",
+                      "surface-container": "#e5effa",
+                      "inverse-on-surface": "#e8f2fd",
+                      "secondary-fixed": "#d3e4ff"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "fontFamily": {
+                      "headline": ["Plus Jakarta Sans"],
+                      "body": ["Plus Jakarta Sans"],
+                      "label": ["Plus Jakarta Sans"]
+              }
+            },
+          },
+        }
+    </script>
+</head>
+<body class="bg-surface text-on-surface">
+<div class="grain-overlay"></div>
+<!-- Sidebar Navigation -->
+<aside class="fixed left-0 top-0 h-full w-[280px] bg-white/80 dark:bg-slate-900/80 backdrop-blur-md border-r-[0.5px] border-outline-variant z-50 flex flex-col pt-8 pb-6">
+<div class="px-8 mb-12 flex items-center gap-3">
+<div class="w-10 h-10 bg-primary flex items-center justify-center rounded">
+<span class="material-symbols-outlined text-white" style="font-variation-settings: 'FILL' 1;">account_balance</span>
+</div>
+<div>
+<h1 class="text-xl font-bold tracking-tight text-slate-900 leading-none">SYNGESCO</h1>
+<p class="text-[10px] font-bold uppercase tracking-[0.1em] text-primary mt-1">National Supervision</p>
+</div>
+</div>
+<nav class="flex-1 px-4 space-y-1">
+<a class="flex items-center gap-4 px-4 py-3 text-slate-600 hover:bg-slate-100/50 transition-all active:translate-x-1" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="dashboard">dashboard</span>
+<span class="font-plus-jakarta-sans text-[13px] font-medium tracking-wide uppercase">Dashboard</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 text-slate-600 hover:bg-slate-100/50 transition-all active:translate-x-1" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="map">map</span>
+<span class="font-plus-jakarta-sans text-[13px] font-medium tracking-wide uppercase">School Mapping</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 text-slate-600 hover:bg-slate-100/50 transition-all active:translate-x-1" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="calendar_today">calendar_today</span>
+<span class="font-plus-jakarta-sans text-[13px] font-medium tracking-wide uppercase">Academic Years</span>
+</a>
+<!-- Active State -->
+<a class="flex items-center gap-4 px-4 py-3 text-blue-700 border-r-2 border-blue-700 bg-blue-50/50 transition-all active:translate-x-1" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="analytics" style="font-variation-settings: 'FILL' 1;">analytics</span>
+<span class="font-plus-jakarta-sans text-[13px] font-medium tracking-wide uppercase">Statistics</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 text-slate-600 hover:bg-slate-100/50 transition-all active:translate-x-1" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="verified_user">verified_user</span>
+<span class="font-plus-jakarta-sans text-[13px] font-medium tracking-wide uppercase">Inspections</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 text-slate-600 hover:bg-slate-100/50 transition-all active:translate-x-1" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="group">group</span>
+<span class="font-plus-jakarta-sans text-[13px] font-medium tracking-wide uppercase">User Management</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 text-slate-600 hover:bg-slate-100/50 transition-all active:translate-x-1" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="settings">settings</span>
+<span class="font-plus-jakarta-sans text-[13px] font-medium tracking-wide uppercase">System Configuration</span>
+</a>
+</nav>
+<div class="px-8 mt-auto pt-8 border-t-[0.5px] border-outline-variant">
+<div class="flex items-center gap-3">
+<img alt="Inspector profile" class="w-10 h-10 rounded-full object-cover border-[0.5px] border-outline-variant" data-alt="portrait of a professional mature african male government official in a white shirt and dark blue blazer" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCszvxfDKsNtdsFASEA9Y-9xFAO6zsY5ZB1PIE03RecUaT-oxIz8sAPwg7jzlRp-QyQTWW9ZZyBO2AvR7YgFQE7nynP01uazVya3lsuKFoyJpnO8W9LdORcPx52B7ivcJqEdZJIHqSmIEAbQACLGmWW92mZ35TdcmlK-_ymGV-Fmij7fwO0gk_07CegW5IEktuW-PoxCnFYFSaoPesJXvlra69WRo5AF6gSkfq4YGKvatI0Rusl4Jy_ANL6pVjP8IJ2jbhODiwRjvDL"/>
+<div>
+<p class="text-[13px] font-bold text-slate-900">M. N'Goma</p>
+<p class="text-[11px] text-slate-500 uppercase font-semibold">Inspecteur Régional</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="ml-[280px]">
+<!-- Top Bar -->
+<header class="h-16 sticky top-0 bg-white/80 backdrop-blur-md border-b-[0.5px] border-outline-variant z-40 flex items-center justify-between px-10">
+<div class="flex items-center gap-4">
+<span class="text-slate-400">/</span>
+<h2 class="text-sm font-medium text-slate-900 tracking-tight">Statistiques Départementales — Kouilou</h2>
+</div>
+<div class="flex items-center gap-6">
+<div class="relative">
+<span class="material-symbols-outlined text-slate-500 text-[20px] hover:text-primary cursor-pointer">notifications</span>
+<span class="absolute top-0 right-0 w-2 h-2 bg-error rounded-full border-2 border-white"></span>
+</div>
+<div class="h-8 w-[0.5px] bg-outline-variant"></div>
+<div class="flex items-center gap-2 text-slate-500 hover:text-primary cursor-pointer">
+<span class="material-symbols-outlined text-[20px]">filter_list</span>
+<span class="text-xs font-semibold uppercase tracking-wider">Filtres</span>
+</div>
+</div>
+</header>
+<!-- Canvas -->
+<div class="p-10 max-w-[1400px] mx-auto space-y-10">
+<!-- Hero Stats Grid -->
+<section class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<!-- KPI 1 -->
+<div class="bg-surface-container-lowest border-[0.5px] border-outline-variant p-6 flex flex-col justify-between">
+<div class="flex justify-between items-start">
+<span class="text-[11px] font-bold text-slate-500 uppercase tracking-widest leading-none">Taux d'Inspection</span>
+<span class="material-symbols-outlined text-primary text-[20px]">task_alt</span>
+</div>
+<div class="mt-4">
+<div class="text-4xl font-semibold text-slate-900 tracking-tighter">84.2<span class="text-2xl">%</span></div>
+<div class="flex items-center gap-2 mt-2">
+<span class="text-[11px] font-bold text-emerald-600 bg-emerald-50 px-1.5 py-0.5">+2.4%</span>
+<span class="text-[11px] text-slate-400">depuis le dernier trimestre</span>
+</div>
+</div>
+</div>
+<!-- KPI 2 -->
+<div class="bg-surface-container-lowest border-[0.5px] border-outline-variant p-6 flex flex-col justify-between relative overflow-hidden">
+<div class="flex justify-between items-start">
+<span class="text-[11px] font-bold text-slate-500 uppercase tracking-widest leading-none">Alertes Critiques</span>
+<span class="material-symbols-outlined text-error text-[20px]">warning</span>
+</div>
+<div class="mt-4">
+<div class="text-4xl font-semibold text-slate-900 tracking-tighter">12</div>
+<div class="flex items-center gap-2 mt-2">
+<span class="text-[11px] font-bold text-error bg-error-container px-1.5 py-0.5">-4 unités</span>
+<span class="text-[11px] text-slate-400">Établissements prioritaires</span>
+</div>
+</div>
+</div>
+<!-- KPI 3 -->
+<div class="bg-surface-container-lowest border-[0.5px] border-outline-variant p-6 flex flex-col justify-between">
+<div class="flex justify-between items-start">
+<span class="text-[11px] font-bold text-slate-500 uppercase tracking-widest leading-none">Taux de Collecte</span>
+<span class="material-symbols-outlined text-secondary text-[20px]">payments</span>
+</div>
+<div class="mt-4">
+<div class="text-4xl font-semibold text-slate-900 tracking-tighter">91.8<span class="text-2xl">%</span></div>
+<div class="flex items-center gap-2 mt-2">
+<span class="text-[11px] font-bold text-slate-500 bg-slate-100 px-1.5 py-0.5">Stable</span>
+<span class="text-[11px] text-slate-400">Objectif: 95%</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Main Content Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-10">
+<!-- Performance Chart Section -->
+<section class="lg:col-span-2 space-y-6">
+<div class="flex items-center justify-between">
+<div>
+<h3 class="text-lg font-semibold text-slate-900 tracking-tight">Performance par Niveau</h3>
+<p class="text-xs text-slate-500">Moyennes départementales comparatives par cycle d'enseignement</p>
+</div>
+<div class="flex gap-2">
+<button class="text-[10px] font-bold uppercase tracking-widest text-primary border-[0.5px] border-primary px-3 py-1.5 hover:bg-primary hover:text-white transition-colors">Exporter PDF</button>
+</div>
+</div>
+<div class="bg-surface-container-lowest border-[0.5px] border-outline-variant p-8 aspect-[16/9] flex items-end justify-between gap-4">
+<!-- Chart Bar 1 -->
+<div class="flex-1 flex flex-col items-center group">
+<div class="relative w-full bg-slate-50 h-64 border-x-[0.5px] border-slate-100 flex items-end">
+<div class="absolute inset-x-0 bottom-0 bg-primary/20 h-[72%] transition-all group-hover:bg-primary/30"></div>
+<div class="absolute inset-x-4 bottom-0 bg-primary h-[65%] border-t border-white/20"></div>
+<div class="absolute -top-8 w-full text-center text-xs font-bold text-primary">13.4/20</div>
+</div>
+<span class="mt-4 text-[11px] font-bold uppercase text-slate-500">Primaire</span>
+</div>
+<!-- Chart Bar 2 -->
+<div class="flex-1 flex flex-col items-center group">
+<div class="relative w-full bg-slate-50 h-64 border-x-[0.5px] border-slate-100 flex items-end">
+<div class="absolute inset-x-0 bottom-0 bg-primary/20 h-[88%] transition-all group-hover:bg-primary/30"></div>
+<div class="absolute inset-x-4 bottom-0 bg-primary h-[82%] border-t border-white/20"></div>
+<div class="absolute -top-8 w-full text-center text-xs font-bold text-primary">16.2/20</div>
+</div>
+<span class="mt-4 text-[11px] font-bold uppercase text-slate-500">Collège</span>
+</div>
+<!-- Chart Bar 3 -->
+<div class="flex-1 flex flex-col items-center group">
+<div class="relative w-full bg-slate-50 h-64 border-x-[0.5px] border-slate-100 flex items-end">
+<div class="absolute inset-x-0 bottom-0 bg-primary/20 h-[65%] transition-all group-hover:bg-primary/30"></div>
+<div class="absolute inset-x-4 bottom-0 bg-primary h-[58%] border-t border-white/20"></div>
+<div class="absolute -top-8 w-full text-center text-xs font-bold text-primary">11.9/20</div>
+</div>
+<span class="mt-4 text-[11px] font-bold uppercase text-slate-500">Lycée Technique</span>
+</div>
+<!-- Chart Bar 4 -->
+<div class="flex-1 flex flex-col items-center group">
+<div class="relative w-full bg-slate-50 h-64 border-x-[0.5px] border-slate-100 flex items-end">
+<div class="absolute inset-x-0 bottom-0 bg-primary/20 h-[78%] transition-all group-hover:bg-primary/30"></div>
+<div class="absolute inset-x-4 bottom-0 bg-primary h-[70%] border-t border-white/20"></div>
+<div class="absolute -top-8 w-full text-center text-xs font-bold text-primary">14.1/20</div>
+</div>
+<span class="mt-4 text-[11px] font-bold uppercase text-slate-500">Lycée Général</span>
+</div>
+</div>
+</section>
+<!-- Comparison List (Anonymized) -->
+<aside class="space-y-6">
+<div>
+<h3 class="text-lg font-semibold text-slate-900 tracking-tight">Comparaisons Anonymisées</h3>
+<p class="text-xs text-slate-500">Positionnement des établissements (Identifiant-ID)</p>
+</div>
+<div class="bg-surface-container-lowest border-[0.5px] border-outline-variant overflow-hidden">
+<div class="p-4 bg-slate-50 border-b-[0.5px] border-outline-variant flex justify-between">
+<span class="text-[10px] font-bold uppercase text-slate-400">Code Établissement</span>
+<span class="text-[10px] font-bold uppercase text-slate-400">Score Global</span>
+</div>
+<div class="divide-y-[0.5px] divide-outline-variant">
+<div class="p-4 flex items-center justify-between hover:bg-slate-50/50 transition-colors cursor-default">
+<div class="flex items-center gap-3">
+<div class="w-2 h-2 rounded-full bg-emerald-500"></div>
+<span class="text-sm font-medium text-slate-700">KOU-098-SEC</span>
+</div>
+<span class="text-sm font-bold text-slate-900">92/100</span>
+</div>
+<div class="p-4 flex items-center justify-between hover:bg-slate-50/50 transition-colors cursor-default">
+<div class="flex items-center gap-3">
+<div class="w-2 h-2 rounded-full bg-emerald-500"></div>
+<span class="text-sm font-medium text-slate-700">KOU-112-PRI</span>
+</div>
+<span class="text-sm font-bold text-slate-900">88/100</span>
+</div>
+<div class="p-4 flex items-center justify-between hover:bg-slate-50/50 transition-colors cursor-default">
+<div class="flex items-center gap-3">
+<div class="w-2 h-2 rounded-full bg-amber-500"></div>
+<span class="text-sm font-medium text-slate-700">KOU-045-LYC</span>
+</div>
+<span class="text-sm font-bold text-slate-900">74/100</span>
+</div>
+<div class="p-4 flex items-center justify-between hover:bg-slate-50/50 transition-colors cursor-default">
+<div class="flex items-center gap-3">
+<div class="w-2 h-2 rounded-full bg-amber-500"></div>
+<span class="text-sm font-medium text-slate-700">KOU-022-SEC</span>
+</div>
+<span class="text-sm font-bold text-slate-900">69/100</span>
+</div>
+<div class="p-4 flex items-center justify-between hover:bg-slate-50/50 transition-colors cursor-default">
+<div class="flex items-center gap-3">
+<div class="w-2 h-2 rounded-full bg-error"></div>
+<span class="text-sm font-medium text-slate-700">KOU-077-PRI</span>
+</div>
+<span class="text-sm font-bold text-slate-900">41/100</span>
+</div>
+<div class="p-4 flex items-center justify-between hover:bg-slate-50/50 transition-colors cursor-default">
+<div class="flex items-center gap-3">
+<div class="w-2 h-2 rounded-full bg-error"></div>
+<span class="text-sm font-medium text-slate-700">KOU-156-LYC</span>
+</div>
+<span class="text-sm font-bold text-slate-900">38/100</span>
+</div>
+</div>
+<button class="w-full py-4 text-[11px] font-bold uppercase tracking-widest text-slate-400 hover:text-primary hover:bg-slate-50 transition-all border-t-[0.5px] border-outline-variant">Voir le rapport complet</button>
+</div>
+</aside>
+</div>
+<!-- Focus Insight Cards (Bento Style) -->
+<section class="grid grid-cols-1 md:grid-cols-2 gap-10 pt-6">
+<div class="bg-primary/5 border-[0.5px] border-primary/20 p-8 rounded-xl relative overflow-hidden group">
+<div class="absolute top-0 right-0 p-8 opacity-10 group-hover:opacity-20 transition-opacity">
+<span class="material-symbols-outlined text-[120px]">psychology</span>
+</div>
+<div class="relative z-10">
+<h4 class="text-primary font-bold uppercase text-[11px] tracking-widest mb-2">Analyse Prédictive</h4>
+<h3 class="text-2xl font-semibold text-slate-900 leading-tight max-w-[80%]">Tendance à la baisse constatée en Mathématiques (Cycle 2)</h3>
+<p class="text-sm text-slate-600 mt-4 leading-relaxed max-w-[90%]">
+                            Les données suggèrent un déficit de supports pédagogiques dans les zones rurales du département. Une inspection ciblée est recommandée avant le prochain cycle d'évaluation.
+                        </p>
+<div class="mt-8">
+<a class="inline-flex items-center gap-2 text-primary text-[11px] font-bold uppercase tracking-widest hover:gap-4 transition-all" href="#">
+                                Planifier l'intervention <span class="material-symbols-outlined text-[18px]">trending_flat</span>
+</a>
+</div>
+</div>
+</div>
+<div class="bg-surface-container-lowest border-[0.5px] border-outline-variant p-8 rounded-xl flex flex-col justify-between">
+<div>
+<h4 class="text-slate-500 font-bold uppercase text-[11px] tracking-widest mb-2">Suivi budgétaire</h4>
+<h3 class="text-2xl font-semibold text-slate-900 leading-tight">Collection des frais scolaires</h3>
+<div class="mt-6 flex items-end gap-2">
+<span class="text-5xl font-bold text-slate-900 tracking-tighter">482M</span>
+<span class="text-lg font-medium text-slate-400 mb-1.5">CFA</span>
+</div>
+<div class="mt-4 w-full bg-slate-100 h-1.5 overflow-hidden">
+<div class="bg-primary h-full w-[92%]"></div>
+</div>
+<div class="mt-2 flex justify-between">
+<span class="text-[10px] font-bold text-slate-400 uppercase">Perçu</span>
+<span class="text-[10px] font-bold text-primary uppercase">Objectif: 525M</span>
+</div>
+</div>
+<p class="text-sm text-slate-500 mt-6 italic">Le département est en avance de 12% par rapport à la même période l'année dernière.</p>
+</div>
+</section>
+</div>
+</main>
+</body></html>

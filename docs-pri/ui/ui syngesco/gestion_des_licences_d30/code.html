@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+
+<html class="light" lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Administration des Licences - SYNGESCO</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-primary-fixed-variant": "#004882",
+                    "primary-fixed-dim": "#a2c9ff",
+                    "surface-tint": "#1660a5",
+                    "on-background": "#131d24",
+                    "surface-dim": "#d1dbe6",
+                    "surface-container-lowest": "#ffffff",
+                    "secondary-container": "#cadeff",
+                    "on-surface-variant": "#414751",
+                    "error": "#ba1a1a",
+                    "tertiary-fixed-dim": "#f9bc4b",
+                    "on-secondary-container": "#4e627e",
+                    "outline": "#727782",
+                    "surface-container-low": "#ecf5ff",
+                    "on-error-container": "#93000a",
+                    "surface-container-highest": "#dae4ef",
+                    "on-tertiary-fixed-variant": "#5f4100",
+                    "on-tertiary-fixed": "#271900",
+                    "on-surface": "#131d24",
+                    "primary-container": "#3777bd",
+                    "on-primary-container": "#fdfcff",
+                    "secondary-fixed-dim": "#b3c8e8",
+                    "outline-variant": "#c1c7d2",
+                    "secondary": "#4b607c",
+                    "surface-container-high": "#dfe9f4",
+                    "on-secondary-fixed-variant": "#344863",
+                    "on-secondary": "#ffffff",
+                    "on-primary-fixed": "#001c38",
+                    "on-tertiary": "#ffffff",
+                    "background": "#f6f9ff",
+                    "secondary-fixed": "#d3e4ff",
+                    "primary-fixed": "#d3e4ff",
+                    "primary": "#115ea2",
+                    "inverse-on-surface": "#e8f2fd",
+                    "error-container": "#ffdad6",
+                    "tertiary-container": "#9a6c00",
+                    "tertiary-fixed": "#ffdeaa",
+                    "on-primary": "#ffffff",
+                    "inverse-surface": "#28313a",
+                    "surface": "#f6f9ff",
+                    "tertiary": "#7a5500",
+                    "surface-container": "#e5effa",
+                    "surface-bright": "#f6f9ff",
+                    "on-tertiary-container": "#fffbff",
+                    "surface-variant": "#dae4ef",
+                    "inverse-primary": "#a2c9ff",
+                    "on-secondary-fixed": "#041c35",
+                    "on-error": "#ffffff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "fontFamily": {
+                    "headline": ["Plus Jakarta Sans"],
+                    "body": ["Plus Jakarta Sans"],
+                    "label": ["Plus Jakarta Sans"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #f6f9ff;
+            background-image: radial-gradient(at 0% 0%, rgba(17, 94, 162, 0.03) 0, transparent 50%), 
+                              radial-gradient(at 50% 0%, rgba(17, 94, 162, 0.01) 0, transparent 50%);
+        }
+        .grain {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 9999;
+            opacity: 0.03;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        }
+        .hairline-border { border: 0.5px solid #c1c7d2; }
+    </style>
+</head>
+<body class="text-on-surface">
+<div class="grain"></div>
+<aside class="fixed left-0 top-0 h-screen w-[280px] bg-slate-50 dark:bg-slate-950 border-r-[0.5px] border-outline-variant flex flex-col h-full py-6 px-4 z-50">
+<div class="mb-10 px-2">
+<h1 class="text-xl font-bold text-blue-900 dark:text-white tracking-tighter">SYNGESCO</h1>
+<p class="text-[10px] font-semibold uppercase tracking-[0.1em] text-blue-700/60 mt-1">Administration Centrale</p>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-3 px-3 py-2.5 text-slate-600 dark:text-slate-400 hover:text-blue-600 hover:bg-slate-100 dark:hover:bg-slate-900 rounded transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined text-[20px]">dashboard</span>
+<span class="text-[13px] font-semibold uppercase tracking-wider">Tableau de bord</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-slate-600 dark:text-slate-400 hover:text-blue-600 hover:bg-slate-100 dark:hover:bg-slate-900 rounded transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined text-[20px]">map</span>
+<span class="text-[13px] font-semibold uppercase tracking-wider">Hiérarchie Géo</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-slate-600 dark:text-slate-400 hover:text-blue-600 hover:bg-slate-100 dark:hover:bg-slate-900 rounded transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined text-[20px]">account_tree</span>
+<span class="text-[13px] font-semibold uppercase tracking-wider">Directions (DDE)</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-slate-600 dark:text-slate-400 hover:text-blue-600 hover:bg-slate-100 dark:hover:bg-slate-900 rounded transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined text-[20px]">tune</span>
+<span class="text-[13px] font-semibold uppercase tracking-wider">Paramètres Globaux</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-blue-700 dark:text-blue-400 border-r-2 border-blue-700 font-bold bg-blue-50/50 dark:bg-blue-900/20 rounded-l transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">verified_user</span>
+<span class="text-[13px] font-semibold uppercase tracking-wider">Licences Établissements</span>
+</a>
+</nav>
+<div class="mt-auto space-y-1">
+<button class="w-full flex items-center justify-center gap-2 bg-primary text-white py-3 rounded-lg font-semibold text-sm mb-6 active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-[18px]">add</span>
+                Nouvelle Direction
+            </button>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 hover:text-blue-600 transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]">history</span>
+<span class="text-sm font-medium">Journal d'audit</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-error hover:bg-error-container/20 transition-colors rounded" href="#">
+<span class="material-symbols-outlined text-[20px]">logout</span>
+<span class="text-sm font-medium">Déconnexion</span>
+</a>
+</div>
+</aside>
+<main class="ml-[280px] min-h-screen">
+<header class="sticky top-0 z-40 bg-white/80 backdrop-blur-md border-b-[0.5px] border-slate-200 flex justify-between items-center w-full px-8 h-16">
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-2 text-slate-500">
+<span class="material-symbols-outlined text-sm">home</span>
+<span class="material-symbols-outlined text-xs">chevron_right</span>
+<span class="text-xs font-semibold uppercase tracking-widest">Portail National</span>
+<span class="material-symbols-outlined text-xs">chevron_right</span>
+<span class="text-xs font-semibold uppercase tracking-widest text-primary">Gestion des Licences</span>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-slate-400">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-sm w-64 placeholder:text-slate-400" placeholder="Rechercher un établissement..." type="text"/>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 hover:bg-slate-50 rounded-full transition-colors text-slate-500">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<div class="h-8 w-8 rounded-full bg-primary-fixed flex items-center justify-center text-primary font-bold text-xs">
+                        CG
+                    </div>
+</div>
+</div>
+</header>
+<div class="p-8 max-w-7xl mx-auto">
+<div class="mb-8 flex justify-between items-end">
+<div>
+<h2 class="text-3xl font-semibold tracking-tight text-on-surface mb-2">Administration des Licences</h2>
+<p class="text-slate-500 text-sm">République du Congo — Monitoring des accès numériques par établissement scolaire.</p>
+</div>
+<div class="flex gap-3">
+<button class="px-4 py-2 bg-white hairline-border rounded-lg text-sm font-semibold text-slate-700 flex items-center gap-2 hover:bg-slate-50 transition-colors">
+<span class="material-symbols-outlined text-[18px]">download</span>
+                        Exporter (.csv)
+                    </button>
+<button class="px-4 py-2 bg-primary text-white rounded-lg text-sm font-semibold flex items-center gap-2 hover:bg-primary/90 transition-colors">
+<span class="material-symbols-outlined text-[18px]">add_moderator</span>
+                        Générer Licences
+                    </button>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+<div class="bg-surface-container-lowest hairline-border p-5 rounded-xl">
+<div class="flex justify-between items-start mb-4">
+<div class="p-2 bg-primary/10 text-primary rounded-lg">
+<span class="material-symbols-outlined">verified</span>
+</div>
+<span class="text-[10px] font-bold text-primary uppercase tracking-tighter bg-primary/5 px-2 py-1 rounded">Total Congo</span>
+</div>
+<div class="text-2xl font-bold tracking-tight">1,284</div>
+<div class="text-xs text-slate-400 mt-1">Licences actives au niveau national</div>
+</div>
+<div class="bg-surface-container-lowest hairline-border p-5 rounded-xl">
+<div class="flex justify-between items-start mb-4">
+<div class="p-2 bg-tertiary-container/10 text-tertiary-container rounded-lg">
+<span class="material-symbols-outlined">warning</span>
+</div>
+<span class="text-[10px] font-bold text-tertiary-container uppercase tracking-tighter bg-tertiary-container/5 px-2 py-1 rounded">Urgent</span>
+</div>
+<div class="text-2xl font-bold tracking-tight">42</div>
+<div class="text-xs text-slate-400 mt-1">Expire dans les 30 prochains jours</div>
+</div>
+<div class="bg-surface-container-lowest hairline-border p-5 rounded-xl">
+<div class="flex justify-between items-start mb-4">
+<div class="p-2 bg-error/10 text-error rounded-lg">
+<span class="material-symbols-outlined">running_with_errors</span>
+</div>
+<span class="text-[10px] font-bold text-error uppercase tracking-tighter bg-error/5 px-2 py-1 rounded">Critique</span>
+</div>
+<div class="text-2xl font-bold tracking-tight">18</div>
+<div class="text-xs text-slate-400 mt-1">Licences expirées non renouvelées</div>
+</div>
+</div>
+<div class="bg-surface-container-lowest hairline-border rounded-xl overflow-hidden">
+<div class="px-6 py-4 border-b-[0.5px] border-outline-variant flex justify-between items-center bg-slate-50/50">
+<h3 class="text-sm font-bold uppercase tracking-widest text-slate-500">Suivi des Licences</h3>
+<div class="flex items-center gap-2">
+<button class="p-1.5 hover:bg-slate-200 rounded transition-colors"><span class="material-symbols-outlined text-sm">filter_list</span></button>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low/30">
+<th class="px-6 py-4 text-[11px] font-bold uppercase tracking-wider text-slate-500">Code</th>
+<th class="px-6 py-4 text-[11px] font-bold uppercase tracking-wider text-slate-500">Nom Établissement</th>
+<th class="px-6 py-4 text-[11px] font-bold uppercase tracking-wider text-slate-500">Statut</th>
+<th class="px-6 py-4 text-[11px] font-bold uppercase tracking-wider text-slate-500">Date Activation</th>
+<th class="px-6 py-4 text-[11px] font-bold uppercase tracking-wider text-slate-500">Date Expiration</th>
+<th class="px-6 py-4 text-[11px] font-bold uppercase tracking-wider text-slate-500 text-right">Action</th>
+</tr>
+</thead>
+<tbody class="divide-y-[0.5px] divide-outline-variant">
+<tr class="hover:bg-primary-container/5 transition-colors group">
+<td class="px-6 py-4 text-xs font-mono font-medium text-slate-600">LYC-BRA-001</td>
+<td class="px-6 py-4">
+<div class="text-sm font-semibold text-on-surface">Lycée Savorgnan de Brazza</div>
+<div class="text-[10px] text-slate-400">Brazzaville, Centre-ville</div>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-tighter bg-green-100 text-green-700">
+<span class="w-1.5 h-1.5 rounded-full bg-green-500"></span> Active
+                                    </span>
+</td>
+<td class="px-6 py-4 text-xs text-slate-600">12 Sep 2023</td>
+<td class="px-6 py-4 text-xs text-slate-600">12 Sep 2024</td>
+<td class="px-6 py-4 text-right">
+<button class="text-primary hover:underline text-xs font-bold uppercase tracking-wider">Détails</button>
+</td>
+</tr>
+<tr class="hover:bg-primary-container/5 transition-colors group">
+<td class="px-6 py-4 text-xs font-mono font-medium text-slate-600">LYC-PNO-012</td>
+<td class="px-6 py-4">
+<div class="text-sm font-semibold text-on-surface">Lycée Victor Augagneur</div>
+<div class="text-[10px] text-slate-400">Pointe-Noire, Lumumba</div>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-tighter bg-amber-100 text-amber-700">
+<span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span> Expirée bientôt
+                                    </span>
+</td>
+<td class="px-6 py-4 text-xs text-slate-600">20 Oct 2023</td>
+<td class="px-6 py-4 text-xs font-semibold text-amber-600">20 Oct 2024</td>
+<td class="px-6 py-4 text-right">
+<button class="bg-primary px-3 py-1.5 rounded text-white text-[10px] font-bold uppercase tracking-widest hover:bg-primary-container transition-colors shadow-sm active:scale-95">Renouveler</button>
+</td>
+</tr>
+<tr class="hover:bg-primary-container/5 transition-colors group">
+<td class="px-6 py-4 text-xs font-mono font-medium text-slate-600">COL-DOL-005</td>
+<td class="px-6 py-4">
+<div class="text-sm font-semibold text-on-surface">Collège d'Enseignement Général Dolisie</div>
+<div class="text-[10px] text-slate-400">Niari, Dolisie</div>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-tighter bg-error-container text-error">
+<span class="w-1.5 h-1.5 rounded-full bg-error"></span> Expirée
+                                    </span>
+</td>
+<td class="px-6 py-4 text-xs text-slate-600">05 Jan 2023</td>
+<td class="px-6 py-4 text-xs font-bold text-error">05 Jan 2024</td>
+<td class="px-6 py-4 text-right">
+<button class="bg-primary px-3 py-1.5 rounded text-white text-[10px] font-bold uppercase tracking-widest hover:bg-primary-container transition-colors shadow-sm active:scale-95">Renouveler</button>
+</td>
+</tr>
+<tr class="hover:bg-primary-container/5 transition-colors group">
+<td class="px-6 py-4 text-xs font-mono font-medium text-slate-600">LYC-OWN-003</td>
+<td class="px-6 py-4">
+<div class="text-sm font-semibold text-on-surface">Lycée d'Excellence d'Oyo</div>
+<div class="text-[10px] text-slate-400">Cuvette, Oyo</div>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-tighter bg-green-100 text-green-700">
+<span class="w-1.5 h-1.5 rounded-full bg-green-500"></span> Active
+                                    </span>
+</td>
+<td class="px-6 py-4 text-xs text-slate-600">15 Sep 2023</td>
+<td class="px-6 py-4 text-xs text-slate-600">15 Sep 2024</td>
+<td class="px-6 py-4 text-right">
+<button class="text-primary hover:underline text-xs font-bold uppercase tracking-wider">Détails</button>
+</td>
+</tr>
+<tr class="hover:bg-primary-container/5 transition-colors group">
+<td class="px-6 py-4 text-xs font-mono font-medium text-slate-600">EMP-OUA-022</td>
+<td class="px-6 py-4">
+<div class="text-sm font-semibold text-on-surface">École Militaire Préparatoire Gal. Leclerc</div>
+<div class="text-[10px] text-slate-400">Brazzaville, Ouenzé</div>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-tighter bg-green-100 text-green-700">
+<span class="w-1.5 h-1.5 rounded-full bg-green-500"></span> Active
+                                    </span>
+</td>
+<td class="px-6 py-4 text-xs text-slate-600">01 Sep 2023</td>
+<td class="px-6 py-4 text-xs text-slate-600">01 Sep 2024</td>
+<td class="px-6 py-4 text-right">
+<button class="text-primary hover:underline text-xs font-bold uppercase tracking-wider">Détails</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="px-6 py-4 bg-slate-50/50 border-t-[0.5px] border-outline-variant flex justify-between items-center">
+<span class="text-xs text-slate-500 font-medium">Affichage de 5 sur 1,284 établissements</span>
+<div class="flex gap-1">
+<button class="w-8 h-8 flex items-center justify-center rounded hover:bg-slate-200 text-slate-400"><span class="material-symbols-outlined text-sm">chevron_left</span></button>
+<button class="w-8 h-8 flex items-center justify-center rounded bg-primary text-white text-xs font-bold">1</button>
+<button class="w-8 h-8 flex items-center justify-center rounded hover:bg-slate-200 text-slate-600 text-xs font-bold">2</button>
+<button class="w-8 h-8 flex items-center justify-center rounded hover:bg-slate-200 text-slate-600 text-xs font-bold">3</button>
+<button class="w-8 h-8 flex items-center justify-center rounded hover:bg-slate-200 text-slate-400"><span class="material-symbols-outlined text-sm">chevron_right</span></button>
+</div>
+</div>
+</div>
+<!-- Bento Contextual Section -->
+<div class="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-6">
+<div class="lg:col-span-8 bg-surface-container-lowest hairline-border p-6 rounded-xl flex flex-col justify-between relative overflow-hidden group">
+<div class="absolute -right-4 -bottom-4 opacity-10 group-hover:scale-110 transition-transform duration-700">
+<span class="material-symbols-outlined text-[120px] text-primary">analytics</span>
+</div>
+<div>
+<h4 class="text-lg font-bold text-on-surface mb-2 tracking-tight">Analyse de Pénétration Numérique</h4>
+<p class="text-sm text-slate-500 max-w-md">Visualisez le taux de couverture des licences SYNGESCO par département. Actuellement, la région du Pool accuse un retard de 12% sur les objectifs nationaux.</p>
+</div>
+<div class="mt-8">
+<button class="text-sm font-bold text-primary flex items-center gap-1 group/btn">
+                            Consulter le rapport géographique
+                            <span class="material-symbols-outlined text-sm group-hover/btn:translate-x-1 transition-transform">arrow_forward</span>
+</button>
+</div>
+</div>
+<div class="lg:col-span-4 bg-primary p-6 rounded-xl text-on-primary-container flex flex-col justify-between">
+<div>
+<span class="material-symbols-outlined text-3xl mb-4">support_agent</span>
+<h4 class="text-lg font-bold mb-2">Assistance Technique</h4>
+<p class="text-xs opacity-80 leading-relaxed">Une difficulté avec le renouvellement massif ? Contactez l'unité de support centralisé à Brazzaville.</p>
+</div>
+<button class="w-full mt-6 py-2.5 bg-white text-primary font-bold rounded text-xs uppercase tracking-widest hover:bg-blue-50 transition-colors">
+                        Ouvrir un ticket
+                    </button>
+</div>
+</div>
+</div>
+</main>
+</body></html>

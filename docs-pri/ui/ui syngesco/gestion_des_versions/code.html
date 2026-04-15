@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+
+<html class="light" lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SYNGESCO | Gestion des Versions Desktop</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-background": "#131d24",
+                    "error-container": "#ffdad6",
+                    "tertiary-fixed": "#ffdeaa",
+                    "surface": "#f6f9ff",
+                    "primary-fixed": "#d3e4ff",
+                    "secondary": "#4b607c",
+                    "surface-container": "#e5effa",
+                    "background": "#f6f9ff",
+                    "surface-container-low": "#ecf5ff",
+                    "on-tertiary": "#ffffff",
+                    "on-secondary": "#ffffff",
+                    "inverse-surface": "#28313a",
+                    "tertiary": "#7a5500",
+                    "on-primary": "#ffffff",
+                    "inverse-on-surface": "#e8f2fd",
+                    "secondary-fixed": "#d3e4ff",
+                    "on-error": "#ffffff",
+                    "surface-variant": "#dae4ef",
+                    "surface-bright": "#f6f9ff",
+                    "on-surface-variant": "#414751",
+                    "on-primary-fixed-variant": "#004882",
+                    "on-secondary-fixed": "#041c35",
+                    "inverse-primary": "#a2c9ff",
+                    "on-error-container": "#93000a",
+                    "surface-container-highest": "#dae4ef",
+                    "primary-fixed-dim": "#a2c9ff",
+                    "outline": "#727782",
+                    "surface-container-high": "#dfe9f4",
+                    "outline-variant": "#c1c7d2",
+                    "primary": "#115ea2",
+                    "surface-tint": "#1660a5",
+                    "on-primary-fixed": "#001c38",
+                    "secondary-container": "#cadeff",
+                    "on-tertiary-fixed-variant": "#5f4100",
+                    "primary-container": "#3777bd",
+                    "on-tertiary-container": "#fffbff",
+                    "on-surface": "#131d24",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-dim": "#d1dbe6",
+                    "on-tertiary-fixed": "#271900",
+                    "on-primary-container": "#fdfcff",
+                    "on-secondary-fixed-variant": "#344863",
+                    "secondary-fixed-dim": "#b3c8e8",
+                    "on-secondary-container": "#4e627e",
+                    "tertiary-fixed-dim": "#f9bc4b",
+                    "tertiary-container": "#9a6c00",
+                    "error": "#ba1a1a"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "fontFamily": {
+                    "headline": ["Plus Jakarta Sans"],
+                    "body": ["Plus Jakarta Sans"],
+                    "label": ["Plus Jakarta Sans"]
+            }
+          },
+        },
+      }
+    </script>
+<style>body {
+    font-family: "Plus Jakarta Sans", sans-serif
+    }
+.glass-grain {
+    position: relative
+    }
+.glass-grain::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: url(https://lh3.googleusercontent.com/aida-public/AB6AXuAUbo2tsDSMgM7kgC0v9F75WI4JW04ErPHQTvKHKUi_87n6Xy0HFp9Ging2CrhDZBoUT7loRbXUUj5Wi8SpCK_NjK56A6L1m3XEv2sAnanivsuA8ujoyJcH5pIiPpe0hGu9I1apYmiUPFUMqoVlrQQfrdGL9BldhiGpDopgoeIM3-z8X47iCZMuMutm0ADOA6IdHzeYWK2YmvHU_6qEe-KoTD5-zdE8z20tLCVvkwFOjznbCdFt9bSK6LALXDE7DhnMTCr3XemY6GdJ);
+    opacity: 0.03;
+    pointer-events: none;
+    z-index: 1
+    }</style>
+</head>
+<body class="bg-surface text-on-surface glass-grain min-h-screen">
+<!-- SideNavBar (Shared Component) -->
+<aside class="w-[280px] fixed left-0 top-0 h-full hairline-r bg-[#f6f9ff]/70 backdrop-blur-xl flex flex-col p-4 gap-2 z-50">
+<div class="flex items-center gap-3 px-2 py-4 mb-4">
+<div class="w-10 h-10 rounded-lg bg-primary flex items-center justify-center text-white font-bold text-xl">S</div>
+<div>
+<h1 class="text-xl font-bold tracking-tighter text-[#115ea2]">National Portal</h1>
+<p class="text-[11px] font-medium text-slate-500 uppercase tracking-wider">Supervision Desk</p>
+</div>
+</div>
+<nav class="flex-1 flex flex-col gap-1">
+<a class="flex items-center gap-3 px-3 py-2.5 text-slate-600 hover:bg-[#115ea2]/5 transition-all rounded-md font-medium text-[13px]" href="#">
+<span class="material-symbols-outlined text-[20px]">history_edu</span>
+                Journal d'audit
+            </a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-slate-600 hover:bg-[#115ea2]/5 transition-all rounded-md font-medium text-[13px]" href="#">
+<span class="material-symbols-outlined text-[20px]">map</span>
+                Supervision
+            </a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-slate-600 hover:bg-[#115ea2]/5 transition-all rounded-md font-medium text-[13px]" href="#">
+<span class="material-symbols-outlined text-[20px]">event_upcoming</span>
+                Planification
+            </a>
+<a class="flex items-center gap-3 px-3 py-2.5 bg-[#115ea2]/10 text-[#115ea2] rounded-md font-semibold text-[13px]" href="#">
+<span class="material-symbols-outlined text-[20px]">system_update</span>
+                Versions
+            </a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-slate-600 hover:bg-[#115ea2]/5 transition-all rounded-md font-medium text-[13px]" href="#">
+<span class="material-symbols-outlined text-[20px]">splitscreen</span>
+                Messagerie
+            </a>
+</nav>
+<div class="pt-4 mt-4 hairline-t flex flex-col gap-1">
+<a class="flex items-center gap-3 px-3 py-2 text-slate-500 hover:text-primary text-[13px]" href="#">
+<span class="material-symbols-outlined text-[18px]">help</span>
+                Aide
+            </a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-500 hover:text-primary text-[13px]" href="#">
+<span class="material-symbols-outlined text-[18px]">contact_support</span>
+                Support
+            </a>
+</div>
+</aside>
+<!-- TopNavBar (Shared Component) -->
+<header class="h-[52px] fixed top-0 right-0 left-[280px] z-40 bg-[#f6f9ff]/80 backdrop-blur-md hairline-b flex items-center justify-between px-6">
+<div class="flex items-center gap-8">
+<span class="text-lg font-semibold tracking-tighter text-[#115ea2]">SYNGESCO</span>
+<nav class="hidden md:flex items-center gap-6">
+<a class="text-slate-500 hover:text-[#115ea2] transition-colors font-medium text-sm" href="#">Audit</a>
+<a class="text-slate-500 hover:text-[#115ea2] transition-colors font-medium text-sm" href="#">Sync</a>
+<a class="text-slate-500 hover:text-[#115ea2] transition-colors font-medium text-sm" href="#">Tasks</a>
+<a class="text-[#115ea2] border-b-2 border-[#115ea2] pb-1 font-medium text-sm" href="#">Versions</a>
+<a class="text-slate-500 hover:text-[#115ea2] transition-colors font-medium text-sm" href="#">Message</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-slate-500 hover:text-primary transition-colors">notifications</button>
+<button class="material-symbols-outlined text-slate-500 hover:text-primary transition-colors">settings</button>
+<div class="w-8 h-8 rounded-full overflow-hidden hairline">
+<img class="w-full h-full object-cover" data-alt="professional portrait of a government supervisor in a suit with neutral background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAK7lbaXkEydS-4Cb7DiwP1Ne_yvDIItnaokCwlDAJY94PlIoq6AI0DNzw2AvTjZdDd2zTunyKTT2bqVjYBMPY2GoxUvYtcL3RHQn-UAEx64etIA8xOG2PHtmJMPbwdI3_W6ZPNyTHHPiW7N-rdKl8_CxI4zPUKKnwVHoGaWvKq_0unrq5jYGxixZovCJ55ML20tIL5_5zSbBPXHKGDjxx2R0r2Wf3dcxOHp1Clvr0qrdb5wogsK9jaooqU4uFjlt3OwLY8VYXzsN7Y"/>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="ml-[280px] pt-[52px] min-h-screen p-8">
+<div class="max-w-6xl mx-auto space-y-8">
+<!-- Page Header -->
+<div class="flex flex-col gap-1">
+<h2 class="text-3xl font-extrabold tracking-tight text-on-surface">Gestion des Versions Desktop</h2>
+<p class="text-sm text-outline font-medium uppercase tracking-[0.1em]">Canal de déploiement D34 — Institutionnel</p>
+</div>
+<!-- Bento Publication Form -->
+<section class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<div class="md:col-span-2 bg-surface-container-lowest hairline rounded-xl p-6 relative overflow-hidden">
+<div class="relative z-10">
+<div class="flex items-center gap-2 mb-6">
+<span class="material-symbols-outlined text-primary">publish</span>
+<h3 class="font-bold text-lg">Publier une nouvelle version</h3>
+</div>
+<form class="grid grid-cols-2 gap-4">
+<div class="col-span-1 space-y-1.5">
+<label class="text-[11px] font-bold uppercase tracking-wider text-outline ml-1">Numéro de Build</label>
+<input class="w-full bg-surface-container-low border-none rounded-lg text-sm px-4 py-3 focus:ring-1 focus:ring-primary focus:bg-surface-container-lowest transition-all" placeholder="e.g. 2.4.0-release" type="text"/>
+</div>
+<div class="col-span-1 space-y-1.5">
+<label class="text-[11px] font-bold uppercase tracking-wider text-outline ml-1">Canal de Diffusion</label>
+<select class="w-full bg-surface-container-low border-none rounded-lg text-sm px-4 py-3 focus:ring-1 focus:ring-primary">
+<option>Production (Stable)</option>
+<option>Bêta (Early Access)</option>
+<option>Développement</option>
+</select>
+</div>
+<div class="col-span-2 space-y-1.5">
+<label class="text-[11px] font-bold uppercase tracking-wider text-outline ml-1">Notes de mise à jour</label>
+<textarea class="w-full bg-surface-container-low border-none rounded-lg text-sm px-4 py-3 focus:ring-1 focus:ring-primary" placeholder="Décrivez les changements majeurs..." rows="2"></textarea>
+</div>
+</form>
+</div>
+</div>
+<div class="md:col-span-1 bg-primary text-white rounded-xl p-6 flex flex-col justify-between shadow-xl shadow-primary/10">
+<div>
+<p class="text-xs font-bold uppercase tracking-widest opacity-80 mb-2">Statut Global</p>
+<h4 class="text-2xl font-bold leading-tight">Prêt pour déploiement immédiat</h4>
+<p class="text-sm opacity-70 mt-2">Toutes les vérifications de signature numérique ont été validées.</p>
+</div>
+<button class="w-full bg-white text-primary font-bold py-4 rounded-lg flex items-center justify-center gap-2 hover:bg-opacity-90 active:scale-[0.98] transition-all">
+<span class="material-symbols-outlined">rocket_launch</span>
+                        Lancer la diffusion
+                    </button>
+</div>
+</section>
+<!-- Versions Table Section -->
+<section class="bg-surface-container-lowest hairline rounded-xl overflow-hidden">
+<div class="px-6 py-4 hairline-b bg-surface-container-low/50 flex justify-between items-center">
+<h3 class="font-bold text-sm uppercase tracking-widest text-outline">Historique &amp; Adoption</h3>
+<div class="flex gap-2">
+<button class="text-xs font-semibold px-3 py-1.5 bg-surface-container-highest rounded-full border-none hover:bg-surface-dim transition-colors">Tout</button>
+<button class="text-xs font-semibold px-3 py-1.5 text-outline hover:text-primary transition-colors">Production</button>
+<button class="text-xs font-semibold px-3 py-1.5 text-outline hover:text-primary transition-colors">Beta</button>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="text-[11px] font-bold uppercase text-outline hairline-b">
+<th class="px-6 py-4">Version</th>
+<th class="px-6 py-4">Canal</th>
+<th class="px-6 py-4">Adoption par écoles</th>
+<th class="px-6 py-4">Date de sortie</th>
+<th class="px-6 py-4 text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/30">
+<!-- Row 1 -->
+<tr class="hover:bg-surface-container-low/50 transition-colors group">
+<td class="px-6 py-5">
+<div class="flex flex-col">
+<span class="font-bold text-on-surface">v2.3.8</span>
+<span class="text-[10px] text-outline">Build ID: 89021-X</span>
+</div>
+</td>
+<td class="px-6 py-5">
+<span class="px-2 py-1 bg-green-100 text-green-700 text-[10px] font-bold rounded-md uppercase">Production</span>
+</td>
+<td class="px-6 py-5">
+<div class="flex items-center gap-3">
+<div class="flex-1 h-1.5 bg-surface-container-high rounded-full max-w-[120px] overflow-hidden">
+<div class="h-full bg-primary w-[94%]"></div>
+</div>
+<span class="text-xs font-bold">94%</span>
+</div>
+</td>
+<td class="px-6 py-5 text-sm text-outline">Hier, 14:30</td>
+<td class="px-6 py-5 text-right">
+<button class="px-4 py-2 bg-primary/5 text-primary text-xs font-bold rounded-lg border border-primary/20 hover:bg-primary hover:text-white transition-all active:scale-95">Forcer l'Update</button>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-surface-container-low/50 transition-colors group">
+<td class="px-6 py-5">
+<div class="flex flex-col">
+<span class="font-bold text-on-surface">v2.4.0-rc1</span>
+<span class="text-[10px] text-outline">Build ID: 90112-B</span>
+</div>
+</td>
+<td class="px-6 py-5">
+<span class="px-2 py-1 bg-amber-100 text-amber-700 text-[10px] font-bold rounded-md uppercase">Beta</span>
+</td>
+<td class="px-6 py-5">
+<div class="flex items-center gap-3">
+<div class="flex-1 h-1.5 bg-surface-container-high rounded-full max-w-[120px] overflow-hidden">
+<div class="h-full bg-primary w-[12%]"></div>
+</div>
+<span class="text-xs font-bold">12%</span>
+</div>
+</td>
+<td class="px-6 py-5 text-sm text-outline">12 Jan 2024</td>
+<td class="px-6 py-5 text-right">
+<button class="px-4 py-2 bg-primary/5 text-primary text-xs font-bold rounded-lg border border-primary/20 hover:bg-primary hover:text-white transition-all active:scale-95">Forcer l'Update</button>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-surface-container-low/50 transition-colors group">
+<td class="px-6 py-5">
+<div class="flex flex-col">
+<span class="font-bold text-on-surface">v2.3.7</span>
+<span class="text-[10px] text-outline">Build ID: 87221-X</span>
+</div>
+</td>
+<td class="px-6 py-5">
+<span class="px-2 py-1 bg-surface-container-highest text-outline text-[10px] font-bold rounded-md uppercase">Archivée</span>
+</td>
+<td class="px-6 py-5">
+<div class="flex items-center gap-3">
+<div class="flex-1 h-1.5 bg-surface-container-high rounded-full max-w-[120px] overflow-hidden">
+<div class="h-full bg-primary w-[4%]"></div>
+</div>
+<span class="text-xs font-bold">4%</span>
+</div>
+</td>
+<td class="px-6 py-5 text-sm text-outline">05 Jan 2024</td>
+<td class="px-6 py-5 text-right">
+<button class="px-4 py-2 bg-primary/5 text-primary text-xs font-bold rounded-lg border border-primary/20 hover:bg-primary hover:text-white transition-all active:scale-95">Forcer l'Update</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination / Footer Info -->
+<div class="px-6 py-4 bg-surface-container-low/30 hairline-t flex justify-between items-center">
+<p class="text-[11px] text-outline font-medium">Affichage de 3 versions sur 24 au total</p>
+<div class="flex gap-1">
+<button class="w-8 h-8 flex items-center justify-center rounded bg-surface-container-lowest hairline hover:bg-primary-container hover:text-white transition-all"><span class="material-symbols-outlined text-[18px]">chevron_left</span></button>
+<button class="w-8 h-8 flex items-center justify-center rounded bg-primary text-white font-bold text-xs">1</button>
+<button class="w-8 h-8 flex items-center justify-center rounded bg-surface-container-lowest hairline hover:bg-primary-container hover:text-white transition-all"><span class="material-symbols-outlined text-[18px]">chevron_right</span></button>
+</div>
+</div>
+</section>
+<!-- Quick Insights -->
+<section class="grid grid-cols-1 md:grid-cols-4 gap-6">
+<div class="bg-surface-container-lowest hairline rounded-xl p-5">
+<p class="text-[11px] font-bold text-outline uppercase tracking-wider mb-1">Total Déploiements</p>
+<h5 class="text-2xl font-extrabold text-primary">1,420</h5>
+<p class="text-[10px] text-green-600 font-bold mt-1 flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">trending_up</span> +12% ce mois
+                    </p>
+</div>
+<div class="bg-surface-container-lowest hairline rounded-xl p-5">
+<p class="text-[11px] font-bold text-outline uppercase tracking-wider mb-1">Taux d'Erreur</p>
+<h5 class="text-2xl font-extrabold text-on-surface">0.02%</h5>
+<p class="text-[10px] text-outline font-medium mt-1">Infrastructure stable</p>
+</div>
+<div class="bg-surface-container-lowest hairline rounded-xl p-5">
+<p class="text-[11px] font-bold text-outline uppercase tracking-wider mb-1">Espace Cloud</p>
+<h5 class="text-2xl font-extrabold text-on-surface">4.2 TB</h5>
+<p class="text-[10px] text-outline font-medium mt-1">AWS Kinshasa Region</p>
+</div>
+<div class="bg-surface-container-lowest hairline rounded-xl p-5">
+<p class="text-[11px] font-bold text-outline uppercase tracking-wider mb-1">Mises à jour forcées</p>
+<h5 class="text-2xl font-extrabold text-error">12</h5>
+<p class="text-[10px] text-outline font-medium mt-1">Dernières 24 heures</p>
+</div>
+</section>
+</div>
+</main>
+<!-- Grain Overlay -->
+<div class="fixed inset-0 pointer-events-none z-[100] opacity-[0.03] bg-[url('https://grainy-gradients.vercel.app/noise.svg')]"></div>
+</body></html>

@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+
+<html class="light" lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SYNGESCO - Transfert sortant (C08)</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-background": "#131d24",
+                        "surface-tint": "#1660a5",
+                        "primary-fixed-dim": "#a2c9ff",
+                        "on-primary-fixed-variant": "#004882",
+                        "surface-dim": "#d1dbe6",
+                        "error": "#ba1a1a",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary-container": "#cadeff",
+                        "on-surface-variant": "#414751",
+                        "outline": "#727782",
+                        "on-secondary-container": "#4e627e",
+                        "tertiary-fixed-dim": "#f9bc4b",
+                        "surface-container-low": "#ecf5ff",
+                        "on-error-container": "#93000a",
+                        "surface-container-highest": "#dae4ef",
+                        "on-tertiary-fixed-variant": "#5f4100",
+                        "on-tertiary-fixed": "#271900",
+                        "on-primary-container": "#fdfcff",
+                        "primary-container": "#3777bd",
+                        "on-surface": "#131d24",
+                        "secondary": "#4b607c",
+                        "secondary-fixed-dim": "#b3c8e8",
+                        "outline-variant": "#c1c7d2",
+                        "secondary-fixed": "#d3e4ff",
+                        "background": "#f6f9ff",
+                        "on-tertiary": "#ffffff",
+                        "surface-container-high": "#dfe9f4",
+                        "on-secondary-fixed-variant": "#344863",
+                        "on-secondary": "#ffffff",
+                        "on-primary-fixed": "#001c38",
+                        "tertiary-container": "#9a6c00",
+                        "error-container": "#ffdad6",
+                        "inverse-on-surface": "#e8f2fd",
+                        "primary-fixed": "#d3e4ff",
+                        "primary": "#115ea2",
+                        "inverse-surface": "#28313a",
+                        "tertiary-fixed": "#ffdeaa",
+                        "on-primary": "#ffffff",
+                        "surface": "#f6f9ff",
+                        "surface-variant": "#dae4ef",
+                        "tertiary": "#7a5500",
+                        "surface-container": "#e5effa",
+                        "surface-bright": "#f6f9ff",
+                        "on-tertiary-container": "#fffbff",
+                        "on-error": "#ffffff",
+                        "on-secondary-fixed": "#041c35",
+                        "inverse-primary": "#a2c9ff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["Plus Jakarta Sans"],
+                        "body": ["Plus Jakarta Sans"],
+                        "label": ["Plus Jakarta Sans"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>body {
+    font-family: "Plus Jakarta Sans", sans-serif
+    }
+.material-symbols-outlined {
+    font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24
+    }
+.grainy-bg {
+    background-image: url(https://lh3.googleusercontent.com/aida-public/AB6AXuDT10s9hORfhLB4g--V8_3Vq8gkcKK6P9rqY2YPiVJ44n1DW1s9UIYI50CYGYq2HLjA3DCxd-h2cD7CIu0RdeTO5IWccpNMNtlHZYJYqEHorQ4amPtK423NTDKBeT_Np6w4QVN1Tp8R48qDnQri8zrxHJbgse7DDGA79uzX4rdl6nvzc_EqmmWtHsGQ5twBkzvFrthhuuwxGqomBFscSqzzYaWU5fnxSYFtgoZ7SBrckjugT2p-u6Bk3yC6Dba5V8B7fUoyVvwQ9RjM);
+    background-repeat: repeat;
+    opacity: 0.03;
+    pointer-events: none
+    }</style>
+</head>
+<body class="bg-background text-on-surface min-h-screen">
+<div class="grainy-bg fixed inset-0 z-[100]"></div>
+<!-- SideNavBar -->
+<nav class="fixed left-0 top-0 h-full w-[208px] z-[60] bg-white/70 dark:bg-slate-950/70 backdrop-blur-xl border-r border-blue-100/30 dark:border-white/5 flex flex-col py-6 px-4 gap-y-2">
+<div class="mb-8 px-2">
+<h1 class="text-xl font-bold text-blue-900 dark:text-white tracking-tighter uppercase">SYNGESCO</h1>
+<p class="text-[10px] text-slate-500 font-medium tracking-wider uppercase">Portail Institutionnel</p>
+</div>
+<div class="space-y-1">
+<a class="flex items-center gap-3 px-3 py-2 text-slate-500 dark:text-slate-500 hover:text-blue-600 hover:bg-blue-50/40 transition-transform active:translate-x-1" href="#">
+<span class="material-symbols-outlined text-xl" data-icon="dashboard">dashboard</span>
+<span class="text-sm font-medium tracking-normal">Tableau de bord</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-blue-700 dark:text-blue-400 border-r-2 border-blue-700 dark:border-blue-400 font-semibold bg-blue-50/40 transition-transform active:translate-x-1" href="#">
+<span class="material-symbols-outlined text-xl" data-icon="groups">groups</span>
+<span class="text-sm font-medium tracking-normal">Personnel</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-500 dark:text-slate-500 hover:text-blue-600 hover:bg-blue-50/40 transition-transform active:translate-x-1" href="#">
+<span class="material-symbols-outlined text-xl" data-icon="account_balance_wallet">account_balance_wallet</span>
+<span class="text-sm font-medium tracking-normal">Finances</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-500 dark:text-slate-500 hover:text-blue-600 hover:bg-blue-50/40 transition-transform active:translate-x-1" href="#">
+<span class="material-symbols-outlined text-xl" data-icon="account_balance">account_balance</span>
+<span class="text-sm font-medium tracking-normal">Patrimoine</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-500 dark:text-slate-500 hover:text-blue-600 hover:bg-blue-50/40 transition-transform active:translate-x-1" href="#">
+<span class="material-symbols-outlined text-xl" data-icon="description">description</span>
+<span class="text-sm font-medium tracking-normal">Documents</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-500 dark:text-slate-500 hover:text-blue-600 hover:bg-blue-50/40 transition-transform active:translate-x-1" href="#">
+<span class="material-symbols-outlined text-xl" data-icon="inventory_2">inventory_2</span>
+<span class="text-sm font-medium tracking-normal">Archives</span>
+</a>
+</div>
+<div class="mt-auto pt-6 space-y-1">
+<button class="w-full flex items-center gap-3 px-3 py-2 text-slate-500 dark:text-slate-400 hover:bg-red-50 dark:hover:bg-red-950/20 hover:text-error transition-colors">
+<span class="material-symbols-outlined text-xl" data-icon="logout">logout</span>
+<span class="text-sm font-medium">Déconnexion</span>
+</button>
+</div>
+</nav>
+<!-- TopNavBar -->
+<header class="fixed top-0 right-0 h-[52px] w-[calc(100%-208px)] z-50 bg-white/80 dark:bg-blue-950/80 backdrop-blur-md border-b border-blue-100/20 dark:border-white/10 flex justify-between items-center px-6">
+<div class="flex items-center gap-4">
+<div class="text-blue-700 dark:text-blue-300 font-semibold text-sm tracking-tight flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]" data-icon="move_up">move_up</span>
+                Transfert sortant — initiation (C08)
+            </div>
+</div>
+<div class="flex items-center gap-5">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-slate-500 text-[20px] cursor-pointer hover:bg-blue-50/50 p-1.5 rounded transition-colors" data-icon="notifications">notifications</span>
+<span class="material-symbols-outlined text-slate-500 text-[20px] cursor-pointer hover:bg-blue-50/50 p-1.5 rounded transition-colors" data-icon="settings">settings</span>
+<span class="material-symbols-outlined text-slate-500 text-[20px] cursor-pointer hover:bg-blue-50/50 p-1.5 rounded transition-colors" data-icon="help">help</span>
+</div>
+<div class="h-8 w-8 rounded-full bg-surface-container-high border-[0.5px] border-outline-variant overflow-hidden">
+<img alt="Photo de profil de l'utilisateur" class="w-full h-full object-cover" data-alt="close up professional headshot of a male government official in a suit with a friendly and authoritative expression" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAZcpdayfDluNQmeE2qmEqhUZ4Hlr9OAXm8CcIFBg29-hVnlhUHqukCE8xmipLKz_EIeikBJsZK6uSUvZnETMT8LFVJoG88XXiNQlBoXcN8GHjDIKgq5e14J2KfSHZvCzpAbGISNQ47nQxfvptv2PfPmwOvD9kujQ8X4lTRegttgPRYTWG-AnxTh6S9GUOinOL9zL4P-W0BZdIPL2tTNLL1G4vprHvmHsYal1_an4NRxQhW87K_Ui4QWkmtEJcCd__xNW8RUYC-Nzx4"/>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="ml-[208px] pt-[52px] min-h-screen">
+<div class="max-w-[600px] mx-auto py-12 px-6">
+<!-- Learner Recap Card -->
+<div class="bg-surface-container-lowest border-[0.5px] border-outline-variant p-4 mb-8 flex items-center gap-5 shadow-sm">
+<div class="h-16 w-16 rounded-lg bg-surface-container-low border-[0.5px] border-outline-variant overflow-hidden flex-shrink-0">
+<img alt="KABAMBA David" class="w-full h-full object-cover" data-alt="professional school portrait of a young male student in a neat uniform looking confident" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBQCp8aiqjr_heHzq-WBjqoP4wy7nf2t9UzwJDADRsuoKFVRoxCkmUHISw_akdv6FwApDKDjG2rByQtvQ5Eo87Nbm67X9JEl0--t7BktJm1QVDVZ-CvpVstqwmJmCSjMe56N2tgc7HGtEHLJdqNRwoXa6SzLwIoebZ3vX9o54cNpMhdXugK5u8gpXPSmIJ_L1yKVmzFkKmPasCZR7ZhpA30TV-3NN2L1rYOtz8l22fdf7Jg4uX-iFX10F-g8HMLtQ7k7EzVfzMi__BX"/>
+</div>
+<div class="flex-grow">
+<div class="flex justify-between items-start">
+<div>
+<h2 class="text-on-surface font-bold text-lg leading-tight">KABAMBA David</h2>
+<p class="text-on-surface-variant text-sm font-medium">3ème Humanités</p>
+</div>
+<div class="bg-surface-container-low px-2 py-1 border-[0.5px] border-outline-variant">
+<span class="font-mono text-[11px] text-primary tracking-widest font-bold">INA-29384-Z</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Blocking Alert -->
+<div class="bg-error-container border-[0.5px] border-error/20 p-4 mb-8 flex items-start gap-4">
+<span class="material-symbols-outlined text-error" data-icon="cancel">cancel</span>
+<div class="space-y-1">
+<p class="text-on-error-container font-bold text-sm leading-none">Transfert impossible</p>
+<p class="text-on-error-container text-sm leading-tight">L'apprenant a un solde impayé de <span class="font-bold">45 000 FCFA</span>. La régularisation est requise avant toute initiation de transfert.</p>
+</div>
+</div>
+<!-- Transfer Initiation Form -->
+<div class="space-y-6">
+<!-- Search Field -->
+<div class="space-y-1.5">
+<label class="text-[11px] font-bold uppercase tracking-wider text-on-surface-variant">Établissement d'accueil</label>
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline" data-icon="search">search</span>
+<input class="w-full pl-10 pr-4 py-3 bg-surface-container-lowest border-[0.5px] border-outline-variant focus:border-primary focus:ring-0 text-sm transition-all outline-none" disabled="" placeholder="Rechercher une institution..." type="text"/>
+<!-- Autocomplete Suggestion Mock -->
+<div class="absolute w-full mt-1 bg-white border-[0.5px] border-outline-variant shadow-lg z-10 hidden group-focus-within:block">
+<div class="p-3 text-xs text-on-surface-variant hover:bg-surface-container-low cursor-pointer border-b-[0.5px] border-outline-variant/30">Lycée Prince de Liège</div>
+<div class="p-3 text-xs text-on-surface-variant hover:bg-surface-container-low cursor-pointer border-b-[0.5px] border-outline-variant/30">Complexe Scolaire Cardinal Malula</div>
+</div>
+</div>
+</div>
+<!-- Textarea Field -->
+<div class="space-y-1.5">
+<label class="text-[11px] font-bold uppercase tracking-wider text-on-surface-variant">Motif du transfert</label>
+<textarea class="w-full px-4 py-3 bg-surface-container-lowest border-[0.5px] border-outline-variant focus:border-primary focus:ring-0 text-sm resize-none transition-all outline-none" disabled="" placeholder="Précisez la raison administrative ou familiale du transfert..." rows="4"></textarea>
+</div>
+<!-- Form Actions -->
+<div class="flex items-center gap-4 pt-4">
+<button class="relative bg-primary text-white px-6 h-11 text-sm font-semibold flex items-center justify-center gap-2 opacity-50 cursor-not-allowed group overflow-hidden">
+<div class="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] bg-repeat opacity-[0.1] pointer-events-none"></div>
+<span class="material-symbols-outlined text-[18px]" data-icon="send">send</span>
+                        Soumettre la demande
+                    </button>
+<button class="px-6 h-11 text-sm font-semibold text-on-surface-variant hover:bg-surface-container-high transition-colors border-[0.5px] border-transparent">
+                        Annuler
+                    </button>
+</div>
+</div>
+<!-- Footer Meta Info -->
+<div class="mt-12 border-t-[0.5px] border-outline-variant/30 pt-4">
+<div class="flex justify-between text-[10px] text-slate-400 font-medium uppercase tracking-widest">
+<span>Référence formulaire : C08-TRAN-2024</span>
+<span>Date système : 24 Mai 2024</span>
+</div>
+</div>
+</div>
+</main>
+</body></html>

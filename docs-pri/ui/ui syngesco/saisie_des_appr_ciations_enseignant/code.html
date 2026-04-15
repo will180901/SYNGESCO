@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+
+<html class="light" lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SYNGESCO - Saisie des appréciations</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style id="tailwind-config">.grain-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 99;
+    opacity: 0.03;
+    background-image: url(https://lh3.googleusercontent.com/aida-public/AB6AXuDA_Wue1hmXxBn5Djpacsb6ZdcIBzkgw7nPxZ-XPxhOOB8Fiu51g1KE55W86fyn1RvnkqANZusNPBSOP3O0HDdn6Q2r5Exw1mYfN3x4MysiATUZPchycmXqIVAqAljfl_PasVnaafSnNH2fQQmI9kaR-TN0OspBU8rnNY0YLFyimFAreTMMpMfnTERpwUavHF57WlPBGd7d9ZLoR226JSgGMT-Xh3Wh9JhbD_mWZtJdNZcCqXn3ytwWbuWmrs6_pega00PXBKMgyLa_)
+    }
+.glass-sidebar {
+    background: rgba(246, 249, 255, 0.9);
+    backdrop-filter: blur(12px)
+    }
+.glass-header {
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(12px)
+    }
+.hairline-border {
+    border: 0.5px solid #c1c7d2
+    }
+.custom-scrollbar::-webkit-scrollbar {
+    width: 4px
+    }
+.custom-scrollbar::-webkit-scrollbar-track {
+    background: transparent
+    }
+.custom-scrollbar::-webkit-scrollbar-thumb {
+    background: #c1c7d2;
+    border-radius: 10px
+    }</style>
+</head>
+<body class="text-on-surface antialiased">
+<div class="grain-overlay"></div>
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 bottom-0 w-[280px] border-r border-slate-200/50 dark:border-slate-800/50 bg-slate-50/90 dark:bg-slate-950/90 backdrop-blur-xl flex flex-col h-full py-8 px-4 z-50">
+<div class="mb-10 px-4">
+<h1 class="text-xl font-extrabold text-blue-900 dark:text-blue-100 tracking-tight">SYNGESCO Admin</h1>
+<p class="text-xs font-medium text-slate-500 mt-1 uppercase tracking-widest">Phase 3: Bulletins</p>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 hover:translate-x-1 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-sm tracking-wide">Tableau de bord</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 bg-blue-50 dark:bg-blue-900/20 text-blue-700 dark:text-blue-300 rounded-lg font-semibold" href="#">
+<span class="material-symbols-outlined">edit_note</span>
+<span class="text-sm tracking-wide">Saisie des appréciations</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 hover:translate-x-1 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined">assignment_turned_in</span>
+<span class="text-sm tracking-wide">Suivi des bulletins</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 hover:translate-x-1 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined">account_tree</span>
+<span class="text-sm tracking-wide">Workflows de validation</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 hover:translate-x-1 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined">picture_as_pdf</span>
+<span class="text-sm tracking-wide">Archives PDF</span>
+</a>
+</nav>
+<div class="mt-auto border-t border-slate-200/50 pt-6 space-y-1">
+<button class="w-full mb-4 px-4 py-3 bg-primary text-white text-xs font-bold uppercase tracking-widest rounded transition-all active:opacity-80">
+                Générer QR Codes
+            </button>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 hover:text-blue-600 transition-colors" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-sm">Paramètres</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 hover:text-red-600 transition-colors" href="#">
+<span class="material-symbols-outlined">logout</span>
+<span class="text-sm">Déconnexion</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="ml-[280px] min-h-screen pb-24">
+<!-- TopAppBar -->
+<header class="fixed top-0 right-0 left-[280px] h-16 z-40 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md border-b border-slate-200/50 dark:border-slate-800/50 flex justify-between items-center px-8">
+<div class="flex items-center gap-4">
+<span class="text-lg font-bold tracking-tight text-blue-800 dark:text-blue-300">SYNGESCO</span>
+<div class="h-4 w-[1px] bg-slate-300"></div>
+<h2 class="font-['Plus_Jakarta_Sans'] text-sm font-medium text-slate-500">Saisie des appréciations</h2>
+</div>
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-slate-400 cursor-pointer hover:text-primary transition-colors">notifications</span>
+<span class="material-symbols-outlined text-slate-400 cursor-pointer hover:text-primary transition-colors">help_outline</span>
+</div>
+<button class="bg-primary px-4 py-2 text-white text-xs font-semibold rounded hover:bg-primary/90 transition-all active:scale-95">
+                    Publier les bulletins
+                </button>
+<img alt="Avatar de l'utilisateur" class="w-8 h-8 rounded-full border border-slate-200" data-alt="Professional corporate headshot of a male educator with a friendly smile, clean lighting, blurred library background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBWXttzdZN5Cf49PFqwYl9bQBguVLmiYLlW4Hc_ZRGbrysus48Y2BQyqeZP75Pgey2-WVvU3WQBaBktTQypPnVbXm3jUXs6VZu7s8baQBw8yfJO9wQqteBE_TrueQ95O2IoYXzpdD4WghMZu86WKGkXlqA9xyU5nRufY-6JA03enY_qkFsIt5sje4FvwqNKdzYoCI9mhfKrphcJTv3NjB3rQ-xZEkhQzYaO9oQC-x9qVa2EfKsCHyNo_zQ7iqm6C6RlU_6WuaDdSz6z"/>
+</div>
+</header>
+<!-- Page Header & Filters -->
+<div class="pt-24 px-8 max-w-7xl mx-auto">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+<!-- Selectors -->
+<div class="flex flex-col gap-1.5">
+<label class="text-[10px] font-bold uppercase tracking-widest text-slate-400 ml-1">Classe</label>
+<div class="relative">
+<select class="w-full bg-surface-container-lowest hairline-border rounded-lg px-4 py-3 text-sm appearance-none focus:ring-1 focus:ring-primary focus:border-primary transition-all">
+<option>Troisième A - Littéraire</option>
+<option>Troisième B - Scientifique</option>
+<option>Seconde C</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none">expand_more</span>
+</div>
+</div>
+<div class="flex flex-col gap-1.5">
+<label class="text-[10px] font-bold uppercase tracking-widest text-slate-400 ml-1">Matière</label>
+<div class="relative">
+<select class="w-full bg-surface-container-lowest hairline-border rounded-lg px-4 py-3 text-sm appearance-none focus:ring-1 focus:ring-primary focus:border-primary transition-all">
+<option>Mathématiques Appliquées</option>
+<option>Physique-Chimie</option>
+<option>Langue Française</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none">expand_more</span>
+</div>
+</div>
+<div class="flex flex-col gap-1.5">
+<label class="text-[10px] font-bold uppercase tracking-widest text-slate-400 ml-1">Période</label>
+<div class="relative">
+<select class="w-full bg-surface-container-lowest hairline-border rounded-lg px-4 py-3 text-sm appearance-none focus:ring-1 focus:ring-primary focus:border-primary transition-all">
+<option>Premier Trimestre 2023-2024</option>
+<option>Deuxième Trimestre 2023-2024</option>
+<option>Troisième Trimestre 2023-2024</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none">expand_more</span>
+</div>
+</div>
+</div>
+<!-- Global Appreciation Section -->
+<section class="bg-surface-container-lowest hairline-border rounded-xl p-6 mb-8 shadow-sm">
+<div class="flex items-center gap-3 mb-4">
+<span class="material-symbols-outlined text-primary" data-weight="fill">group</span>
+<h3 class="font-semibold text-slate-800">Appréciation globale de la classe</h3>
+</div>
+<textarea class="w-full bg-surface-container-low border-none rounded-lg p-4 text-sm min-h-[100px] focus:ring-2 focus:ring-primary/20 transition-all placeholder:text-slate-400" placeholder="Saisissez ici les observations générales sur le comportement et le niveau global de la classe pour cette période..."></textarea>
+</section>
+<!-- Students Table Section -->
+<div class="bg-surface-container-lowest hairline-border rounded-xl overflow-hidden shadow-sm">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-high/50 border-b border-slate-200">
+<th class="px-6 py-4 text-[10px] font-bold uppercase tracking-widest text-slate-500">Apprenant</th>
+<th class="px-6 py-4 text-[10px] font-bold uppercase tracking-widest text-slate-500 w-32 text-center">Moyenne</th>
+<th class="px-6 py-4 text-[10px] font-bold uppercase tracking-widest text-slate-500">Appréciation individuelle</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-100">
+<!-- Student Row 1 -->
+<tr class="hover:bg-slate-50 transition-colors group">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded bg-primary-container text-primary flex items-center justify-center font-bold text-xs">
+                                        MB
+                                    </div>
+<div>
+<p class="font-semibold text-slate-800 text-sm">MUKENDI</p>
+<p class="text-xs text-slate-500">Blaise-Pascal</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 text-center">
+<span class="inline-block px-3 py-1 bg-green-50 text-green-700 font-bold rounded-full text-sm border border-green-100">16.45</span>
+</td>
+<td class="px-6 py-4">
+<div class="relative">
+<textarea class="w-full bg-surface-container-low border-none rounded-lg py-2 px-3 text-sm min-h-[60px] focus:ring-2 focus:ring-primary/20 transition-all resize-none" maxlength="200" placeholder="Max. 200 caractères"></textarea>
+<span class="absolute bottom-1 right-2 text-[10px] text-slate-400">142/200</span>
+</div>
+</td>
+</tr>
+<!-- Student Row 2 -->
+<tr class="hover:bg-slate-50 transition-colors group">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded bg-secondary-container text-secondary flex items-center justify-center font-bold text-xs">
+                                        KA
+                                    </div>
+<div>
+<p class="font-semibold text-slate-800 text-sm">KABANGE</p>
+<p class="text-xs text-slate-500">Arlette</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 text-center">
+<span class="inline-block px-3 py-1 bg-yellow-50 text-yellow-700 font-bold rounded-full text-sm border border-yellow-100">12.20</span>
+</td>
+<td class="px-6 py-4">
+<div class="relative">
+<textarea class="w-full bg-surface-container-low border-none rounded-lg py-2 px-3 text-sm min-h-[60px] focus:ring-2 focus:ring-primary/20 transition-all resize-none" maxlength="200" placeholder="Max. 200 caractères"></textarea>
+<span class="absolute bottom-1 right-2 text-[10px] text-slate-400">0/200</span>
+</div>
+</td>
+</tr>
+<!-- Student Row 3 -->
+<tr class="hover:bg-slate-50 transition-colors group">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded bg-error-container text-error flex items-center justify-center font-bold text-xs">
+                                        TL
+                                    </div>
+<div>
+<p class="font-semibold text-slate-800 text-sm">TSHILUMBA</p>
+<p class="text-xs text-slate-500">Léon</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 text-center">
+<span class="inline-block px-3 py-1 bg-red-50 text-red-700 font-bold rounded-full text-sm border border-red-100">08.15</span>
+</td>
+<td class="px-6 py-4">
+<div class="relative">
+<textarea class="w-full bg-surface-container-low border-none rounded-lg py-2 px-3 text-sm min-h-[60px] focus:ring-2 focus:ring-primary/20 transition-all resize-none" maxlength="200" placeholder="Max. 200 caractères"></textarea>
+<span class="absolute bottom-1 right-2 text-[10px] text-slate-400">0/200</span>
+</div>
+</td>
+</tr>
+<!-- Student Row 4 -->
+<tr class="hover:bg-slate-50 transition-colors group">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded bg-surface-container-highest text-on-surface-variant flex items-center justify-center font-bold text-xs">
+                                        NM
+                                    </div>
+<div>
+<p class="font-semibold text-slate-800 text-sm">NGOMA</p>
+<p class="text-xs text-slate-500">Marie-Josée</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 text-center">
+<span class="inline-block px-3 py-1 bg-green-50 text-green-700 font-bold rounded-full text-sm border border-green-100">14.90</span>
+</td>
+<td class="px-6 py-4">
+<div class="relative">
+<textarea class="w-full bg-surface-container-low border-none rounded-lg py-2 px-3 text-sm min-h-[60px] focus:ring-2 focus:ring-primary/20 transition-all resize-none" maxlength="200" placeholder="Max. 200 caractères"></textarea>
+<span class="absolute bottom-1 right-2 text-[10px] text-slate-400">0/200</span>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</main>
+<!-- Sticky Save Button Container -->
+<div class="fixed bottom-0 right-0 left-[280px] bg-white/60 backdrop-blur-md border-t border-slate-200/50 p-4 z-40 flex justify-end px-8">
+<div class="flex items-center gap-6">
+<p class="text-xs text-slate-500 font-medium italic">Toutes les modifications sont enregistrées localement</p>
+<button class="bg-primary text-white px-8 py-3 rounded shadow-lg shadow-primary/20 font-bold text-sm hover:translate-y-[-2px] hover:shadow-xl active:translate-y-[1px] transition-all flex items-center gap-2">
+<span class="material-symbols-outlined text-base">save</span>
+                Enregistrer les appréciations
+            </button>
+</div>
+</div>
+</body></html>

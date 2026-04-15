@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+
+<html class="light" lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SYNGESCO - Authentification TOTP</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=JetBrains+Mono&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary-fixed-dim": "#a2c9ff",
+                        "surface": "#f6f9ff",
+                        "on-secondary": "#ffffff",
+                        "inverse-on-surface": "#e8f2fd",
+                        "on-primary": "#ffffff",
+                        "inverse-surface": "#28313a",
+                        "on-background": "#131d24",
+                        "tertiary-container": "#9a6c00",
+                        "secondary-container": "#cadeff",
+                        "tertiary-fixed": "#ffdeaa",
+                        "background": "#f6f9ff",
+                        "secondary": "#4b607c",
+                        "secondary-fixed-dim": "#b3c8e8",
+                        "on-tertiary-fixed-variant": "#5f4100",
+                        "tertiary": "#7a5500",
+                        "outline-variant": "#c1c7d2",
+                        "surface-tint": "#1660a5",
+                        "on-error": "#ffffff",
+                        "surface-container-highest": "#dae4ef",
+                        "on-tertiary-container": "#fffbff",
+                        "surface-dim": "#d1dbe6",
+                        "error-container": "#ffdad6",
+                        "surface-variant": "#dae4ef",
+                        "on-surface": "#131d24",
+                        "on-tertiary": "#ffffff",
+                        "surface-container": "#e5effa",
+                        "outline": "#727782",
+                        "on-secondary-fixed": "#041c35",
+                        "surface-container-low": "#ecf5ff",
+                        "secondary-fixed": "#d3e4ff",
+                        "error": "#ba1a1a",
+                        "on-secondary-container": "#4e627e",
+                        "on-primary-container": "#fdfcff",
+                        "on-tertiary-fixed": "#271900",
+                        "on-secondary-fixed-variant": "#344863",
+                        "surface-container-high": "#dfe9f4",
+                        "primary": "#115ea2",
+                        "primary-fixed": "#d3e4ff",
+                        "surface-bright": "#f6f9ff",
+                        "primary-container": "#3777bd",
+                        "on-primary-fixed": "#001c38",
+                        "inverse-primary": "#a2c9ff",
+                        "tertiary-fixed-dim": "#f9bc4b",
+                        "surface-container-lowest": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "on-surface-variant": "#414751",
+                        "on-primary-fixed-variant": "#004882"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["Plus Jakarta Sans"],
+                        "body": ["Plus Jakarta Sans"],
+                        "label": ["Plus Jakarta Sans"],
+                        "mono": ["JetBrains Mono"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            background-color: #F0F4F8;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+            background-repeat: repeat;
+            background-attachment: fixed;
+            background-size: 200px 200px;
+            opacity: 1;
+        }
+        .grain-overlay {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+            opacity: 0.03;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.72);
+            backdrop-filter: blur(14px);
+            border: 0.5px solid #D8E2ED;
+        }
+        .otp-input {
+            width: 44px;
+            height: 44px;
+            text-align: center;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1.25rem;
+            border: 0.5px solid #D8E2ED;
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 0.125rem;
+        }
+        .otp-input:focus {
+            outline: none;
+            border-color: #115ea2;
+            background: #ffffff;
+            box-shadow: 0 0 0 2px rgba(17, 94, 162, 0.1);
+        }
+        .timer-ring {
+            transition: stroke-dashoffset 1s linear;
+            transform: rotate(-90deg);
+            transform-origin: 50% 50%;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-6 relative overflow-hidden">
+<div class="grain-overlay"></div>
+<div class="w-full max-w-md flex flex-col items-center gap-12 relative z-10">
+<!-- Logo Anchor -->
+<header class="flex justify-center items-center w-full">
+<h1 class="text-xl font-bold tracking-tight text-[#115ea2] uppercase font-headline">SYNGESCO</h1>
+</header>
+<!-- Main Authentication Card -->
+<main class="glass-card w-full rounded-xl p-8 flex flex-col gap-8 shadow-sm">
+<!-- Header Section -->
+<div class="space-y-1">
+<h2 class="text-[18px] font-semibold text-[#0F1724] tracking-tight">Vérification en deux étapes</h2>
+<p class="text-[12px] text-[#94A3B8]">Saisissez le code de votre application d'authentification</p>
+</div>
+<!-- Verification Form -->
+<div class="space-y-8">
+<div class="flex items-center gap-4 justify-between">
+<!-- OTP Fields Group -->
+<div class="flex gap-2">
+<input class="otp-input" maxlength="1" type="text" value="4"/>
+<input class="otp-input" maxlength="1" type="text" value="8"/>
+<input class="otp-input" maxlength="1" type="text" value="2"/>
+<input class="otp-input" maxlength="1" placeholder="·" type="text"/>
+<input class="otp-input" maxlength="1" placeholder="·" type="text"/>
+<input class="otp-input" maxlength="1" placeholder="·" type="text"/>
+</div>
+<!-- Countdown Timer SVG -->
+<div class="relative flex items-center justify-center w-11 h-11">
+<svg class="w-full h-full">
+<circle cx="22" cy="22" fill="none" r="18" stroke="#D8E2ED" stroke-width="2"></circle>
+<circle class="timer-ring" cx="22" cy="22" fill="none" r="18" stroke="#115ea2" stroke-dasharray="113.1" stroke-dashoffset="33.9" stroke-width="2"></circle>
+</svg>
+<span class="absolute text-[10px] font-bold text-[#115ea2]">21s</span>
+</div>
+</div>
+<!-- Primary Action -->
+<button class="relative w-full h-[44px] bg-[#115ea2] text-white font-medium rounded-[0.25rem] active:scale-[0.98] transition-transform overflow-hidden group">
+<div class="absolute inset-0 opacity-[0.17]" style="background-image: url('data:image/svg+xml,%3Csvg viewBox=\'0 0 200 200\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cfilter id=\'n\'%3E%3CfeTurbulence type=\'fractalNoise\' baseFrequency=\'0.65\' numOctaves=\'3\'/%3E%3C/filter%3E%3Crect width=\'100%25\' height=\'100%25\' filter=\'url(%23n)\'/%3E%3C/svg%3E');"></div>
+<span class="relative z-10">Vérifier</span>
+</button>
+</div>
+<!-- Secondary Link -->
+<div class="pt-2 flex justify-center">
+<a class="text-[12px] font-medium text-[#115ea2] hover:underline decoration-1 underline-offset-4" href="#">
+                    Utiliser un code de secours à la place
+                </a>
+</div>
+</main>
+<!-- Visual Anchor Element (Bottom Decorative) -->
+<div class="flex items-center gap-2 text-slate-400">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">encrypted</span>
+<span class="text-[10px] uppercase tracking-widest font-semibold opacity-60">Connexion sécurisée</span>
+</div>
+</div>
+<!-- Background Decoration for Institutional feel -->
+<div class="fixed top-0 right-0 w-1/3 h-full opacity-[0.02] pointer-events-none -z-10">
+<svg fill="none" height="100%" viewbox="0 0 400 800" width="100%" xmlns="http://www.w3.org/2000/svg">
+<path d="M400 0H0V800H400V0Z" fill="url(#paint0_linear)"></path>
+<path d="M400 100L150 400L400 700" stroke="#115ea2" stroke-width="0.5"></path>
+<path d="M400 150L200 400L400 650" stroke="#115ea2" stroke-width="0.5"></path>
+<defs>
+<lineargradient gradientunits="userSpaceOnUse" id="paint0_linear" x1="400" x2="0" y1="0" y2="800">
+<stop stop-color="#115EA2"></stop>
+<stop offset="1" stop-color="#115EA2" stop-opacity="0"></stop>
+</lineargradient>
+</defs>
+</svg>
+</div>
+</body></html>

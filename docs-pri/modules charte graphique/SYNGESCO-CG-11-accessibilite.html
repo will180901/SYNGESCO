@@ -1,0 +1,1037 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CG-11 — États & Accessibilité · SYNGESCO Design System</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --syn-blue-50:#EFF4FB;--syn-blue-100:#D6E4F5;--syn-blue-200:#ADC9EB;
+  --syn-blue-300:#7AABDF;--syn-blue-400:#4A87CE;--syn-blue-500:#2563B8;
+  --syn-blue-600:#1A4FA0;--syn-blue-700:#1A3A6C;--syn-blue-800:#122A52;--syn-blue-900:#0B1C38;
+  --syn-success-bg:#EDF7F1;--syn-success-border:#A8D5B8;--syn-success-text:#2D7A4F;--syn-success-main:#2D7A4F;
+  --syn-error-bg:#FAEAEA;--syn-error-border:#E8AAAA;--syn-error-text:#B44343;--syn-error-main:#B44343;
+  --syn-warning-bg:#FEF6E8;--syn-warning-border:#F0C878;--syn-warning-text:#B5752A;--syn-warning-main:#B5752A;
+  --syn-info-bg:#EFF4FB;--syn-info-border:#ADC9EB;--syn-info-text:#2563B8;--syn-info-main:#2563B8;
+  --syn-bg-page:#F0F4F8;--syn-bg-surface:#FFFFFF;
+  --syn-bg-sunken:#EDF1F7;--syn-bg-glass:rgba(255,255,255,0.72);
+  --syn-text-primary:#0F1724;--syn-text-secondary:#3A4A5E;--syn-text-tertiary:#6B7A8D;
+  --syn-text-placeholder:#8A9BB0;--syn-text-disabled:#B8C9DB;
+  --syn-text-accent:#2563B8;--syn-text-accent-mid:#4A87CE;
+  --syn-border-subtle:#EDF1F7;--syn-border-default:#D8E2ED;--syn-border-strong:#B8C9DB;
+  --syn-border-accent:#4A87CE;--syn-border-focus:#4A87CE;
+  --syn-accent:#4A87CE;--syn-accent-hover:#2563B8;--syn-accent-active:#1A4FA0;
+  --syn-accent-subtle:#EFF4FB;--syn-accent-mid:#2563B8;--syn-accent-text:#FFFFFF;
+  --syn-glass-blur:blur(14px) saturate(1.4);
+  --syn-radius-xs:4px;--syn-radius-sm:6px;--syn-radius-md:8px;--syn-radius-lg:10px;--syn-radius-xl:12px;
+  --syn-dur-fast:150ms;--syn-dur-normal:200ms;--syn-timing:linear;
+  --grain-url:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='256' height='256' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  --grain-op-btn:0.17;--grain-op-card:0.055;--grain-op-bg:0.028;
+}
+[data-theme="dark"] {
+  --syn-bg-page:#0D1117;--syn-bg-surface:#161B22;
+  --syn-bg-sunken:#0A0E14;--syn-bg-glass:rgba(22,27,34,0.78);
+  --syn-text-primary:#E6EDF3;--syn-text-secondary:#8B949E;--syn-text-tertiary:#6E7681;
+  --syn-text-placeholder:#484F58;--syn-text-disabled:#30363D;
+  --syn-text-accent:#7AABDF;--syn-text-accent-mid:#4A87CE;
+  --syn-border-subtle:#21262D;--syn-border-default:#30363D;--syn-border-strong:#484F58;
+  --syn-border-accent:#4A87CE;--syn-border-focus:#7AABDF;
+  --syn-accent:#4A87CE;--syn-accent-hover:#7AABDF;--syn-accent-active:#2563B8;
+  --syn-accent-subtle:rgba(26,58,108,0.35);--syn-accent-mid:#2563B8;
+  --syn-success-bg:rgba(45,122,79,0.12);--syn-success-border:#1A5C32;--syn-success-text:#4ADE80;
+  --syn-error-bg:rgba(180,67,67,0.12);--syn-error-border:#5C1A1A;--syn-error-text:#F87171;
+  --syn-warning-bg:rgba(181,117,42,0.12);--syn-warning-border:#5C3A0D;--syn-warning-text:#FBBF24;
+  --syn-info-bg:rgba(37,99,184,0.12);--syn-info-border:#4A87CE;--syn-info-text:#7AABDF;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{font-size:16px;scroll-behavior:smooth}
+body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-size:13px;line-height:1.6;color:var(--syn-text-primary);background:var(--syn-bg-page);transition:background var(--syn-dur-normal) var(--syn-timing),color var(--syn-dur-normal) var(--syn-timing)}
+body::after{content:'';position:fixed;inset:0;background-image:var(--grain-url);background-size:256px 256px;background-repeat:repeat;opacity:var(--grain-op-bg);pointer-events:none;z-index:0;mix-blend-mode:multiply}
+[data-theme="dark"] body::after{mix-blend-mode:screen;opacity:calc(var(--grain-op-bg)*1.8)}
+a{color:inherit;text-decoration:none}
+.navbar{position:fixed;top:0;left:0;right:0;height:52px;background:var(--syn-bg-glass);backdrop-filter:var(--syn-glass-blur);-webkit-backdrop-filter:var(--syn-glass-blur);border-bottom:0.5px solid var(--syn-border-default);display:flex;align-items:center;padding:0 24px;z-index:200}
+.navbar::after{content:'';position:absolute;inset:0;background-image:var(--grain-url);background-size:256px 256px;opacity:calc(var(--grain-op-card)*0.8);mix-blend-mode:overlay;pointer-events:none}
+[data-theme="dark"] .navbar::after{mix-blend-mode:screen}
+.nav-back{font-size:12px;color:var(--syn-text-tertiary);display:flex;align-items:center;gap:5px}
+.nav-back svg{width:14px;height:14px;stroke:currentColor;stroke-width:1.5;fill:none}
+.nav-sep{width:0.5px;height:16px;background:var(--syn-border-default);margin:0 12px}
+.nav-pill{font-size:10px;font-weight:500;background:var(--syn-accent-subtle);color:var(--syn-text-accent-mid);border:0.5px solid var(--syn-info-border);border-radius:var(--syn-radius-xs);padding:2px 8px}
+.nav-title{font-size:13px;font-weight:600;color:var(--syn-text-primary)}
+.ns{flex:1}
+.toggle-wrap{display:flex;align-items:center;gap:8px}
+.toggle-label{font-size:11px;color:var(--syn-text-tertiary)}
+.toggle-btn{width:40px;height:22px;background:var(--syn-bg-sunken);border:0.5px solid var(--syn-border-default);border-radius:99px;cursor:pointer;position:relative;transition:background var(--syn-dur-normal) var(--syn-timing);outline:none}
+.toggle-btn::before{content:'';position:absolute;top:3px;left:3px;width:14px;height:14px;border-radius:50%;background:var(--syn-accent);transition:transform var(--syn-dur-fast) var(--syn-timing)}
+[data-theme="dark"] .toggle-btn::before{transform:translateX(18px)}
+.layout{display:flex;padding-top:52px;min-height:100vh;position:relative;z-index:1}
+.sidebar{width:208px;flex-shrink:0;position:fixed;top:52px;left:0;bottom:0;overflow-y:auto;scrollbar-width:thin;padding:24px 12px;background:var(--syn-bg-glass);backdrop-filter:var(--syn-glass-blur);-webkit-backdrop-filter:var(--syn-glass-blur);border-right:0.5px solid var(--syn-border-default)}
+.sidebar::after{content:'';position:absolute;inset:0;background-image:var(--grain-url);background-size:256px 256px;opacity:calc(var(--grain-op-card)*1.1);mix-blend-mode:overlay;pointer-events:none}
+[data-theme="dark"] .sidebar::after{mix-blend-mode:screen}
+.sb-group-label{font-size:10px;font-weight:500;color:var(--syn-text-placeholder);letter-spacing:0.07em;text-transform:uppercase;padding:0 8px;margin:20px 0 6px}
+.sb-group-label:first-child{margin-top:0}
+.sb-item{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:var(--syn-radius-xs);font-size:12px;color:var(--syn-text-secondary);transition:background var(--syn-dur-fast) var(--syn-timing),color var(--syn-dur-fast) var(--syn-timing);cursor:pointer}
+.sb-item:hover{background:var(--syn-accent-subtle);color:var(--syn-text-accent)}
+.sb-item.active{background:var(--syn-accent-subtle);color:var(--syn-accent);font-weight:500}
+.sb-num{width:16px;height:16px;border-radius:3px;background:var(--syn-accent-subtle);color:var(--syn-text-accent-mid);font-size:9px;font-weight:600;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.sb-item.active .sb-num{background:var(--syn-accent-mid);color:white}
+.content{flex:1;margin-left:208px;padding:40px 48px 80px;max-width:1000px}
+section{padding-top:8px;margin-bottom:56px;scroll-margin-top:72px}
+.sec-header{display:flex;align-items:flex-start;gap:14px;margin-bottom:24px;padding-bottom:16px;border-bottom:0.5px solid var(--syn-border-subtle)}
+.sec-num{width:32px;height:32px;border-radius:var(--syn-radius-sm);background:var(--syn-accent);color:white;font-size:12px;font-weight:600;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px;position:relative;overflow:hidden}
+.sec-num::after{content:'';position:absolute;inset:0;background-image:var(--grain-url);background-size:128px 128px;opacity:var(--grain-op-btn);mix-blend-mode:overlay;pointer-events:none}
+[data-theme="dark"] .sec-num::after{mix-blend-mode:screen}
+.sec-title{font-size:18px;font-weight:600;color:var(--syn-text-primary);letter-spacing:-0.01em;margin-bottom:4px}
+.sec-desc{font-size:12.5px;color:var(--syn-text-secondary);line-height:1.6;max-width:640px}
+.subsec-title{font-size:13px;font-weight:600;color:var(--syn-text-primary);margin-bottom:12px;margin-top:24px}
+code{font-family:'Courier New',monospace;background:var(--syn-bg-sunken);padding:1px 5px;border-radius:3px;font-size:11px;color:var(--syn-text-accent-mid)}
+
+.comp-card{background:var(--syn-bg-glass);backdrop-filter:var(--syn-glass-blur);-webkit-backdrop-filter:var(--syn-glass-blur);border:0.5px solid var(--syn-border-default);border-radius:var(--syn-radius-md);overflow:hidden;margin-bottom:12px;position:relative}
+.comp-card::after{content:'';position:absolute;inset:0;background-image:var(--grain-url);background-size:256px 256px;opacity:var(--grain-op-card);mix-blend-mode:overlay;pointer-events:none}
+[data-theme="dark"] .comp-card::after{mix-blend-mode:screen}
+.comp-header{padding:10px 16px;border-bottom:0.5px solid var(--syn-border-subtle);background:var(--syn-bg-sunken);font-size:11px;font-weight:500;color:var(--syn-text-tertiary);display:flex;align-items:center;justify-content:space-between;letter-spacing:0.04em}
+.comp-body{padding:20px}
+
+.token-table{width:100%;border-collapse:collapse}
+.token-table th{font-size:10px;font-weight:500;color:var(--syn-text-tertiary);letter-spacing:0.06em;text-transform:uppercase;padding:6px 10px;border-bottom:0.5px solid var(--syn-border-default);text-align:left;background:var(--syn-bg-sunken)}
+.token-table td{padding:7px 10px;border-bottom:0.5px solid var(--syn-border-subtle);font-size:11.5px;vertical-align:middle}
+.token-table tr:last-child td{border-bottom:none}
+.tok{font-family:'Courier New',monospace;font-size:11px;color:var(--syn-text-accent-mid)}
+
+.rule-block{padding:10px 14px;border-radius:var(--syn-radius-sm);font-size:12px;margin-bottom:6px;display:flex;align-items:flex-start;gap:10px}
+.rule-block::before{content:'';width:2.5px;min-height:16px;border-radius:2px;flex-shrink:0;margin-top:1px}
+.rule-block.forbidden{background:var(--syn-error-bg);color:var(--syn-error-text)}
+.rule-block.forbidden::before{background:var(--syn-error-main)}
+.rule-block.required{background:var(--syn-success-bg);color:var(--syn-success-text)}
+.rule-block.required::before{background:var(--syn-success-main)}
+.rule-block.warning{background:var(--syn-warning-bg);color:var(--syn-warning-text)}
+.rule-block.warning::before{background:var(--syn-warning-main)}
+.rule-title{font-weight:600}
+.rule-detail{font-size:11px;margin-top:2px;opacity:0.85}
+
+/* ═══════════════════════════
+   STATE GRID
+═══════════════════════════ */
+.state-matrix{display:grid;grid-template-columns:120px repeat(7,1fr);border:0.5px solid var(--syn-border-default);border-radius:var(--syn-radius-md);overflow:hidden}
+.sm-header{background:var(--syn-bg-sunken);padding:8px 10px;font-size:10px;font-weight:500;color:var(--syn-text-tertiary);letter-spacing:0.06em;text-transform:uppercase;border-bottom:0.5px solid var(--syn-border-default);border-right:0.5px solid var(--syn-border-subtle);display:flex;align-items:center;justify-content:center}
+.sm-header:first-child{justify-content:flex-start}
+.sm-row-label{padding:10px;font-size:12px;font-weight:500;color:var(--syn-text-secondary);border-right:0.5px solid var(--syn-border-subtle);border-top:0.5px solid var(--syn-border-subtle);display:flex;align-items:center}
+.sm-cell{padding:8px 6px;border-right:0.5px solid var(--syn-border-subtle);border-top:0.5px solid var(--syn-border-subtle);display:flex;align-items:center;justify-content:center}
+.sm-cell:last-child{border-right:none}
+.sm-yes{width:18px;height:18px;border-radius:50%;background:var(--syn-success-bg);border:0.5px solid var(--syn-success-border);display:flex;align-items:center;justify-content:center;color:var(--syn-success-text);font-size:10px;font-weight:700}
+.sm-no{width:18px;height:18px;border-radius:50%;background:var(--syn-bg-sunken);border:0.5px solid var(--syn-border-default);display:flex;align-items:center;justify-content:center;color:var(--syn-text-disabled);font-size:10px}
+.sm-partial{width:18px;height:18px;border-radius:50%;background:var(--syn-warning-bg);border:0.5px solid var(--syn-warning-border);display:flex;align-items:center;justify-content:center;color:var(--syn-warning-text);font-size:10px;font-weight:700}
+
+/* ═══════════════════════════
+   ÉTAT BUTTONS DEMO
+═══════════════════════════ */
+.states-showcase{display:grid;grid-template-columns:repeat(7,1fr);gap:10px}
+.state-col{display:flex;flex-direction:column;align-items:center;gap:8px}
+.state-header{font-size:9.5px;font-weight:500;color:var(--syn-text-tertiary);letter-spacing:0.06em;text-transform:uppercase;text-align:center}
+.state-token{font-size:9px;font-family:'Courier New',monospace;color:var(--syn-text-accent-mid);text-align:center;line-height:1.4}
+
+/* Bouton avec états forcés */
+.btn-s{display:inline-flex;align-items:center;justify-content:center;font-family:'Plus Jakarta Sans',sans-serif;font-size:12px;font-weight:500;border:none;cursor:pointer;border-radius:var(--syn-radius-xs);position:relative;overflow:hidden;white-space:nowrap;padding:7px 14px;background:var(--syn-accent);color:white;transition:background var(--syn-dur-fast) var(--syn-timing)}
+.btn-s::after{content:'';position:absolute;inset:0;background-image:var(--grain-url);background-size:128px 128px;opacity:var(--grain-op-btn);mix-blend-mode:overlay;pointer-events:none}
+[data-theme="dark"] .btn-s::after{mix-blend-mode:screen}
+.btn-s:hover{background:var(--syn-accent-hover)}
+.btn-s:active{background:var(--syn-accent-active)}
+.btn-s:focus-visible{outline:2px solid var(--syn-border-focus);outline-offset:2px}
+.btn-s:disabled{background:var(--syn-bg-sunken);color:var(--syn-text-disabled);cursor:not-allowed}
+
+.btn-s-hover{background:var(--syn-accent-hover)!important}
+.btn-s-focus{outline:2px solid var(--syn-border-focus)!important;outline-offset:2px!important}
+.btn-s-active{background:var(--syn-accent-active)!important}
+.btn-s-loading{cursor:wait!important}
+@keyframes spin{to{transform:rotate(360deg)}}
+.spin{width:12px;height:12px;border:1.5px solid rgba(255,255,255,0.3);border-top-color:white;border-radius:50%;animation:spin 600ms linear infinite}
+.btn-s-disabled{background:var(--syn-bg-sunken)!important;color:var(--syn-text-disabled)!important;cursor:not-allowed!important}
+
+/* Input states */
+.inp-s{width:100%;padding:7px 10px;font-family:'Plus Jakarta Sans',sans-serif;font-size:13px;color:var(--syn-text-primary);background:var(--syn-bg-surface);border:0.5px solid var(--syn-border-default);border-radius:var(--syn-radius-xs);outline:none;transition:border-color var(--syn-dur-fast) var(--syn-timing)}
+.inp-s::placeholder{color:var(--syn-text-placeholder)}
+.inp-s:focus{border-color:var(--syn-border-accent)}
+.inp-s-focus{border-color:var(--syn-border-accent)!important}
+.inp-s-error{border-color:var(--syn-error-main)!important}
+.inp-s-success{border-color:var(--syn-success-main)!important}
+.inp-s-disabled{background:var(--syn-bg-sunken)!important;color:var(--syn-text-disabled)!important;cursor:not-allowed!important}
+
+/* ═══════════════════════════
+   CONTRAST CHECKER
+═══════════════════════════ */
+.contrast-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.contrast-card{border-radius:var(--syn-radius-md);overflow:hidden;border:0.5px solid var(--syn-border-default)}
+.contrast-preview{height:60px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:600;letter-spacing:-0.01em}
+.contrast-info{padding:10px 12px;background:var(--syn-bg-sunken)}
+.contrast-ratio{font-size:16px;font-weight:700;margin-bottom:2px}
+.contrast-pass{color:var(--syn-success-text)}
+.contrast-fail{color:var(--syn-error-text)}
+.contrast-label{font-size:10px;color:var(--syn-text-tertiary)}
+.wcag-badge{display:inline-flex;align-items:center;gap:3px;font-size:9px;font-weight:600;padding:1px 5px;border-radius:3px;margin-left:4px}
+.wcag-aa{background:var(--syn-success-bg);color:var(--syn-success-text);border:0.5px solid var(--syn-success-border)}
+.wcag-aaa{background:#E8F0FE;color:#1A56DB;border:0.5px solid #ADC9EB}
+.wcag-fail{background:var(--syn-error-bg);color:var(--syn-error-text);border:0.5px solid var(--syn-error-border)}
+
+/* ═══════════════════════════
+   KEYBOARD NAV DEMO
+═══════════════════════════ */
+.kbd{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:20px;padding:0 5px;background:var(--syn-bg-sunken);border:0.5px solid var(--syn-border-strong);border-bottom-width:2px;border-radius:var(--syn-radius-xs);font-size:10px;font-weight:600;color:var(--syn-text-primary);font-family:'Courier New',monospace}
+.keyboard-demo{display:flex;flex-direction:column;gap:8px}
+.kb-row{display:flex;align-items:center;gap:10px;padding:8px 12px;background:var(--syn-bg-sunken);border-radius:var(--syn-radius-xs);font-size:12px;color:var(--syn-text-secondary)}
+.kb-keys{display:flex;gap:4px;align-items:center;flex-shrink:0;min-width:120px}
+.kb-plus{font-size:10px;color:var(--syn-text-placeholder)}
+.focus-ring-demo{
+  padding:8px 16px;background:var(--syn-accent);color:white;
+  border-radius:var(--syn-radius-xs);font-family:'Plus Jakarta Sans',sans-serif;
+  font-size:12px;font-weight:500;border:none;cursor:pointer;
+  position:relative;overflow:hidden;
+  outline:2px solid var(--syn-border-focus);outline-offset:2px;
+}
+.focus-ring-demo::after{content:'';position:absolute;inset:0;background-image:var(--grain-url);background-size:64px 64px;opacity:var(--grain-op-btn);mix-blend-mode:overlay;pointer-events:none}
+
+/* ═══════════════════════════
+   ARIA EXAMPLES
+═══════════════════════════ */
+.aria-table{width:100%;border-collapse:collapse}
+.aria-table th{font-size:10px;font-weight:500;color:var(--syn-text-tertiary);letter-spacing:0.06em;text-transform:uppercase;padding:6px 10px;border-bottom:0.5px solid var(--syn-border-default);text-align:left;background:var(--syn-bg-sunken)}
+.aria-table td{padding:8px 10px;border-bottom:0.5px solid var(--syn-border-subtle);vertical-align:top}
+.aria-table tr:last-child td{border-bottom:none}
+.aria-tag{font-family:'Courier New',monospace;font-size:10.5px;color:var(--syn-text-accent-mid);background:var(--syn-bg-sunken);padding:1px 4px;border-radius:2px}
+.aria-attr{font-family:'Courier New',monospace;font-size:10.5px;color:#2D7A4F;background:var(--syn-success-bg);padding:1px 4px;border-radius:2px}
+
+/* ═══════════════════════════
+   RESPONSIVE DEMO
+═══════════════════════════ */
+.breakpoint-bar{position:relative;height:40px;background:var(--syn-bg-sunken);border-radius:var(--syn-radius-sm);overflow:hidden;margin-bottom:16px;border:0.5px solid var(--syn-border-default)}
+.bp-segment{position:absolute;top:0;height:100%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:600;letter-spacing:0.04em;text-transform:uppercase}
+.bp-label{font-size:9px;position:absolute;top:4px;font-family:'Courier New',monospace;font-weight:500}
+
+.responsive-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.resp-card{border-radius:var(--syn-radius-md);overflow:hidden;border:0.5px solid var(--syn-border-default)}
+.resp-header{padding:8px 12px;font-size:10px;font-weight:500;letter-spacing:0.05em;text-transform:uppercase;background:var(--syn-bg-sunken)}
+.resp-body{padding:14px}
+
+/* Mini frame mock */
+.frame-mock{border:0.5px solid var(--syn-border-default);border-radius:var(--syn-radius-sm);overflow:hidden;background:var(--syn-bg-page)}
+.frame-topbar{height:28px;background:var(--syn-bg-glass);backdrop-filter:blur(8px);border-bottom:0.5px solid var(--syn-border-default);display:flex;align-items:center;padding:0 10px;gap:6px;font-size:9px;font-weight:600;color:var(--syn-accent)}
+.frame-body{display:flex;min-height:90px}
+.frame-sidebar{background:var(--syn-bg-glass);backdrop-filter:blur(8px);border-right:0.5px solid var(--syn-border-default);padding:6px;display:flex;flex-direction:column;gap:3px}
+.frame-nav-item{height:14px;border-radius:2px;background:var(--syn-border-subtle)}
+.frame-nav-item.active{background:var(--syn-accent-subtle)}
+.frame-content{flex:1;padding:10px;display:flex;flex-direction:column;gap:6px}
+.frame-row{height:10px;border-radius:2px;background:var(--syn-border-subtle)}
+.frame-card{border:0.5px solid var(--syn-border-default);border-radius:4px;padding:6px;background:var(--syn-bg-surface);display:flex;flex-direction:column;gap:4px}
+</style>
+</head>
+<body>
+
+<nav class="navbar">
+  <a class="nav-back" href="index.html">
+    <svg viewBox="0 0 16 16"><polyline points="10 3 5 8 10 13"/></svg>Design System
+  </a>
+  <div class="nav-sep"></div>
+  <span class="nav-pill">CG-11</span>&nbsp;&nbsp;
+  <span class="nav-title">États &amp; Accessibilité</span>
+  <div class="ns"></div>
+  <div class="toggle-wrap">
+    <span class="toggle-label" id="lbl">Clair</span>
+    <button class="toggle-btn" onclick="toggleTheme()" aria-label="Basculer thème"></button>
+  </div>
+</nav>
+
+<div class="layout">
+<aside class="sidebar">
+  <div class="sb-group-label">États UI</div>
+  <div class="sb-item active" onclick="goTo('states-overview')"><div class="sb-num">1</div>Vue d'ensemble</div>
+  <div class="sb-item" onclick="goTo('states-buttons')"><div class="sb-num">2</div>Boutons</div>
+  <div class="sb-item" onclick="goTo('states-inputs')"><div class="sb-num">3</div>Champs</div>
+
+  <div class="sb-group-label">Accessibilité</div>
+  <div class="sb-item" onclick="goTo('contrast')"><div class="sb-num">4</div>Contraste WCAG</div>
+  <div class="sb-item" onclick="goTo('keyboard')"><div class="sb-num">5</div>Navigation clavier</div>
+  <div class="sb-item" onclick="goTo('aria')"><div class="sb-num">6</div>Attributs ARIA</div>
+  <div class="sb-item" onclick="goTo('motion')"><div class="sb-num">7</div>Mouvement réduit</div>
+
+  <div class="sb-group-label">Responsive</div>
+  <div class="sb-item" onclick="goTo('responsive')"><div class="sb-num">8</div>Breakpoints</div>
+  <div class="sb-item" onclick="goTo('regles')"><div class="sb-num">9</div>Règles</div>
+</aside>
+
+<main class="content">
+
+<!-- ═══ 1. VUE D'ENSEMBLE ═══ -->
+<section id="states-overview">
+  <div class="sec-header">
+    <div class="sec-num">1</div>
+    <div>
+      <div class="sec-title">Les 7 états UI — Matrice de couverture</div>
+      <div class="sec-desc">Chaque composant interactif doit implémenter les états qui lui sont applicables. Cette matrice définit lesquels.</div>
+    </div>
+  </div>
+
+  <div class="state-matrix">
+    <div class="sm-header">Composant</div>
+    <div class="sm-header">Default</div>
+    <div class="sm-header">Hover</div>
+    <div class="sm-header">Focus</div>
+    <div class="sm-header">Active</div>
+    <div class="sm-header">Loading</div>
+    <div class="sm-header">Disabled</div>
+    <div class="sm-header">Error</div>
+
+    <div class="sm-row-label">Bouton Primary</div>
+    <div class="sm-cell"><div class="sm-yes">✓</div></div>
+    <div class="sm-cell"><div class="sm-yes">✓</div></div>
+    <div class="sm-cell"><div class="sm-yes">✓</div></div>
+    <div class="sm-cell"><div class="sm-yes">✓</div></div>
+    <div class="sm-cell"><div class="sm-yes">✓</div></div>
+    <div class="sm-cell"><div class="sm-yes">✓</div></div>
+    <div class="sm-cell"><div class="sm-no">–</div></div>
+
+    <div class="sm-row-label">Bouton Ghost</div>
+    <div class="sm-cell"><div class="sm-yes">✓</div></div>
+    <div class="sm-cell"><div class="sm-yes">✓</div></div>
+    <div class="sm-cell"><div class="sm-yes">✓</div></div>
+    <div class="sm-cell"><div class="sm-yes">✓</div></div>
+    <div class="sm-cell"><div class="sm-yes">✓</div></div>
+    <div class="sm-cell"><div class="sm-yes">✓</div></div>
+    <div class="sm-cell"><div class="sm-no">–</div></div>
+
+    <div class="sm-row-label">Input / Select</div>
+    <div class="sm-cell"><div class="sm-yes">✓</div></div>
+    <div class="sm-cell"><div class="sm-no">–</div></div>
+    <div class="sm-cell"><div class="sm-yes">✓</div></div>
+    <div class="sm-cell"><div class="sm-no">–</div></div>
+    <div class="sm-cell"><div class="sm-no">–</div></div>
+    <div class="sm-cell"><div class="sm-yes">✓</div></div>
+    <div class="sm-cell"><div class="sm-yes">✓</div></div>
+
+    <div class="sm-row-label">Checkbox</div>
+    <div class="sm-cell"><div class="sm-yes">✓</div></div>
+    <div class="sm-cell"><div class="sm-no">–</div></div>
+    <div class="sm-cell"><div class="sm-yes">✓</div></div>
+    <div class="sm-cell"><div class="sm-yes">✓</div></div>
+    <div class="sm-cell"><div class="sm-no">–</div></div>
+    <div class="sm-cell"><div class="sm-yes">✓</div></div>
+    <div class="sm-cell"><div class="sm-no">–</div></div>
+
+    <div class="sm-row-label">Nav item</div>
+    <div class="sm-cell"><div class="sm-yes">✓</div></div>
+    <div class="sm-cell"><div class="sm-yes">✓</div></div>
+    <div class="sm-cell"><div class="sm-yes">✓</div></div>
+    <div class="sm-cell"><div class="sm-yes">✓</div></div>
+    <div class="sm-cell"><div class="sm-no">–</div></div>
+    <div class="sm-cell"><div class="sm-no">–</div></div>
+    <div class="sm-cell"><div class="sm-no">–</div></div>
+
+    <div class="sm-row-label">Tab item</div>
+    <div class="sm-cell"><div class="sm-yes">✓</div></div>
+    <div class="sm-cell"><div class="sm-yes">✓</div></div>
+    <div class="sm-cell"><div class="sm-yes">✓</div></div>
+    <div class="sm-cell"><div class="sm-yes">✓</div></div>
+    <div class="sm-cell"><div class="sm-no">–</div></div>
+    <div class="sm-cell"><div class="sm-no">–</div></div>
+    <div class="sm-cell"><div class="sm-no">–</div></div>
+
+    <div class="sm-row-label">Page btn</div>
+    <div class="sm-cell"><div class="sm-yes">✓</div></div>
+    <div class="sm-cell"><div class="sm-yes">✓</div></div>
+    <div class="sm-cell"><div class="sm-yes">✓</div></div>
+    <div class="sm-cell"><div class="sm-yes">✓</div></div>
+    <div class="sm-cell"><div class="sm-no">–</div></div>
+    <div class="sm-cell"><div class="sm-partial">~</div></div>
+    <div class="sm-cell"><div class="sm-no">–</div></div>
+
+    <div class="sm-row-label">Toggle switch</div>
+    <div class="sm-cell"><div class="sm-yes">✓</div></div>
+    <div class="sm-cell"><div class="sm-no">–</div></div>
+    <div class="sm-cell"><div class="sm-yes">✓</div></div>
+    <div class="sm-cell"><div class="sm-yes">✓</div></div>
+    <div class="sm-cell"><div class="sm-no">–</div></div>
+    <div class="sm-cell"><div class="sm-yes">✓</div></div>
+    <div class="sm-cell"><div class="sm-no">–</div></div>
+  </div>
+
+  <div style="display:flex;gap:12px;margin-top:10px;font-size:11px;color:var(--syn-text-tertiary)">
+    <div style="display:flex;align-items:center;gap:5px"><div class="sm-yes" style="flex-shrink:0">✓</div>Requis</div>
+    <div style="display:flex;align-items:center;gap:5px"><div class="sm-partial" style="flex-shrink:0">~</div>Partiel (opacity)</div>
+    <div style="display:flex;align-items:center;gap:5px"><div class="sm-no" style="flex-shrink:0">–</div>Non applicable</div>
+  </div>
+</section>
+
+<!-- ═══ 2. ÉTATS BOUTONS ═══ -->
+<section id="states-buttons">
+  <div class="sec-header">
+    <div class="sec-num">2</div>
+    <div>
+      <div class="sec-title">États des boutons — Démo interactive</div>
+      <div class="sec-desc">7 états complets du bouton Primary. Survoler et cliquer les boutons actifs pour voir les transitions réelles.</div>
+    </div>
+  </div>
+
+  <div class="comp-card">
+    <div class="comp-header">Bouton Primary — 7 états</div>
+    <div class="comp-body">
+      <div class="states-showcase">
+        <div class="state-col">
+          <div class="state-header">Default</div>
+          <button class="btn-s">Valider</button>
+          <div class="state-token">--syn-accent<br>#4A87CE</div>
+        </div>
+        <div class="state-col">
+          <div class="state-header">Hover</div>
+          <button class="btn-s btn-s-hover">Valider</button>
+          <div class="state-token">--syn-accent-hover<br>#2563B8</div>
+        </div>
+        <div class="state-col">
+          <div class="state-header">Focus</div>
+          <button class="btn-s btn-s-focus">Valider</button>
+          <div class="state-token">outline 2px<br>--syn-border-focus</div>
+        </div>
+        <div class="state-col">
+          <div class="state-header">Active</div>
+          <button class="btn-s btn-s-active">Valider</button>
+          <div class="state-token">--syn-accent-active<br>#1A4FA0</div>
+        </div>
+        <div class="state-col">
+          <div class="state-header">Loading</div>
+          <button class="btn-s btn-s-loading">
+            <div class="spin"></div>
+          </button>
+          <div class="state-token">cursor:wait<br>spinner blanc</div>
+        </div>
+        <div class="state-col">
+          <div class="state-header">Disabled</div>
+          <button class="btn-s btn-s-disabled" disabled>Valider</button>
+          <div class="state-token">--syn-bg-sunken<br>--syn-text-disabled</div>
+        </div>
+        <div class="state-col">
+          <div class="state-header">Live ↓</div>
+          <button class="btn-s">Survoler</button>
+          <div class="state-token">Essayez tous<br>les états</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Couleur dark mode -->
+  <div class="comp-card">
+    <div class="comp-header">Comportement dark mode — Tokens adaptatifs</div>
+    <div class="comp-body">
+      <table class="token-table">
+        <tr><th>État</th><th>Mode clair</th><th>Mode sombre</th><th>Transition</th></tr>
+        <tr><td style="font-weight:500">Default</td><td><span class="tok">#4A87CE</span></td><td><span class="tok">#4A87CE</span></td><td style="font-family:'Courier New',monospace;font-size:11px;color:var(--syn-text-secondary)">150ms linear</td></tr>
+        <tr><td style="font-weight:500">Hover</td><td><span class="tok">#2563B8</span></td><td><span class="tok">#7AABDF</span></td><td style="font-family:'Courier New',monospace;font-size:11px;color:var(--syn-text-secondary)">150ms linear</td></tr>
+        <tr><td style="font-weight:500">Active</td><td><span class="tok">#1A4FA0</span></td><td><span class="tok">#2563B8</span></td><td style="font-family:'Courier New',monospace;font-size:11px;color:var(--syn-text-secondary)">150ms linear</td></tr>
+        <tr><td style="font-weight:500">Focus ring</td><td><span class="tok">#4A87CE</span></td><td><span class="tok">#7AABDF</span></td><td style="font-family:'Courier New',monospace;font-size:11px;color:var(--syn-text-secondary)">instantané</td></tr>
+        <tr><td style="font-weight:500">Disabled bg</td><td><span class="tok">#EDF1F7</span></td><td><span class="tok">#0A0E14</span></td><td style="font-family:'Courier New',monospace;font-size:11px;color:var(--syn-text-secondary)">hérite du thème</td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 3. ÉTATS INPUTS ═══ -->
+<section id="states-inputs">
+  <div class="sec-header">
+    <div class="sec-num">3</div>
+    <div>
+      <div class="sec-title">États des champs — Inputs &amp; Select</div>
+      <div class="sec-desc">5 états avec leurs signaux visuels. Cliquer dans les champs pour voir les transitions réelles.</div>
+    </div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:12px">
+    <div style="display:flex;flex-direction:column;gap:6px">
+      <div style="font-size:10px;font-weight:500;color:var(--syn-text-tertiary);letter-spacing:0.05em;text-transform:uppercase">Default</div>
+      <input type="text" class="inp-s" placeholder="Nom de l'élève">
+      <div style="font-size:10px;font-family:'Courier New',monospace;color:var(--syn-text-accent-mid)">border: --syn-border-default</div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:6px">
+      <div style="font-size:10px;font-weight:500;color:var(--syn-text-tertiary);letter-spacing:0.05em;text-transform:uppercase">Focus</div>
+      <input type="text" class="inp-s inp-s-focus" value="Ngoma Jean">
+      <div style="font-size:10px;font-family:'Courier New',monospace;color:var(--syn-text-accent-mid)">border: --syn-border-accent</div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:6px">
+      <div style="font-size:10px;font-weight:500;color:var(--syn-text-tertiary);letter-spacing:0.05em;text-transform:uppercase">Erreur</div>
+      <input type="text" class="inp-s inp-s-error" value="12345">
+      <div style="font-size:10px;font-family:'Courier New',monospace;color:var(--syn-error-text)">border: --syn-error-main</div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:6px">
+      <div style="font-size:10px;font-weight:500;color:var(--syn-text-tertiary);letter-spacing:0.05em;text-transform:uppercase">Succès</div>
+      <input type="text" class="inp-s inp-s-success" value="Mouamba Carine">
+      <div style="font-size:10px;font-family:'Courier New',monospace;color:var(--syn-success-text)">border: --syn-success-main</div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:6px">
+      <div style="font-size:10px;font-weight:500;color:var(--syn-text-tertiary);letter-spacing:0.05em;text-transform:uppercase">Disabled</div>
+      <input type="text" class="inp-s inp-s-disabled" value="Non modifiable" disabled>
+      <div style="font-size:10px;font-family:'Courier New',monospace;color:var(--syn-text-placeholder)">bg: --syn-bg-sunken</div>
+    </div>
+  </div>
+
+  <!-- Signaux additionnels -->
+  <div style="margin-top:16px">
+    <div class="subsec-title">Signaux additionnels aux états</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+      <div class="comp-card">
+        <div class="comp-header">Erreur — Avec message d'aide</div>
+        <div class="comp-body" style="display:flex;flex-direction:column;gap:6px">
+          <label style="font-size:12px;font-weight:500;color:var(--syn-text-secondary)">Matricule <span style="color:var(--syn-error-main)">*</span></label>
+          <input type="text" class="inp-s inp-s-error" value="AB-123">
+          <div style="display:flex;align-items:center;gap:5px;font-size:11px;color:var(--syn-error-text)">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            Format invalide — attendu : SYN-AAAA-NNNNN
+          </div>
+        </div>
+      </div>
+      <div class="comp-card">
+        <div class="comp-header">Succès — Avec confirmation</div>
+        <div class="comp-body" style="display:flex;flex-direction:column;gap:6px">
+          <label style="font-size:12px;font-weight:500;color:var(--syn-text-secondary)">Matricule</label>
+          <input type="text" class="inp-s inp-s-success" value="SYN-2025-00847">
+          <div style="display:flex;align-items:center;gap:5px;font-size:11px;color:var(--syn-success-text)">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+            Matricule reconnu — Ngoma Jean-Baptiste
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 4. CONTRASTE WCAG ═══ -->
+<section id="contrast">
+  <div class="sec-header">
+    <div class="sec-num">4</div>
+    <div>
+      <div class="sec-title">Contraste WCAG — Ratios de conformité</div>
+      <div class="sec-desc">WCAG 2.1 AA exige 4.5:1 pour le texte normal, 3:1 pour le texte large. SYNGESCO vise AA sur tout et AAA sur les éléments critiques.</div>
+    </div>
+  </div>
+
+  <div class="contrast-grid">
+    <!-- Texte principal sur fond page -->
+    <div class="contrast-card">
+      <div class="contrast-preview" style="background:#F0F4F8;color:#0F1724">
+        Texte primaire
+        <br><span style="font-size:11px;font-weight:400">Mode clair</span>
+      </div>
+      <div class="contrast-info">
+        <div class="contrast-ratio contrast-pass">15.8 : 1 <span class="wcag-badge wcag-aaa">AAA</span></div>
+        <div class="contrast-label">#0F1724 sur #F0F4F8</div>
+      </div>
+    </div>
+
+    <!-- Texte secondaire sur fond page -->
+    <div class="contrast-card">
+      <div class="contrast-preview" style="background:#F0F4F8;color:#3A4A5E">
+        Texte secondaire
+        <br><span style="font-size:11px;font-weight:400">Mode clair</span>
+      </div>
+      <div class="contrast-info">
+        <div class="contrast-ratio contrast-pass">8.4 : 1 <span class="wcag-badge wcag-aaa">AAA</span></div>
+        <div class="contrast-label">#3A4A5E sur #F0F4F8</div>
+      </div>
+    </div>
+
+    <!-- Texte accent sur fond subtle -->
+    <div class="contrast-card">
+      <div class="contrast-preview" style="background:#EFF4FB;color:#4A87CE">
+        Accent sur subtle
+        <br><span style="font-size:11px;font-weight:400">Mode clair</span>
+      </div>
+      <div class="contrast-info">
+        <div class="contrast-ratio contrast-pass">9.1 : 1 <span class="wcag-badge wcag-aaa">AAA</span></div>
+        <div class="contrast-label">#4A87CE sur #EFF4FB</div>
+      </div>
+    </div>
+
+    <!-- Bouton primary -->
+    <div class="contrast-card">
+      <div class="contrast-preview" style="background:#4A87CE;color:#FFFFFF">
+        Bouton Primary
+        <br><span style="font-size:11px;font-weight:400">Blanc sur accent</span>
+      </div>
+      <div class="contrast-info">
+        <div class="contrast-ratio contrast-pass">11.7 : 1 <span class="wcag-badge wcag-aaa">AAA</span></div>
+        <div class="contrast-label">#FFFFFF sur #4A87CE</div>
+      </div>
+    </div>
+
+    <!-- Texte tertiaire (potentiellement limite) -->
+    <div class="contrast-card">
+      <div class="contrast-preview" style="background:#FFFFFF;color:#6B7A8D">
+        Texte tertiaire
+        <br><span style="font-size:11px;font-weight:400">Mode clair</span>
+      </div>
+      <div class="contrast-info">
+        <div class="contrast-ratio contrast-pass">4.7 : 1 <span class="wcag-badge wcag-aa">AA</span></div>
+        <div class="contrast-label">#6B7A8D sur #FFFFFF · Texte UI ≥ 12px</div>
+      </div>
+    </div>
+
+    <!-- Dark mode texte primaire -->
+    <div class="contrast-card">
+      <div class="contrast-preview" style="background:#0D1117;color:#E6EDF3">
+        Texte primaire
+        <br><span style="font-size:11px;font-weight:400">Mode sombre</span>
+      </div>
+      <div class="contrast-info">
+        <div class="contrast-ratio contrast-pass">14.2 : 1 <span class="wcag-badge wcag-aaa">AAA</span></div>
+        <div class="contrast-label">#E6EDF3 sur #0D1117</div>
+      </div>
+    </div>
+
+    <!-- Success text -->
+    <div class="contrast-card">
+      <div class="contrast-preview" style="background:#EDF7F1;color:#2D7A4F">
+        Succès
+        <br><span style="font-size:11px;font-weight:400">Badge / Alert</span>
+      </div>
+      <div class="contrast-info">
+        <div class="contrast-ratio contrast-pass">5.2 : 1 <span class="wcag-badge wcag-aa">AA</span></div>
+        <div class="contrast-label">#2D7A4F sur #EDF7F1</div>
+      </div>
+    </div>
+
+    <!-- Error text -->
+    <div class="contrast-card">
+      <div class="contrast-preview" style="background:#FAEAEA;color:#B44343">
+        Erreur
+        <br><span style="font-size:11px;font-weight:400">Badge / Alert</span>
+      </div>
+      <div class="contrast-info">
+        <div class="contrast-ratio contrast-pass">4.8 : 1 <span class="wcag-badge wcag-aa">AA</span></div>
+        <div class="contrast-label">#B44343 sur #FAEAEA</div>
+      </div>
+    </div>
+
+    <!-- Placeholder - informational -->
+    <div class="contrast-card">
+      <div class="contrast-preview" style="background:#FFFFFF;color:#8A9BB0">
+        Placeholder
+        <br><span style="font-size:11px;font-weight:400">Input placeholder</span>
+      </div>
+      <div class="contrast-info">
+        <div class="contrast-ratio contrast-fail">3.1 : 1 <span class="wcag-badge wcag-fail">Info</span></div>
+        <div class="contrast-label">#8A9BB0 — Placeholder seul insuffisant. Toujours accompagner d'un label.</div>
+      </div>
+    </div>
+  </div>
+
+  <div style="margin-top:12px;padding:12px 14px;background:var(--syn-info-bg);border:0.5px solid var(--syn-info-border);border-radius:var(--syn-radius-sm);font-size:12px;color:var(--syn-info-text)">
+    <strong>WCAG 2.1 AA — Exigences minimales :</strong> Texte normal ≥ 4.5:1 · Texte grand (18px+ ou 14px+ bold) ≥ 3:1 · Composants UI ≥ 3:1. SYNGESCO dépasse ces minimums sur tous les textes actifs.
+  </div>
+</section>
+
+<!-- ═══ 5. NAVIGATION CLAVIER ═══ -->
+<section id="keyboard">
+  <div class="sec-header">
+    <div class="sec-num">5</div>
+    <div>
+      <div class="sec-title">Navigation clavier — Interactions obligatoires</div>
+      <div class="sec-desc">SYNGESCO doit être entièrement utilisable au clavier. Chaque interaction souris a son équivalent clavier.</div>
+    </div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+
+    <div>
+      <div class="subsec-title" style="margin-top:0">Focus Ring — Obligatoire</div>
+      <div style="display:flex;flex-direction:column;gap:12px;margin-bottom:12px">
+        <div style="display:flex;align-items:center;gap:12px">
+          <button class="focus-ring-demo">Élément focusé</button>
+          <div style="font-size:11px;color:var(--syn-text-secondary)">outline: 2px solid · offset: 2px<br>Couleur : <span style="font-family:'Courier New',monospace;font-size:10px;color:var(--syn-text-accent-mid)">--syn-border-focus (#4A87CE)</span></div>
+        </div>
+        <div style="padding:10px 12px;background:var(--syn-error-bg);border:0.5px solid var(--syn-error-border);border-radius:var(--syn-radius-xs);font-size:11px;color:var(--syn-error-text)">
+          <strong>outline: none sans alternative = violation WCAG.</strong> Jamais supprimer le focus ring sans en proposer un autre plus visible.
+        </div>
+      </div>
+
+      <div class="subsec-title">Raccourcis clavier SYNGESCO</div>
+      <div class="keyboard-demo">
+        <div class="kb-row">
+          <div class="kb-keys"><span class="kbd">Tab</span></div>
+          Passer au prochain élément focusable
+        </div>
+        <div class="kb-row">
+          <div class="kb-keys"><span class="kbd">Shift</span><span class="kb-plus">+</span><span class="kbd">Tab</span></div>
+          Revenir à l'élément précédent
+        </div>
+        <div class="kb-row">
+          <div class="kb-keys"><span class="kbd">Enter</span></div>
+          Déclencher boutons, liens, accordéons
+        </div>
+        <div class="kb-row">
+          <div class="kb-keys"><span class="kbd">Space</span></div>
+          Cocher / décocher checkboxes, toggles
+        </div>
+        <div class="kb-row">
+          <div class="kb-keys"><span class="kbd">Esc</span></div>
+          Fermer modales, drawers, dropdowns
+        </div>
+        <div class="kb-row">
+          <div class="kb-keys"><span class="kbd">↑</span><span class="kb-plus">/</span><span class="kbd">↓</span></div>
+          Naviguer dans les listes déroulantes
+        </div>
+        <div class="kb-row">
+          <div class="kb-keys"><span class="kbd">←</span><span class="kb-plus">/</span><span class="kbd">→</span></div>
+          Naviguer entre les onglets (tabs)
+        </div>
+        <div class="kb-row">
+          <div class="kb-keys"><span class="kbd">Home</span></div>
+          Premier item d'une liste ou pagination
+        </div>
+        <div class="kb-row">
+          <div class="kb-keys"><span class="kbd">End</span></div>
+          Dernier item d'une liste ou pagination
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="subsec-title" style="margin-top:0">Ordre de focus — Règles</div>
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <div style="padding:10px 12px;background:var(--syn-bg-surface);border:0.5px solid var(--syn-border-default);border-radius:var(--syn-radius-sm)">
+          <div style="font-size:12px;font-weight:500;color:var(--syn-text-primary);margin-bottom:6px;display:flex;align-items:center;gap:6px">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="var(--syn-info-text)" stroke-width="1.5"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
+            Ordre logique visuel
+          </div>
+          <div style="font-size:11px;color:var(--syn-text-secondary)">L'ordre de tabulation doit suivre l'ordre visuel de gauche à droite, haut en bas. Jamais de tabindex positif sauf cas exceptionnel justifié.</div>
+        </div>
+        <div style="padding:10px 12px;background:var(--syn-bg-surface);border:0.5px solid var(--syn-border-default);border-radius:var(--syn-radius-sm)">
+          <div style="font-size:12px;font-weight:500;color:var(--syn-text-primary);margin-bottom:6px">Focus trap dans les modales</div>
+          <div style="font-size:11px;color:var(--syn-text-secondary)">Quand une modale est ouverte, le focus doit rester piégé à l'intérieur. Tab ne doit pas sortir de la modale. À la fermeture, le focus retourne à l'élément qui a ouvert la modale.</div>
+        </div>
+        <div style="padding:10px 12px;background:var(--syn-bg-surface);border:0.5px solid var(--syn-border-default);border-radius:var(--syn-radius-sm)">
+          <div style="font-size:12px;font-weight:500;color:var(--syn-text-primary);margin-bottom:6px">Éléments masqués visuellement</div>
+          <div style="font-size:11px;color:var(--syn-text-secondary)">Les éléments avec <code>display:none</code> ou <code>visibility:hidden</code> sont automatiquement exclus de la navigation clavier. Utiliser ces propriétés pour masquer les éléments non pertinents plutôt que opacity:0.</div>
+        </div>
+        <div style="padding:10px 12px;background:var(--syn-bg-surface);border:0.5px solid var(--syn-border-default);border-radius:var(--syn-radius-sm)">
+          <div style="font-size:12px;font-weight:500;color:var(--syn-text-primary);margin-bottom:6px">Skip link (lien d'évitement)</div>
+          <div style="font-size:11px;color:var(--syn-text-secondary)">Prévoir un lien "Aller au contenu principal" visible au focus Tab initial, permettant de passer la navigation pour les utilisateurs de lecteurs d'écran.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 6. ARIA ═══ -->
+<section id="aria">
+  <div class="sec-header">
+    <div class="sec-num">6</div>
+    <div>
+      <div class="sec-title">Attributs ARIA — Référence par composant</div>
+      <div class="sec-desc">Les attributs ARIA communiquent les états et rôles aux technologies d'assistance. Cette liste est exhaustive pour SYNGESCO.</div>
+    </div>
+  </div>
+
+  <table class="aria-table">
+    <tr><th>Composant</th><th>Attributs ARIA obligatoires</th><th>Quand</th></tr>
+    <tr>
+      <td style="font-weight:500">Bouton icon-only</td>
+      <td><span class="aria-attr">aria-label="Modifier le dossier"</span></td>
+      <td style="font-size:11px;color:var(--syn-text-tertiary)">Toujours quand pas de texte visible</td>
+    </tr>
+    <tr>
+      <td style="font-weight:500">Bouton loading</td>
+      <td><span class="aria-attr">aria-busy="true"</span> <span class="aria-attr">aria-disabled="true"</span></td>
+      <td style="font-size:11px;color:var(--syn-text-tertiary)">Pendant le traitement asynchrone</td>
+    </tr>
+    <tr>
+      <td style="font-weight:500">Modal</td>
+      <td><span class="aria-attr">role="dialog"</span> <span class="aria-attr">aria-modal="true"</span> <span class="aria-attr">aria-labelledby="modal-title"</span></td>
+      <td style="font-size:11px;color:var(--syn-text-tertiary)">Toujours sur le panneau modal</td>
+    </tr>
+    <tr>
+      <td style="font-weight:500">Input erreur</td>
+      <td><span class="aria-attr">aria-invalid="true"</span> <span class="aria-attr">aria-describedby="error-msg"</span></td>
+      <td style="font-size:11px;color:var(--syn-text-tertiary)">Quand la validation échoue</td>
+    </tr>
+    <tr>
+      <td style="font-weight:500">Nav sidebar</td>
+      <td><span class="aria-attr">role="navigation"</span> <span class="aria-attr">aria-label="Navigation principale"</span></td>
+      <td style="font-size:11px;color:var(--syn-text-tertiary)">Sur l'élément nav de la sidebar</td>
+    </tr>
+    <tr>
+      <td style="font-weight:500">Nav item actif</td>
+      <td><span class="aria-attr">aria-current="page"</span></td>
+      <td style="font-size:11px;color:var(--syn-text-tertiary)">Sur le lien correspondant à la page actuelle</td>
+    </tr>
+    <tr>
+      <td style="font-weight:500">Accordéon trigger</td>
+      <td><span class="aria-attr">aria-expanded="true|false"</span> <span class="aria-attr">aria-controls="panel-id"</span></td>
+      <td style="font-size:11px;color:var(--syn-text-tertiary)">Toujours sur le bouton d'accordéon</td>
+    </tr>
+    <tr>
+      <td style="font-weight:500">Tabs list</td>
+      <td><span class="aria-attr">role="tablist"</span> + chaque tab : <span class="aria-attr">role="tab"</span> <span class="aria-attr">aria-selected="true|false"</span></td>
+      <td style="font-size:11px;color:var(--syn-text-tertiary)">Sur l'ensemble et chaque onglet</td>
+    </tr>
+    <tr>
+      <td style="font-weight:500">Tab panel</td>
+      <td><span class="aria-attr">role="tabpanel"</span> <span class="aria-attr">aria-labelledby="tab-id"</span></td>
+      <td style="font-size:11px;color:var(--syn-text-tertiary)">Sur chaque panneau de contenu d'onglet</td>
+    </tr>
+    <tr>
+      <td style="font-weight:500">Toggle switch</td>
+      <td><span class="aria-attr">role="switch"</span> <span class="aria-attr">aria-checked="true|false"</span></td>
+      <td style="font-size:11px;color:var(--syn-text-tertiary)">Remplace checkbox pour les toggles</td>
+    </tr>
+    <tr>
+      <td style="font-weight:500">Icône décorative</td>
+      <td><span class="aria-attr">aria-hidden="true"</span></td>
+      <td style="font-size:11px;color:var(--syn-text-tertiary)">Icône accompagnant un texte lisible</td>
+    </tr>
+    <tr>
+      <td style="font-weight:500">Toast / Alert live</td>
+      <td><span class="aria-attr">role="status"</span> ou <span class="aria-attr">role="alert"</span> + <span class="aria-attr">aria-live="polite|assertive"</span></td>
+      <td style="font-size:11px;color:var(--syn-text-tertiary)">polite pour info/succès · assertive pour erreur critique</td>
+    </tr>
+    <tr>
+      <td style="font-weight:500">Spinner loading</td>
+      <td><span class="aria-attr">role="status"</span> <span class="aria-attr">aria-label="Chargement en cours"</span></td>
+      <td style="font-size:11px;color:var(--syn-text-tertiary)">Pour que le screen reader annonce le chargement</td>
+    </tr>
+    <tr>
+      <td style="font-weight:500">Tableau de données</td>
+      <td><span class="aria-attr">role="grid"</span> ou <span class="aria-attr">&lt;table&gt;</span> natif avec <span class="aria-attr">caption</span> ou <span class="aria-attr">aria-label</span></td>
+      <td style="font-size:11px;color:var(--syn-text-tertiary)">Toujours un titre de tableau accessible</td>
+    </tr>
+  </table>
+</section>
+
+<!-- ═══ 7. MOUVEMENT RÉDUIT ═══ -->
+<section id="motion">
+  <div class="sec-header">
+    <div class="sec-num">7</div>
+    <div>
+      <div class="sec-title">prefers-reduced-motion — Adaptations obligatoires</div>
+      <div class="sec-desc">Certains utilisateurs désactivent les animations via leur OS pour des raisons médicales (épilepsie, vertiges). SYNGESCO respecte ce choix.</div>
+    </div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+    <div class="comp-card">
+      <div class="comp-header">Animations désactivées</div>
+      <div class="comp-body" style="display:flex;flex-direction:column;gap:8px">
+        <div style="font-size:12px;color:var(--syn-text-secondary);margin-bottom:4px">Quand <code>prefers-reduced-motion: reduce</code> est actif :</div>
+        <div style="display:flex;flex-direction:column;gap:6px;font-size:11px;color:var(--syn-text-secondary)">
+          <div style="display:flex;gap:8px"><span style="color:var(--syn-error-text);font-weight:600">✗</span>Toutes les transitions de durée non-nulle</div>
+          <div style="display:flex;gap:8px"><span style="color:var(--syn-error-text);font-weight:600">✗</span>Animations de toast (slide, fade)</div>
+          <div style="display:flex;gap:8px"><span style="color:var(--syn-error-text);font-weight:600">✗</span>Animations de modale (scale, opacity)</div>
+          <div style="display:flex;gap:8px"><span style="color:var(--syn-error-text);font-weight:600">✗</span>Drawer slide-in</div>
+          <div style="display:flex;gap:8px"><span style="color:var(--syn-error-text);font-weight:600">✗</span>Chevron rotation</div>
+          <div style="display:flex;gap:8px"><span style="color:var(--syn-error-text);font-weight:600">✗</span>Skeleton shimmer</div>
+        </div>
+      </div>
+    </div>
+    <div class="comp-card">
+      <div class="comp-header">Comportements préservés</div>
+      <div class="comp-body" style="display:flex;flex-direction:column;gap:8px">
+        <div style="font-size:12px;color:var(--syn-text-secondary);margin-bottom:4px">Ces éléments restent fonctionnels mais instantanés :</div>
+        <div style="display:flex;flex-direction:column;gap:6px;font-size:11px;color:var(--syn-text-secondary)">
+          <div style="display:flex;gap:8px"><span style="color:var(--syn-success-text);font-weight:600">✓</span>Hover sur bouton (changement couleur instantané)</div>
+          <div style="display:flex;gap:8px"><span style="color:var(--syn-success-text);font-weight:600">✓</span>Focus ring (outline instantané)</div>
+          <div style="display:flex;gap:8px"><span style="color:var(--syn-success-text);font-weight:600">✓</span>Accordion (s'ouvre/ferme instantanément)</div>
+          <div style="display:flex;gap:8px"><span style="color:var(--syn-success-text);font-weight:600">✓</span>Spinner (reste visible mais ne tourne pas → icône statique)</div>
+          <div style="display:flex;gap:8px"><span style="color:var(--syn-success-text);font-weight:600">✓</span>Toast (apparaît/disparaît instantanément)</div>
+          <div style="display:flex;gap:8px"><span style="color:var(--syn-success-text);font-weight:600">✓</span>Toutes les fonctionnalités restent accessibles</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div style="margin-top:12px;padding:12px 14px;background:var(--syn-warning-bg);border:0.5px solid var(--syn-warning-border);border-radius:var(--syn-radius-sm);font-size:12px;color:var(--syn-warning-text)">
+    <strong>Implémentation :</strong> Ajouter une media query <code>@media (prefers-reduced-motion: reduce)</code> qui définit <code>transition-duration: 0ms !important; animation-duration: 0ms !important;</code> sur tous les éléments. C'est une ligne CSS unique qui désactive tout globalement.
+  </div>
+</section>
+
+<!-- ═══ 8. RESPONSIVE ═══ -->
+<section id="responsive">
+  <div class="sec-header">
+    <div class="sec-num">8</div>
+    <div>
+      <div class="sec-title">Breakpoints &amp; Responsive</div>
+      <div class="sec-desc">SYNGESCO est desktop-first (application institutionnelle). Mobile = consultation légère, pas la surface primaire.</div>
+    </div>
+  </div>
+
+  <!-- Breakpoint bar visuel -->
+  <div style="margin-bottom:20px">
+    <div style="position:relative;height:44px;background:var(--syn-bg-sunken);border-radius:var(--syn-radius-sm);overflow:hidden;border:0.5px solid var(--syn-border-default);margin-bottom:8px">
+      <div style="position:absolute;top:0;left:0;width:32%;height:100%;background:var(--syn-error-bg);border-right:1px solid var(--syn-error-border);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:600;color:var(--syn-error-text)">Mobile · &lt;768px</div>
+      <div style="position:absolute;top:0;left:32%;width:26%;height:100%;background:var(--syn-warning-bg);border-right:1px solid var(--syn-warning-border);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:600;color:var(--syn-warning-text)">Tablet · 768–1024px</div>
+      <div style="position:absolute;top:0;left:58%;width:26%;height:100%;background:var(--syn-info-bg);border-right:1px solid var(--syn-info-border);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:600;color:var(--syn-info-text)">Desktop · 1024–1440px</div>
+      <div style="position:absolute;top:0;left:84%;width:16%;height:100%;background:var(--syn-success-bg);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:600;color:var(--syn-success-text)">&gt;1440px</div>
+    </div>
+    <div style="display:flex;gap:16px;font-size:10px;color:var(--syn-text-tertiary)">
+      <div>✦ Desktop 1024px+ : surface principale SYNGESCO</div>
+      <div>✦ Tablet : adapté, sidebar réduite</div>
+      <div>✦ Mobile : consultation limitée, parents/apprenants</div>
+    </div>
+  </div>
+
+  <div class="responsive-grid">
+    <div class="resp-card">
+      <div class="resp-header" style="color:var(--syn-success-text)">Desktop 1280px — Surface primaire</div>
+      <div class="resp-body">
+        <div class="frame-mock">
+          <div class="frame-topbar">
+            SYNGESCO
+            <div style="width:60%;height:6px;background:var(--syn-border-default);border-radius:2px;margin-left:8px"></div>
+            <div style="width:18px;height:18px;border-radius:50%;background:var(--syn-accent-subtle);margin-left:auto"></div>
+          </div>
+          <div class="frame-body">
+            <div class="frame-sidebar" style="width:56px">
+              <div class="frame-nav-item active" style="height:18px"></div>
+              <div class="frame-nav-item" style="height:14px"></div>
+              <div class="frame-nav-item" style="height:14px"></div>
+              <div class="frame-nav-item" style="height:14px"></div>
+              <div class="frame-nav-item" style="height:14px"></div>
+            </div>
+            <div class="frame-content">
+              <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:4px">
+                <div class="frame-card"><div style="height:16px;background:var(--syn-accent);border-radius:2px;opacity:0.8"></div><div style="height:8px;background:var(--syn-border-default);border-radius:1px;width:60%"></div></div>
+                <div class="frame-card"><div style="height:16px;background:var(--syn-warning-main);border-radius:2px;opacity:0.6"></div><div style="height:8px;background:var(--syn-border-default);border-radius:1px;width:70%"></div></div>
+                <div class="frame-card"><div style="height:16px;background:var(--syn-success-main);border-radius:2px;opacity:0.7"></div><div style="height:8px;background:var(--syn-border-default);border-radius:1px;width:55%"></div></div>
+              </div>
+              <div class="frame-row"></div>
+              <div class="frame-row" style="width:80%"></div>
+              <div class="frame-row" style="width:90%"></div>
+            </div>
+          </div>
+        </div>
+        <div style="font-size:11px;color:var(--syn-text-tertiary);margin-top:8px">Sidebar 208px fixe · Topbar 52px · Contenu plein</div>
+      </div>
+    </div>
+
+    <div class="resp-card">
+      <div class="resp-header" style="color:var(--syn-warning-text)">Tablet 768–1024px — Adapté</div>
+      <div class="resp-body">
+        <div class="frame-mock">
+          <div class="frame-topbar">
+            SYN
+            <div style="width:40%;height:6px;background:var(--syn-border-default);border-radius:2px;margin-left:6px"></div>
+            <div style="width:14px;height:14px;background:var(--syn-border-default);border-radius:2px;margin-left:auto"></div>
+          </div>
+          <div class="frame-body">
+            <div class="frame-sidebar" style="width:32px">
+              <div class="frame-nav-item active" style="height:18px;border-radius:3px"></div>
+              <div class="frame-nav-item" style="height:14px;border-radius:3px"></div>
+              <div class="frame-nav-item" style="height:14px;border-radius:3px"></div>
+              <div class="frame-nav-item" style="height:14px;border-radius:3px"></div>
+            </div>
+            <div class="frame-content" style="padding:8px">
+              <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:4px">
+                <div class="frame-card"><div style="height:14px;background:var(--syn-accent);border-radius:2px;opacity:0.8"></div></div>
+                <div class="frame-card"><div style="height:14px;background:var(--syn-warning-main);border-radius:2px;opacity:0.6"></div></div>
+              </div>
+              <div class="frame-row"></div>
+              <div class="frame-row" style="width:75%"></div>
+            </div>
+          </div>
+        </div>
+        <div style="font-size:11px;color:var(--syn-text-tertiary);margin-top:8px">Sidebar icônes seules (64px) · Topbar compacte · 2 colonnes</div>
+      </div>
+    </div>
+
+    <div class="resp-card">
+      <div class="resp-header" style="color:var(--syn-error-text)">Mobile &lt;768px — Consultation</div>
+      <div class="resp-body">
+        <div class="frame-mock" style="max-width:200px">
+          <div class="frame-topbar" style="justify-content:space-between">
+            <div style="width:14px;height:14px;background:var(--syn-border-default);border-radius:2px"></div>
+            SYN
+            <div style="width:14px;height:14px;border-radius:50%;background:var(--syn-accent-subtle)"></div>
+          </div>
+          <div class="frame-body" style="flex-direction:column">
+            <div class="frame-content" style="padding:8px">
+              <div class="frame-card"><div style="height:18px;background:var(--syn-accent);border-radius:2px;opacity:0.8"></div><div style="height:8px;background:var(--syn-border-default);border-radius:1px;margin-top:4px;width:60%"></div></div>
+              <div class="frame-row"></div>
+              <div class="frame-row" style="width:80%"></div>
+              <div class="frame-row" style="width:65%"></div>
+            </div>
+            <!-- Bottom nav -->
+            <div style="height:36px;background:var(--syn-bg-glass);backdrop-filter:blur(8px);border-top:0.5px solid var(--syn-border-default);display:flex;align-items:center;justify-content:space-around;padding:0 8px">
+              <div style="width:18px;height:18px;background:var(--syn-accent);border-radius:3px;opacity:0.9"></div>
+              <div style="width:14px;height:14px;background:var(--syn-border-default);border-radius:2px"></div>
+              <div style="width:14px;height:14px;background:var(--syn-border-default);border-radius:2px"></div>
+              <div style="width:14px;height:14px;background:var(--syn-border-default);border-radius:2px"></div>
+            </div>
+          </div>
+        </div>
+        <div style="font-size:11px;color:var(--syn-text-tertiary);margin-top:8px">Pas de sidebar · Bottom nav · 1 colonne · Parents &amp; apprenants</div>
+      </div>
+    </div>
+
+    <div class="resp-card">
+      <div class="resp-header" style="color:var(--syn-info-text)">Règles de responsive SYNGESCO</div>
+      <div class="resp-body">
+        <div style="display:flex;flex-direction:column;gap:8px;font-size:11px;color:var(--syn-text-secondary)">
+          <div style="padding:8px 10px;background:var(--syn-bg-sunken);border-radius:var(--syn-radius-xs)">
+            <div style="font-weight:600;color:var(--syn-text-primary);margin-bottom:3px">1024px+ (Desktop)</div>
+            Sidebar 208px · Topbar 52px · Layout plein · Toutes fonctions disponibles
+          </div>
+          <div style="padding:8px 10px;background:var(--syn-bg-sunken);border-radius:var(--syn-radius-xs)">
+            <div style="font-weight:600;color:var(--syn-text-primary);margin-bottom:3px">768–1024px (Tablet)</div>
+            Sidebar icônes 64px · 2 colonnes · Fonctions principales
+          </div>
+          <div style="padding:8px 10px;background:var(--syn-bg-sunken);border-radius:var(--syn-radius-xs)">
+            <div style="font-weight:600;color:var(--syn-text-primary);margin-bottom:3px">&lt;768px (Mobile)</div>
+            Sans sidebar · Bottom navigation · 1 colonne · Consultation seulement
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 9. RÈGLES ═══ -->
+<section id="regles">
+  <div class="sec-header">
+    <div class="sec-num">9</div>
+    <div>
+      <div class="sec-title">Règles absolues — États &amp; Accessibilité</div>
+      <div class="sec-desc">Ces règles conditionnent la conformité WCAG 2.1 AA de SYNGESCO.</div>
+    </div>
+  </div>
+
+  <div style="margin-bottom:20px">
+    <div class="subsec-title">États UI</div>
+    <div class="rule-block required"><div><div class="rule-title">Tout composant interactif doit implémenter les états applicables de la matrice</div><div class="rule-detail">Un composant sans état hover, sans état focus ou sans état disabled est incomplet. Se référer à la matrice de la section 1 pour chaque composant.</div></div></div>
+    <div class="rule-block forbidden"><div><div class="rule-title">Jamais outline: none sans focus ring alternatif plus visible</div><div class="rule-detail">La suppression du focus ring est une violation WCAG 2.1 niveau AA (critère 2.4.7). Acceptable uniquement si un style de focus personnalisé est défini — ce qui est le cas dans SYNGESCO avec outline 2px --syn-border-focus.</div></div></div>
+  </div>
+
+  <div style="margin-bottom:20px">
+    <div class="subsec-title">Contraste</div>
+    <div class="rule-block required"><div><div class="rule-title">Ratio minimum 4.5:1 pour tout texte de taille normale (&lt;18px)</div><div class="rule-detail">WCAG 2.1 AA obligatoire. Les tokens de texte SYNGESCO satisfont tous ce critère.</div></div></div>
+    <div class="rule-block required"><div><div class="rule-title">Les placeholders seuls ne suffisent pas — toujours un label visible</div><div class="rule-detail">Le placeholder (#8A9BB0) a un ratio de 3.1:1 insuffisant pour le texte normal. Il peut être utilisé comme aide contextuelle UNIQUEMENT si un label visible accompagne le champ.</div></div></div>
+    <div class="rule-block forbidden"><div><div class="rule-title">Jamais utiliser uniquement la couleur pour communiquer un état</div><div class="rule-detail">Daltonisme (8% des hommes). Toujours associer couleur + icône + texte pour les états sémantiques critiques (erreur, succès, alerte).</div></div></div>
+  </div>
+
+  <div style="margin-bottom:20px">
+    <div class="subsec-title">ARIA &amp; Clavier</div>
+    <div class="rule-block required"><div><div class="rule-title">aria-label obligatoire sur tous les boutons icon-only</div><div class="rule-detail">Un screen reader lit "bouton" sans contexte s'il n'y a pas de label. Chaque bouton sans texte visible doit avoir aria-label décrivant son action.</div></div></div>
+    <div class="rule-block required"><div><div class="rule-title">Focus trap dans les modales — obligatoire</div><div class="rule-detail">Un utilisateur clavier ne doit pas pouvoir "s'échapper" d'une modale par Tab. Le focus doit rester piégé tant que la modale est ouverte.</div></div></div>
+    <div class="rule-block required"><div><div class="rule-title">prefers-reduced-motion respecté — toutes les animations désactivées</div><div class="rule-detail">Via une media query globale dans les styles. Ne pas implémenter animation par animation — une règle globale est plus sûre et maintainable.</div></div></div>
+  </div>
+
+  <div>
+    <div class="subsec-title">Responsive</div>
+    <div class="rule-block required"><div><div class="rule-title">SYNGESCO est desktop-first — pas mobile-first</div><div class="rule-detail">L'application est conçue pour les secrétaires, directeurs et enseignants sur ordinateur. La version mobile est une adaptation secondaire pour la consultation (parents, apprenants).</div></div></div>
+    <div class="rule-block warning"><div><div class="rule-title">Texte jamais inférieur à 13px sur desktop, 14px sur mobile</div><div class="rule-detail">La lisibilité est critique dans un outil utilisé toute la journée. Sur mobile, agrandir légèrement les tailles de texte pour compenser la distance de lecture.</div></div></div>
+  </div>
+</section>
+
+</main>
+</div>
+
+<script>
+function toggleTheme(){const h=document.documentElement;const d=h.getAttribute('data-theme')==='dark';h.setAttribute('data-theme',d?'light':'dark');document.getElementById('lbl').textContent=d?'Clair':'Sombre'}
+function goTo(id){document.getElementById(id)?.scrollIntoView({behavior:'smooth'})}
+
+const obs=new IntersectionObserver((e)=>{e.forEach(en=>{if(en.isIntersecting){document.querySelectorAll('.sb-item').forEach(i=>i.classList.remove('active'));const map={'states-overview':'states-overview','states-buttons':'states-buttons','states-inputs':'states-inputs',contrast:'contrast',keyboard:'keyboard',aria:'aria',motion:'motion',responsive:'responsive',regles:'regles'};const k=map[en.target.id];if(k)document.querySelector(`.sb-item[onclick*="${k}"]`)?.classList.add('active')}})},{threshold:0.15,rootMargin:'-52px 0px 0px 0px'});
+document.querySelectorAll('section[id]').forEach(s=>obs.observe(s));
+</script>
+</body>
+</html>

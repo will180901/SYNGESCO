@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+
+<html class="light" lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SYNGESCO - Fiche Apprenant</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "tertiary": "#7a5500",
+                    "on-tertiary": "#ffffff",
+                    "secondary-fixed": "#d3e4ff",
+                    "on-tertiary-container": "#fffbff",
+                    "on-error-container": "#93000a",
+                    "surface-tint": "#1660a5",
+                    "secondary-container": "#cadeff",
+                    "on-tertiary-fixed-variant": "#5f4100",
+                    "on-secondary-fixed": "#041c35",
+                    "on-error": "#ffffff",
+                    "primary-fixed-dim": "#a2c9ff",
+                    "surface-variant": "#dae4ef",
+                    "surface-container-low": "#ecf5ff",
+                    "on-primary-container": "#fdfcff",
+                    "tertiary-fixed-dim": "#f9bc4b",
+                    "secondary": "#4b607c",
+                    "primary": "#115ea2",
+                    "on-background": "#131d24",
+                    "on-surface-variant": "#414751",
+                    "on-primary-fixed-variant": "#004882",
+                    "surface-bright": "#f6f9ff",
+                    "outline-variant": "#c1c7d2",
+                    "on-primary": "#ffffff",
+                    "surface": "#f6f9ff",
+                    "error-container": "#ffdad6",
+                    "on-secondary": "#ffffff",
+                    "on-secondary-container": "#4e627e",
+                    "primary-fixed": "#d3e4ff",
+                    "on-surface": "#131d24",
+                    "on-secondary-fixed-variant": "#344863",
+                    "surface-container": "#e5effa",
+                    "inverse-primary": "#a2c9ff",
+                    "surface-container-highest": "#dae4ef",
+                    "primary-container": "#3777bd",
+                    "error": "#ba1a1a",
+                    "background": "#f6f9ff",
+                    "tertiary-fixed": "#ffdeaa",
+                    "tertiary-container": "#9a6c00",
+                    "surface-container-lowest": "#ffffff",
+                    "inverse-surface": "#28313a",
+                    "secondary-fixed-dim": "#b3c8e8",
+                    "inverse-on-surface": "#e8f2fd",
+                    "surface-container-high": "#dfe9f4",
+                    "surface-dim": "#d1dbe6",
+                    "on-primary-fixed": "#001c38",
+                    "outline": "#727782",
+                    "on-tertiary-fixed": "#271900"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "fontFamily": {
+                    "headline": ["Plus Jakarta Sans"],
+                    "body": ["Plus Jakarta Sans"],
+                    "label": ["Plus Jakarta Sans"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .grain-overlay {
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+            opacity: 0.03;
+            pointer-events: none;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .hairline { border: 0.5px solid #c1c7d280; }
+    </style>
+</head>
+<body class="bg-surface-container-low min-h-screen text-on-surface relative">
+<div class="fixed inset-0 grain-overlay z-50"></div>
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 bottom-0 w-[208px] bg-[#f6f9ff] dark:bg-slate-900 border-r border-[#c1c7d2]/50 dark:border-slate-800/50 border-[0.5px] z-50 flex flex-col h-full py-6">
+<div class="px-6 mb-10">
+<h1 class="text-2xl font-semibold text-[#115ea2] dark:text-blue-400 tracking-tight">SYNGESCO</h1>
+<p class="text-[10px] font-semibold uppercase tracking-[0.1em] text-outline mt-1">Système de Gestion</p>
+</div>
+<nav class="flex-1 px-3 space-y-1">
+<a class="flex items-center gap-3 px-3 py-2.5 text-slate-600 hover:bg-[#c1c7d2]/10 transition-all rounded-lg group" href="#">
+<span class="material-symbols-outlined text-[20px]">dashboard</span>
+<span class="text-sm font-medium">Vue d'ensemble</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 bg-white text-[#115ea2] font-semibold border-r-2 border-[#115ea2] rounded-l-lg shadow-sm" href="#">
+<span class="material-symbols-outlined text-[20px]">how_to_reg</span>
+<span class="text-sm">Inscriptions</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-slate-600 hover:bg-[#c1c7d2]/10 transition-all rounded-lg" href="#">
+<span class="material-symbols-outlined text-[20px]">admin_panel_settings</span>
+<span class="text-sm font-medium">Gestion Administrative</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-slate-600 hover:bg-[#c1c7d2]/10 transition-all rounded-lg" href="#">
+<span class="material-symbols-outlined text-[20px]">groups</span>
+<span class="text-sm font-medium">Ressources Humaines</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-slate-600 hover:bg-[#c1c7d2]/10 transition-all rounded-lg" href="#">
+<span class="material-symbols-outlined text-[20px]">payments</span>
+<span class="text-sm font-medium">Finances</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-slate-600 hover:bg-[#c1c7d2]/10 transition-all rounded-lg" href="#">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+<span class="text-sm font-medium">Paramètres</span>
+</a>
+</nav>
+<div class="px-6 mt-auto">
+<div class="flex items-center gap-3 p-2 rounded-lg border-[0.5px] border-outline-variant bg-surface-container-lowest">
+<div class="w-8 h-8 rounded bg-primary-container flex items-center justify-center text-on-primary-container font-bold text-xs">JD</div>
+<div class="overflow-hidden">
+<p class="text-[11px] font-bold truncate">Jean Dupont</p>
+<p class="text-[9px] text-outline truncate">Administrateur</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- TopNavBar -->
+<header class="fixed top-0 right-0 left-[208px] h-[52px] z-40 bg-[#f6f9ff]/80 backdrop-blur-md border-b border-[#c1c7d2]/50 border-[0.5px] flex justify-between items-center px-6">
+<div class="flex items-center gap-4">
+<nav class="flex gap-6">
+<a class="text-sm font-label font-semibold uppercase tracking-wider text-slate-500 hover:text-[#115ea2] transition-colors" href="#">Dashboard</a>
+<a class="text-sm font-label font-semibold uppercase tracking-wider text-[#115ea2] border-b-2 border-[#115ea2] pb-1" href="#">Inscriptions</a>
+<a class="text-sm font-label font-semibold uppercase tracking-wider text-slate-500 hover:text-[#115ea2] transition-colors" href="#">Reports</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 text-slate-500 hover:bg-slate-100 rounded-lg transition-colors"><span class="material-symbols-outlined">notifications</span></button>
+<button class="p-2 text-slate-500 hover:bg-slate-100 rounded-lg transition-colors"><span class="material-symbols-outlined">account_circle</span></button>
+</div>
+</header>
+<!-- Main Content -->
+<main class="pl-[208px] pt-[52px] min-h-screen">
+<div class="max-w-6xl mx-auto p-8 space-y-6">
+<!-- Student Profile Header (Bento Style) -->
+<div class="grid grid-cols-12 gap-6 items-stretch">
+<!-- Main Identity Card -->
+<div class="col-span-8 bg-surface-container-lowest p-6 rounded-xl hairline flex items-center gap-6">
+<div class="relative">
+<img alt="Student Avatar" class="w-24 h-24 rounded-lg object-cover ring-4 ring-surface-container" data-alt="Close-up portrait of a young African student in a school uniform, neutral grey background, professional editorial lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBl3v4fED-Cr2KARbVx7UXKcakG336bwGdn8_8yhcsHA619CCcBeAm4QlpchDjdcBOgbyw-1IwO-6-eeXUeN-XoEMpmWi_5SZTwcnDZ3bucG8_lYRmbnWGnO0B2c22m5dGP1HOXrZMCbWEPUL0MsjW6wHSiqNP3TiB81KYrPDSN3GUlVa9z-gQJm7D6zJRl3H0YsTKaXrXBU0yCTMTJx3cB79xY5ifKLeWs1XPAefijfaktUswOrK4_sZ-mSo7q5HphPDRtCVdJ88f1"/>
+<div class="absolute -bottom-2 -right-2 bg-green-500 w-5 h-5 rounded-full border-4 border-surface-container-lowest"></div>
+</div>
+<div class="flex-1">
+<div class="flex items-center gap-3">
+<h2 class="text-2xl font-bold tracking-tight text-on-surface">MUKENDI TSHIMANGA David</h2>
+<span class="px-2 py-0.5 text-[10px] font-bold uppercase tracking-widest bg-primary/10 text-primary border border-primary/20 rounded">Actif</span>
+</div>
+<div class="mt-2 grid grid-cols-2 gap-4">
+<div>
+<p class="text-[10px] font-bold text-outline uppercase tracking-wider">Identifiant National (INA)</p>
+<p class="text-sm font-semibold font-mono text-[#115ea2]">INA-2024-8842-X</p>
+</div>
+<div>
+<p class="text-[10px] font-bold text-outline uppercase tracking-wider">Promotion Actuelle</p>
+<p class="text-sm font-semibold">3ème Grade - Section Technique</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Financial Status Quick Card -->
+<div class="col-span-4 bg-surface-container-lowest p-6 rounded-xl hairline flex flex-col justify-between">
+<div>
+<p class="text-[10px] font-bold text-outline uppercase tracking-wider">Solde Redevable</p>
+<h3 class="text-3xl font-extrabold text-error mt-1 tracking-tighter">145.00 <span class="text-sm font-normal">USD</span></h3>
+</div>
+<div class="flex gap-2">
+<button class="flex-1 py-2 text-xs font-bold uppercase tracking-wider bg-primary text-on-primary rounded transition-transform active:scale-95">Régulariser</button>
+<button class="p-2 border-[0.5px] border-outline-variant rounded hover:bg-surface-container-high transition-colors"><span class="material-symbols-outlined text-sm">print</span></button>
+</div>
+</div>
+</div>
+<!-- Profile Navigation -->
+<div class="flex border-b border-outline-variant/30 px-2 gap-8">
+<button class="py-4 text-sm font-bold border-b-2 border-primary text-primary flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">person</span> Identité
+                </button>
+<button class="py-4 text-sm font-semibold text-outline hover:text-primary transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">school</span> Scolarité
+                </button>
+<button class="py-4 text-sm font-semibold text-outline hover:text-primary transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">payments</span> Paiements
+                </button>
+<button class="py-4 text-sm font-semibold text-outline hover:text-primary transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">history</span> Historique
+                </button>
+<button class="py-4 text-sm font-semibold text-outline hover:text-primary transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">description</span> Documents
+                </button>
+</div>
+<!-- Content Area: Identity (Read Only) -->
+<div class="grid grid-cols-12 gap-8">
+<!-- Personal Info -->
+<div class="col-span-8 space-y-8">
+<section>
+<div class="flex items-center justify-between mb-4">
+<h4 class="text-sm font-bold uppercase tracking-widest text-outline">Informations Personnelles</h4>
+<span class="flex items-center gap-1.5 text-[10px] font-semibold text-outline bg-surface-container-high px-2 py-1 rounded">
+<span class="material-symbols-outlined text-[12px]" style="font-variation-settings: 'FILL' 1;">lock</span> Lecture seule
+                            </span>
+</div>
+<div class="grid grid-cols-2 gap-6">
+<div class="space-y-1">
+<label class="text-[10px] font-bold text-outline uppercase ml-1">Lieu de naissance</label>
+<div class="w-full bg-surface-container p-3 rounded hairline text-sm font-medium text-on-surface-variant flex justify-between items-center">
+                                    Kinshasa, RD Congo
+                                </div>
+</div>
+<div class="space-y-1">
+<label class="text-[10px] font-bold text-outline uppercase ml-1">Date de naissance</label>
+<div class="w-full bg-surface-container p-3 rounded hairline text-sm font-medium text-on-surface-variant">
+                                    12 Octobre 2008 (15 ans)
+                                </div>
+</div>
+<div class="space-y-1">
+<label class="text-[10px] font-bold text-outline uppercase ml-1">Sexe</label>
+<div class="w-full bg-surface-container p-3 rounded hairline text-sm font-medium text-on-surface-variant">
+                                    Masculin
+                                </div>
+</div>
+<div class="space-y-1">
+<label class="text-[10px] font-bold text-outline uppercase ml-1">Nationalité</label>
+<div class="w-full bg-surface-container p-3 rounded hairline text-sm font-medium text-on-surface-variant">
+                                    Congolaise (RDC)
+                                </div>
+</div>
+</div>
+</section>
+<section>
+<h4 class="text-sm font-bold uppercase tracking-widest text-outline mb-4">Coordonnées et Domicile</h4>
+<div class="grid grid-cols-1 gap-6">
+<div class="space-y-1">
+<label class="text-[10px] font-bold text-outline uppercase ml-1">Adresse de résidence</label>
+<div class="w-full bg-surface-container p-3 rounded hairline text-sm font-medium text-on-surface-variant">
+                                    Avenue des Cliniques 45, Gombe, Kinshasa
+                                </div>
+</div>
+</div>
+</section>
+</div>
+<!-- Guardian Info Sidebar -->
+<div class="col-span-4 space-y-6">
+<div class="bg-white p-6 rounded-xl hairline">
+<h4 class="text-[10px] font-bold text-outline uppercase tracking-widest mb-4">Responsable Légal</h4>
+<div class="flex items-center gap-4 mb-6">
+<div class="w-12 h-12 rounded-full bg-surface-container-high flex items-center justify-center">
+<span class="material-symbols-outlined text-outline">family_restroom</span>
+</div>
+<div>
+<p class="text-sm font-bold">MUKENDI Alain</p>
+<p class="text-xs text-outline font-medium">Père / Tuteur Principal</p>
+</div>
+</div>
+<div class="space-y-4">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-sm text-primary">call</span>
+<span class="text-xs font-semibold">+243 812 345 678</span>
+</div>
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-sm text-primary">mail</span>
+<span class="text-xs font-semibold">a.mukendi@email.com</span>
+</div>
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-sm text-primary">work</span>
+<span class="text-xs font-semibold">Ingénieur Télécom</span>
+</div>
+</div>
+</div>
+<div class="bg-primary/5 p-6 rounded-xl hairline border-primary/10">
+<h4 class="text-[10px] font-bold text-primary uppercase tracking-widest mb-4">Notes Administratives</h4>
+<p class="text-xs leading-relaxed text-slate-600">
+                            L'apprenant présente une aptitude particulière pour les sciences exactes. Vigilance souhaitée sur le suivi des frais de laboratoire pour le second semestre.
+                        </p>
+</div>
+</div>
+</div>
+<!-- Visual Data Grid -->
+<div class="grid grid-cols-4 gap-4">
+<div class="p-4 bg-surface-container-lowest rounded-lg hairline">
+<p class="text-[10px] font-bold text-outline uppercase">Assiduité</p>
+<p class="text-xl font-bold mt-1">98.5%</p>
+</div>
+<div class="p-4 bg-surface-container-lowest rounded-lg hairline">
+<p class="text-[10px] font-bold text-outline uppercase">Moyenne Générale</p>
+<p class="text-xl font-bold mt-1">16.2 / 20</p>
+</div>
+<div class="p-4 bg-surface-container-lowest rounded-lg hairline">
+<p class="text-[10px] font-bold text-outline uppercase">Position Rang</p>
+<p class="text-xl font-bold mt-1">04 / 42</p>
+</div>
+<div class="p-4 bg-surface-container-lowest rounded-lg hairline">
+<p class="text-[10px] font-bold text-outline uppercase">Crédits validés</p>
+<p class="text-xl font-bold mt-1">28 / 30</p>
+</div>
+</div>
+</div>
+</main>
+<!-- FAB (Suppressed based on context: Details Page) -->
+</body></html>

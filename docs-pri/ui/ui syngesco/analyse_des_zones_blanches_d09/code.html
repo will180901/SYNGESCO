@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+
+<html class="light" lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SYNGESCO - Analyse des zones blanches</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .grain-texture {
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+            opacity: 0.03;
+            pointer-events: none;
+        }
+        .custom-scrollbar::-webkit-scrollbar { width: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #c1c7d2; border-radius: 10px; }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "on-secondary": "#ffffff",
+                        "on-primary-fixed": "#001c38",
+                        "on-secondary-container": "#4e627e",
+                        "on-secondary-fixed-variant": "#344863",
+                        "secondary": "#4b607c",
+                        "surface-container": "#e5effa",
+                        "surface-bright": "#f6f9ff",
+                        "surface-variant": "#dae4ef",
+                        "on-tertiary-fixed-variant": "#5f4100",
+                        "outline-variant": "#c1c7d2",
+                        "on-primary-container": "#fdfcff",
+                        "inverse-on-surface": "#e8f2fd",
+                        "on-primary": "#ffffff",
+                        "on-background": "#131d24",
+                        "surface-container-low": "#ecf5ff",
+                        "surface-dim": "#d1dbe6",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary-fixed-dim": "#b3c8e8",
+                        "secondary-container": "#cadeff",
+                        "tertiary": "#7a5500",
+                        "error-container": "#ffdad6",
+                        "primary-fixed-dim": "#a2c9ff",
+                        "on-surface": "#131d24",
+                        "error": "#ba1a1a",
+                        "surface": "#f6f9ff",
+                        "on-tertiary-container": "#fffbff",
+                        "outline": "#727782",
+                        "on-error-container": "#93000a",
+                        "primary": "#115ea2",
+                        "on-primary-fixed-variant": "#004882",
+                        "on-secondary-fixed": "#041c35",
+                        "background": "#f6f9ff",
+                        "on-tertiary": "#ffffff",
+                        "on-error": "#ffffff",
+                        "primary-container": "#3777bd",
+                        "on-surface-variant": "#414751",
+                        "primary-fixed": "#d3e4ff",
+                        "tertiary-fixed-dim": "#f9bc4b",
+                        "surface-tint": "#1660a5",
+                        "inverse-primary": "#a2c9ff",
+                        "on-tertiary-fixed": "#271900",
+                        "surface-container-highest": "#dae4ef",
+                        "surface-container-high": "#dfe9f4",
+                        "secondary-fixed": "#d3e4ff",
+                        "inverse-surface": "#28313a",
+                        "tertiary-fixed": "#ffdeaa",
+                        "tertiary-container": "#9a6c00"
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    fontFamily: {
+                        "headline": ["Plus Jakarta Sans"],
+                        "body": ["Plus Jakarta Sans"],
+                        "label": ["Plus Jakarta Sans"]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-background text-on-background antialiased overflow-hidden">
+<div class="fixed inset-0 grain-texture z-50"></div>
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 bottom-0 w-[208px] flex flex-col z-50 bg-slate-50/90 dark:bg-slate-950/90 backdrop-blur-xl border-r-[0.5px] border-slate-200 dark:border-slate-800">
+<div class="p-6">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-primary flex items-center justify-center text-on-primary shadow-sm">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">account_balance</span>
+</div>
+<div>
+<h1 class="text-xl font-bold text-blue-700 dark:text-blue-300 tracking-tight leading-tight">SYNGESCO</h1>
+<p class="text-[10px] font-['Plus_Jakarta_Sans'] text-slate-500 uppercase tracking-[0.1em] font-bold">Republic of the Congo</p>
+</div>
+</div>
+</div>
+<nav class="flex-1 px-3 space-y-1">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-900 transition-all font-['Plus_Jakarta_Sans'] text-[13px] tracking-wide uppercase font-bold" href="#">
+<span class="material-symbols-outlined text-[20px]">dashboard</span>
+<span>Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-900 transition-all font-['Plus_Jakarta_Sans'] text-[13px] tracking-wide uppercase font-bold" href="#">
+<span class="material-symbols-outlined text-[20px]">map</span>
+<span>School Mapping</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-blue-50 dark:bg-blue-900/20 text-blue-700 dark:text-blue-300 border-r-2 border-blue-700 transition-all font-['Plus_Jakarta_Sans'] text-[13px] tracking-wide uppercase font-bold" href="#">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">query_stats</span>
+<span>White Zone Analysis</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-900 transition-all font-['Plus_Jakarta_Sans'] text-[13px] tracking-wide uppercase font-bold" href="#">
+<span class="material-symbols-outlined text-[20px]">calendar_today</span>
+<span>Academic Years</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-900 transition-all font-['Plus_Jakarta_Sans'] text-[13px] tracking-wide uppercase font-bold" href="#">
+<span class="material-symbols-outlined text-[20px]">domain</span>
+<span>Departmental Oversight</span>
+</a>
+</nav>
+<div class="p-3 border-t-[0.5px] border-slate-200 dark:border-slate-800 space-y-1">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-900 transition-all font-['Plus_Jakarta_Sans'] text-[13px] tracking-wide uppercase font-bold" href="#">
+<span class="material-symbols-outlined text-[20px]">contact_support</span>
+<span>Support</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-900 transition-all font-['Plus_Jakarta_Sans'] text-[13px] tracking-wide uppercase font-bold" href="#">
+<span class="material-symbols-outlined text-[20px]">logout</span>
+<span>Sign Out</span>
+</a>
+</div>
+</aside>
+<!-- TopNavBar -->
+<header class="fixed top-0 right-0 left-[208px] h-[52px] flex items-center justify-between px-6 z-40 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md border-b-[0.5px] border-slate-200 dark:border-slate-800">
+<div class="flex items-center gap-4">
+<nav class="flex items-center gap-2 text-xs font-medium text-slate-500">
+<span class="hover:text-blue-700 cursor-pointer">Cartographie</span>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<span class="text-blue-700 font-semibold">Analyse zones blanches</span>
+</nav>
+</div>
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-4 text-slate-500">
+<button class="material-symbols-outlined hover:text-blue-700 transition-colors">notifications</button>
+<button class="material-symbols-outlined hover:text-blue-700 transition-colors">settings</button>
+<button class="material-symbols-outlined hover:text-blue-700 transition-colors">help</button>
+</div>
+<div class="h-8 w-[0.5px] bg-slate-200"></div>
+<div class="flex items-center gap-3">
+<div class="text-right">
+<p class="text-[11px] font-bold text-slate-900 leading-none">Admin National</p>
+<p class="text-[9px] text-slate-500 uppercase tracking-tighter">Superviseur</p>
+</div>
+<img alt="Administrator profile avatar" class="w-8 h-8 rounded-full border border-slate-200" data-alt="Close-up professional portrait of a West African administrator in a light grey suit against a blurred office background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDBsdiTLR6TkBQNs4Flz0oq4eJ1pvNTyEwWXlJkLhUp9U8-kVfY0n8Otzew7_dWBnXkPUVLbJW2r3v_5Xk1w4ZZCsmTOX9rr2a4Rdi3mcwScrcvYZOUv8v4H1kHdxxSBux0HA5Vm4BbjNvtSbf_BCL-1EdhNO9kdjWnoSbCXZ9WdktgP1zaht0soGn0kBkOnpRA9nhCMIdiQhxXDZvICfTBhFd2tIdnPS1HlanvW4ExPagY0_08Obpq_Lsuymr5VqwDa2yqLgSg5bVO"/>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="fixed top-[52px] left-[208px] right-0 bottom-0 bg-surface-container-low overflow-hidden flex">
+<!-- Search & Control Panel -->
+<aside class="w-[340px] h-full border-r-[0.5px] border-outline-variant bg-surface-container-lowest flex flex-col z-10">
+<div class="p-6 border-b-[0.5px] border-outline-variant">
+<h2 class="text-lg font-bold text-on-background tracking-tight">Paramètres d'Analyse</h2>
+<p class="text-xs text-on-surface-variant mt-1">Identifiez les localités non couvertes par le réseau scolaire.</p>
+</div>
+<div class="flex-1 p-6 space-y-8 overflow-y-auto custom-scrollbar">
+<!-- Cycle Selection -->
+<div class="space-y-3">
+<label class="text-[11px] font-bold uppercase tracking-wider text-on-surface-variant">Cycle d'enseignement</label>
+<div class="grid grid-cols-2 gap-2">
+<button class="px-4 py-2 rounded-lg border-2 border-primary bg-primary-container/10 text-primary text-xs font-semibold text-center">Primaire</button>
+<button class="px-4 py-2 rounded-lg border-[0.5px] border-outline-variant text-on-surface-variant text-xs font-medium text-center hover:bg-surface-container-high transition-colors">Secondaire</button>
+</div>
+</div>
+<!-- Radius Slider -->
+<div class="space-y-4">
+<div class="flex items-center justify-between">
+<label class="text-[11px] font-bold uppercase tracking-wider text-on-surface-variant">Rayon d'influence</label>
+<span class="text-xs font-bold text-primary">12 km</span>
+</div>
+<input class="w-full h-1.5 bg-surface-container-high rounded-lg appearance-none cursor-pointer accent-primary" max="50" min="1" type="range" value="12"/>
+<div class="flex justify-between text-[10px] text-on-surface-variant font-medium">
+<span>1 km</span>
+<span>50 km</span>
+</div>
+</div>
+<!-- Analysis Summary -->
+<div class="p-4 rounded-xl bg-primary/5 border-[0.5px] border-primary/20 space-y-4">
+<div class="flex items-start gap-3">
+<div class="w-10 h-10 rounded-full bg-primary flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined text-[20px]">location_searching</span>
+</div>
+<div>
+<p class="text-2xl font-bold text-primary tracking-tighter">42</p>
+<p class="text-xs font-semibold text-primary/80 uppercase">Localités sans couverture</p>
+</div>
+</div>
+<div class="pt-3 border-t border-primary/10">
+<p class="text-[11px] text-on-surface-variant leading-relaxed">
+                            Basé sur le cycle <span class="font-bold text-on-surface">Primaire</span> et un rayon de <span class="font-bold text-on-surface">12km</span>.
+                        </p>
+</div>
+</div>
+<button class="w-full bg-primary text-on-primary py-3.5 rounded-lg font-bold text-sm hover:opacity-90 active:scale-98 transition-all flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[18px]">analytics</span>
+                    Lancer l'analyse
+                </button>
+</div>
+</aside>
+<!-- Map & Table Viewport -->
+<div class="flex-1 flex flex-col relative">
+<!-- Map View -->
+<div class="flex-1 relative bg-slate-200">
+<div class="absolute inset-0 bg-cover bg-center" data-alt="Minimalist top-down geographical map with soft pastel landmasses and light blue water bodies in a clean cartographic style" data-location="Republic of the Congo" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDHhiG9XfCToCkC0OI7ZxAuGbEzamro0UCoVDB5zmiLa_rYmgTYokaWIH4v6FE9e9RsC4Tv-qOdeBrOKSnPFNQHDw5GSQ9qCEckXTrIZuccI00qo9QI6RKvp6OFbXmcqRuyZysPmK2IfMjp0m4Mj7edV4VAu6DqPQKlH5ZfLuKZ8Vxwa5LrmAP12Uk14INrMzrUrd9D_J_fDgzI0YppM5FuTI2g5nCeEKUFQKKa7Bcrm6Aw6RvddxUx7bqfqvXmsOZNNabrmpLpyen9')">
+</div>
+<div class="absolute inset-0 bg-white/10 backdrop-blur-[1px]"></div>
+<!-- Floating Map UI Elements -->
+<div class="absolute top-6 left-6 flex flex-col gap-2">
+<button class="w-10 h-10 bg-white shadow-lg border-[0.5px] border-outline-variant flex items-center justify-center rounded-lg text-on-surface hover:text-primary transition-colors">
+<span class="material-symbols-outlined">add</span>
+</button>
+<button class="w-10 h-10 bg-white shadow-lg border-[0.5px] border-outline-variant flex items-center justify-center rounded-lg text-on-surface hover:text-primary transition-colors">
+<span class="material-symbols-outlined">remove</span>
+</button>
+</div>
+<!-- Legend -->
+<div class="absolute bottom-6 left-6 p-4 bg-white/90 backdrop-blur-md border-[0.5px] border-outline-variant rounded-xl shadow-lg w-48">
+<p class="text-[10px] font-bold uppercase text-on-surface-variant mb-3 tracking-widest">Légende</p>
+<div class="space-y-2">
+<div class="flex items-center gap-3">
+<span class="w-2.5 h-2.5 rounded-full bg-error ring-4 ring-error/20"></span>
+<span class="text-xs font-medium text-on-surface">Zone Blanche</span>
+</div>
+<div class="flex items-center gap-3">
+<span class="w-2.5 h-2.5 rounded-full bg-primary ring-4 ring-primary/20"></span>
+<span class="text-xs font-medium text-on-surface">Établissement</span>
+</div>
+</div>
+</div>
+<!-- Map Pins (Mockup) -->
+<div class="absolute top-[40%] left-[30%]">
+<div class="relative group cursor-pointer">
+<span class="w-4 h-4 bg-error rounded-full block border-2 border-white shadow-xl animate-pulse"></span>
+<div class="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 px-2 py-1 bg-on-surface text-white text-[10px] rounded opacity-0 group-hover:opacity-100 whitespace-nowrap transition-opacity">Madingou Central</div>
+</div>
+</div>
+<div class="absolute top-[55%] left-[60%]">
+<span class="w-3 h-3 bg-primary rounded-full block border-2 border-white shadow-xl"></span>
+</div>
+<div class="absolute top-[25%] left-[75%]">
+<div class="relative group cursor-pointer">
+<span class="w-4 h-4 bg-error rounded-full block border-2 border-white shadow-xl animate-pulse"></span>
+<div class="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 px-2 py-1 bg-on-surface text-white text-[10px] rounded opacity-0 group-hover:opacity-100 whitespace-nowrap transition-opacity">Likouala Ouest</div>
+</div>
+</div>
+</div>
+<!-- Bottom Table Panel -->
+<div class="h-1/3 bg-surface-container-lowest border-t-[0.5px] border-outline-variant flex flex-col">
+<div class="px-6 py-4 border-b-[0.5px] border-outline-variant flex items-center justify-between bg-surface-container-low/30">
+<h3 class="text-xs font-bold uppercase tracking-widest text-on-surface-variant">Détails des localités sans couverture</h3>
+<div class="flex gap-2">
+<button class="px-3 py-1.5 rounded bg-surface text-[11px] font-bold border-[0.5px] border-outline-variant flex items-center gap-2 hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-[16px]">file_download</span> Exporter CSV
+                        </button>
+</div>
+</div>
+<div class="flex-1 overflow-auto custom-scrollbar">
+<table class="w-full text-left border-collapse">
+<thead class="sticky top-0 bg-surface-container-lowest z-10">
+<tr class="border-b-[0.5px] border-outline-variant">
+<th class="px-6 py-3 text-[10px] font-bold uppercase text-on-surface-variant">Localité</th>
+<th class="px-6 py-3 text-[10px] font-bold uppercase text-on-surface-variant">Département</th>
+<th class="px-6 py-3 text-[10px] font-bold uppercase text-on-surface-variant">Dist. Proche (km)</th>
+<th class="px-6 py-3 text-[10px] font-bold uppercase text-on-surface-variant">Établissement le plus proche</th>
+<th class="px-6 py-3 text-[10px] font-bold uppercase text-on-surface-variant">Action</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/30">
+<tr class="hover:bg-primary/5 transition-colors group">
+<td class="px-6 py-3.5">
+<div class="flex items-center gap-2">
+<span class="w-1.5 h-1.5 rounded-full bg-error"></span>
+<span class="text-xs font-bold text-on-surface">Madingou Central</span>
+</div>
+</td>
+<td class="px-6 py-3.5 text-xs text-on-surface-variant">Bouenza</td>
+<td class="px-6 py-3.5">
+<span class="text-xs font-bold text-error">14.2 km</span>
+</td>
+<td class="px-6 py-3.5 text-xs text-on-surface">EP Jean-Marie Adoua</td>
+<td class="px-6 py-3.5">
+<button class="text-primary hover:underline text-[11px] font-bold">Voir sur carte</button>
+</td>
+</tr>
+<tr class="hover:bg-primary/5 transition-colors group">
+<td class="px-6 py-3.5">
+<div class="flex items-center gap-2">
+<span class="w-1.5 h-1.5 rounded-full bg-error"></span>
+<span class="text-xs font-bold text-on-surface">Likouala Ouest</span>
+</div>
+</td>
+<td class="px-6 py-3.5 text-xs text-on-surface-variant">Likouala</td>
+<td class="px-6 py-3.5">
+<span class="text-xs font-bold text-error">19.8 km</span>
+</td>
+<td class="px-6 py-3.5 text-xs text-on-surface">EP Impfondo 2</td>
+<td class="px-6 py-3.5">
+<button class="text-primary hover:underline text-[11px] font-bold">Voir sur carte</button>
+</td>
+</tr>
+<tr class="hover:bg-primary/5 transition-colors group">
+<td class="px-6 py-3.5">
+<div class="flex items-center gap-2">
+<span class="w-1.5 h-1.5 rounded-full bg-error"></span>
+<span class="text-xs font-bold text-on-surface">Sibiti Est</span>
+</div>
+</td>
+<td class="px-6 py-3.5 text-xs text-on-surface-variant">Lékoumou</td>
+<td class="px-6 py-3.5">
+<span class="text-xs font-bold text-error">13.5 km</span>
+</td>
+<td class="px-6 py-3.5 text-xs text-on-surface">EP Sibiti Gare</td>
+<td class="px-6 py-3.5">
+<button class="text-primary hover:underline text-[11px] font-bold">Voir sur carte</button>
+</td>
+</tr>
+<tr class="hover:bg-primary/5 transition-colors group">
+<td class="px-6 py-3.5">
+<div class="flex items-center gap-2">
+<span class="w-1.5 h-1.5 rounded-full bg-error"></span>
+<span class="text-xs font-bold text-on-surface">Kinkala Sud</span>
+</div>
+</td>
+<td class="px-6 py-3.5 text-xs text-on-surface-variant">Pool</td>
+<td class="px-6 py-3.5">
+<span class="text-xs font-bold text-error">15.1 km</span>
+</td>
+<td class="px-6 py-3.5 text-xs text-on-surface">EP Kinkala Plateau</td>
+<td class="px-6 py-3.5">
+<button class="text-primary hover:underline text-[11px] font-bold">Voir sur carte</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</main>
+</body></html>

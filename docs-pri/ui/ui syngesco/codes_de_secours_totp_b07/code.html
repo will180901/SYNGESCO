@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+
+<html class="light" lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container-high": "#dfe9f4",
+                    "inverse-on-surface": "#e8f2fd",
+                    "tertiary-fixed": "#ffdeaa",
+                    "tertiary-container": "#9a6c00",
+                    "surface-container-lowest": "#ffffff",
+                    "inverse-surface": "#28313a",
+                    "secondary-fixed-dim": "#b3c8e8",
+                    "outline": "#727782",
+                    "on-tertiary-fixed": "#271900",
+                    "on-primary-fixed": "#001c38",
+                    "surface-dim": "#d1dbe6",
+                    "primary-fixed": "#d3e4ff",
+                    "on-surface": "#131d24",
+                    "on-secondary-container": "#4e627e",
+                    "on-secondary": "#ffffff",
+                    "surface-container-highest": "#dae4ef",
+                    "primary-container": "#3777bd",
+                    "error": "#ba1a1a",
+                    "background": "#f6f9ff",
+                    "surface-container": "#e5effa",
+                    "inverse-primary": "#a2c9ff",
+                    "on-secondary-fixed-variant": "#344863",
+                    "on-primary-container": "#fdfcff",
+                    "surface-variant": "#dae4ef",
+                    "surface-container-low": "#ecf5ff",
+                    "primary-fixed-dim": "#a2c9ff",
+                    "on-secondary-fixed": "#041c35",
+                    "on-error": "#ffffff",
+                    "surface-bright": "#f6f9ff",
+                    "outline-variant": "#c1c7d2",
+                    "on-primary": "#ffffff",
+                    "surface": "#f6f9ff",
+                    "error-container": "#ffdad6",
+                    "on-primary-fixed-variant": "#004882",
+                    "tertiary-fixed-dim": "#f9bc4b",
+                    "secondary": "#4b607c",
+                    "primary": "#115ea2",
+                    "on-background": "#131d24",
+                    "on-surface-variant": "#414751",
+                    "secondary-fixed": "#d3e4ff",
+                    "on-tertiary-container": "#fffbff",
+                    "on-error-container": "#93000a",
+                    "tertiary": "#7a5500",
+                    "on-tertiary": "#ffffff",
+                    "secondary-container": "#cadeff",
+                    "on-tertiary-fixed-variant": "#5f4100",
+                    "surface-tint": "#1660a5"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "fontFamily": {
+                    "headline": ["Plus Jakarta Sans"],
+                    "body": ["Plus Jakarta Sans"],
+                    "label": ["Plus Jakarta Sans"],
+                    "mono": ["JetBrains Mono"]
+            }
+          },
+        },
+      }
+    </script>
+<style>.grain {
+    position: relative
+    }
+.grain::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    opacity: 0.03;
+    background-image: url(https://lh3.googleusercontent.com/aida-public/AB6AXuBy93TzzeXxvk56waJhaYi0QHg2NV_W1niqGFdpqhhDqmze4FKoU5Ft-TeInImyLTnoOmsdiAZyjm9ROKPSx_rWFvBVKvEqCIjpwmL3obaebaKotPHU_Mzu2VHX52-5_TJ_MATSj-raKK0qz_faZRQEq9tVdOjxLvUDz6ISitdziHn-P5Nuv9aFEw9rlnbksJ-7afECiwQaKGgLjcpFEfTPPTUYBsK59PZiaDwQs3xEP1KcDsPPhVtGA8uSakL32RjXzE2WicLXpLGR);
+    filter: contrast(150%) brightness(100%);
+    z-index: 10
+    }
+.ultra-flat-border {
+    border: 0.5px solid #c1c7d2
+    }</style>
+</head>
+<body class="bg-surface-bright font-body text-on-surface min-h-screen flex flex-col items-center justify-center p-6 grain">
+<!-- Brand Header -->
+<header class="mb-8">
+<h1 class="text-2xl font-extrabold tracking-tighter text-primary">SYNGESCO</h1>
+</header>
+<!-- Main Content Card -->
+<main class="w-full max-w-md bg-surface-container-lowest ultra-flat-border rounded-lg overflow-hidden shadow-none">
+<!-- Card Header -->
+<div class="px-8 pt-8 pb-6 flex flex-col items-center text-center">
+<div class="w-12 h-12 rounded-full bg-primary-fixed flex items-center justify-center mb-4">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">shield_lock</span>
+</div>
+<h2 class="text-[18px] font-semibold text-on-surface mb-3">Codes de secours</h2>
+<!-- Badge -->
+<div class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800 dark:bg-emerald-900/30 dark:text-emerald-400">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-500 mr-1.5"></span>
+                8 codes disponibles
+            </div>
+<p class="mt-4 text-sm text-on-surface-variant leading-relaxed">
+                Conservez ces codes en lieu sûr. Ils vous permettent d'accéder à votre compte si vous perdez l'accès à votre application TOTP. Chaque code ne peut être utilisé qu'une seule fois.
+            </p>
+</div>
+<!-- Codes Grid -->
+<div class="px-8 py-2">
+<div class="grid grid-cols-2 gap-3 p-4 bg-surface-container-low rounded-lg ultra-flat-border">
+<div class="flex items-center justify-between p-2">
+<span class="font-mono text-[13px] tracking-wider text-on-surface">J9K2L4M1N5</span>
+</div>
+<div class="flex items-center justify-between p-2">
+<span class="font-mono text-[13px] tracking-wider text-on-surface">P3Q7R0S8T6</span>
+</div>
+<div class="flex items-center justify-between p-2 opacity-40 line-through decoration-on-surface-variant">
+<span class="font-mono text-[13px] tracking-wider text-on-surface">A1B2C3D4E5</span>
+<span class="text-[10px] font-label uppercase tracking-widest px-1.5 py-0.5 bg-surface-container-highest rounded no-underline">Utilisé</span>
+</div>
+<div class="flex items-center justify-between p-2">
+<span class="font-mono text-[13px] tracking-wider text-on-surface">U5V9W2X4Y1</span>
+</div>
+<div class="flex items-center justify-between p-2">
+<span class="font-mono text-[13px] tracking-wider text-on-surface">Z8A3B7C0D2</span>
+</div>
+<div class="flex items-center justify-between p-2">
+<span class="font-mono text-[13px] tracking-wider text-on-surface">E6F1G4H9I3</span>
+</div>
+<div class="flex items-center justify-between p-2">
+<span class="font-mono text-[13px] tracking-wider text-on-surface">K0L5M2N8O4</span>
+</div>
+<div class="flex items-center justify-between p-2">
+<span class="font-mono text-[13px] tracking-wider text-on-surface">P1Q3R6S9T2</span>
+</div>
+</div>
+</div>
+<!-- Primary Actions -->
+<div class="px-8 pt-6 pb-4 flex flex-col gap-3">
+<button class="w-full flex items-center justify-center gap-2 h-[44px] bg-primary text-on-primary font-medium rounded-lg active:scale-[0.98] transition-all relative overflow-hidden group">
+<div class="absolute inset-0 opacity-10 pointer-events-none" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCy2asJGgep_QncirgkMJrM2ef4ZIwQC2yEys75uxl3UR_Q3ztVLB1sxyYJluRPYid45PIKPKD1A5ZDEKwmHaeKS1v9F4-iBAuf1OvO6Khy3VFDDx42NxQOuvnN0Xf3SFM9_LvVfuM7KK01-9wacWGRCQACAyOXtS9rwWTlCwZEi_jHICZ8Qq-3Kq3H2_nJvcQNnLxKeh0y68yDquHvl72FNNkKzmLMi00-3H25kTK3IkDx-rNWG5z6gxnoNtor9lnduRqy5OtmkI0-');"></div>
+<span class="material-symbols-outlined text-[20px]">content_copy</span>
+<span>Copier les codes</span>
+</button>
+<button class="w-full flex items-center justify-center gap-2 h-[44px] ultra-flat-border bg-transparent text-on-surface font-medium rounded-lg hover:bg-surface-container-low active:scale-[0.98] transition-all">
+<span class="material-symbols-outlined text-[20px]">download</span>
+<span>Télécharger (.txt)</span>
+</button>
+</div>
+<!-- Secondary Action with Separator -->
+<div class="px-8 pb-8 mt-2">
+<div class="w-full h-[0.5px] bg-outline-variant mb-6"></div>
+<button class="w-full flex items-center justify-center gap-2 h-[44px] text-error font-medium rounded-lg hover:bg-error-container/20 active:scale-[0.98] transition-all">
+<span class="material-symbols-outlined text-[20px]">refresh</span>
+<span>Régénérer les codes</span>
+</button>
+</div>
+</main>
+<!-- Contextual Info -->
+<div class="mt-8 max-w-md text-center">
+<p class="text-[12px] text-on-surface-variant/70 font-label uppercase tracking-widest">
+            ERP Institutionnel • Code B07 • Sécurité TOTP
+        </p>
+</div>
+</body></html>

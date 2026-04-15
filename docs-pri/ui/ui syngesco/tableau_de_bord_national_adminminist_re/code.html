@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+
+<html class="light" lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Tableau de bord national — AdminMinistère</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-tint": "#1660a5",
+                        "secondary": "#4b607c",
+                        "on-background": "#131d24",
+                        "surface-container-low": "#ecf5ff",
+                        "outline": "#727782",
+                        "surface-container-highest": "#dae4ef",
+                        "surface-container-lowest": "#ffffff",
+                        "tertiary-fixed": "#ffdeaa",
+                        "tertiary-fixed-dim": "#f9bc4b",
+                        "on-secondary-fixed": "#041c35",
+                        "on-primary-fixed": "#001c38",
+                        "inverse-on-surface": "#e8f2fd",
+                        "on-tertiary-container": "#fffbff",
+                        "tertiary-container": "#9a6c00",
+                        "on-secondary": "#ffffff",
+                        "outline-variant": "#c1c7d2",
+                        "on-primary": "#ffffff",
+                        "background": "#f6f9ff",
+                        "secondary-fixed-dim": "#b3c8e8",
+                        "tertiary": "#7a5500",
+                        "primary": "#115ea2",
+                        "primary-fixed-dim": "#a2c9ff",
+                        "on-secondary-container": "#4e627e",
+                        "error-container": "#ffdad6",
+                        "surface-container-high": "#dfe9f4",
+                        "secondary-fixed": "#d3e4ff",
+                        "error": "#ba1a1a",
+                        "on-tertiary-fixed-variant": "#5f4100",
+                        "on-tertiary": "#ffffff",
+                        "inverse-primary": "#a2c9ff",
+                        "primary-fixed": "#d3e4ff",
+                        "on-surface": "#131d24",
+                        "surface-container": "#e5effa",
+                        "surface-dim": "#d1dbe6",
+                        "on-error": "#ffffff",
+                        "surface-bright": "#f6f9ff",
+                        "on-primary-container": "#fdfcff",
+                        "on-primary-fixed-variant": "#004882",
+                        "surface-variant": "#dae4ef",
+                        "secondary-container": "#cadeff",
+                        "surface": "#f6f9ff",
+                        "primary-container": "#3777bd",
+                        "on-tertiary-fixed": "#271900",
+                        "inverse-surface": "#28313a",
+                        "on-surface-variant": "#414751",
+                        "on-secondary-fixed-variant": "#344863",
+                        "on-error-container": "#93000a"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["Plus Jakarta Sans"],
+                        "body": ["Plus Jakarta Sans"],
+                        "label": ["Plus Jakarta Sans"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>body {
+    font-family: "Plus Jakarta Sans", sans-serif
+    }
+.grain-texture {
+    background-image: url(https://lh3.googleusercontent.com/aida-public/AB6AXuB8xuir-JsGR7PkRHphSIVcZP8hXjzkaKRbz5pVbgW37Ye-_u_9uHBttYOKUrDzH1D721nl6Tp4cOqF33tSgX9KNhxHEvGHM64okaUJrYyCwSIhdJC-DiNfYjARUeL_D2WfxGsoQK2RubqcPDIN-xaiVd0gNrj21XTyr1g1DpR3q7dBMY216iK3heln3B1QwnhS8faLsyVjOgTrnUnaJyTzyDNbc8-C9LDFGTcUBKNqMqUbwnz4ZVl9tiMKPrnrJihfFJa_CwivwQC8);
+    opacity: 0.03;
+    pointer-events: none
+    }
+.hairline-border {
+    border: 0.5px solid #c1c7d2
+    }</style>
+</head>
+<body class="bg-background text-on-surface selection:bg-primary-fixed antialiased">
+<!-- Texture Overlay -->
+<div class="fixed inset-0 grain-texture z-[60]"></div>
+<!-- SideNavBar -->
+<aside class="fixed top-0 left-0 h-screen w-[280px] z-50 bg-white/80 dark:bg-slate-950/80 backdrop-blur-xl border-r border-slate-200/30 flex flex-col py-8 px-4 h-full">
+<div class="mb-10 px-4">
+<h1 class="text-xl font-extrabold text-blue-900 tracking-tight">SYNGESCO</h1>
+<p class="text-[10px] font-bold text-slate-500 uppercase tracking-[0.2em] mt-1">Ministère de l'Enseignement</p>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-blue-700 bg-blue-50/50 border-r-2 border-blue-700 transition-transform active:translate-x-1" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+<span class="font-plus-jakarta text-[13px] font-medium tracking-wide uppercase">Tableau de bord</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-slate-600 hover:bg-slate-50 transition-transform active:translate-x-1" href="#">
+<span class="material-symbols-outlined" data-icon="school">school</span>
+<span class="font-plus-jakarta text-[13px] font-medium tracking-wide uppercase">Établissements</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-slate-600 hover:bg-slate-50 transition-transform active:translate-x-1" href="#">
+<span class="material-symbols-outlined" data-icon="groups">groups</span>
+<span class="font-plus-jakarta text-[13px] font-medium tracking-wide uppercase">Personnel</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-slate-600 hover:bg-slate-50 transition-transform active:translate-x-1" href="#">
+<span class="material-symbols-outlined" data-icon="monitoring">monitoring</span>
+<span class="font-plus-jakarta text-[13px] font-medium tracking-wide uppercase">Statistiques</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-slate-600 hover:bg-slate-50 transition-transform active:translate-x-1" href="#">
+<span class="material-symbols-outlined" data-icon="description">description</span>
+<span class="font-plus-jakarta text-[13px] font-medium tracking-wide uppercase">Rapports</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-slate-600 hover:bg-slate-50 transition-transform active:translate-x-1" href="#">
+<span class="material-symbols-outlined" data-icon="verified_user">verified_user</span>
+<span class="font-plus-jakarta text-[13px] font-medium tracking-wide uppercase">Inspections</span>
+</a>
+</nav>
+<div class="pt-4 mt-auto">
+<button class="w-full flex items-center gap-3 px-4 py-3 rounded-lg text-slate-600 hover:bg-red-50 hover:text-red-600 transition-colors">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+<span class="font-plus-jakarta text-[13px] font-medium tracking-wide uppercase">Déconnexion</span>
+</button>
+</div>
+</aside>
+<!-- TopNavBar -->
+<header class="fixed top-0 right-0 left-[280px] h-[52px] z-40 bg-white/70 backdrop-blur-md border-b border-slate-200/50 flex justify-between items-center px-6 w-full">
+<div class="flex items-center gap-4 flex-1">
+<div class="relative w-64">
+<span class="material-symbols-outlined absolute left-2 top-1/2 -translate-y-1/2 text-slate-400 text-sm">search</span>
+<input class="w-full h-8 pl-8 pr-4 bg-surface-container-low border-none rounded text-xs focus:ring-1 focus:ring-primary focus:bg-white transition-all" placeholder="Rechercher une école, un rapport..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-1 text-slate-500 hover:bg-slate-100/50 transition-colors rounded active:scale-95">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="p-1 text-slate-500 hover:bg-slate-100/50 transition-colors rounded active:scale-95">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+<div class="h-8 w-8 rounded-full overflow-hidden hairline-border bg-slate-200">
+<img alt="Profil Administrateur" class="w-full h-full object-cover" data-alt="close-up portrait of a professional African man in his 40s wearing a crisp white dress shirt in a corporate setting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCO2Rba9P7m_E6NI1UGgwTzYrALHTCbzpXhtvFix-l_FN9GQLcF55ew2L91rzIu957ENwc9M3RSbGvxJqo_YyQ1drh3beUzlkzIHqBUHP3dgjXdbqHORyf8mmY2nckU_ENoud-KogfVVJKLVtPXaL-8BIWBd_j5oQsHUKu8mD9ylBAzYR_yqa5xdEwFtUF7B8ZpGDUBBrDTSLWzl4gMG9qddQOI48Kg3Yec2WujG__NUJa99K3GadDjIRzYG3mIbyA06wHdHDRppjfq"/>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="pl-[280px] pt-[52px] min-h-screen">
+<div class="p-8 max-w-[1600px] mx-auto">
+<!-- Header Section -->
+<div class="flex items-end justify-between mb-8">
+<div>
+<span class="text-[10px] font-bold text-primary uppercase tracking-[0.2em] block mb-1">Vue d'ensemble</span>
+<h2 class="text-3xl font-bold tracking-tight text-on-surface">Tableau de bord national</h2>
+</div>
+<div class="flex items-center gap-3">
+<button class="px-4 py-2 bg-surface-container-lowest hairline-border rounded text-[13px] font-medium flex items-center gap-2 hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined text-sm">filter_list</span>
+                        Filtres nationaux
+                    </button>
+<button class="px-4 py-2 bg-primary text-on-primary rounded text-[13px] font-medium hover:bg-primary/90 transition-colors">
+                        Générer Rapport Annuel
+                    </button>
+</div>
+</div>
+<!-- KPI Grid -->
+<div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8">
+<div class="bg-surface-container-lowest p-6 rounded-xl hairline-border">
+<div class="flex justify-between items-start mb-4">
+<span class="p-2 bg-blue-50 text-blue-700 rounded-lg material-symbols-outlined" data-icon="person_group" style="font-variation-settings: 'FILL' 1;">group</span>
+<span class="text-[10px] font-bold text-green-600 bg-green-50 px-2 py-0.5 rounded-full">+4.2%</span>
+</div>
+<p class="text-slate-500 text-[11px] font-bold uppercase tracking-wider">Total Apprenants</p>
+<h3 class="text-2xl font-bold mt-1">1,284,092</h3>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-xl hairline-border">
+<div class="flex justify-between items-start mb-4">
+<span class="p-2 bg-purple-50 text-purple-700 rounded-lg material-symbols-outlined" data-icon="sync" style="font-variation-settings: 'FILL' 1;">sync</span>
+<span class="text-[10px] font-bold text-slate-500">98% SYNC</span>
+</div>
+<p class="text-slate-500 text-[11px] font-bold uppercase tracking-wider">Établissements Actifs</p>
+<h3 class="text-2xl font-bold mt-1">4,812 / 4,920</h3>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-xl hairline-border">
+<div class="flex justify-between items-start mb-4">
+<span class="p-2 bg-red-50 text-red-700 rounded-lg material-symbols-outlined" data-icon="warning" style="font-variation-settings: 'FILL' 1;">warning</span>
+<span class="text-[10px] font-bold text-red-600 bg-red-50 px-2 py-0.5 rounded-full">CRITIQUE</span>
+</div>
+<p class="text-slate-500 text-[11px] font-bold uppercase tracking-wider">Alertes Décrochage</p>
+<h3 class="text-2xl font-bold mt-1">12,402</h3>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-xl hairline-border">
+<div class="flex justify-between items-start mb-4">
+<span class="p-2 bg-amber-50 text-amber-700 rounded-lg material-symbols-outlined" data-icon="assignment" style="font-variation-settings: 'FILL' 1;">assignment</span>
+<span class="text-[10px] font-bold text-amber-600 bg-amber-50 px-2 py-0.5 rounded-full">EN ATTENTE</span>
+</div>
+<p class="text-slate-500 text-[11px] font-bold uppercase tracking-wider">Rapports d'Inspection</p>
+<h3 class="text-2xl font-bold mt-1">342</h3>
+</div>
+</div>
+<!-- Bento Layout Section -->
+<div class="grid grid-cols-12 gap-8">
+<!-- Left Column: Map and Alerts -->
+<div class="col-span-12 lg:col-span-8 space-y-8">
+<!-- Map and Distribution -->
+<div class="bg-surface-container-lowest rounded-2xl hairline-border overflow-hidden">
+<div class="p-6 border-b border-slate-100 flex justify-between items-center">
+<h4 class="font-semibold text-lg">Répartition Géographique</h4>
+<div class="flex gap-2">
+<span class="inline-flex items-center px-2 py-1 rounded bg-blue-50 text-blue-700 text-[10px] font-bold uppercase tracking-wider">Temps Réel</span>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-5 h-[400px]">
+<div class="md:col-span-3 bg-slate-50 relative p-4 overflow-hidden">
+<!-- Place holder for map -->
+<img alt="Map of Congo Brazzaville" class="w-full h-full object-contain mix-blend-multiply opacity-80" data-alt="stylized architectural map showing data points across Congo Brazzaville in soft blue and slate colors with professional data visualization overlays" data-location="Congo Brazzaville" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDie0uOl1zZmZX-T-mR1bz_bkWWEq0VXdHM4X5hHqp6nF9hg26T1HNhuFJr2YwilfSW52mrrXyDCl48CvkjF3ylPYFtCioqwzqC9Y2nHV4VC1P0sCKlDNQONPOyh2sAXOCmJPFb_jk2vROxJvgVdPzxweD0zLuHHBkIcoaVm2C1w4dwqMpPtqDSqq3Uxlbqhe1WeMnV0HCWkMzyxy9uDerH7OGiDUYx4lgpg07zBRm_mAyGq7nkgZ8ryDwNMgoxVbQpJBKDJ7FGquDc"/>
+<div class="absolute inset-0 p-8 flex flex-col justify-end pointer-events-none">
+<div class="bg-white/90 backdrop-blur p-4 rounded-lg hairline-border w-fit shadow-sm pointer-events-auto">
+<p class="text-[10px] font-bold text-slate-500 uppercase">Focus Zone : Brazzaville</p>
+<p class="text-lg font-bold">1,420 Écoles Synchronisées</p>
+</div>
+</div>
+</div>
+<div class="md:col-span-2 p-6 border-l border-slate-100 space-y-6">
+<div>
+<p class="text-[11px] font-bold text-slate-500 uppercase mb-3">Top Départements Sync</p>
+<div class="space-y-4">
+<div class="space-y-1">
+<div class="flex justify-between text-xs">
+<span class="font-medium">Brazzaville</span>
+<span class="font-bold">99.4%</span>
+</div>
+<div class="h-1.5 bg-slate-100 rounded-full overflow-hidden">
+<div class="h-full bg-primary w-[99.4%]"></div>
+</div>
+</div>
+<div class="space-y-1">
+<div class="flex justify-between text-xs">
+<span class="font-medium">Pointe-Noire</span>
+<span class="font-bold">98.2%</span>
+</div>
+<div class="h-1.5 bg-slate-100 rounded-full overflow-hidden">
+<div class="h-full bg-primary w-[98.2%]"></div>
+</div>
+</div>
+<div class="space-y-1">
+<div class="flex justify-between text-xs">
+<span class="font-medium">Niari</span>
+<span class="font-bold">87.5%</span>
+</div>
+<div class="h-1.5 bg-slate-100 rounded-full overflow-hidden">
+<div class="h-full bg-primary w-[87.5%]"></div>
+</div>
+</div>
+<div class="space-y-1">
+<div class="flex justify-between text-xs">
+<span class="font-medium">Likouala</span>
+<span class="font-bold">74.1%</span>
+</div>
+<div class="h-1.5 bg-slate-100 rounded-full overflow-hidden">
+<div class="h-full bg-primary w-[74.1%]"></div>
+</div>
+</div>
+</div>
+</div>
+<div class="pt-4 border-t border-slate-50">
+<p class="text-[11px] font-bold text-slate-500 uppercase mb-2">Incidents Réseaux</p>
+<div class="flex items-center gap-2 text-red-600 text-[11px] font-medium">
+<span class="material-symbols-outlined text-[14px]">offline_pin</span>
+                                        3 points d'accès déconnectés à Ouésso
+                                    </div>
+</div>
+</div>
+</div>
+</div>
+<!-- Alerts System Section -->
+<div class="bg-surface-container-lowest rounded-2xl hairline-border p-6">
+<div class="flex justify-between items-center mb-6">
+<h4 class="font-semibold text-lg">Alertes système priorisées</h4>
+<button class="text-primary text-[13px] font-medium hover:underline">Voir tout le journal</button>
+</div>
+<div class="space-y-3">
+<!-- Alert Red -->
+<div class="flex items-start gap-4 p-4 rounded-xl bg-red-50/50 border-l-4 border-red-500">
+<span class="material-symbols-outlined text-red-600" data-icon="error">error</span>
+<div class="flex-1">
+<div class="flex justify-between">
+<h5 class="text-sm font-bold text-red-900">Anomalie de Synchronisation Majeure</h5>
+<span class="text-[10px] text-red-500 font-bold uppercase">Maintenant</span>
+</div>
+<p class="text-xs text-red-700 mt-1 leading-relaxed">Département Sangha : 42 établissements n'ont pas transmis les données de présence depuis 72h. Risque d'interruption du suivi national.</p>
+</div>
+</div>
+<!-- Alert Orange -->
+<div class="flex items-start gap-4 p-4 rounded-xl bg-amber-50/50 border-l-4 border-amber-500">
+<span class="material-symbols-outlined text-amber-600" data-icon="priority_high">priority_high</span>
+<div class="flex-1">
+<div class="flex justify-between">
+<h5 class="text-sm font-bold text-amber-900">Seuil de Décrochage Critique</h5>
+<span class="text-[10px] text-amber-500 font-bold uppercase">Il y a 2h</span>
+</div>
+<p class="text-xs text-amber-700 mt-1 leading-relaxed">Lycée de Mossendjo : Augmentation de 15% des absences injustifiées en Terminale C. Alerte envoyée à l'inspecteur de zone.</p>
+</div>
+</div>
+<!-- Alert Blue -->
+<div class="flex items-start gap-4 p-4 rounded-xl bg-blue-50/50 border-l-4 border-blue-500">
+<span class="material-symbols-outlined text-blue-600" data-icon="info">info</span>
+<div class="flex-1">
+<div class="flex justify-between">
+<h5 class="text-sm font-bold text-blue-900">Mise à jour Système</h5>
+<span class="text-[10px] text-blue-500 font-bold uppercase">Il y a 5h</span>
+</div>
+<p class="text-xs text-blue-700 mt-1 leading-relaxed">Déploiement réussi du module d'inspection mobile sur 80% du parc des tablettes de la région Pool.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column: Activities -->
+<div class="col-span-12 lg:col-span-4">
+<div class="bg-surface-container-lowest rounded-2xl hairline-border p-6 h-full flex flex-col">
+<div class="flex justify-between items-center mb-6">
+<h4 class="font-semibold text-lg">Dernières activités</h4>
+<span class="material-symbols-outlined text-slate-400">history</span>
+</div>
+<div class="flex-1 space-y-6">
+<!-- Activity Item -->
+<div class="flex gap-4">
+<div class="relative flex flex-col items-center">
+<div class="h-8 w-8 rounded-full bg-blue-100 flex items-center justify-center text-blue-600 z-10">
+<span class="material-symbols-outlined text-sm">edit_document</span>
+</div>
+<div class="w-px bg-slate-100 flex-1 my-1"></div>
+</div>
+<div class="pb-6">
+<p class="text-[13px] text-on-surface">
+<span class="font-bold">Inspecteur Ndzaba</span> a validé le rapport de conformité
+                                        <span class="text-primary font-medium">#CON-2023-452</span>
+</p>
+<span class="text-[10px] text-slate-400 font-medium">Il y a 15 minutes • Brazzaville II</span>
+</div>
+</div>
+<!-- Activity Item -->
+<div class="flex gap-4">
+<div class="relative flex flex-col items-center">
+<div class="h-8 w-8 rounded-full bg-green-100 flex items-center justify-center text-green-600 z-10">
+<span class="material-symbols-outlined text-sm">person_add</span>
+</div>
+<div class="w-px bg-slate-100 flex-1 my-1"></div>
+</div>
+<div class="pb-6">
+<p class="text-[13px] text-on-surface">
+                                        Inscription massive de <span class="font-bold">450 nouveaux élèves</span> via le portail SYNGESCO Parent.
+                                    </p>
+<span class="text-[10px] text-slate-400 font-medium">Il y a 42 minutes • Zone Océan</span>
+</div>
+</div>
+<!-- Activity Item -->
+<div class="flex gap-4">
+<div class="relative flex flex-col items-center">
+<div class="h-8 w-8 rounded-full bg-amber-100 flex items-center justify-center text-amber-600 z-10">
+<span class="material-symbols-outlined text-sm">settings_backup_restore</span>
+</div>
+<div class="w-px bg-slate-100 flex-1 my-1"></div>
+</div>
+<div class="pb-6">
+<p class="text-[13px] text-on-surface">
+                                        Synchronisation forcée du serveur local de <span class="font-bold">Dolisie</span> par l'administrateur système.
+                                    </p>
+<span class="text-[10px] text-slate-400 font-medium">Il y a 1 heure • Support Technique</span>
+</div>
+</div>
+<!-- Activity Item -->
+<div class="flex gap-4">
+<div class="relative flex flex-col items-center">
+<div class="h-8 w-8 rounded-full bg-purple-100 flex items-center justify-center text-purple-600 z-10">
+<span class="material-symbols-outlined text-sm">account_balance</span>
+</div>
+</div>
+<div>
+<p class="text-[13px] text-on-surface">
+                                        Nouvel établissement <span class="font-bold">École Privée Excellence</span> rattaché au district.
+                                    </p>
+<span class="text-[10px] text-slate-400 font-medium">Il y a 3 heures • Enregistrement</span>
+</div>
+</div>
+</div>
+<div class="mt-auto pt-6 border-t border-slate-100">
+<div class="bg-surface-container-low rounded-xl p-4">
+<div class="flex items-center gap-3 mb-2">
+<span class="material-symbols-outlined text-primary">analytics</span>
+<h5 class="text-xs font-bold uppercase tracking-wider text-slate-600">Santé du Système</h5>
+</div>
+<div class="flex items-end justify-between">
+<span class="text-2xl font-extrabold text-primary">99.98%</span>
+<span class="text-[10px] font-bold text-green-600">STABLE</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</body></html>

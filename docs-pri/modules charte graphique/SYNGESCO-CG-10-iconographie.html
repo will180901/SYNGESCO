@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CG-10 — Iconographie & Assets · SYNGESCO Design System</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --syn-blue-50:#EFF4FB;--syn-blue-100:#D6E4F5;--syn-blue-200:#ADC9EB;
+  --syn-blue-300:#7AABDF;--syn-blue-400:#4A87CE;--syn-blue-500:#2563B8;
+  --syn-blue-600:#1A4FA0;--syn-blue-700:#1A3A6C;--syn-blue-800:#122A52;--syn-blue-900:#0B1C38;
+  --syn-success-bg:#EDF7F1;--syn-success-border:#A8D5B8;--syn-success-text:#2D7A4F;--syn-success-main:#2D7A4F;
+  --syn-error-bg:#FAEAEA;--syn-error-border:#E8AAAA;--syn-error-text:#B44343;--syn-error-main:#B44343;
+  --syn-warning-bg:#FEF6E8;--syn-warning-border:#F0C878;--syn-warning-text:#B5752A;--syn-warning-main:#B5752A;
+  --syn-info-bg:#EFF4FB;--syn-info-border:#ADC9EB;--syn-info-text:#2563B8;--syn-info-main:#2563B8;
+  --syn-bg-page:#F0F4F8;--syn-bg-surface:#FFFFFF;
+  --syn-bg-sunken:#EDF1F7;--syn-bg-glass:rgba(255,255,255,0.72);
+  --syn-text-primary:#0F1724;--syn-text-secondary:#3A4A5E;--syn-text-tertiary:#6B7A8D;
+  --syn-text-placeholder:#8A9BB0;--syn-text-disabled:#B8C9DB;
+  --syn-text-accent:#2563B8;--syn-text-accent-mid:#4A87CE;
+  --syn-border-subtle:#EDF1F7;--syn-border-default:#D8E2ED;--syn-border-strong:#B8C9DB;
+  --syn-border-accent:#4A87CE;--syn-border-focus:#4A87CE;
+  --syn-accent:#4A87CE;--syn-accent-hover:#2563B8;--syn-accent-active:#1A4FA0;
+  --syn-accent-subtle:#EFF4FB;--syn-accent-mid:#2563B8;
+  --syn-glass-blur:blur(14px) saturate(1.4);
+  --syn-radius-xs:4px;--syn-radius-sm:6px;--syn-radius-md:8px;--syn-radius-lg:10px;--syn-radius-xl:12px;
+  --syn-dur-fast:150ms;--syn-dur-normal:200ms;--syn-timing:linear;
+  --grain-url:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='256' height='256' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  --grain-op-btn:0.17;--grain-op-card:0.055;--grain-op-bg:0.028;
+}
+[data-theme="dark"] {
+  --syn-bg-page:#0D1117;--syn-bg-surface:#161B22;
+  --syn-bg-sunken:#0A0E14;--syn-bg-glass:rgba(22,27,34,0.78);
+  --syn-text-primary:#E6EDF3;--syn-text-secondary:#8B949E;--syn-text-tertiary:#6E7681;
+  --syn-text-placeholder:#484F58;--syn-text-disabled:#30363D;
+  --syn-text-accent:#7AABDF;--syn-text-accent-mid:#4A87CE;
+  --syn-border-subtle:#21262D;--syn-border-default:#30363D;--syn-border-strong:#484F58;
+  --syn-border-accent:#4A87CE;--syn-border-focus:#7AABDF;
+  --syn-accent:#4A87CE;--syn-accent-hover:#7AABDF;--syn-accent-active:#2563B8;
+  --syn-accent-subtle:rgba(26,58,108,0.35);--syn-accent-mid:#2563B8;
+  --syn-success-bg:rgba(45,122,79,0.12);--syn-success-border:#1A5C32;--syn-success-text:#4ADE80;
+  --syn-error-bg:rgba(180,67,67,0.12);--syn-error-border:#5C1A1A;--syn-error-text:#F87171;
+  --syn-warning-bg:rgba(181,117,42,0.12);--syn-warning-border:#5C3A0D;--syn-warning-text:#FBBF24;
+  --syn-info-bg:rgba(37,99,184,0.12);--syn-info-border:#4A87CE;--syn-info-text:#7AABDF;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{font-size:16px;scroll-behavior:smooth}
+body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-size:13px;line-height:1.6;color:var(--syn-text-primary);background:var(--syn-bg-page);transition:background var(--syn-dur-normal) var(--syn-timing),color var(--syn-dur-normal) var(--syn-timing)}
+body::after{content:'';position:fixed;inset:0;background-image:var(--grain-url);background-size:256px 256px;background-repeat:repeat;opacity:var(--grain-op-bg);pointer-events:none;z-index:0;mix-blend-mode:multiply}
+[data-theme="dark"] body::after{mix-blend-mode:screen;opacity:calc(var(--grain-op-bg)*1.8)}
+a{color:inherit;text-decoration:none}
+.navbar{position:fixed;top:0;left:0;right:0;height:52px;background:var(--syn-bg-glass);backdrop-filter:var(--syn-glass-blur);-webkit-backdrop-filter:var(--syn-glass-blur);border-bottom:0.5px solid var(--syn-border-default);display:flex;align-items:center;padding:0 24px;z-index:200}
+.navbar::after{content:'';position:absolute;inset:0;background-image:var(--grain-url);background-size:256px 256px;opacity:calc(var(--grain-op-card)*0.8);mix-blend-mode:overlay;pointer-events:none}
+[data-theme="dark"] .navbar::after{mix-blend-mode:screen}
+.nav-back{font-size:12px;color:var(--syn-text-tertiary);display:flex;align-items:center;gap:5px}
+.nav-back svg{width:14px;height:14px;stroke:currentColor;stroke-width:1.5;fill:none}
+.nav-sep{width:0.5px;height:16px;background:var(--syn-border-default);margin:0 12px}
+.nav-pill{font-size:10px;font-weight:500;background:var(--syn-accent-subtle);color:var(--syn-text-accent-mid);border:0.5px solid var(--syn-info-border);border-radius:var(--syn-radius-xs);padding:2px 8px}
+.nav-title{font-size:13px;font-weight:600;color:var(--syn-text-primary)}
+.ns{flex:1}
+.toggle-wrap{display:flex;align-items:center;gap:8px}
+.toggle-label{font-size:11px;color:var(--syn-text-tertiary)}
+.toggle-btn{width:40px;height:22px;background:var(--syn-bg-sunken);border:0.5px solid var(--syn-border-default);border-radius:99px;cursor:pointer;position:relative;transition:background var(--syn-dur-normal) var(--syn-timing);outline:none}
+.toggle-btn::before{content:'';position:absolute;top:3px;left:3px;width:14px;height:14px;border-radius:50%;background:var(--syn-accent);transition:transform var(--syn-dur-fast) var(--syn-timing)}
+[data-theme="dark"] .toggle-btn::before{transform:translateX(18px)}
+.layout{display:flex;padding-top:52px;min-height:100vh;position:relative;z-index:1}
+.sidebar{width:208px;flex-shrink:0;position:fixed;top:52px;left:0;bottom:0;overflow-y:auto;scrollbar-width:thin;padding:24px 12px;background:var(--syn-bg-glass);backdrop-filter:var(--syn-glass-blur);-webkit-backdrop-filter:var(--syn-glass-blur);border-right:0.5px solid var(--syn-border-default)}
+.sidebar::after{content:'';position:absolute;inset:0;background-image:var(--grain-url);background-size:256px 256px;opacity:calc(var(--grain-op-card)*1.1);mix-blend-mode:overlay;pointer-events:none}
+[data-theme="dark"] .sidebar::after{mix-blend-mode:screen}
+.sb-group-label{font-size:10px;font-weight:500;color:var(--syn-text-placeholder);letter-spacing:0.07em;text-transform:uppercase;padding:0 8px;margin:20px 0 6px}
+.sb-group-label:first-child{margin-top:0}
+.sb-item{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:var(--syn-radius-xs);font-size:12px;color:var(--syn-text-secondary);transition:background var(--syn-dur-fast) var(--syn-timing),color var(--syn-dur-fast) var(--syn-timing);cursor:pointer}
+.sb-item:hover{background:var(--syn-accent-subtle);color:var(--syn-text-accent)}
+.sb-item.active{background:var(--syn-accent-subtle);color:var(--syn-accent);font-weight:500}
+.sb-num{width:16px;height:16px;border-radius:3px;background:var(--syn-accent-subtle);color:var(--syn-text-accent-mid);font-size:9px;font-weight:600;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.sb-item.active .sb-num{background:var(--syn-accent-mid);color:white}
+.content{flex:1;margin-left:208px;padding:40px 48px 80px;max-width:1060px}
+section{padding-top:8px;margin-bottom:56px;scroll-margin-top:72px}
+.sec-header{display:flex;align-items:flex-start;gap:14px;margin-bottom:24px;padding-bottom:16px;border-bottom:0.5px solid var(--syn-border-subtle)}
+.sec-num{width:32px;height:32px;border-radius:var(--syn-radius-sm);background:var(--syn-accent);color:white;font-size:12px;font-weight:600;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px;position:relative;overflow:hidden}
+.sec-num::after{content:'';position:absolute;inset:0;background-image:var(--grain-url);background-size:128px 128px;opacity:var(--grain-op-btn);mix-blend-mode:overlay;pointer-events:none}
+[data-theme="dark"] .sec-num::after{mix-blend-mode:screen}
+.sec-title{font-size:18px;font-weight:600;color:var(--syn-text-primary);letter-spacing:-0.01em;margin-bottom:4px}
+.sec-desc{font-size:12.5px;color:var(--syn-text-secondary);line-height:1.6;max-width:620px}
+.subsec-title{font-size:13px;font-weight:600;color:var(--syn-text-primary);margin-bottom:12px;margin-top:24px}
+code{font-family:'Courier New',monospace;background:var(--syn-bg-sunken);padding:1px 5px;border-radius:3px;font-size:11px;color:var(--syn-text-accent-mid)}
+
+/* COMP CARD */
+.comp-card{background:var(--syn-bg-glass);backdrop-filter:var(--syn-glass-blur);-webkit-backdrop-filter:var(--syn-glass-blur);border:0.5px solid var(--syn-border-default);border-radius:var(--syn-radius-md);overflow:hidden;margin-bottom:12px;position:relative}
+.comp-card::after{content:'';position:absolute;inset:0;background-image:var(--grain-url);background-size:256px 256px;opacity:var(--grain-op-card);mix-blend-mode:overlay;pointer-events:none}
+[data-theme="dark"] .comp-card::after{mix-blend-mode:screen}
+.comp-header{padding:10px 16px;border-bottom:0.5px solid var(--syn-border-subtle);background:var(--syn-bg-sunken);font-size:11px;font-weight:500;color:var(--syn-text-tertiary);display:flex;align-items:center;justify-content:space-between;letter-spacing:0.04em}
+.comp-body{padding:20px}
+
+/* RULES */
+.rule-block{padding:10px 14px;border-radius:var(--syn-radius-sm);font-size:12px;margin-bottom:6px;display:flex;align-items:flex-start;gap:10px}
+.rule-block::before{content:'';width:2.5px;min-height:16px;border-radius:2px;flex-shrink:0;margin-top:1px}
+.rule-block.forbidden{background:var(--syn-error-bg);color:var(--syn-error-text)}
+.rule-block.forbidden::before{background:var(--syn-error-main)}
+.rule-block.required{background:var(--syn-success-bg);color:var(--syn-success-text)}
+.rule-block.required::before{background:var(--syn-success-main)}
+.rule-block.warning{background:var(--syn-warning-bg);color:var(--syn-warning-text)}
+.rule-block.warning::before{background:var(--syn-warning-main)}
+.rule-title{font-weight:600}
+.rule-detail{font-size:11px;margin-top:2px;opacity:0.85}
+
+/* TOKEN TABLE */
+.token-table{width:100%;border-collapse:collapse}
+.token-table th{font-size:10px;font-weight:500;color:var(--syn-text-tertiary);letter-spacing:0.06em;text-transform:uppercase;padding:6px 10px;border-bottom:0.5px solid var(--syn-border-default);text-align:left;background:var(--syn-bg-sunken)}
+.token-table td{padding:7px 10px;border-bottom:0.5px solid var(--syn-border-subtle);font-size:11.5px;vertical-align:middle}
+.token-table tr:last-child td{border-bottom:none}
+.tok{font-family:'Courier New',monospace;font-size:11px;color:var(--syn-text-accent-mid)}
+
+/* ═══════════════════════════
+   ICON SYSTEM
+═══════════════════════════ */
+.icon-search-wrap{display:flex;align-items:center;gap:10px;margin-bottom:16px}
+.icon-search{
+  flex:1;padding:8px 12px 8px 36px;
+  background:var(--syn-bg-surface);border:0.5px solid var(--syn-border-default);
+  border-radius:var(--syn-radius-xs);font-family:'Plus Jakarta Sans',sans-serif;font-size:13px;
+  color:var(--syn-text-primary);outline:none;
+  transition:border-color var(--syn-dur-fast) var(--syn-timing);
+}
+.icon-search:focus{border-color:var(--syn-border-accent)}
+.icon-search::placeholder{color:var(--syn-text-placeholder)}
+.icon-search-container{position:relative;flex:1}
+.icon-search-icon{position:absolute;left:10px;top:50%;transform:translateY(-50%);color:var(--syn-text-tertiary);pointer-events:none}
+.icon-search-icon svg{width:14px;height:14px;stroke:currentColor;stroke-width:1.5;fill:none}
+.icon-count{font-size:11px;color:var(--syn-text-tertiary);white-space:nowrap}
+
+/* Filter pills */
+.filter-pills{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+.filter-pill{
+  padding:4px 10px;border-radius:var(--syn-radius-xs);
+  font-size:11px;font-weight:500;cursor:pointer;
+  border:0.5px solid var(--syn-border-default);
+  background:var(--syn-bg-surface);color:var(--syn-text-secondary);
+  transition:all var(--syn-dur-fast) var(--syn-timing);
+}
+.filter-pill:hover{border-color:var(--syn-border-accent);color:var(--syn-text-accent)}
+.filter-pill.active{background:var(--syn-accent-subtle);border-color:var(--syn-info-border);color:var(--syn-text-accent)}
+
+/* Icon grid */
+.icon-grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));
+  gap:6px;
+}
+.icon-card{
+  display:flex;flex-direction:column;align-items:center;gap:6px;
+  padding:12px 8px 10px;
+  background:var(--syn-bg-surface);border:0.5px solid var(--syn-border-default);
+  border-radius:var(--syn-radius-sm);cursor:pointer;
+  transition:all var(--syn-dur-fast) var(--syn-timing);
+  position:relative;overflow:hidden;
+}
+.icon-card:hover{
+  background:var(--syn-accent-subtle);border-color:var(--syn-border-accent);
+}
+.icon-card.copied{background:var(--syn-success-bg);border-color:var(--syn-success-border)}
+.icon-card svg{width:20px;height:20px;stroke:var(--syn-text-secondary);stroke-width:1.5;fill:none;flex-shrink:0;transition:stroke var(--syn-dur-fast) var(--syn-timing)}
+.icon-card:hover svg{stroke:var(--syn-accent)}
+.icon-card.copied svg{stroke:var(--syn-success-text)}
+.icon-name{font-size:9.5px;color:var(--syn-text-tertiary);text-align:center;line-height:1.3;word-break:break-word;transition:color var(--syn-dur-fast) var(--syn-timing)}
+.icon-card:hover .icon-name{color:var(--syn-text-accent-mid)}
+.icon-card.copied .icon-name{color:var(--syn-success-text)}
+.icon-cat-badge{position:absolute;top:4px;right:4px;width:5px;height:5px;border-radius:50%;opacity:0.5}
+
+/* Size demo */
+.size-demo-row{display:flex;align-items:center;gap:16px;padding:12px 0;border-bottom:0.5px solid var(--syn-border-subtle)}
+.size-demo-row:last-child{border-bottom:none}
+.size-icon-wrap{display:flex;align-items:center;justify-content:center;background:var(--syn-bg-sunken);border-radius:var(--syn-radius-xs);flex-shrink:0}
+.size-meta{flex:1}
+.size-token{font-family:'Courier New',monospace;font-size:11px;color:var(--syn-text-accent-mid)}
+.size-desc{font-size:11px;color:var(--syn-text-tertiary);margin-top:2px}
+.size-example{font-size:11px;color:var(--syn-text-secondary)}
+
+/* Stroke demo */
+.stroke-row{display:flex;align-items:center;gap:16px;padding:10px 0;border-bottom:0.5px solid var(--syn-border-subtle)}
+.stroke-row:last-child{border-bottom:none}
+.stroke-icons{display:flex;gap:8px;flex-shrink:0}
+
+/* Color usage */
+.color-demo-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.color-demo-item{
+  display:flex;flex-direction:column;align-items:center;gap:8px;
+  padding:14px 10px;background:var(--syn-bg-surface);
+  border:0.5px solid var(--syn-border-default);border-radius:var(--syn-radius-md);
+  text-align:center;
+}
+.color-demo-icon{width:32px;height:32px;border-radius:var(--syn-radius-sm);display:flex;align-items:center;justify-content:center}
+.color-demo-icon svg{width:16px;height:16px;stroke:currentColor;stroke-width:1.5;fill:none}
+.color-demo-token{font-size:10px;font-family:'Courier New',monospace;color:var(--syn-text-tertiary)}
+.color-demo-use{font-size:10px;color:var(--syn-text-placeholder);line-height:1.3}
+
+/* Context demos */
+.context-demo{
+  background:var(--syn-bg-sunken);border-radius:var(--syn-radius-md);
+  padding:14px 16px;display:flex;flex-direction:column;gap:10px;
+}
+.ctx-row{display:flex;align-items:center;gap:10px}
+.ctx-btn{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:7px 14px;border-radius:var(--syn-radius-xs);
+  font-family:'Plus Jakarta Sans',sans-serif;font-size:12px;font-weight:500;
+  cursor:default;border:none;position:relative;overflow:hidden;
+}
+.ctx-btn-primary{background:var(--syn-accent);color:white}
+.ctx-btn-primary::after{content:'';position:absolute;inset:0;background-image:var(--grain-url);background-size:64px 64px;opacity:var(--grain-op-btn);mix-blend-mode:overlay;pointer-events:none}
+[data-theme="dark"] .ctx-btn-primary::after{mix-blend-mode:screen}
+.ctx-btn-ghost{background:transparent;color:var(--syn-text-secondary);border:0.5px solid var(--syn-border-strong)}
+.ctx-btn-primary svg,.ctx-btn-ghost svg{width:14px;height:14px;stroke:currentColor;stroke-width:1.5;fill:none}
+.ctx-badge{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:500;padding:2px 7px;border-radius:var(--syn-radius-xs);border:0.5px solid}
+.ctx-nav{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:var(--syn-radius-xs);font-size:11.5px;color:var(--syn-text-secondary)}
+.ctx-nav.active{background:var(--syn-accent-subtle);color:var(--syn-accent);font-weight:500}
+.ctx-nav svg{width:14px;height:14px;stroke:currentColor;stroke-width:1.5;fill:none}
+.ctx-label{font-size:11px;color:var(--syn-text-tertiary);min-width:80px}
+
+/* Anti-pattern */
+.anti-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.anti-card{border-radius:var(--syn-radius-md);overflow:hidden}
+.anti-header{padding:8px 12px;font-size:10px;font-weight:500;letter-spacing:0.06em;text-transform:uppercase}
+.anti-header.bad{background:var(--syn-error-bg);color:var(--syn-error-text)}
+.anti-header.good{background:var(--syn-success-bg);color:var(--syn-success-text)}
+.anti-body{padding:14px 16px;background:var(--syn-bg-surface);border:0.5px solid var(--syn-border-default);display:flex;flex-direction:column;gap:8px;border-top:none}
+.anti-row{display:flex;align-items:center;gap:10px;font-size:12px}
+.anti-mark{font-size:14px;font-weight:700;flex-shrink:0;width:16px}
+.anti-mark.x{color:var(--syn-error-text)}
+.anti-mark.ok{color:var(--syn-success-text)}
+
+.copy-feedback{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--syn-bg-surface);color:var(--syn-text-primary);border:0.5px solid var(--syn-border-default);border-radius:var(--syn-radius-md);padding:8px 16px;font-size:12px;font-weight:500;z-index:999;opacity:0;transition:opacity var(--syn-dur-fast) var(--syn-timing);pointer-events:none}
+.copy-feedback.show{opacity:1}
+
+/* No results */
+.no-results{text-align:center;padding:32px;font-size:12px;color:var(--syn-text-tertiary);display:none}
+</style>
+</head>
+<body>
+
+<nav class="navbar">
+  <a class="nav-back" href="index.html">
+    <svg viewBox="0 0 16 16"><polyline points="10 3 5 8 10 13"/></svg>Design System
+  </a>
+  <div class="nav-sep"></div>
+  <span class="nav-pill">CG-10</span>&nbsp;&nbsp;
+  <span class="nav-title">Iconographie &amp; Assets</span>
+  <div class="ns"></div>
+  <div class="toggle-wrap">
+    <span class="toggle-label" id="lbl">Clair</span>
+    <button class="toggle-btn" onclick="toggleTheme()" aria-label="Basculer thème"></button>
+  </div>
+</nav>
+
+<div class="layout">
+<aside class="sidebar">
+  <div class="sb-group-label">Système</div>
+  <div class="sb-item active" onclick="goTo('system')"><div class="sb-num">1</div>Principe</div>
+  <div class="sb-item" onclick="goTo('sizes')"><div class="sb-num">2</div>Tailles</div>
+  <div class="sb-item" onclick="goTo('stroke')"><div class="sb-num">3</div>Stroke</div>
+  <div class="sb-item" onclick="goTo('colors')"><div class="sb-num">4</div>Couleurs</div>
+
+  <div class="sb-group-label">Catalogue</div>
+  <div class="sb-item" onclick="goTo('catalogue')"><div class="sb-num">5</div>Catalogue SYNGESCO</div>
+  <div class="sb-item" onclick="goTo('context')"><div class="sb-num">6</div>Usages en contexte</div>
+
+  <div class="sb-group-label">Normes</div>
+  <div class="sb-item" onclick="goTo('antipatterns')"><div class="sb-num">7</div>Anti-patterns</div>
+  <div class="sb-item" onclick="goTo('regles')"><div class="sb-num">8</div>Règles absolues</div>
+</aside>
+
+<main class="content">
+
+<!-- ═══ 1. SYSTÈME ═══ -->
+<section id="system">
+  <div class="sec-header">
+    <div class="sec-num">1</div>
+    <div>
+      <div class="sec-title">Système d'icônes — Lucide Icons SVG</div>
+      <div class="sec-desc">SYNGESCO utilise exclusivement Lucide Icons en format SVG inline. Aucune font d'icônes, aucun PNG, aucun emoji ni ASCII.</div>
+    </div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px">
+    <div style="background:var(--syn-bg-surface);border:0.5px solid var(--syn-border-default);border-radius:var(--syn-radius-md);padding:16px;text-align:center">
+      <div style="font-size:28px;font-weight:600;color:var(--syn-text-primary);letter-spacing:-0.02em;margin-bottom:4px">SVG</div>
+      <div style="font-size:11px;color:var(--syn-text-tertiary)">Format unique · Inline dans le HTML</div>
+    </div>
+    <div style="background:var(--syn-bg-surface);border:0.5px solid var(--syn-border-default);border-radius:var(--syn-radius-md);padding:16px;text-align:center">
+      <div style="font-size:28px;font-weight:600;color:var(--syn-text-primary);letter-spacing:-0.02em;margin-bottom:4px">1.5</div>
+      <div style="font-size:11px;color:var(--syn-text-tertiary)">stroke-width universel · Toujours 1.5</div>
+    </div>
+    <div style="background:var(--syn-bg-surface);border:0.5px solid var(--syn-border-default);border-radius:var(--syn-radius-md);padding:16px;text-align:center">
+      <div style="font-size:28px;font-weight:600;color:var(--syn-text-primary);letter-spacing:-0.02em;margin-bottom:4px">24</div>
+      <div style="font-size:11px;color:var(--syn-text-tertiary)">viewBox 0 0 24 24 · Toutes les icônes</div>
+    </div>
+  </div>
+
+  <div class="comp-card">
+    <div class="comp-header">Pourquoi Lucide ?</div>
+    <div class="comp-body" style="display:flex;flex-direction:column;gap:10px">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+        <div>
+          <div style="font-size:12px;font-weight:500;color:var(--syn-text-primary);margin-bottom:6px">Avantages techniques</div>
+          <div style="display:flex;flex-direction:column;gap:5px;font-size:11px;color:var(--syn-text-secondary)">
+            <div>→ SVG inline = colorisation via CSS <code>stroke</code></div>
+            <div>→ Taille arbitraire sans perte de qualité</div>
+            <div>→ Pas de chargement réseau si inline</div>
+            <div>→ Compatible screen readers avec aria-label</div>
+            <div>→ 1 300+ icônes dans la bibliothèque</div>
+          </div>
+        </div>
+        <div>
+          <div style="font-size:12px;font-weight:500;color:var(--syn-text-primary);margin-bottom:6px">Cohérence visuelle</div>
+          <div style="display:flex;flex-direction:column;gap:5px;font-size:11px;color:var(--syn-text-secondary)">
+            <div>→ Toutes les icônes partagent le même style</div>
+            <div>→ stroke-linecap: round sur tous les traits</div>
+            <div>→ stroke-linejoin: round sur toutes les jonctions</div>
+            <div>→ Design ouvert, simple, lisible à petite taille</div>
+            <div>→ Conçu pour les interfaces professionnelles</div>
+          </div>
+        </div>
+      </div>
+      <div style="padding:10px 12px;background:var(--syn-info-bg);border:0.5px solid var(--syn-info-border);border-radius:var(--syn-radius-xs);font-size:11px;color:var(--syn-info-text)">
+        Source : <strong>lucide.dev</strong> · Licence ISC (libre d'usage commercial) · Compatible TypeScript + React + Vue
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 2. TAILLES ═══ -->
+<section id="sizes">
+  <div class="sec-header">
+    <div class="sec-num">2</div>
+    <div>
+      <div class="sec-title">Tailles standards — 5 tailles définies</div>
+      <div class="sec-desc">Chaque contexte a sa taille assignée. Jamais de taille intermédiaire non définie dans ce tableau.</div>
+    </div>
+  </div>
+
+  <div class="comp-card">
+    <div class="comp-header">Échelle des tailles d'icône SYNGESCO</div>
+    <div class="comp-body">
+
+      <div class="size-demo-row">
+        <div class="size-icon-wrap" style="width:28px;height:28px">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="var(--syn-text-secondary)" stroke-width="1.5" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </div>
+        <div class="size-meta">
+          <div class="size-token">12px × 12px</div>
+          <div class="size-desc">Badges, labels, indicateurs de statut compacts</div>
+        </div>
+        <div class="size-example">Dot de statut dans un badge</div>
+      </div>
+
+      <div class="size-demo-row">
+        <div class="size-icon-wrap" style="width:32px;height:32px">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--syn-text-secondary)" stroke-width="1.5" stroke-linecap="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+        </div>
+        <div class="size-meta">
+          <div class="size-token">14px × 14px ★</div>
+          <div class="size-desc">Taille standard — sidebar, boutons SM/MD, tables, breadcrumb</div>
+        </div>
+        <div class="size-example">Navigation principale · Actions courantes</div>
+      </div>
+
+      <div class="size-demo-row">
+        <div class="size-icon-wrap" style="width:36px;height:36px">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--syn-text-secondary)" stroke-width="1.5" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+        </div>
+        <div class="size-meta">
+          <div class="size-token">16px × 16px</div>
+          <div class="size-desc">Topbar, boutons LG, titres de section, headers modales</div>
+        </div>
+        <div class="size-example">Actions dans la topbar</div>
+      </div>
+
+      <div class="size-demo-row">
+        <div class="size-icon-wrap" style="width:40px;height:40px">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--syn-text-secondary)" stroke-width="1.5" stroke-linecap="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+        </div>
+        <div class="size-meta">
+          <div class="size-token">20px × 20px</div>
+          <div class="size-desc">États vides, illustrations inline, cartes KPI icon</div>
+        </div>
+        <div class="size-example">Centre d'un état vide</div>
+      </div>
+
+      <div class="size-demo-row">
+        <div class="size-icon-wrap" style="width:48px;height:48px">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--syn-text-secondary)" stroke-width="1.5" stroke-linecap="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        </div>
+        <div class="size-meta">
+          <div class="size-token">28px × 28px</div>
+          <div class="size-desc">Illustrations de pages vides, onboarding, erreurs</div>
+        </div>
+        <div class="size-example">Page d'erreur 404 ou état vide principal</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 3. STROKE ═══ -->
+<section id="stroke">
+  <div class="sec-header">
+    <div class="sec-num">3</div>
+    <div>
+      <div class="sec-title">Stroke-width — Règle universelle</div>
+      <div class="sec-desc">Toutes les icônes SYNGESCO utilisent stroke-width: 1.5, sans exception. C'est la signature Lucide.</div>
+    </div>
+  </div>
+
+  <div class="comp-card">
+    <div class="comp-header">Comparaison des stroke-widths</div>
+    <div class="comp-body">
+
+      <div class="stroke-row">
+        <div class="stroke-icons">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--syn-error-text)" stroke-width="1" stroke-linecap="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--syn-error-text)" stroke-width="1" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--syn-error-text)" stroke-width="1" stroke-linecap="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        </div>
+        <div style="flex:1">
+          <div style="font-size:12px;font-weight:600;color:var(--syn-error-text)">stroke-width: 1 — INTERDIT</div>
+          <div style="font-size:11px;color:var(--syn-text-tertiary)">Trop fin à petite taille, disparaît sur fond clair, manque de caractère</div>
+        </div>
+      </div>
+
+      <div class="stroke-row" style="background:var(--syn-success-bg);border-radius:var(--syn-radius-xs);padding:8px 0;margin:0 -4px;padding-left:4px">
+        <div class="stroke-icons">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--syn-success-text)" stroke-width="1.5" stroke-linecap="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--syn-success-text)" stroke-width="1.5" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--syn-success-text)" stroke-width="1.5" stroke-linecap="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        </div>
+        <div style="flex:1">
+          <div style="font-size:12px;font-weight:600;color:var(--syn-success-text)">stroke-width: 1.5 ★ STANDARD SYNGESCO</div>
+          <div style="font-size:11px;color:var(--syn-text-tertiary)">Lisible à toutes les tailles, cohérent avec toute la bibliothèque Lucide</div>
+        </div>
+      </div>
+
+      <div class="stroke-row">
+        <div class="stroke-icons">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--syn-error-text)" stroke-width="2" stroke-linecap="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--syn-error-text)" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--syn-error-text)" stroke-width="2" stroke-linecap="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        </div>
+        <div style="flex:1">
+          <div style="font-size:12px;font-weight:600;color:var(--syn-error-text)">stroke-width: 2 — INTERDIT</div>
+          <div style="font-size:11px;color:var(--syn-text-tertiary)">Trop épais, "gras", brise la cohérence avec les autres icônes</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 4. COULEURS ═══ -->
+<section id="colors">
+  <div class="sec-header">
+    <div class="sec-num">4</div>
+    <div>
+      <div class="sec-title">Couleurs d'icônes — 5 usages définis</div>
+      <div class="sec-desc">La couleur d'une icône se règle toujours via CSS <code>stroke</code>, jamais via un attribut SVG direct. Jamais de fill sur les icônes de navigation.</div>
+    </div>
+  </div>
+
+  <div class="color-demo-grid">
+    <div class="color-demo-item">
+      <div class="color-demo-icon" style="background:var(--syn-bg-sunken);color:var(--syn-text-secondary)">
+        <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+      </div>
+      <div style="font-size:11px;font-weight:500;color:var(--syn-text-primary)">Default</div>
+      <div class="color-demo-token">--syn-text-secondary</div>
+      <div class="color-demo-use">Navigation, boutons ghost, icônes dans les inputs</div>
+    </div>
+    <div class="color-demo-item">
+      <div class="color-demo-icon" style="background:var(--syn-accent-subtle);color:var(--syn-accent)">
+        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+      </div>
+      <div style="font-size:11px;font-weight:500;color:var(--syn-text-primary)">Active / Accent</div>
+      <div class="color-demo-token">--syn-accent</div>
+      <div class="color-demo-use">Nav item actif, bouton primary, action sélectionnée</div>
+    </div>
+    <div class="color-demo-item">
+      <div class="color-demo-icon" style="background:var(--syn-bg-sunken);color:var(--syn-text-tertiary)">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83 0 2 2 0 010-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09"/></svg>
+      </div>
+      <div style="font-size:11px;font-weight:500;color:var(--syn-text-primary)">Tertiary / Muted</div>
+      <div class="color-demo-token">--syn-text-tertiary</div>
+      <div class="color-demo-use">Icônes décoratives, métadonnées, labels discrets</div>
+    </div>
+    <div class="color-demo-item">
+      <div class="color-demo-icon" style="background:var(--syn-error-bg);color:var(--syn-error-text)">
+        <svg viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/></svg>
+      </div>
+      <div style="font-size:11px;font-weight:500;color:var(--syn-text-primary)">Danger</div>
+      <div class="color-demo-token">--syn-error-text</div>
+      <div class="color-demo-use">Suppression, alerte critique, erreur de validation</div>
+    </div>
+    <div class="color-demo-item">
+      <div class="color-demo-icon" style="background:var(--syn-success-bg);color:var(--syn-success-text)">
+        <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+      </div>
+      <div style="font-size:11px;font-weight:500;color:var(--syn-text-primary)">Succès</div>
+      <div class="color-demo-token">--syn-success-text</div>
+      <div class="color-demo-use">Confirmation, validation, sync réussie</div>
+    </div>
+    <div class="color-demo-item">
+      <div class="color-demo-icon" style="background:var(--syn-warning-bg);color:var(--syn-warning-text)">
+        <svg viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+      </div>
+      <div style="font-size:11px;font-weight:500;color:var(--syn-text-primary)">Alerte</div>
+      <div class="color-demo-token">--syn-warning-text</div>
+      <div class="color-demo-use">Vigilance, absences, arriérés de paiement</div>
+    </div>
+    <div class="color-demo-item">
+      <div class="color-demo-icon" style="background:var(--syn-info-bg);color:var(--syn-info-text)">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+      </div>
+      <div style="font-size:11px;font-weight:500;color:var(--syn-text-primary)">Info</div>
+      <div class="color-demo-token">--syn-info-text</div>
+      <div class="color-demo-use">Notifications informatives, circulaires, aide</div>
+    </div>
+    <div class="color-demo-item">
+      <div class="color-demo-icon" style="background:var(--syn-accent);color:white;position:relative;overflow:hidden">
+        <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+        <div style="position:absolute;inset:0;background-image:var(--grain-url);background-size:64px 64px;opacity:var(--grain-op-btn);mix-blend-mode:overlay"></div>
+      </div>
+      <div style="font-size:11px;font-weight:500;color:var(--syn-text-primary)">Inverse</div>
+      <div class="color-demo-token">white (sur accent)</div>
+      <div class="color-demo-use">Icônes dans les boutons primary (fond bleu)</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 5. CATALOGUE ═══ -->
+<section id="catalogue">
+  <div class="sec-header">
+    <div class="sec-num">5</div>
+    <div>
+      <div class="sec-title">Catalogue SYNGESCO — 80 icônes sélectionnées</div>
+      <div class="sec-desc">Les icônes utilisées dans SYNGESCO, organisées par catégorie. Recherche par nom · Cliquer = copier le SVG.</div>
+    </div>
+  </div>
+
+  <div class="icon-search-wrap">
+    <div class="icon-search-container">
+      <div class="icon-search-icon"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></div>
+      <input type="text" class="icon-search" placeholder="Rechercher une icône…" id="icon-search-input" oninput="filterIcons(this.value)">
+    </div>
+    <span class="icon-count" id="icon-count">80 icônes</span>
+  </div>
+
+  <div class="filter-pills" id="filter-pills">
+    <div class="filter-pill active" onclick="filterCategory(this,'all')">Toutes</div>
+    <div class="filter-pill" onclick="filterCategory(this,'nav')">Navigation</div>
+    <div class="filter-pill" onclick="filterCategory(this,'action')">Actions</div>
+    <div class="filter-pill" onclick="filterCategory(this,'data')">Données</div>
+    <div class="filter-pill" onclick="filterCategory(this,'status')">Statut</div>
+    <div class="filter-pill" onclick="filterCategory(this,'edu')">Éducation</div>
+    <div class="filter-pill" onclick="filterCategory(this,'system')">Système</div>
+  </div>
+
+  <div class="icon-grid" id="icon-grid"></div>
+  <div class="no-results" id="no-results">Aucune icône ne correspond à votre recherche.</div>
+</section>
+
+<!-- ═══ 6. USAGES EN CONTEXTE ═══ -->
+<section id="context">
+  <div class="sec-header">
+    <div class="sec-num">6</div>
+    <div>
+      <div class="sec-title">Icônes en contexte — Exemples réels</div>
+      <div class="sec-desc">Comment les icônes s'intègrent dans les composants SYNGESCO. Chaque contexte a sa taille et sa couleur.</div>
+    </div>
+  </div>
+
+  <div class="comp-card">
+    <div class="comp-header">Icônes dans les boutons</div>
+    <div class="comp-body">
+      <div class="context-demo">
+        <div class="ctx-row">
+          <span class="ctx-label">Primaire SM</span>
+          <button class="ctx-btn ctx-btn-primary" style="font-size:11px;padding:5px 10px">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+            Valider
+          </button>
+          <span style="font-size:10px;color:var(--syn-text-tertiary)">12px · white · gap 6px</span>
+        </div>
+        <div class="ctx-row">
+          <span class="ctx-label">Primaire MD</span>
+          <button class="ctx-btn ctx-btn-primary">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            Nouvel apprenant
+          </button>
+          <span style="font-size:10px;color:var(--syn-text-tertiary)">14px · white · gap 6px</span>
+        </div>
+        <div class="ctx-row">
+          <span class="ctx-label">Ghost MD</span>
+          <button class="ctx-btn ctx-btn-ghost">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Exporter CSV
+          </button>
+          <span style="font-size:10px;color:var(--syn-text-tertiary)">14px · text-secondary</span>
+        </div>
+        <div class="ctx-row">
+          <span class="ctx-label">Icon-only</span>
+          <div style="display:flex;gap:6px">
+            <button class="ctx-btn ctx-btn-ghost" style="width:34px;padding:0">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+            </button>
+            <button class="ctx-btn ctx-btn-ghost" style="width:34px;padding:0">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/></svg>
+            </button>
+          </div>
+          <span style="font-size:10px;color:var(--syn-text-tertiary)">14px · 34×34px</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+    <div class="comp-card">
+      <div class="comp-header">Icônes dans la navigation</div>
+      <div class="comp-body">
+        <div class="context-demo" style="gap:4px">
+          <div class="ctx-nav active">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+            Tableau de bord
+          </div>
+          <div class="ctx-nav">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+            Apprenants
+          </div>
+          <div class="ctx-nav">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+            Résultats
+          </div>
+        </div>
+        <div style="font-size:10px;color:var(--syn-text-tertiary);margin-top:8px">14px · --syn-text-secondary (default) · --syn-accent (active)</div>
+      </div>
+    </div>
+    <div class="comp-card">
+      <div class="comp-header">Icônes dans les badges</div>
+      <div class="comp-body">
+        <div class="context-demo" style="gap:8px">
+          <div style="display:flex;gap:6px;flex-wrap:wrap">
+            <span class="ctx-badge" style="background:var(--syn-success-bg);color:var(--syn-success-text);border-color:var(--syn-success-border)">
+              <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+              Admis
+            </span>
+            <span class="ctx-badge" style="background:var(--syn-warning-bg);color:var(--syn-warning-text);border-color:var(--syn-warning-border)">
+              <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+              Vigilance
+            </span>
+            <span class="ctx-badge" style="background:var(--syn-error-bg);color:var(--syn-error-text);border-color:var(--syn-error-border)">
+              <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+              À risque
+            </span>
+          </div>
+          <div style="font-size:10px;color:var(--syn-text-tertiary)">10px · couleur sémantique</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 7. ANTI-PATTERNS ═══ -->
+<section id="antipatterns">
+  <div class="sec-header">
+    <div class="sec-num">7</div>
+    <div>
+      <div class="sec-title">Anti-patterns — Ce qu'il ne faut JAMAIS faire</div>
+      <div class="sec-desc">Ces pratiques brisent la cohérence et l'accessibilité de SYNGESCO. Elles sont formellement interdites sur toutes les interfaces.</div>
+    </div>
+  </div>
+
+  <div class="anti-grid">
+    <div class="anti-card" style="border:0.5px solid var(--syn-error-border)">
+      <div class="anti-header bad">INTERDIT — Icônes ASCII &amp; Émojis</div>
+      <div class="anti-body">
+        <div class="anti-row"><span class="anti-mark x">✗</span><div style="font-family:'Courier New',monospace;color:var(--syn-error-text)">→ Voir tout</div></div>
+        <div class="anti-row"><span class="anti-mark x">✗</span><div style="font-family:'Courier New',monospace;color:var(--syn-error-text)">✓ Validé</div></div>
+        <div class="anti-row"><span class="anti-mark x">✗</span><div style="font-family:'Courier New',monospace;color:var(--syn-error-text)">⚠ Attention</div></div>
+        <div class="anti-row"><span class="anti-mark x">✗</span><div style="font-family:'Courier New',monospace;color:var(--syn-error-text)">📚 Cours</div></div>
+        <div class="anti-row"><span class="anti-mark x">✗</span><div style="font-family:'Courier New',monospace;color:var(--syn-error-text)">🏫 École</div></div>
+        <div style="font-size:11px;color:var(--syn-error-text);margin-top:8px;padding:8px 10px;background:rgba(180,67,67,0.05);border-radius:4px">Les caractères ASCII et émojis ne sont pas des icônes. Ils ne respectent pas la taille, ne s'adaptent pas au thème, et ne sont pas accessibles.</div>
+      </div>
+    </div>
+    <div class="anti-card" style="border:0.5px solid var(--syn-success-border)">
+      <div class="anti-header good">CORRECT — SVG Lucide uniquement</div>
+      <div class="anti-body">
+        <div class="anti-row">
+          <span class="anti-mark ok">✓</span>
+          <div style="display:flex;align-items:center;gap:6px">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="var(--syn-text-secondary)" stroke-width="1.5" stroke-linecap="round"><polyline points="9 18 15 12 9 6"/></svg>
+            <span style="font-size:12px;color:var(--syn-text-primary)">Voir tout</span>
+          </div>
+        </div>
+        <div class="anti-row">
+          <span class="anti-mark ok">✓</span>
+          <div style="display:flex;align-items:center;gap:6px">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="var(--syn-success-text)" stroke-width="1.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+            <span style="font-size:12px;color:var(--syn-text-primary)">Validé</span>
+          </div>
+        </div>
+        <div class="anti-row">
+          <span class="anti-mark ok">✓</span>
+          <div style="display:flex;align-items:center;gap:6px">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="var(--syn-warning-text)" stroke-width="1.5" stroke-linecap="round"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/></svg>
+            <span style="font-size:12px;color:var(--syn-text-primary)">Attention</span>
+          </div>
+        </div>
+        <div class="anti-row">
+          <span class="anti-mark ok">✓</span>
+          <div style="display:flex;align-items:center;gap:6px">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="var(--syn-text-secondary)" stroke-width="1.5" stroke-linecap="round"><path d="M2 3h6a4 4 0 014 4v14a3 3 0 00-3-3H2z"/><path d="M22 3h-6a4 4 0 00-4 4v14a3 3 0 013-3h7z"/></svg>
+            <span style="font-size:12px;color:var(--syn-text-primary)">Cours</span>
+          </div>
+        </div>
+        <div style="font-size:11px;color:var(--syn-success-text);margin-top:8px;padding:8px 10px;background:rgba(45,122,79,0.05);border-radius:4px">SVG 14px + stroke 1.5 + couleur CSS. Lisible à toute taille, adaptatif, accessible.</div>
+      </div>
+    </div>
+  </div>
+
+  <div style="margin-top:12px;display:grid;grid-template-columns:1fr 1fr;gap:12px">
+    <div style="background:var(--syn-error-bg);border:0.5px solid var(--syn-error-border);border-radius:var(--syn-radius-md);padding:14px 16px">
+      <div style="font-size:11px;font-weight:600;color:var(--syn-error-text);margin-bottom:8px">Autres anti-patterns interdits</div>
+      <div style="display:flex;flex-direction:column;gap:6px;font-size:11px;color:var(--syn-error-text);opacity:0.85">
+        <div>✗ Font d'icônes (Font Awesome, Material Icons) — pas de SVG inline</div>
+        <div>✗ PNG/JPG pour les icônes — pixelisé à haute résolution</div>
+        <div>✗ stroke-width ≠ 1.5 — brise la cohérence Lucide</div>
+        <div>✗ fill coloré sur les icônes de navigation (fill: none obligatoire)</div>
+        <div>✗ Taille hors de l'échelle (ex: 15px, 17px, 22px)</div>
+        <div>✗ Icône sans aria-label sur les icon-only buttons</div>
+      </div>
+    </div>
+    <div style="background:var(--syn-success-bg);border:0.5px solid var(--syn-success-border);border-radius:var(--syn-radius-md);padding:14px 16px">
+      <div style="font-size:11px;font-weight:600;color:var(--syn-success-text);margin-bottom:8px">Bonnes pratiques obligatoires</div>
+      <div style="display:flex;flex-direction:column;gap:6px;font-size:11px;color:var(--syn-success-text);opacity:0.85">
+        <div>✓ SVG inline avec viewBox="0 0 24 24" toujours</div>
+        <div>✓ stroke="currentColor" — hérite du CSS parent</div>
+        <div>✓ stroke-width="1.5" + stroke-linecap="round"</div>
+        <div>✓ fill="none" sur toutes les icônes UI</div>
+        <div>✓ aria-hidden="true" si icône décorative</div>
+        <div>✓ aria-label sur les icon-only buttons</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 8. RÈGLES ═══ -->
+<section id="regles">
+  <div class="sec-header">
+    <div class="sec-num">8</div>
+    <div>
+      <div class="sec-title">Règles absolues — Iconographie</div>
+      <div class="sec-desc">Ces règles s'appliquent à chaque icône dans chaque composant de toutes les plateformes SYNGESCO.</div>
+    </div>
+  </div>
+
+  <div style="margin-bottom:20px">
+    <div class="subsec-title">Obligations non négociables</div>
+    <div class="rule-block required"><div><div class="rule-title">Lucide Icons SVG inline — format unique, sans exception</div><div class="rule-detail">Aucune alternative autorisée : pas de Font Awesome, pas de Material Icons, pas d'émojis, pas d'ASCII. Si une icône n'existe pas dans Lucide, en choisir une proche ou la créer dans le même style.</div></div></div>
+    <div class="rule-block required"><div><div class="rule-title">stroke-width: 1.5 universel — jamais 1 ni 2</div><div class="rule-detail">Cette valeur unique garantit la cohérence visuelle de toutes les icônes. Un développeur ne doit jamais avoir à décider du stroke-width — c'est toujours 1.5.</div></div></div>
+    <div class="rule-block required"><div><div class="rule-title">stroke="currentColor" — colorisation via CSS uniquement</div><div class="rule-detail">Jamais de couleur hardcodée dans l'attribut stroke. La couleur vient toujours du CSS parent (color, stroke). Cela permet au dark mode et aux états de fonctionner automatiquement.</div></div></div>
+    <div class="rule-block required"><div><div class="rule-title">fill="none" sur toutes les icônes de navigation et d'action</div><div class="rule-detail">Seules les icônes décoratives plein (comme un coeur rempli pour un favori) peuvent avoir fill coloré. Les icônes de navigation, boutons, badges : fill="none" sans exception.</div></div></div>
+  </div>
+  <div>
+    <div class="subsec-title">Accessibilité</div>
+    <div class="rule-block required"><div><div class="rule-title">aria-hidden="true" sur les icônes décoratives</div><div class="rule-detail">Quand l'icône accompagne un label textuel, elle est décorative. Ajouter aria-hidden="true" pour que les screen readers l'ignorent et ne lisent que le texte.</div></div></div>
+    <div class="rule-block required"><div><div class="rule-title">aria-label obligatoire sur les boutons icon-only</div><div class="rule-detail">Un bouton sans texte visible n'est pas accessible sans aria-label. Exemple : bouton "modifier" avec seulement l'icône crayon → aria-label="Modifier le dossier".</div></div></div>
+    <div class="rule-block warning"><div><div class="rule-title">Ne jamais utiliser la seule couleur pour communiquer un état</div><div class="rule-detail">Pour les utilisateurs daltoniens, la couleur seule est insuffisante. Toujours associer couleur + icône pour les états sémantiques (succès, erreur, alerte).</div></div></div>
+  </div>
+</section>
+
+</main>
+</div>
+
+<div class="copy-feedback" id="copy-feedback">SVG copié</div>
+
+<script>
+/* ── THEME ── */
+function toggleTheme(){const h=document.documentElement;const d=h.getAttribute('data-theme')==='dark';h.setAttribute('data-theme',d?'light':'dark');document.getElementById('lbl').textContent=d?'Clair':'Sombre'}
+function goTo(id){document.getElementById(id)?.scrollIntoView({behavior:'smooth'})}
+function showFeedback(msg){const f=document.getElementById('copy-feedback');f.textContent=msg;f.classList.add('show');setTimeout(()=>f.classList.remove('show'),1600)}
+
+/* ── ICON DATA ── */
+const ICONS=[
+  // Navigation
+  {name:'grid',cat:'nav',svg:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>'},
+  {name:'home',cat:'nav',svg:'<path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>'},
+  {name:'users',cat:'nav',svg:'<path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/>'},
+  {name:'user',cat:'nav',svg:'<path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/>'},
+  {name:'book-open',cat:'nav',svg:'<path d="M2 3h6a4 4 0 014 4v14a3 3 0 00-3-3H2z"/><path d="M22 3h-6a4 4 0 00-4 4v14a3 3 0 013-3h7z"/>'},
+  {name:'calendar',cat:'nav',svg:'<rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>'},
+  {name:'clock',cat:'nav',svg:'<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>'},
+  {name:'map',cat:'nav',svg:'<polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/>'},
+  {name:'building',cat:'nav',svg:'<rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4"/><path d="M8 6h.01M16 6h.01M12 6h.01M12 10h.01M8 10h.01M16 10h.01M12 14h.01M8 14h.01M16 14h.01"/>'},
+  {name:'settings',cat:'nav',svg:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/>'},
+  {name:'menu',cat:'nav',svg:'<line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/>'},
+  {name:'chevron-down',cat:'nav',svg:'<polyline points="6 9 12 15 18 9"/>'},
+  {name:'chevron-right',cat:'nav',svg:'<polyline points="9 18 15 12 9 6"/>'},
+  {name:'chevron-left',cat:'nav',svg:'<polyline points="15 18 9 12 15 6"/>'},
+  {name:'arrow-left',cat:'nav',svg:'<line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/>'},
+  {name:'arrow-right',cat:'nav',svg:'<line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>'},
+  {name:'x',cat:'nav',svg:'<line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>'},
+  // Actions
+  {name:'plus',cat:'action',svg:'<line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>'},
+  {name:'edit',cat:'action',svg:'<path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/>'},
+  {name:'trash',cat:'action',svg:'<polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 01-2 2H8a2 2 0 01-2-2L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4a1 1 0 011-1h4a1 1 0 011 1v2"/>'},
+  {name:'download',cat:'action',svg:'<path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>'},
+  {name:'upload',cat:'action',svg:'<path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/>'},
+  {name:'search',cat:'action',svg:'<circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>'},
+  {name:'filter',cat:'action',svg:'<polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/>'},
+  {name:'share',cat:'action',svg:'<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>'},
+  {name:'copy',cat:'action',svg:'<rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/>'},
+  {name:'save',cat:'action',svg:'<path d="M19 21H5a2 2 0 01-2-2V5a2 2 0 012-2h11l5 5v11a2 2 0 01-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/>'},
+  {name:'printer',cat:'action',svg:'<polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><rect x="6" y="14" width="12" height="8"/>'},
+  {name:'qr-code',cat:'action',svg:'<rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="4" y="4" width="5" height="5"/><rect x="15" y="4" width="5" height="5"/><rect x="4" y="15" width="5" height="5"/><line x1="14" y1="14" x2="14" y2="14"/><line x1="19" y1="14" x2="19" y2="14"/><line x1="14" y1="19" x2="14" y2="19"/><line x1="19" y1="19" x2="19" y2="19"/>'},
+  {name:'lock',cat:'action',svg:'<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/>'},
+  {name:'unlock',cat:'action',svg:'<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 019.9-1"/>'},
+  {name:'refresh-cw',cat:'action',svg:'<polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0114.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0020.49 15"/>'},
+  {name:'send',cat:'action',svg:'<line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/>'},
+  {name:'eye',cat:'action',svg:'<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>'},
+  {name:'log-out',cat:'action',svg:'<path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/>'},
+  // Data
+  {name:'bar-chart',cat:'data',svg:'<line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/>'},
+  {name:'trending-up',cat:'data',svg:'<polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/>'},
+  {name:'trending-down',cat:'data',svg:'<polyline points="23 18 13.5 8.5 8.5 13.5 1 6"/><polyline points="17 18 23 18 23 12"/>'},
+  {name:'activity',cat:'data',svg:'<polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>'},
+  {name:'pie-chart',cat:'data',svg:'<path d="M21.21 15.89A10 10 0 118 2.83"/><path d="M22 12A10 10 0 0012 2v10z"/>'},
+  {name:'file-text',cat:'data',svg:'<path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/>'},
+  {name:'table',cat:'data',svg:'<rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/><line x1="9" y1="3" x2="9" y2="21"/><line x1="15" y1="3" x2="15" y2="21"/>'},
+  {name:'list',cat:'data',svg:'<line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/>'},
+  {name:'layers',cat:'data',svg:'<polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/>'},
+  {name:'database',cat:'data',svg:'<ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/>'},
+  {name:'clipboard',cat:'data',svg:'<path d="M16 4h2a2 2 0 012 2v14a2 2 0 01-2 2H6a2 2 0 01-2-2V6a2 2 0 012-2h2"/><rect x="8" y="2" width="8" height="4" rx="1"/>'},
+  // Status
+  {name:'check',cat:'status',svg:'<polyline points="20 6 9 17 4 12"/>'},
+  {name:'check-circle',cat:'status',svg:'<path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>'},
+  {name:'x-circle',cat:'status',svg:'<circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/>'},
+  {name:'alert-triangle',cat:'status',svg:'<path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>'},
+  {name:'alert-circle',cat:'status',svg:'<circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>'},
+  {name:'info',cat:'status',svg:'<circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/>'},
+  {name:'wifi',cat:'status',svg:'<path d="M5 12.55a11 11 0 0114.08 0"/><path d="M1.42 9a16 16 0 0121.16 0"/><path d="M8.53 16.11a6 6 0 016.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/>'},
+  {name:'wifi-off',cat:'status',svg:'<line x1="1" y1="1" x2="23" y2="23"/><path d="M16.72 11.06A10.94 10.94 0 0119 12.55"/><path d="M5 12.55a11 11 0 0110.34-2.81"/><path d="M10.71 5.05A16 16 0 0122.56 9"/><path d="M1.42 9a15.91 15.91 0 014.7-2.88"/><path d="M8.53 16.11a6 6 0 016.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/>'},
+  {name:'loader',cat:'status',svg:'<line x1="12" y1="2" x2="12" y2="6"/><line x1="12" y1="18" x2="12" y2="22"/><line x1="4.93" y1="4.93" x2="7.76" y2="7.76"/><line x1="16.24" y1="16.24" x2="19.07" y2="19.07"/><line x1="2" y1="12" x2="6" y2="12"/><line x1="18" y1="12" x2="22" y2="12"/>'},
+  {name:'shield',cat:'status',svg:'<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>'},
+  // Education
+  {name:'graduation-cap',cat:'edu',svg:'<path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/>'},
+  {name:'award',cat:'edu',svg:'<circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/>'},
+  {name:'star',cat:'edu',svg:'<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>'},
+  {name:'book',cat:'edu',svg:'<path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/>'},
+  {name:'pen-tool',cat:'edu',svg:'<path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.586 7.586"/><circle cx="11" cy="11" r="2"/>'},
+  {name:'clipboard-check',cat:'edu',svg:'<path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12l2 2 4-4"/>'},
+  {name:'percent',cat:'edu',svg:'<line x1="19" y1="5" x2="5" y2="19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/>'},
+  {name:'hash',cat:'edu',svg:'<line x1="4" y1="9" x2="20" y2="9"/><line x1="4" y1="15" x2="20" y2="15"/><line x1="10" y1="3" x2="8" y2="21"/><line x1="16" y1="3" x2="14" y2="21"/>'},
+  // System
+  {name:'bell',cat:'system',svg:'<path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/>'},
+  {name:'bell-off',cat:'system',svg:'<path d="M13.73 21a2 2 0 01-3.46 0"/><path d="M18.63 13A17.89 17.89 0 0118 8"/><path d="M6.26 6.26A5.86 5.86 0 006 8c0 7-3 9-3 9h14"/><path d="M18 8a6 6 0 00-9.33-5"/><line x1="1" y1="1" x2="23" y2="23"/>'},
+  {name:'mail',cat:'system',svg:'<path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22 6 12 13 2 6"/>'},
+  {name:'message-square',cat:'system',svg:'<path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/>'},
+  {name:'smartphone',cat:'system',svg:'<rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/>'},
+  {name:'monitor',cat:'system',svg:'<rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/>'},
+  {name:'server',cat:'system',svg:'<rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/>'},
+  {name:'cloud',cat:'system',svg:'<path d="M18 10h-1.26A8 8 0 109 20h9a5 5 0 000-10z"/>'},
+  {name:'hard-drive',cat:'system',svg:'<line x1="22" y1="12" x2="2" y2="12"/><path d="M5.45 5.11L2 12v6a2 2 0 002 2h16a2 2 0 002-2v-6l-3.45-6.89A2 2 0 0016.76 4H7.24a2 2 0 00-1.79 1.11z"/><line x1="6" y1="16" x2="6.01" y2="16"/><line x1="10" y1="16" x2="10.01" y2="16"/>'},
+  {name:'dollar-sign',cat:'system',svg:'<line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/>'},
+  {name:'credit-card',cat:'system',svg:'<rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/>'},
+  {name:'help-circle',cat:'system',svg:'<circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 015.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/>'},
+  {name:'external-link',cat:'system',svg:'<path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/>'},
+  {name:'more-vertical',cat:'system',svg:'<circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/>'},
+  {name:'more-horizontal',cat:'system',svg:'<circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/>'},
+];
+
+const catColors={nav:'#2563B8',action:'#2D7A4F',data:'#B5752A',status:'#B44343',edu:'#6B3A8D',system:'#4A5568'};
+let currentCat='all';
+let currentSearch='';
+
+function renderIcon(ic){
+  return `<div class="icon-card" data-cat="${ic.cat}" data-name="${ic.name}" onclick="copyIcon(this,'${ic.name}','${ic.svg.replace(/'/g,'&apos;')}')">
+    <div class="icon-cat-badge" style="background:${catColors[ic.cat]||'#4A5568'}"></div>
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${ic.svg}</svg>
+    <div class="icon-name">${ic.name}</div>
+  </div>`;
+}
+
+function renderGrid(){
+  const grid=document.getElementById('icon-grid');
+  const noRes=document.getElementById('no-results');
+  const q=currentSearch.toLowerCase();
+  const filtered=ICONS.filter(ic=>(currentCat==='all'||ic.cat===currentCat)&&(q===''||ic.name.includes(q)));
+  grid.innerHTML=filtered.map(renderIcon).join('');
+  document.getElementById('icon-count').textContent=`${filtered.length} icône${filtered.length!==1?'s':''}`;
+  noRes.style.display=filtered.length===0?'block':'none';
+}
+
+function filterIcons(q){currentSearch=q;renderGrid()}
+function filterCategory(el,cat){
+  document.querySelectorAll('.filter-pill').forEach(p=>p.classList.remove('active'));
+  el.classList.add('active');
+  currentCat=cat;
+  renderGrid();
+}
+
+function copyIcon(el,name,svgContent){
+  const full=`<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${svgContent}</svg>`;
+  navigator.clipboard.writeText(full).catch(()=>{});
+  el.classList.add('copied');
+  showFeedback(`${name} copié`);
+  setTimeout(()=>el.classList.remove('copied'),1200);
+}
+
+renderGrid();
+
+/* SCROLLSPY */
+const obs=new IntersectionObserver((e)=>{e.forEach(en=>{if(en.isIntersecting){document.querySelectorAll('.sb-item').forEach(i=>i.classList.remove('active'));const map={system:'system',sizes:'sizes',stroke:'stroke',colors:'colors',catalogue:'catalogue',context:'context',antipatterns:'antipatterns',regles:'regles'};const k=map[en.target.id];if(k)document.querySelector(`.sb-item[onclick*="${k}"]`)?.classList.add('active')}})},{threshold:0.15,rootMargin:'-52px 0px 0px 0px'});
+document.querySelectorAll('section[id]').forEach(s=>obs.observe(s));
+</script>
+</body>
+</html>

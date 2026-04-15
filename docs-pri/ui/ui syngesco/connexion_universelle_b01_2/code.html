@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+
+<html class="light" lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SYNGESCO — Connexion Universelle</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #f6f9ff;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.03'/%3E%3C/svg%3E");
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 0.5px solid #c1c7d2;
+            position: relative;
+            overflow: hidden;
+        }
+        .glass-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+        }
+        .grain-overlay {
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.17'/%3E%3C/svg%3E");
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-primary-container": "#fdfcff",
+                      "inverse-on-surface": "#e8f2fd",
+                      "tertiary-container": "#9a6c00",
+                      "surface-variant": "#dae4ef",
+                      "on-tertiary-container": "#fffbff",
+                      "on-primary-fixed": "#001c38",
+                      "secondary-fixed-dim": "#b3c8e8",
+                      "surface-tint": "#1660a5",
+                      "surface-container-high": "#dfe9f4",
+                      "on-background": "#131d24",
+                      "on-secondary-fixed": "#041c35",
+                      "on-secondary-fixed-variant": "#344863",
+                      "on-secondary": "#ffffff",
+                      "tertiary-fixed-dim": "#f9bc4b",
+                      "tertiary": "#7a5500",
+                      "surface-container": "#e5effa",
+                      "surface-dim": "#d1dbe6",
+                      "surface-container-low": "#ecf5ff",
+                      "background": "#f6f9ff",
+                      "error": "#ba1a1a",
+                      "surface-container-highest": "#dae4ef",
+                      "outline": "#727782",
+                      "on-tertiary": "#ffffff",
+                      "surface": "#f6f9ff",
+                      "outline-variant": "#c1c7d2",
+                      "on-surface-variant": "#414751",
+                      "error-container": "#ffdad6",
+                      "on-secondary-container": "#4e627e",
+                      "secondary-container": "#cadeff",
+                      "inverse-surface": "#28313a",
+                      "on-tertiary-fixed": "#271900",
+                      "on-tertiary-fixed-variant": "#5f4100",
+                      "inverse-primary": "#a2c9ff",
+                      "on-surface": "#131d24",
+                      "tertiary-fixed": "#ffdeaa",
+                      "surface-bright": "#f6f9ff",
+                      "on-primary": "#ffffff",
+                      "on-error-container": "#93000a",
+                      "primary-container": "#3777bd",
+                      "on-error": "#ffffff",
+                      "primary": "#115ea2",
+                      "secondary": "#4b607c",
+                      "surface-container-lowest": "#ffffff",
+                      "primary-fixed": "#d3e4ff",
+                      "primary-fixed-dim": "#a2c9ff",
+                      "secondary-fixed": "#d3e4ff",
+                      "on-primary-fixed-variant": "#004882"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "fontFamily": {
+                      "headline": ["Plus Jakarta Sans"],
+                      "body": ["Plus Jakarta Sans"],
+                      "label": ["Plus Jakarta Sans"]
+              }
+            },
+          },
+        }
+    </script>
+</head>
+<body class="min-h-screen flex flex-col items-center justify-center p-6 text-on-surface">
+<div class="w-full max-w-[400px] flex flex-col items-center gap-8">
+<!-- Brand Header -->
+<header class="flex flex-col items-center">
+<div class="h-[48px] w-auto flex items-center justify-center">
+<span class="text-[32px] font-extrabold tracking-tighter text-primary flex items-center gap-2">
+<span class="material-symbols-outlined text-4xl" data-icon="account_balance">account_balance</span>
+                    SYNGESCO
+                </span>
+</div>
+</header>
+<!-- Login Card -->
+<main class="w-full glass-card rounded-xl p-8 space-y-6">
+<div class="space-y-1">
+<h1 class="text-[20px] font-semibold tracking-tight text-on-background">Se connecter</h1>
+<p class="text-[13px] text-on-surface-variant">Accédez à votre espace institutionnel</p>
+</div>
+<!-- Error State (Hidden by default, shown for instruction) -->
+<div class="hidden flex items-center gap-3 p-3 rounded bg-error-container/50 border-[0.5px] border-error/20 text-error text-[13px]">
+<span class="material-symbols-outlined text-[18px]" data-icon="error">error</span>
+<span>Identifiant ou mot de passe incorrect.</span>
+</div>
+<form class="space-y-4">
+<!-- Identifiant -->
+<div class="space-y-2">
+<label class="text-[12px] font-semibold uppercase tracking-[0.05em] text-on-surface-variant">Identifiant</label>
+<div class="relative">
+<input class="w-full h-11 px-4 bg-[#EDF1F7] border-[0.5px] border-outline-variant rounded-lg focus:ring-0 focus:border-primary focus:bg-surface-container-lowest transition-all text-sm" placeholder="Ex: d.nguesso" type="text"/>
+</div>
+</div>
+<!-- Mot de passe -->
+<div class="space-y-2">
+<div class="flex justify-between items-center">
+<label class="text-[12px] font-semibold uppercase tracking-[0.05em] text-on-surface-variant">Mot de passe</label>
+</div>
+<div class="relative">
+<input class="w-full h-11 px-4 pr-10 bg-[#EDF1F7] border-[0.5px] border-outline-variant rounded-lg focus:ring-0 focus:border-primary focus:bg-surface-container-lowest transition-all text-sm" placeholder="••••••••" type="password"/>
+<button class="absolute right-3 top-1/2 -translate-y-1/2 text-outline-variant hover:text-on-surface-variant transition-colors" type="button">
+<span class="material-symbols-outlined text-[20px]" data-icon="visibility">visibility</span>
+</button>
+</div>
+</div>
+<!-- Link & Help -->
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<input class="w-4 h-4 rounded border-outline-variant text-primary focus:ring-0" id="remember" type="checkbox"/>
+<label class="text-[12px] text-on-surface-variant" for="remember">Se souvenir</label>
+</div>
+<a class="text-[12px] font-medium text-primary hover:underline underline-offset-4" href="#">Mot de passe oublié ?</a>
+</div>
+<!-- Action Button -->
+<button class="relative w-full h-[40px] mt-4 bg-primary text-white font-semibold rounded-lg overflow-hidden group transition-transform active:scale-[0.98]" type="submit">
+<div class="absolute inset-0 grain-overlay opacity-20 pointer-events-none"></div>
+<span class="relative z-10 flex items-center justify-center gap-2">
+                        Se connecter
+                        <span class="material-symbols-outlined text-[18px]" data-icon="arrow_forward">arrow_forward</span>
+</span>
+</button>
+</form>
+<div class="pt-2">
+<div class="w-full h-[0.5px] bg-outline-variant/30 mb-4"></div>
+<div class="flex justify-center gap-4 text-[12px] text-on-surface-variant">
+<a class="hover:text-primary transition-colors" href="#">Support technique</a>
+<span class="text-outline-variant opacity-30">•</span>
+<a class="hover:text-primary transition-colors" href="#">Portail citoyen</a>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="w-full mt-4 text-center space-y-4">
+<p class="text-[11px] font-medium tracking-wide text-on-surface-variant/60 uppercase">
+                SYNGESCO — Ministère de l'Enseignement, République du Congo
+            </p>
+<div class="flex items-center justify-center gap-6">
+<img alt="Drapeau de la République du Congo" class="h-4 w-auto rounded-sm grayscale opacity-50 contrast-125" data-alt="Small crisp rectangular flag of the Republic of the Congo in a minimalist layout" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBHpBERJczbsX0ELshlLdZ83oBUPfcyVv4-sbScK5RhJpOF5Lp6iN5jnPijn9SGJQOZXZQJmtLTxPyUuC2zD6O3ywDlfHh8yMRWVeSBVJhdwz6dTf1J9O1yXUIyh9j5FddgL6vOIlNOKc12DW56iffQqKq7P33AxM9AiIOD9ZkG6D3DjpXIm7pf5fkPUlqOGnRzxWCtjczGfl0w8axcqbPLXs6MienkuxJJL7TaiyHSLxrHsuawqheMxWA8rqJWQnvc2MudIWIONPMt"/>
+<div class="h-4 w-[0.5px] bg-outline-variant"></div>
+<div class="flex gap-4">
+<span class="material-symbols-outlined text-outline-variant text-[16px]" data-icon="security">security</span>
+<span class="material-symbols-outlined text-outline-variant text-[16px]" data-icon="gavel">gavel</span>
+</div>
+</div>
+</footer>
+</div>
+</body></html>

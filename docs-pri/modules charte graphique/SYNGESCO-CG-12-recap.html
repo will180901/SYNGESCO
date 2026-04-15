@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CG-12 — Récapitulatif & Règles Absolues · SYNGESCO Design System</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --syn-blue-50:#EFF4FB;--syn-blue-100:#D6E4F5;--syn-blue-200:#ADC9EB;
+  --syn-blue-300:#7AABDF;--syn-blue-400:#4A87CE;--syn-blue-500:#2563B8;
+  --syn-blue-600:#1A4FA0;--syn-blue-700:#1A3A6C;--syn-blue-800:#122A52;--syn-blue-900:#0B1C38;
+  --syn-success-bg:#EDF7F1;--syn-success-border:#A8D5B8;--syn-success-text:#2D7A4F;--syn-success-main:#2D7A4F;
+  --syn-error-bg:#FAEAEA;--syn-error-border:#E8AAAA;--syn-error-text:#B44343;--syn-error-main:#B44343;
+  --syn-warning-bg:#FEF6E8;--syn-warning-border:#F0C878;--syn-warning-text:#B5752A;--syn-warning-main:#B5752A;
+  --syn-info-bg:#EFF4FB;--syn-info-border:#ADC9EB;--syn-info-text:#2563B8;--syn-info-main:#2563B8;
+  --syn-bg-page:#F0F4F8;--syn-bg-surface:#FFFFFF;
+  --syn-bg-sunken:#EDF1F7;--syn-bg-glass:rgba(255,255,255,0.72);
+  --syn-text-primary:#0F1724;--syn-text-secondary:#3A4A5E;--syn-text-tertiary:#6B7A8D;
+  --syn-text-placeholder:#8A9BB0;--syn-text-disabled:#B8C9DB;
+  --syn-text-accent:#2563B8;--syn-text-accent-mid:#4A87CE;
+  --syn-border-subtle:#EDF1F7;--syn-border-default:#D8E2ED;--syn-border-strong:#B8C9DB;
+  --syn-border-accent:#4A87CE;--syn-border-focus:#4A87CE;
+  --syn-accent:#4A87CE;--syn-accent-hover:#2563B8;--syn-accent-active:#1A4FA0;
+  --syn-accent-subtle:#EFF4FB;--syn-accent-mid:#2563B8;--syn-accent-text:#FFFFFF;
+  --syn-glass-blur:blur(14px) saturate(1.4);
+  --syn-radius-xs:4px;--syn-radius-sm:6px;--syn-radius-md:8px;--syn-radius-lg:10px;--syn-radius-xl:12px;
+  --syn-dur-fast:150ms;--syn-dur-normal:200ms;--syn-timing:linear;
+  --grain-url:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='256' height='256' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  --grain-op-btn:0.17;--grain-op-card:0.055;--grain-op-bg:0.028;
+}
+[data-theme="dark"] {
+  --syn-bg-page:#0D1117;--syn-bg-surface:#161B22;
+  --syn-bg-sunken:#0A0E14;--syn-bg-glass:rgba(22,27,34,0.78);
+  --syn-text-primary:#E6EDF3;--syn-text-secondary:#8B949E;--syn-text-tertiary:#6E7681;
+  --syn-text-placeholder:#484F58;--syn-text-disabled:#30363D;
+  --syn-text-accent:#7AABDF;--syn-text-accent-mid:#4A87CE;
+  --syn-border-subtle:#21262D;--syn-border-default:#30363D;--syn-border-strong:#484F58;
+  --syn-border-accent:#4A87CE;--syn-border-focus:#7AABDF;
+  --syn-accent:#4A87CE;--syn-accent-hover:#7AABDF;--syn-accent-active:#2563B8;
+  --syn-accent-subtle:rgba(26,58,108,0.35);--syn-accent-mid:#2563B8;
+  --syn-success-bg:rgba(45,122,79,0.12);--syn-success-border:#1A5C32;--syn-success-text:#4ADE80;
+  --syn-error-bg:rgba(180,67,67,0.12);--syn-error-border:#5C1A1A;--syn-error-text:#F87171;
+  --syn-warning-bg:rgba(181,117,42,0.12);--syn-warning-border:#5C3A0D;--syn-warning-text:#FBBF24;
+  --syn-info-bg:rgba(37,99,184,0.12);--syn-info-border:#4A87CE;--syn-info-text:#7AABDF;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{font-size:16px;scroll-behavior:smooth}
+body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-size:13px;line-height:1.6;color:var(--syn-text-primary);background:var(--syn-bg-page);transition:background var(--syn-dur-normal) var(--syn-timing),color var(--syn-dur-normal) var(--syn-timing)}
+body::after{content:'';position:fixed;inset:0;background-image:var(--grain-url);background-size:256px 256px;background-repeat:repeat;opacity:var(--grain-op-bg);pointer-events:none;z-index:0;mix-blend-mode:multiply}
+[data-theme="dark"] body::after{mix-blend-mode:screen;opacity:calc(var(--grain-op-bg)*1.8)}
+a{color:inherit;text-decoration:none}
+.navbar{position:fixed;top:0;left:0;right:0;height:52px;background:var(--syn-bg-glass);backdrop-filter:var(--syn-glass-blur);-webkit-backdrop-filter:var(--syn-glass-blur);border-bottom:0.5px solid var(--syn-border-default);display:flex;align-items:center;padding:0 24px;z-index:200}
+.navbar::after{content:'';position:absolute;inset:0;background-image:var(--grain-url);background-size:256px 256px;opacity:calc(var(--grain-op-card)*0.8);mix-blend-mode:overlay;pointer-events:none}
+[data-theme="dark"] .navbar::after{mix-blend-mode:screen}
+.nav-back{font-size:12px;color:var(--syn-text-tertiary);display:flex;align-items:center;gap:5px}
+.nav-back svg{width:14px;height:14px;stroke:currentColor;stroke-width:1.5;fill:none}
+.nav-sep{width:0.5px;height:16px;background:var(--syn-border-default);margin:0 12px}
+.nav-pill{font-size:10px;font-weight:500;background:var(--syn-accent-subtle);color:var(--syn-text-accent-mid);border:0.5px solid var(--syn-info-border);border-radius:var(--syn-radius-xs);padding:2px 8px}
+.nav-title{font-size:13px;font-weight:600;color:var(--syn-text-primary)}
+.ns{flex:1}
+.toggle-wrap{display:flex;align-items:center;gap:8px}
+.toggle-label{font-size:11px;color:var(--syn-text-tertiary)}
+.toggle-btn{width:40px;height:22px;background:var(--syn-bg-sunken);border:0.5px solid var(--syn-border-default);border-radius:99px;cursor:pointer;position:relative;transition:background var(--syn-dur-normal) var(--syn-timing);outline:none}
+.toggle-btn::before{content:'';position:absolute;top:3px;left:3px;width:14px;height:14px;border-radius:50%;background:var(--syn-accent);transition:transform var(--syn-dur-fast) var(--syn-timing)}
+[data-theme="dark"] .toggle-btn::before{transform:translateX(18px)}
+.layout{display:flex;padding-top:52px;min-height:100vh;position:relative;z-index:1}
+.sidebar{width:208px;flex-shrink:0;position:fixed;top:52px;left:0;bottom:0;overflow-y:auto;scrollbar-width:thin;padding:24px 12px;background:var(--syn-bg-glass);backdrop-filter:var(--syn-glass-blur);-webkit-backdrop-filter:var(--syn-glass-blur);border-right:0.5px solid var(--syn-border-default)}
+.sidebar::after{content:'';position:absolute;inset:0;background-image:var(--grain-url);background-size:256px 256px;opacity:calc(var(--grain-op-card)*1.1);mix-blend-mode:overlay;pointer-events:none}
+[data-theme="dark"] .sidebar::after{mix-blend-mode:screen}
+.sb-group-label{font-size:10px;font-weight:500;color:var(--syn-text-placeholder);letter-spacing:0.07em;text-transform:uppercase;padding:0 8px;margin:20px 0 6px}
+.sb-group-label:first-child{margin-top:0}
+.sb-item{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:var(--syn-radius-xs);font-size:12px;color:var(--syn-text-secondary);transition:background var(--syn-dur-fast) var(--syn-timing),color var(--syn-dur-fast) var(--syn-timing);cursor:pointer}
+.sb-item:hover{background:var(--syn-accent-subtle);color:var(--syn-text-accent)}
+.sb-item.active{background:var(--syn-accent-subtle);color:var(--syn-accent);font-weight:500}
+.sb-num{width:16px;height:16px;border-radius:3px;background:var(--syn-accent-subtle);color:var(--syn-text-accent-mid);font-size:9px;font-weight:600;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.sb-item.active .sb-num{background:var(--syn-accent-mid);color:white}
+.content{flex:1;margin-left:208px;padding:40px 48px 80px;max-width:1000px}
+section{padding-top:8px;margin-bottom:56px;scroll-margin-top:72px}
+.sec-header{display:flex;align-items:flex-start;gap:14px;margin-bottom:24px;padding-bottom:16px;border-bottom:0.5px solid var(--syn-border-subtle)}
+.sec-num{width:32px;height:32px;border-radius:var(--syn-radius-sm);background:var(--syn-accent);color:white;font-size:12px;font-weight:600;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px;position:relative;overflow:hidden}
+.sec-num::after{content:'';position:absolute;inset:0;background-image:var(--grain-url);background-size:128px 128px;opacity:var(--grain-op-btn);mix-blend-mode:overlay;pointer-events:none}
+[data-theme="dark"] .sec-num::after{mix-blend-mode:screen}
+.sec-title{font-size:18px;font-weight:600;color:var(--syn-text-primary);letter-spacing:-0.01em;margin-bottom:4px}
+.sec-desc{font-size:12.5px;color:var(--syn-text-secondary);line-height:1.6;max-width:640px}
+.subsec-title{font-size:13px;font-weight:600;color:var(--syn-text-primary);margin-bottom:12px;margin-top:24px}
+code{font-family:'Courier New',monospace;background:var(--syn-bg-sunken);padding:1px 5px;border-radius:3px;font-size:11px;color:var(--syn-text-accent-mid)}
+
+.comp-card{background:var(--syn-bg-glass);backdrop-filter:var(--syn-glass-blur);-webkit-backdrop-filter:var(--syn-glass-blur);border:0.5px solid var(--syn-border-default);border-radius:var(--syn-radius-md);overflow:hidden;margin-bottom:12px;position:relative}
+.comp-card::after{content:'';position:absolute;inset:0;background-image:var(--grain-url);background-size:256px 256px;opacity:var(--grain-op-card);mix-blend-mode:overlay;pointer-events:none}
+[data-theme="dark"] .comp-card::after{mix-blend-mode:screen}
+.comp-header{padding:10px 16px;border-bottom:0.5px solid var(--syn-border-subtle);background:var(--syn-bg-sunken);font-size:11px;font-weight:500;color:var(--syn-text-tertiary);display:flex;align-items:center;justify-content:space-between;letter-spacing:0.04em}
+.comp-body{padding:20px}
+
+/* ═══════════════════════
+   HERO
+═══════════════════════ */
+.hero{
+  background:var(--syn-accent);color:white;
+  border-radius:var(--syn-radius-xl);padding:40px;
+  margin-bottom:32px;position:relative;overflow:hidden;
+}
+.hero::after{content:'';position:absolute;inset:0;background-image:var(--grain-url);background-size:256px 256px;opacity:var(--grain-op-btn);mix-blend-mode:overlay;pointer-events:none}
+.hero-title{font-size:28px;font-weight:600;letter-spacing:-0.02em;margin-bottom:6px;position:relative;z-index:1}
+.hero-sub{font-size:13px;opacity:0.75;position:relative;z-index:1;max-width:560px;line-height:1.6}
+.hero-meta{display:flex;gap:16px;margin-top:20px;position:relative;z-index:1}
+.hero-badge{font-size:11px;font-weight:500;padding:4px 10px;background:rgba(255,255,255,0.12);border:0.5px solid rgba(255,255,255,0.2);border-radius:var(--syn-radius-xs)}
+
+/* ═══════════════════════
+   TOKEN MASTER TABLE
+═══════════════════════ */
+.master-token-table{width:100%;border-collapse:collapse}
+.master-token-table th{font-size:10px;font-weight:500;color:var(--syn-text-tertiary);letter-spacing:0.06em;text-transform:uppercase;padding:6px 10px;border-bottom:0.5px solid var(--syn-border-default);text-align:left;background:var(--syn-bg-sunken)}
+.master-token-table td{padding:6px 10px;border-bottom:0.5px solid var(--syn-border-subtle);font-size:11px;vertical-align:middle}
+.master-token-table tr:last-child td{border-bottom:none}
+.master-token-table tr:hover td{background:var(--syn-accent-subtle)}
+.tok{font-family:'Courier New',monospace;font-size:11px;color:var(--syn-text-accent-mid);cursor:pointer}
+.tok:hover{color:var(--syn-accent)}
+.color-swatch{width:16px;height:16px;border-radius:3px;border:0.5px solid rgba(0,0,0,0.1);display:inline-block;vertical-align:middle;margin-right:6px}
+
+/* ═══════════════════════
+   ABSOLUTES
+═══════════════════════ */
+.absolute-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+.abs-card{border-radius:var(--syn-radius-md);overflow:hidden;border:0.5px solid}
+.abs-card.forbidden{border-color:var(--syn-error-border)}
+.abs-card.required{border-color:var(--syn-success-border)}
+.abs-header{padding:10px 14px;font-size:10px;font-weight:600;letter-spacing:0.07em;text-transform:uppercase;display:flex;align-items:center;gap:7px}
+.abs-header.forbidden{background:var(--syn-error-bg);color:var(--syn-error-text)}
+.abs-header.required{background:var(--syn-success-bg);color:var(--syn-success-text)}
+.abs-body{padding:12px 14px;background:var(--syn-bg-surface)}
+.abs-item{display:flex;align-items:flex-start;gap:8px;font-size:11.5px;color:var(--syn-text-secondary);padding:6px 0;border-bottom:0.5px solid var(--syn-border-subtle)}
+.abs-item:last-child{border-bottom:none;padding-bottom:0}
+.abs-mark{font-size:13px;font-weight:700;flex-shrink:0;margin-top:1px;line-height:1.2}
+.abs-mark.x{color:var(--syn-error-text)}
+.abs-mark.ok{color:var(--syn-success-text)}
+.abs-text{line-height:1.4}
+.abs-text strong{color:var(--syn-text-primary);font-weight:500}
+
+/* ═══════════════════════
+   DS MODULES GRID
+═══════════════════════ */
+.modules-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.module-card{
+  background:var(--syn-bg-surface);border:0.5px solid var(--syn-border-default);
+  border-radius:var(--syn-radius-md);padding:14px;
+  transition:all var(--syn-dur-fast) var(--syn-timing);
+  cursor:pointer;position:relative;overflow:hidden;
+}
+.module-card:hover{border-color:var(--syn-border-accent);background:var(--syn-accent-subtle)}
+.module-card-num{font-size:10px;font-weight:600;font-family:'Courier New',monospace;color:var(--syn-text-accent-mid);margin-bottom:5px}
+.module-card-title{font-size:12px;font-weight:600;color:var(--syn-text-primary);margin-bottom:4px}
+.module-card-desc{font-size:10px;color:var(--syn-text-tertiary);line-height:1.4}
+.module-card-badge{display:inline-flex;align-items:center;font-size:9px;font-weight:600;padding:1px 6px;border-radius:3px;margin-top:6px;background:var(--syn-success-bg);color:var(--syn-success-text);border:0.5px solid var(--syn-success-border)}
+
+/* ═══════════════════════
+   DECISIONS FAST TABLE
+═══════════════════════ */
+.decision-table{width:100%;border-collapse:collapse}
+.decision-table th{font-size:10px;font-weight:500;color:var(--syn-text-tertiary);letter-spacing:0.06em;text-transform:uppercase;padding:6px 10px;border-bottom:0.5px solid var(--syn-border-default);text-align:left;background:var(--syn-bg-sunken)}
+.decision-table td{padding:7px 10px;border-bottom:0.5px solid var(--syn-border-subtle);font-size:11.5px;vertical-align:middle}
+.decision-table tr:last-child td{border-bottom:none}
+.decision-table tr:hover td{background:var(--syn-accent-subtle)}
+.val-badge{display:inline-flex;font-size:10px;font-weight:500;padding:2px 7px;border-radius:3px;border:0.5px solid;white-space:nowrap}
+.val-badge.chosen{background:var(--syn-accent-subtle);color:var(--syn-text-accent);border-color:var(--syn-info-border)}
+.val-badge.rejected{background:var(--syn-bg-sunken);color:var(--syn-text-placeholder);border-color:var(--syn-border-subtle);text-decoration:line-through}
+
+/* ═══════════════════════
+   CHECKLIST
+═══════════════════════ */
+.checklist{display:flex;flex-direction:column;gap:6px}
+.check-item{
+  display:flex;align-items:flex-start;gap:10px;
+  padding:8px 12px;border-radius:var(--syn-radius-xs);
+  background:var(--syn-bg-surface);border:0.5px solid var(--syn-border-subtle);
+  font-size:12px;color:var(--syn-text-secondary);
+  transition:all var(--syn-dur-fast) var(--syn-timing);
+  cursor:pointer;
+}
+.check-item:hover{background:var(--syn-accent-subtle);border-color:var(--syn-info-border)}
+.check-item.checked{background:var(--syn-success-bg);border-color:var(--syn-success-border);color:var(--syn-success-text)}
+.check-box{
+  width:16px;height:16px;border-radius:3px;
+  border:0.5px solid var(--syn-border-strong);
+  background:var(--syn-bg-surface);
+  flex-shrink:0;margin-top:1px;
+  display:flex;align-items:center;justify-content:center;
+  transition:all var(--syn-dur-fast) var(--syn-timing);
+}
+.check-item.checked .check-box{background:var(--syn-success-main);border-color:var(--syn-success-main)}
+.check-icon{display:none}
+.check-item.checked .check-icon{display:block}
+.check-label{flex:1;line-height:1.4}
+.check-label strong{color:var(--syn-text-primary);font-weight:500}
+.check-item.checked .check-label strong{color:var(--syn-success-text)}
+.check-cat{font-size:9px;font-weight:500;letter-spacing:0.05em;text-transform:uppercase;margin-top:3px;opacity:0.7}
+
+/* ═══════════════════════
+   SIGNATURE
+═══════════════════════ */
+.signature{
+  background:var(--syn-accent);color:white;
+  border-radius:var(--syn-radius-xl);padding:32px 40px;
+  margin-top:32px;position:relative;overflow:hidden;
+  display:flex;align-items:center;justify-content:space-between;gap:24px;
+}
+.signature::after{content:'';position:absolute;inset:0;background-image:var(--grain-url);background-size:256px 256px;opacity:var(--grain-op-btn);mix-blend-mode:overlay;pointer-events:none}
+.sig-left{position:relative;z-index:1}
+.sig-title{font-size:20px;font-weight:600;letter-spacing:-0.01em;margin-bottom:4px}
+.sig-sub{font-size:12px;opacity:0.7;line-height:1.5;max-width:440px}
+.sig-right{position:relative;z-index:1;display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.sig-stat{text-align:right}
+.sig-stat-num{font-size:28px;font-weight:700;letter-spacing:-0.02em;line-height:1}
+.sig-stat-label{font-size:10px;opacity:0.6;margin-top:1px}
+.sig-divider{width:0.5px;height:40px;background:rgba(255,255,255,0.2);align-self:center}
+
+.copy-feedback{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--syn-bg-surface);color:var(--syn-text-primary);border:0.5px solid var(--syn-border-default);border-radius:var(--syn-radius-md);padding:8px 16px;font-size:12px;font-weight:500;z-index:999;opacity:0;transition:opacity var(--syn-dur-fast) var(--syn-timing);pointer-events:none}
+.copy-feedback.show{opacity:1}
+</style>
+</head>
+<body>
+
+<nav class="navbar">
+  <a class="nav-back" href="index.html">
+    <svg viewBox="0 0 16 16"><polyline points="10 3 5 8 10 13"/></svg>Design System
+  </a>
+  <div class="nav-sep"></div>
+  <span class="nav-pill">CG-12</span>&nbsp;&nbsp;
+  <span class="nav-title">Récapitulatif &amp; Règles Absolues</span>
+  <div class="ns"></div>
+  <div class="toggle-wrap">
+    <span class="toggle-label" id="lbl">Clair</span>
+    <button class="toggle-btn" onclick="toggleTheme()" aria-label="Basculer thème"></button>
+  </div>
+</nav>
+
+<div class="layout">
+<aside class="sidebar">
+  <div class="sb-group-label">Synthèse</div>
+  <div class="sb-item active" onclick="goTo('modules')"><div class="sb-num">1</div>Les 12 modules</div>
+  <div class="sb-item" onclick="goTo('decisions')"><div class="sb-num">2</div>Décisions de design</div>
+  <div class="sb-item" onclick="goTo('tokens')"><div class="sb-num">3</div>Tokens — Référence</div>
+
+  <div class="sb-group-label">Règles</div>
+  <div class="sb-item" onclick="goTo('interdictions')"><div class="sb-num">4</div>Interdictions absolues</div>
+  <div class="sb-item" onclick="goTo('obligations')"><div class="sb-num">5</div>Obligations absolues</div>
+  <div class="sb-item" onclick="goTo('checklist')"><div class="sb-num">6</div>Checklist dev</div>
+
+  <div class="sb-group-label">Clôture</div>
+  <div class="sb-item" onclick="goTo('signature')"><div class="sb-num">7</div>Signature du DS</div>
+</aside>
+
+<main class="content">
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-title">SYNGESCO Design System</div>
+  <div class="hero-sub">Système de Gestion Scolaire du Congo — Document de référence final. Ce module consolide l'intégralité des décisions, tokens et règles du design system en une source unique de vérité.</div>
+  <div class="hero-meta">
+    <div class="hero-badge">v1.0 · 2025–2026</div>
+    <div class="hero-badge">12 modules CG</div>
+    <div class="hero-badge">Web · Desktop · Mobile</div>
+    <div class="hero-badge">WCAG 2.1 AA</div>
+  </div>
+</div>
+
+<!-- ═══ 1. LES 12 MODULES ═══ -->
+<section id="modules">
+  <div class="sec-header">
+    <div class="sec-num">1</div>
+    <div>
+      <div class="sec-title">Les 12 modules du Design System</div>
+      <div class="sec-desc">Vue d'ensemble du design system SYNGESCO — 12 modules, tous validés, formant un système cohérent et complet.</div>
+    </div>
+  </div>
+
+  <div class="modules-grid">
+    <div class="module-card" onclick="window.open('index.html','_self')">
+      <div class="module-card-num">Index</div>
+      <div class="module-card-title">Hub de navigation</div>
+      <div class="module-card-desc">Point d'entrée du design system. Accès rapide à tous les modules.</div>
+      <div class="module-card-badge">✓ Validé</div>
+    </div>
+    <div class="module-card" onclick="window.open('SYNGESCO-CG-01-couleurs.html','_blank')">
+      <div class="module-card-num">CG-01</div>
+      <div class="module-card-title">Couleurs &amp; Tokens</div>
+      <div class="module-card-desc">68 tokens CSS, palette bleue 10 niveaux, 4 sémantiques désaturées, dark mode.</div>
+      <div class="module-card-badge">✓ Validé</div>
+    </div>
+    <div class="module-card" onclick="window.open('SYNGESCO-CG-02-typographie.html','_blank')">
+      <div class="module-card-num">CG-02</div>
+      <div class="module-card-title">Typographie</div>
+      <div class="module-card-desc">Plus Jakarta Sans · 3 graisses · échelle 10 niveaux · tokens interlignage.</div>
+      <div class="module-card-badge">✓ Validé</div>
+    </div>
+    <div class="module-card" onclick="window.open('SYNGESCO-CG-03-espacements.html','_blank')">
+      <div class="module-card-num">CG-03</div>
+      <div class="module-card-title">Espacements &amp; Grilles</div>
+      <div class="module-card-desc">Échelle 11 tokens base 4px · Layout 208px+52px · 5 configurations de grille.</div>
+      <div class="module-card-badge">✓ Validé</div>
+    </div>
+    <div class="module-card" onclick="window.open('SYNGESCO-CG-04-effets.html','_blank')">
+      <div class="module-card-num">CG-04</div>
+      <div class="module-card-title">Effets de Surface</div>
+      <div class="module-card-desc">Grain 5 niveaux · Glassmorphism 4 composants · Ultra-flat · Dégradés.</div>
+      <div class="module-card-badge">✓ Validé</div>
+    </div>
+    <div class="module-card" onclick="window.open('SYNGESCO-CG-05-fondamentaux.html','_blank')">
+      <div class="module-card-num">CG-05</div>
+      <div class="module-card-title">Composants Fondamentaux</div>
+      <div class="module-card-desc">5 variantes boutons × 3 tailles · 7 états · Formulaires · Badges · Avatars.</div>
+      <div class="module-card-badge">✓ Validé</div>
+    </div>
+    <div class="module-card" onclick="window.open('SYNGESCO-CG-06-navigation.html','_blank')">
+      <div class="module-card-num">CG-06</div>
+      <div class="module-card-title">Navigation &amp; Structure</div>
+      <div class="module-card-desc">Sidebar 208px · Topbar 52px · Breadcrumb · Onglets · Pagination · Dropdowns.</div>
+      <div class="module-card-badge">✓ Validé</div>
+    </div>
+    <div class="module-card" onclick="window.open('SYNGESCO-CG-07-donnees.html','_blank')">
+      <div class="module-card-num">CG-07</div>
+      <div class="module-card-title">Données &amp; Contenu</div>
+      <div class="module-card-desc">Tableaux · KPI cards · Accordéons · 5 graphiques originaux SYNGESCO.</div>
+      <div class="module-card-badge">✓ Validé</div>
+    </div>
+    <div class="module-card" onclick="window.open('SYNGESCO-CG-08-feedback.html','_blank')">
+      <div class="module-card-num">CG-08</div>
+      <div class="module-card-title">Feedback &amp; Communication</div>
+      <div class="module-card-desc">Toasts glass · Modales · Drawers · Alertes inline · États vides · Chargement.</div>
+      <div class="module-card-badge">✓ Validé</div>
+    </div>
+    <div class="module-card" onclick="window.open('SYNGESCO-CG-09-animations.html','_blank')">
+      <div class="module-card-num">CG-09</div>
+      <div class="module-card-title">Animations &amp; Transitions</div>
+      <div class="module-card-desc">6 durées · 3 courbes · 7 keyframes standards · Micro-interactions · Interdits.</div>
+      <div class="module-card-badge">✓ Validé</div>
+    </div>
+    <div class="module-card" onclick="window.open('SYNGESCO-CG-10-iconographie.html','_blank')">
+      <div class="module-card-num">CG-10</div>
+      <div class="module-card-title">Iconographie &amp; Assets</div>
+      <div class="module-card-desc">Lucide SVG · stroke 1.5 · 5 tailles · 80 icônes catalogue · Anti-patterns.</div>
+      <div class="module-card-badge">✓ Validé</div>
+    </div>
+    <div class="module-card" onclick="window.open('SYNGESCO-CG-11-accessibilite.html','_blank')">
+      <div class="module-card-num">CG-11</div>
+      <div class="module-card-title">États &amp; Accessibilité</div>
+      <div class="module-card-desc">Matrice 8×7 états · Contraste WCAG AA · Clavier · ARIA · Responsive.</div>
+      <div class="module-card-badge">✓ Validé</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 2. DÉCISIONS ═══ -->
+<section id="decisions">
+  <div class="sec-header">
+    <div class="sec-num">2</div>
+    <div>
+      <div class="sec-title">Décisions de design — Source de vérité</div>
+      <div class="sec-desc">Toutes les décisions structurantes du design system, avec les options rejetées. En cas de doute, ce tableau tranche.</div>
+    </div>
+  </div>
+
+  <table class="decision-table">
+    <tr><th>Décision</th><th>Choix retenu</th><th>Options rejetées</th><th>Raison</th></tr>
+    <tr>
+      <td style="font-weight:500">Typographie</td>
+      <td><span class="val-badge chosen">Plus Jakarta Sans</span></td>
+      <td><span class="val-badge rejected">Inter</span> <span class="val-badge rejected">Geist</span></td>
+      <td style="font-size:11px;color:var(--syn-text-tertiary)">Humaniste, chaleureux, lisible en contexte institutionnel africain</td>
+    </tr>
+    <tr>
+      <td style="font-weight:500">Graisses typo</td>
+      <td><span class="val-badge chosen">400 · 500 · 600</span></td>
+      <td><span class="val-badge rejected">300 · 700 · 800</span></td>
+      <td style="font-size:11px;color:var(--syn-text-tertiary)">3 graisses suffisent · Léger illisible en écran bas · Gras trop agressif</td>
+    </tr>
+    <tr>
+      <td style="font-weight:500">Couleur accent</td>
+      <td><span class="val-badge chosen">#4A87CE — Bleu institutionnel</span></td>
+      <td><span class="val-badge rejected">Vert · Violet · Orange</span></td>
+      <td style="font-size:11px;color:var(--syn-text-tertiary)">Couleur de confiance et d'autorité · Cohérence institutionnelle</td>
+    </tr>
+    <tr>
+      <td style="font-weight:500">Fonds</td>
+      <td><span class="val-badge chosen">Froids/bleutés (GitHub)</span></td>
+      <td><span class="val-badge rejected">Chauds · Neutres purs</span></td>
+      <td style="font-size:11px;color:var(--syn-text-tertiary)">Cohérence avec la palette bleue accent · Ambiance professionnelle</td>
+    </tr>
+    <tr>
+      <td style="font-weight:500">Épaisseur bordures</td>
+      <td><span class="val-badge chosen">0.5px partout</span></td>
+      <td><span class="val-badge rejected">1px · 2px</span></td>
+      <td style="font-size:11px;color:var(--syn-text-tertiary)">Ultra-discret, laisse respirer le contenu, signature moderne</td>
+    </tr>
+    <tr>
+      <td style="font-weight:500">Ombres</td>
+      <td><span class="val-badge chosen">Zéro (ultra-flat)</span></td>
+      <td><span class="val-badge rejected">box-shadow · drop-shadow</span></td>
+      <td style="font-size:11px;color:var(--syn-text-tertiary)">Grain + glass remplacent les ombres · Cohérence et signature unique</td>
+    </tr>
+    <tr>
+      <td style="font-weight:500">Dégradés</td>
+      <td><span class="val-badge chosen">Sous courbes uniquement</span></td>
+      <td><span class="val-badge rejected">Boutons · Fonds · Headers</span></td>
+      <td style="font-size:11px;color:var(--syn-text-tertiary)">Le grain remplace. Dégradé = 1 exception fonctionnelle (graphes)</td>
+    </tr>
+    <tr>
+      <td style="font-weight:500">Grain</td>
+      <td><span class="val-badge chosen">fractalNoise 0.85 · 4 octaves</span></td>
+      <td><span class="val-badge rejected">turbulence · PNG overlay</span></td>
+      <td style="font-size:11px;color:var(--syn-text-tertiary)">Rendu natif SVG · Léger · Adaptatif · Signature visuelle SYNGESCO</td>
+    </tr>
+    <tr>
+      <td style="font-weight:500">Glass (composants)</td>
+      <td><span class="val-badge chosen">4 composants uniquement</span></td>
+      <td><span class="val-badge rejected">Boutons · Inputs · Tables</span></td>
+      <td style="font-size:11px;color:var(--syn-text-tertiary)">Sidebar, cartes, toasts, topbar = zones de navigation prioritaire</td>
+    </tr>
+    <tr>
+      <td style="font-weight:500">Border-radius max</td>
+      <td><span class="val-badge chosen">12px (--syn-radius-xl)</span></td>
+      <td><span class="val-badge rejected">Pill · 24px · 50%</span></td>
+      <td style="font-size:11px;color:var(--syn-text-tertiary)">Institutionnel et sérieux, pas ludique. 4px minimum sur les boutons.</td>
+    </tr>
+    <tr>
+      <td style="font-weight:500">Navigation</td>
+      <td><span class="val-badge chosen">Sidebar fixe gauche 208px</span></td>
+      <td><span class="val-badge rejected">Topbar seule · Sidebar droite</span></td>
+      <td style="font-size:11px;color:var(--syn-text-tertiary)">Standard industrie · Accessible · Libère le contenu horizontal</td>
+    </tr>
+    <tr>
+      <td style="font-weight:500">Densité</td>
+      <td><span class="val-badge chosen">Aéré (Linear/Vercel)</span></td>
+      <td><span class="val-badge rejected">Compact · Ultra-dense</span></td>
+      <td style="font-size:11px;color:var(--syn-text-tertiary)">Utilisé toute la journée — respiration réduit la fatigue visuelle</td>
+    </tr>
+    <tr>
+      <td style="font-weight:500">Tableaux</td>
+      <td><span class="val-badge chosen">Bordures légères uniquement</span></td>
+      <td><span class="val-badge rejected">Zebra-striping · Fond coloré</span></td>
+      <td style="font-size:11px;color:var(--syn-text-tertiary)">Hover state remplace le zebra. Plus propre, style Linear.</td>
+    </tr>
+    <tr>
+      <td style="font-weight:500">Durée animation standard</td>
+      <td><span class="val-badge chosen">150ms (fast) · 200ms (normal)</span></td>
+      <td><span class="val-badge rejected">300ms+ · Spring · Rebond</span></td>
+      <td style="font-size:11px;color:var(--syn-text-tertiary)">Outil pro utilisé tout le jour. Furtif et fonctionnel, jamais décoratif.</td>
+    </tr>
+    <tr>
+      <td style="font-weight:500">Iconographie</td>
+      <td><span class="val-badge chosen">Lucide SVG · stroke 1.5</span></td>
+      <td><span class="val-badge rejected">Font Awesome · PNG · Émojis</span></td>
+      <td style="font-size:11px;color:var(--syn-text-tertiary)">SVG inline = colorisation CSS · Résolution infinie · Accessible</td>
+    </tr>
+  </table>
+</section>
+
+<!-- ═══ 3. TOKENS RÉFÉRENCE ═══ -->
+<section id="tokens">
+  <div class="sec-header">
+    <div class="sec-num">3</div>
+    <div>
+      <div class="sec-title">Tokens CSS — Référence rapide</div>
+      <div class="sec-desc">Les 40 tokens les plus utilisés. Cliquer sur un token pour le copier. Référence complète dans CG-01.</div>
+    </div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+    <div class="comp-card">
+      <div class="comp-header">Couleurs d'accent</div>
+      <div class="comp-body" style="padding:0">
+        <table class="master-token-table">
+          <tr><th>Token</th><th>Valeur</th><th></th></tr>
+          <tr><td class="tok" onclick="copy('--syn-accent')">--syn-accent</td><td style="font-family:'Courier New',monospace;font-size:11px">#4A87CE</td><td><div class="color-swatch" style="background:#4A87CE"></div></td></tr>
+          <tr><td class="tok" onclick="copy('--syn-accent-hover')">--syn-accent-hover</td><td style="font-family:'Courier New',monospace;font-size:11px">#2563B8</td><td><div class="color-swatch" style="background:#2563B8"></div></td></tr>
+          <tr><td class="tok" onclick="copy('--syn-accent-mid')">--syn-accent-mid</td><td style="font-family:'Courier New',monospace;font-size:11px">#2563B8</td><td><div class="color-swatch" style="background:#2563B8"></div></td></tr>
+          <tr><td class="tok" onclick="copy('--syn-accent-subtle')">--syn-accent-subtle</td><td style="font-family:'Courier New',monospace;font-size:11px">#EFF4FB</td><td><div class="color-swatch" style="background:#EFF4FB;border:0.5px solid #D8E2ED"></div></td></tr>
+          <tr><td class="tok" onclick="copy('--syn-border-focus')">--syn-border-focus</td><td style="font-family:'Courier New',monospace;font-size:11px">#4A87CE</td><td><div class="color-swatch" style="background:#4A87CE"></div></td></tr>
+        </table>
+      </div>
+    </div>
+    <div class="comp-card">
+      <div class="comp-header">Texte &amp; Bordures</div>
+      <div class="comp-body" style="padding:0">
+        <table class="master-token-table">
+          <tr><th>Token</th><th>Valeur (clair)</th><th></th></tr>
+          <tr><td class="tok" onclick="copy('--syn-text-primary')">--syn-text-primary</td><td style="font-family:'Courier New',monospace;font-size:11px">#0F1724</td><td><div class="color-swatch" style="background:#0F1724"></div></td></tr>
+          <tr><td class="tok" onclick="copy('--syn-text-secondary')">--syn-text-secondary</td><td style="font-family:'Courier New',monospace;font-size:11px">#3A4A5E</td><td><div class="color-swatch" style="background:#3A4A5E"></div></td></tr>
+          <tr><td class="tok" onclick="copy('--syn-text-tertiary')">--syn-text-tertiary</td><td style="font-family:'Courier New',monospace;font-size:11px">#6B7A8D</td><td><div class="color-swatch" style="background:#6B7A8D"></div></td></tr>
+          <tr><td class="tok" onclick="copy('--syn-border-default')">--syn-border-default</td><td style="font-family:'Courier New',monospace;font-size:11px">#D8E2ED</td><td><div class="color-swatch" style="background:#D8E2ED"></div></td></tr>
+          <tr><td class="tok" onclick="copy('--syn-text-disabled')">--syn-text-disabled</td><td style="font-family:'Courier New',monospace;font-size:11px">#B8C9DB</td><td><div class="color-swatch" style="background:#B8C9DB"></div></td></tr>
+        </table>
+      </div>
+    </div>
+    <div class="comp-card">
+      <div class="comp-header">Surfaces</div>
+      <div class="comp-body" style="padding:0">
+        <table class="master-token-table">
+          <tr><th>Token</th><th>Valeur</th><th></th></tr>
+          <tr><td class="tok" onclick="copy('--syn-bg-page')">--syn-bg-page</td><td style="font-family:'Courier New',monospace;font-size:11px">#F0F4F8</td><td><div class="color-swatch" style="background:#F0F4F8;border:0.5px solid #D8E2ED"></div></td></tr>
+          <tr><td class="tok" onclick="copy('--syn-bg-surface')">--syn-bg-surface</td><td style="font-family:'Courier New',monospace;font-size:11px">#FFFFFF</td><td><div class="color-swatch" style="background:#FFF;border:0.5px solid #D8E2ED"></div></td></tr>
+          <tr><td class="tok" onclick="copy('--syn-bg-sunken')">--syn-bg-sunken</td><td style="font-family:'Courier New',monospace;font-size:11px">#EDF1F7</td><td><div class="color-swatch" style="background:#EDF1F7;border:0.5px solid #D8E2ED"></div></td></tr>
+          <tr><td class="tok" onclick="copy('--syn-bg-glass')">--syn-bg-glass</td><td style="font-family:'Courier New',monospace;font-size:11px">rgba(255,255,255,0.72)</td><td><div class="color-swatch" style="background:rgba(255,255,255,0.72);border:0.5px solid #D8E2ED"></div></td></tr>
+        </table>
+      </div>
+    </div>
+    <div class="comp-card">
+      <div class="comp-header">Layout &amp; Animations</div>
+      <div class="comp-body" style="padding:0">
+        <table class="master-token-table">
+          <tr><th>Token</th><th>Valeur</th></tr>
+          <tr><td class="tok" onclick="copy('--syn-dur-fast')">--syn-dur-fast</td><td style="font-family:'Courier New',monospace;font-size:11px">150ms</td></tr>
+          <tr><td class="tok" onclick="copy('--syn-dur-normal')">--syn-dur-normal</td><td style="font-family:'Courier New',monospace;font-size:11px">200ms</td></tr>
+          <tr><td class="tok" onclick="copy('--syn-timing')">--syn-timing</td><td style="font-family:'Courier New',monospace;font-size:11px">linear</td></tr>
+          <tr><td class="tok" onclick="copy('--syn-radius-xs')">--syn-radius-xs</td><td style="font-family:'Courier New',monospace;font-size:11px">4px (boutons)</td></tr>
+          <tr><td class="tok" onclick="copy('--syn-radius-md')">--syn-radius-md</td><td style="font-family:'Courier New',monospace;font-size:11px">8px (cartes)</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 4. INTERDICTIONS ═══ -->
+<section id="interdictions">
+  <div class="sec-header">
+    <div class="sec-num">4</div>
+    <div>
+      <div class="sec-title">Interdictions absolues</div>
+      <div class="sec-desc">Ces règles ne sont jamais négociables. Chaque violation brise la cohérence du design system SYNGESCO.</div>
+    </div>
+  </div>
+
+  <div class="absolute-grid">
+    <div class="abs-card forbidden">
+      <div class="abs-header forbidden"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>Effets visuels</div>
+      <div class="abs-body">
+        <div class="abs-item"><span class="abs-mark x">✗</span><div class="abs-text"><strong>box-shadow</strong> sur n'importe quel composant</div></div>
+        <div class="abs-item"><span class="abs-mark x">✗</span><div class="abs-text"><strong>Dégradés</strong> sur boutons, fonds, headers, cartes</div></div>
+        <div class="abs-item"><span class="abs-mark x">✗</span><div class="abs-text"><strong>Glassmorphism</strong> hors des 4 composants autorisés</div></div>
+        <div class="abs-item"><span class="abs-mark x">✗</span><div class="abs-text"><strong>backdrop-filter</strong> sans background semi-transparent associé</div></div>
+        <div class="abs-item"><span class="abs-mark x">✗</span><div class="abs-text"><strong>Grain sans mix-blend-mode</strong> adapté au thème</div></div>
+      </div>
+    </div>
+    <div class="abs-card forbidden">
+      <div class="abs-header forbidden"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>Typographie</div>
+      <div class="abs-body">
+        <div class="abs-item"><span class="abs-mark x">✗</span><div class="abs-text"><strong>Font-size &lt; 11px</strong> dans l'interface</div></div>
+        <div class="abs-item"><span class="abs-mark x">✗</span><div class="abs-text"><strong>Graisse 300 ou 700+</strong> hors de la trilogie 400/500/600</div></div>
+        <div class="abs-item"><span class="abs-mark x">✗</span><div class="abs-text"><strong>Grands titres imposants</strong> (font-size &gt; 28px dans l'app)</div></div>
+        <div class="abs-item"><span class="abs-mark x">✗</span><div class="abs-text"><strong>Mixage de polices</strong> — Plus Jakarta Sans uniquement</div></div>
+        <div class="abs-item"><span class="abs-mark x">✗</span><div class="abs-text"><strong>Line-height &lt; 1.4</strong> sur tout texte &gt; 1 ligne</div></div>
+      </div>
+    </div>
+    <div class="abs-card forbidden">
+      <div class="abs-header forbidden"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>Composants</div>
+      <div class="abs-body">
+        <div class="abs-item"><span class="abs-mark x">✗</span><div class="abs-text"><strong>Border-radius &gt; 12px</strong> (--syn-radius-xl maximum)</div></div>
+        <div class="abs-item"><span class="abs-mark x">✗</span><div class="abs-text"><strong>Style "pill" généralisé</strong> sur les boutons ou cartes</div></div>
+        <div class="abs-item"><span class="abs-mark x">✗</span><div class="abs-text"><strong>Lignes alternées colorées</strong> dans les tableaux</div></div>
+        <div class="abs-item"><span class="abs-mark x">✗</span><div class="abs-text"><strong>Toasts en bas</strong> ou dans les coins — toujours haut centré</div></div>
+        <div class="abs-item"><span class="abs-mark x">✗</span><div class="abs-text"><strong>Modales avec glassmorphism</strong> — surface opaque obligatoire</div></div>
+      </div>
+    </div>
+    <div class="abs-card forbidden">
+      <div class="abs-header forbidden"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>Animations</div>
+      <div class="abs-body">
+        <div class="abs-item"><span class="abs-mark x">✗</span><div class="abs-text"><strong>Spring / rebond / élastique</strong> (bounce, back-easing)</div></div>
+        <div class="abs-item"><span class="abs-mark x">✗</span><div class="abs-text"><strong>Durée &gt; 400ms</strong> pour une interaction standard</div></div>
+        <div class="abs-item"><span class="abs-mark x">✗</span><div class="abs-text"><strong>Animations décoratives</strong> sans justification fonctionnelle</div></div>
+        <div class="abs-item"><span class="abs-mark x">✗</span><div class="abs-text"><strong>Particules / parallax / scroll-driven</strong> animations</div></div>
+        <div class="abs-item"><span class="abs-mark x">✗</span><div class="abs-text"><strong>Shake / vibration</strong> sur les états d'erreur</div></div>
+      </div>
+    </div>
+    <div class="abs-card forbidden">
+      <div class="abs-header forbidden"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>Icônes</div>
+      <div class="abs-body">
+        <div class="abs-item"><span class="abs-mark x">✗</span><div class="abs-text"><strong>Icônes ASCII</strong> (→ ✓ ✗ ⚠) dans l'interface</div></div>
+        <div class="abs-item"><span class="abs-mark x">✗</span><div class="abs-text"><strong>Émojis</strong> (📚 🏫 ✅) comme icônes d'interface</div></div>
+        <div class="abs-item"><span class="abs-mark x">✗</span><div class="abs-text"><strong>Font d'icônes</strong> (Font Awesome, Material Icons)</div></div>
+        <div class="abs-item"><span class="abs-mark x">✗</span><div class="abs-text"><strong>PNG / JPEG</strong> pour les icônes de navigation</div></div>
+        <div class="abs-item"><span class="abs-mark x">✗</span><div class="abs-text"><strong>stroke-width ≠ 1.5</strong> sur les icônes Lucide</div></div>
+      </div>
+    </div>
+    <div class="abs-card forbidden">
+      <div class="abs-header forbidden"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>Accessibilité</div>
+      <div class="abs-body">
+        <div class="abs-item"><span class="abs-mark x">✗</span><div class="abs-text"><strong>outline: none</strong> sans focus ring alternatif visible</div></div>
+        <div class="abs-item"><span class="abs-mark x">✗</span><div class="abs-text"><strong>Contraste &lt; 4.5:1</strong> pour le texte normal</div></div>
+        <div class="abs-item"><span class="abs-mark x">✗</span><div class="abs-text"><strong>Couleur seule</strong> pour communiquer un état sémantique</div></div>
+        <div class="abs-item"><span class="abs-mark x">✗</span><div class="abs-text"><strong>Bouton icon-only sans aria-label</strong></div></div>
+        <div class="abs-item"><span class="abs-mark x">✗</span><div class="abs-text"><strong>Placeholder seul</strong> sans label de champ visible</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 5. OBLIGATIONS ═══ -->
+<section id="obligations">
+  <div class="sec-header">
+    <div class="sec-num">5</div>
+    <div>
+      <div class="sec-title">Obligations absolues</div>
+      <div class="sec-desc">Ces règles définissent l'identité SYNGESCO. Chaque composant doit les respecter sans exception.</div>
+    </div>
+  </div>
+
+  <div class="absolute-grid">
+    <div class="abs-card required">
+      <div class="abs-header required"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>Effets signatures</div>
+      <div class="abs-body">
+        <div class="abs-item"><span class="abs-mark ok">✓</span><div class="abs-text"><strong>Grain opacity 0.17</strong> sur tous les boutons Primary</div></div>
+        <div class="abs-item"><span class="abs-mark ok">✓</span><div class="abs-text"><strong>Glassmorphism obligatoire</strong> sur sidebar, topbar, cartes, toasts</div></div>
+        <div class="abs-item"><span class="abs-mark ok">✓</span><div class="abs-text"><strong>Grain body opacity 0.028</strong> sur le fond de page (atmosphérique)</div></div>
+        <div class="abs-item"><span class="abs-mark ok">✓</span><div class="abs-text"><strong>Grain ::after</strong> sur tous les composants glass</div></div>
+        <div class="abs-item"><span class="abs-mark ok">✓</span><div class="abs-text"><strong>Dégradé sous les courbes</strong> — couleur → opacity 0% en bas</div></div>
+      </div>
+    </div>
+    <div class="abs-card required">
+      <div class="abs-header required"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>Bordures</div>
+      <div class="abs-body">
+        <div class="abs-item"><span class="abs-mark ok">✓</span><div class="abs-text"><strong>0.5px solid</strong> sur tous les composants — jamais 1px</div></div>
+        <div class="abs-item"><span class="abs-mark ok">✓</span><div class="abs-text"><strong>--syn-border-default</strong> couleur standard des bordures</div></div>
+        <div class="abs-item"><span class="abs-mark ok">✓</span><div class="abs-text"><strong>--syn-border-accent</strong> sur les inputs en focus</div></div>
+        <div class="abs-item"><span class="abs-mark ok">✓</span><div class="abs-text"><strong>--syn-border-focus</strong> pour le focus ring (outline 2px)</div></div>
+        <div class="abs-item"><span class="abs-mark ok">✓</span><div class="abs-text"><strong>Séparation sémantique</strong> par border-color sur les états</div></div>
+      </div>
+    </div>
+    <div class="abs-card required">
+      <div class="abs-header required"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>Transitions</div>
+      <div class="abs-body">
+        <div class="abs-item"><span class="abs-mark ok">✓</span><div class="abs-text"><strong>150ms linear</strong> sur tous les hover et états de base</div></div>
+        <div class="abs-item"><span class="abs-mark ok">✓</span><div class="abs-text"><strong>200ms linear</strong> pour les toasts, modales, thème</div></div>
+        <div class="abs-item"><span class="abs-mark ok">✓</span><div class="abs-text"><strong>Uniquement les tokens</strong> — var(--syn-dur-*), var(--syn-timing)</div></div>
+        <div class="abs-item"><span class="abs-mark ok">✓</span><div class="abs-text"><strong>prefers-reduced-motion</strong> — désactiver toutes les animations</div></div>
+        <div class="abs-item"><span class="abs-mark ok">✓</span><div class="abs-text"><strong>Justification fonctionnelle</strong> pour chaque animation</div></div>
+      </div>
+    </div>
+    <div class="abs-card required">
+      <div class="abs-header required"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>Icônes</div>
+      <div class="abs-body">
+        <div class="abs-item"><span class="abs-mark ok">✓</span><div class="abs-text"><strong>Lucide SVG inline</strong> uniquement — viewBox 0 0 24 24</div></div>
+        <div class="abs-item"><span class="abs-mark ok">✓</span><div class="abs-text"><strong>stroke-width="1.5"</strong> sur toutes les icônes</div></div>
+        <div class="abs-item"><span class="abs-mark ok">✓</span><div class="abs-text"><strong>stroke="currentColor"</strong> — colorisation via CSS</div></div>
+        <div class="abs-item"><span class="abs-mark ok">✓</span><div class="abs-text"><strong>fill="none"</strong> sur les icônes de navigation et d'action</div></div>
+        <div class="abs-item"><span class="abs-mark ok">✓</span><div class="abs-text"><strong>aria-hidden="true"</strong> sur les icônes décoratives</div></div>
+      </div>
+    </div>
+    <div class="abs-card required">
+      <div class="abs-header required"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>Accessibilité</div>
+      <div class="abs-body">
+        <div class="abs-item"><span class="abs-mark ok">✓</span><div class="abs-text"><strong>Focus ring 2px</strong> --syn-border-focus sur tous les éléments focusables</div></div>
+        <div class="abs-item"><span class="abs-mark ok">✓</span><div class="abs-text"><strong>Ratio ≥ 4.5:1</strong> pour tout texte normal (&lt;18px)</div></div>
+        <div class="abs-item"><span class="abs-mark ok">✓</span><div class="abs-text"><strong>Focus trap</strong> dans les modales et drawers</div></div>
+        <div class="abs-item"><span class="abs-mark ok">✓</span><div class="abs-text"><strong>ARIA obligatoires</strong> — voir table CG-11 section 6</div></div>
+        <div class="abs-item"><span class="abs-mark ok">✓</span><div class="abs-text"><strong>Label visible</strong> sur chaque champ de formulaire</div></div>
+      </div>
+    </div>
+    <div class="abs-card required">
+      <div class="abs-header required"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>Dark mode</div>
+      <div class="abs-body">
+        <div class="abs-item"><span class="abs-mark ok">✓</span><div class="abs-text"><strong>[data-theme="dark"]</strong> sur l'élément html — jamais media query seule</div></div>
+        <div class="abs-item"><span class="abs-mark ok">✓</span><div class="abs-text"><strong>mix-blend-mode: screen</strong> pour le grain en mode sombre</div></div>
+        <div class="abs-item"><span class="abs-mark ok">✓</span><div class="abs-text"><strong>Opacité grain ×1.5</strong> en mode sombre pour maintenir la visibilité</div></div>
+        <div class="abs-item"><span class="abs-mark ok">✓</span><div class="abs-text"><strong>Graphiques adaptatifs</strong> — grilles, axes, labels via tokens CSS</div></div>
+        <div class="abs-item"><span class="abs-mark ok">✓</span><div class="abs-text"><strong>Transition 200ms linear</strong> sur le changement de thème (body)</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 6. CHECKLIST DEV ═══ -->
+<section id="checklist">
+  <div class="sec-header">
+    <div class="sec-num">6</div>
+    <div>
+      <div class="sec-title">Checklist développeur — Avant chaque PR</div>
+      <div class="sec-desc">Cocher chaque item avant de soumettre une pull request ou de passer un composant en revue. Cliquer pour cocher.</div>
+    </div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+    <div>
+      <div class="subsec-title" style="margin-top:0">Composant</div>
+      <div class="checklist" id="cl-comp">
+        <div class="check-item" onclick="toggleCheck(this)">
+          <div class="check-box"><svg class="check-icon" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></div>
+          <div class="check-label">Tous les états applicables sont implémentés (voir matrice CG-11)<div class="check-cat">États UI</div></div>
+        </div>
+        <div class="check-item" onclick="toggleCheck(this)">
+          <div class="check-box"><svg class="check-icon" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></div>
+          <div class="check-label">Grain appliqué aux boutons Primary (opacity 0.17 + mix-blend-mode correct)<div class="check-cat">Effets</div></div>
+        </div>
+        <div class="check-item" onclick="toggleCheck(this)">
+          <div class="check-box"><svg class="check-icon" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></div>
+          <div class="check-label">Bordures 0.5px (jamais 1px) · Tokens CSS utilisés<div class="check-cat">Bordures</div></div>
+        </div>
+        <div class="check-item" onclick="toggleCheck(this)">
+          <div class="check-box"><svg class="check-icon" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></div>
+          <div class="check-label">Transitions avec var(--syn-dur-fast/normal) et var(--syn-timing)<div class="check-cat">Animations</div></div>
+        </div>
+        <div class="check-item" onclick="toggleCheck(this)">
+          <div class="check-box"><svg class="check-icon" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></div>
+          <div class="check-label">Aucun dégradé hors des courbes de graphiques<div class="check-cat">Effets visuels</div></div>
+        </div>
+        <div class="check-item" onclick="toggleCheck(this)">
+          <div class="check-box"><svg class="check-icon" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></div>
+          <div class="check-label">Icônes : Lucide SVG · stroke-width 1.5 · fill none · currentColor<div class="check-cat">Iconographie</div></div>
+        </div>
+        <div class="check-item" onclick="toggleCheck(this)">
+          <div class="check-box"><svg class="check-icon" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></div>
+          <div class="check-label">Aucun emoji, ASCII ni PNG utilisé comme icône<div class="check-cat">Iconographie</div></div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="subsec-title" style="margin-top:0">Accessibilité &amp; Qualité</div>
+      <div class="checklist" id="cl-a11y">
+        <div class="check-item" onclick="toggleCheck(this)">
+          <div class="check-box"><svg class="check-icon" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></div>
+          <div class="check-label">Focus ring 2px visible sur tous les éléments interactifs<div class="check-cat">Accessibilité</div></div>
+        </div>
+        <div class="check-item" onclick="toggleCheck(this)">
+          <div class="check-box"><svg class="check-icon" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></div>
+          <div class="check-label">aria-label sur les boutons icon-only · aria-hidden sur les décoratifs<div class="check-cat">ARIA</div></div>
+        </div>
+        <div class="check-item" onclick="toggleCheck(this)">
+          <div class="check-box"><svg class="check-icon" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></div>
+          <div class="check-label">Contraste ≥ 4.5:1 pour tout texte (vérifiable sur CG-11)<div class="check-cat">Contraste</div></div>
+        </div>
+        <div class="check-item" onclick="toggleCheck(this)">
+          <div class="check-box"><svg class="check-icon" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></div>
+          <div class="check-label">Composant testé en mode sombre (grain × 1.5, blend screen)<div class="check-cat">Dark mode</div></div>
+        </div>
+        <div class="check-item" onclick="toggleCheck(this)">
+          <div class="check-box"><svg class="check-icon" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></div>
+          <div class="check-label">Navigation clavier testée (Tab, Enter, Esc, flèches)<div class="check-cat">Clavier</div></div>
+        </div>
+        <div class="check-item" onclick="toggleCheck(this)">
+          <div class="check-box"><svg class="check-icon" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></div>
+          <div class="check-label">prefers-reduced-motion : animations absentes ou instantanées<div class="check-cat">Mouvement</div></div>
+        </div>
+        <div class="check-item" onclick="toggleCheck(this)">
+          <div class="check-box"><svg class="check-icon" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></div>
+          <div class="check-label">Tokens CSS exclusivement · Zéro valeur hardcodée dans les styles<div class="check-cat">Qualité code</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="checklist-progress" style="margin-top:14px;padding:12px 16px;background:var(--syn-bg-surface);border:0.5px solid var(--syn-border-default);border-radius:var(--syn-radius-sm);display:flex;align-items:center;gap:12px">
+    <div style="flex:1;height:4px;background:var(--syn-border-default);border-radius:2px;overflow:hidden">
+      <div id="cl-bar" style="height:100%;background:var(--syn-accent);border-radius:2px;width:0%;transition:width 200ms linear"></div>
+    </div>
+    <div id="cl-text" style="font-size:12px;font-weight:500;color:var(--syn-text-secondary);white-space:nowrap">0 / 14 — Prêt à commencer</div>
+  </div>
+</section>
+
+<!-- ═══ 7. SIGNATURE ═══ -->
+<section id="signature">
+  <div class="sec-header">
+    <div class="sec-num">7</div>
+    <div>
+      <div class="sec-title">Signature du Design System</div>
+      <div class="sec-desc">Le design system SYNGESCO est complet. Ce document est la référence finale, validée et figée pour la version 1.0.</div>
+    </div>
+  </div>
+
+  <div class="signature">
+    <div class="sig-left">
+      <div class="sig-title">SYNGESCO Design System v1.0</div>
+      <div class="sig-sub">Système de Gestion Scolaire du Congo. Design system complet pour les plateformes web, desktop et mobile. Conçu pour la durabilité, l'accessibilité et l'identité institutionnelle congolaise.</div>
+      <div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap">
+        <div style="font-size:11px;opacity:0.6;display:flex;align-items:center;gap:5px">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+          12 modules CG validés
+        </div>
+        <div style="font-size:11px;opacity:0.6;display:flex;align-items:center;gap:5px">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+          WCAG 2.1 AA conforme
+        </div>
+        <div style="font-size:11px;opacity:0.6;display:flex;align-items:center;gap:5px">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+          Dark / Light · Web · Desktop · Mobile
+        </div>
+      </div>
+    </div>
+    <div class="sig-right">
+      <div style="display:flex;gap:20px">
+        <div class="sig-stat">
+          <div class="sig-stat-num">68</div>
+          <div class="sig-stat-label">Tokens CSS</div>
+        </div>
+        <div class="sig-divider"></div>
+        <div class="sig-stat">
+          <div class="sig-stat-num">80</div>
+          <div class="sig-stat-label">Icônes SVG</div>
+        </div>
+        <div class="sig-divider"></div>
+        <div class="sig-stat">
+          <div class="sig-stat-num">5</div>
+          <div class="sig-stat-label">Graphiques orig.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+</div>
+
+<div class="copy-feedback" id="copy-feedback">Copié</div>
+
+<script>
+function toggleTheme(){const h=document.documentElement;const d=h.getAttribute('data-theme')==='dark';h.setAttribute('data-theme',d?'light':'dark');document.getElementById('lbl').textContent=d?'Clair':'Sombre'}
+function goTo(id){document.getElementById(id)?.scrollIntoView({behavior:'smooth'})}
+function copy(tok){navigator.clipboard.writeText('var('+tok+')').catch(()=>{});const f=document.getElementById('copy-feedback');f.textContent='var('+tok+') copié';f.classList.add('show');setTimeout(()=>f.classList.remove('show'),1600)}
+
+/* CHECKLIST */
+function toggleCheck(el){
+  el.classList.toggle('checked');
+  updateProgress();
+}
+function updateProgress(){
+  const all=document.querySelectorAll('.check-item');
+  const done=document.querySelectorAll('.check-item.checked').length;
+  const total=all.length;
+  const pct=Math.round(done/total*100);
+  document.getElementById('cl-bar').style.width=pct+'%';
+  document.getElementById('cl-bar').style.background=pct===100?'var(--syn-success-main)':'var(--syn-accent)';
+  let msg='';
+  if(done===0)msg=`0 / ${total} — Prêt à commencer`;
+  else if(done===total)msg=`${total} / ${total} — Composant prêt pour la PR`;
+  else msg=`${done} / ${total} — En cours (${pct}%)`;
+  document.getElementById('cl-text').textContent=msg;
+  document.getElementById('cl-text').style.color=done===total?'var(--syn-success-text)':'var(--syn-text-secondary)';
+}
+
+/* SCROLLSPY */
+const obs=new IntersectionObserver((e)=>{e.forEach(en=>{if(en.isIntersecting){document.querySelectorAll('.sb-item').forEach(i=>i.classList.remove('active'));const map={modules:'modules',decisions:'decisions',tokens:'tokens',interdictions:'interdictions',obligations:'obligations',checklist:'checklist',signature:'signature'};const k=map[en.target.id];if(k)document.querySelector(`.sb-item[onclick*="${k}"]`)?.classList.add('active')}})},{threshold:0.12,rootMargin:'-52px 0px 0px 0px'});
+document.querySelectorAll('section[id]').forEach(s=>obs.observe(s));
+</script>
+</body>
+</html>

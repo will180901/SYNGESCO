@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+
+<html class="light" lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary": "#ffffff",
+                        "on-primary-fixed": "#001c38",
+                        "on-secondary-container": "#4e627e",
+                        "on-secondary-fixed-variant": "#344863",
+                        "secondary": "#4b607c",
+                        "surface-container": "#e5effa",
+                        "surface-bright": "#f6f9ff",
+                        "surface-variant": "#dae4ef",
+                        "on-tertiary-fixed-variant": "#5f4100",
+                        "outline-variant": "#c1c7d2",
+                        "on-primary-container": "#fdfcff",
+                        "inverse-on-surface": "#e8f2fd",
+                        "on-primary": "#ffffff",
+                        "on-background": "#131d24",
+                        "surface-container-low": "#ecf5ff",
+                        "surface-dim": "#d1dbe6",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary-fixed-dim": "#b3c8e8",
+                        "secondary-container": "#cadeff",
+                        "tertiary": "#7a5500",
+                        "error-container": "#ffdad6",
+                        "primary-fixed-dim": "#a2c9ff",
+                        "on-surface": "#131d24",
+                        "error": "#ba1a1a",
+                        "surface": "#f6f9ff",
+                        "on-tertiary-container": "#fffbff",
+                        "outline": "#727782",
+                        "on-error-container": "#93000a",
+                        "primary": "#115ea2",
+                        "on-primary-fixed-variant": "#004882",
+                        "on-secondary-fixed": "#041c35",
+                        "background": "#f6f9ff",
+                        "on-tertiary": "#ffffff",
+                        "on-error": "#ffffff",
+                        "primary-container": "#3777bd",
+                        "on-surface-variant": "#414751",
+                        "primary-fixed": "#d3e4ff",
+                        "tertiary-fixed-dim": "#f9bc4b",
+                        "surface-tint": "#1660a5",
+                        "inverse-primary": "#a2c9ff",
+                        "on-tertiary-fixed": "#271900",
+                        "surface-container-highest": "#dae4ef",
+                        "surface-container-high": "#dfe9f4",
+                        "secondary-fixed": "#d3e4ff",
+                        "inverse-surface": "#28313a",
+                        "tertiary-fixed": "#ffdeaa",
+                        "tertiary-container": "#9a6c00"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["Plus Jakarta Sans"],
+                        "body": ["Plus Jakarta Sans"],
+                        "label": ["Plus Jakarta Sans"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #f6f9ff; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .grain-overlay {
+            pointer-events: none;
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            opacity: 0.03;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        }
+        .ultra-flat-border { border: 0.5px solid #c1c7d2; }
+        .sidebar-active { background-color: #f0f7ff; color: #115ea2; border-right: 2px solid #115ea2; }
+    </style>
+</head>
+<body class="text-on-background bg-surface-container-low min-h-screen">
+<div class="grain-overlay"></div>
+<!-- SideNavBar -->
+<nav class="fixed left-0 top-0 bottom-0 w-[208px] flex flex-col z-50 bg-slate-50/90 dark:bg-slate-950/90 backdrop-blur-xl border-r-[0.5px] border-slate-200 dark:border-slate-800">
+<div class="p-6">
+<div class="flex items-center gap-3 mb-8">
+<div class="w-8 h-8 rounded-lg bg-primary flex items-center justify-center text-white font-bold text-sm">S</div>
+<div>
+<h1 class="text-xl font-bold text-blue-700 dark:text-blue-300 tracking-tight">SYNGESCO</h1>
+<p class="text-[10px] text-slate-500 font-bold uppercase tracking-widest">Republic of the Congo</p>
+</div>
+</div>
+<div class="space-y-1">
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-900 transition-all font-['Plus_Jakarta_Sans'] text-[13px] tracking-wide uppercase font-bold group" href="#">
+<span class="material-symbols-outlined text-[20px]">dashboard</span>
+                    Dashboard
+                </a>
+<a class="flex items-center gap-3 px-3 py-2 bg-blue-50 dark:bg-blue-900/20 text-blue-700 dark:text-blue-300 border-r-2 border-blue-700 font-['Plus_Jakarta_Sans'] text-[13px] tracking-wide uppercase font-bold" href="#">
+<span class="material-symbols-outlined text-[20px]">domain</span>
+                    School Mapping
+                </a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-900 transition-all font-['Plus_Jakarta_Sans'] text-[13px] tracking-wide uppercase font-bold group" href="#">
+<span class="material-symbols-outlined text-[20px]">query_stats</span>
+                    White Zone Analysis
+                </a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-900 transition-all font-['Plus_Jakarta_Sans'] text-[13px] tracking-wide uppercase font-bold group" href="#">
+<span class="material-symbols-outlined text-[20px]">calendar_today</span>
+                    Academic Years
+                </a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-900 transition-all font-['Plus_Jakarta_Sans'] text-[13px] tracking-wide uppercase font-bold group" href="#">
+<span class="material-symbols-outlined text-[20px]">account_balance</span>
+                    Departmental Oversight
+                </a>
+</div>
+</div>
+<div class="mt-auto p-6 space-y-1 border-t-[0.5px] border-slate-200">
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 hover:bg-slate-100 transition-all font-['Plus_Jakarta_Sans'] text-[12px] uppercase font-bold" href="#">
+<span class="material-symbols-outlined text-[18px]">contact_support</span>
+                Support
+            </a>
+<a class="flex items-center gap-3 px-3 py-2 text-error hover:bg-error/5 transition-all font-['Plus_Jakarta_Sans'] text-[12px] uppercase font-bold" href="#">
+<span class="material-symbols-outlined text-[18px]">logout</span>
+                Sign Out
+            </a>
+</div>
+</nav>
+<!-- TopNavBar -->
+<header class="fixed top-0 right-0 left-[208px] h-[52px] flex items-center justify-between px-6 z-40 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md border-b-[0.5px] border-slate-200 dark:border-slate-800">
+<div class="flex items-center gap-4">
+<nav class="flex items-center text-[11px] font-bold uppercase tracking-wider text-slate-400">
+<span>Administration</span>
+<span class="material-symbols-outlined text-[14px] mx-2">chevron_right</span>
+<span class="text-primary">Réseaux d'établissements</span>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative group">
+<span class="material-symbols-outlined p-2 text-slate-500 hover:bg-slate-50 rounded-full cursor-pointer transition-colors">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full border-2 border-white"></span>
+</div>
+<span class="material-symbols-outlined p-2 text-slate-500 hover:bg-slate-50 rounded-full cursor-pointer transition-colors">settings</span>
+<div class="flex items-center gap-3 ml-2 pl-4 border-l-[0.5px] border-slate-200">
+<div class="text-right">
+<p class="text-[12px] font-bold text-on-surface">Admin_National</p>
+<p class="text-[10px] text-slate-400 leading-none">Brazzaville HQ</p>
+</div>
+<img class="w-8 h-8 rounded-full border-[0.5px] border-slate-200 object-cover" data-alt="Professional administrator profile portrait with clean lighting and blue background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD5W4EO2s1PuWdG-i-F8sadYCSWQRnKQlYQmFDCGFMPeiqo_D7UKZamxuzvUuhkC9S3tPpzQzCExcYwpG3o92r-sWlCCemG2xsi9HiKcnQrQ_zrYekuluIMhqlscOhh9ObgoTyXIg9Ey5Qew8pOGIHyNIyhiVZ1gNR5msrYGndfBGFeMu0VPekVXlcfwqa3SvZxXhEu0jqUgvbzaN5A5GKAis2S4gZD8S3U5MmntYRaBgAUJV12kc2EfqJu3ZUsQF3V1liyDL-O_xfN"/>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="ml-[208px] pt-[52px] min-h-screen">
+<div class="p-8 max-w-[1200px] mx-auto">
+<!-- Hero Header Section -->
+<div class="flex items-end justify-between mb-8">
+<div>
+<h2 class="text-3xl font-extrabold text-on-surface tracking-tight mb-2">Gestion des Réseaux</h2>
+<p class="text-on-surface-variant max-w-lg leading-relaxed">Supervision et cartographie administrative des réseaux d'enseignement confessionnels, laïcs et publics sur l'ensemble du territoire national.</p>
+</div>
+<button class="bg-primary text-white px-5 py-2.5 rounded-lg font-semibold flex items-center gap-2 hover:bg-blue-700 active:scale-95 transition-all shadow-sm">
+<span class="material-symbols-outlined text-[20px]">add</span>
+                    Créer un réseau
+                </button>
+</div>
+<!-- Dashboard Stats Triptych -->
+<div class="grid grid-cols-3 gap-6 mb-8">
+<div class="bg-surface-container-lowest p-6 rounded-xl ultra-flat-border shadow-[0_4px_12px_rgba(0,0,0,0.02)]">
+<p class="text-[10px] uppercase font-bold tracking-widest text-slate-400 mb-4">Total Réseaux</p>
+<div class="flex items-end gap-2">
+<span class="text-4xl font-bold text-primary tracking-tight">12</span>
+<span class="text-xs font-medium text-emerald-600 mb-2 flex items-center">+1 ce mois</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-xl ultra-flat-border shadow-[0_4px_12px_rgba(0,0,0,0.02)]">
+<p class="text-[10px] uppercase font-bold tracking-widest text-slate-400 mb-4">Établissements Membres</p>
+<div class="flex items-end gap-2">
+<span class="text-4xl font-bold text-on-surface tracking-tight">1,402</span>
+<span class="text-xs font-medium text-slate-400 mb-2">Sur tout le Congo</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-xl ultra-flat-border shadow-[0_4px_12px_rgba(0,0,0,0.02)]">
+<p class="text-[10px] uppercase font-bold tracking-widest text-slate-400 mb-4">Taux de Conformité</p>
+<div class="flex items-end gap-2">
+<span class="text-4xl font-bold text-on-surface tracking-tight">94.2%</span>
+<div class="h-2 w-24 bg-slate-100 rounded-full mb-3 ml-2 overflow-hidden">
+<div class="h-full bg-primary w-[94.2%]"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Network Table -->
+<div class="bg-surface-container-lowest rounded-xl ultra-flat-border overflow-hidden mb-8">
+<div class="px-6 py-4 border-b-[0.5px] border-outline-variant flex items-center justify-between">
+<h3 class="font-bold text-on-surface">Liste des réseaux actifs</h3>
+<div class="flex items-center gap-2">
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-[18px]">search</span>
+<input class="pl-10 pr-4 py-1.5 text-xs bg-surface-container-low border-none rounded-lg w-64 focus:ring-1 focus:ring-primary" placeholder="Rechercher..." type="text"/>
+</div>
+<button class="p-1.5 text-slate-400 hover:text-primary transition-colors">
+<span class="material-symbols-outlined">filter_list</span>
+</button>
+</div>
+</div>
+<table class="w-full text-left">
+<thead>
+<tr class="bg-surface-container-high/30">
+<th class="px-6 py-3 text-[11px] font-bold uppercase tracking-wider text-slate-500">Nom réseau</th>
+<th class="px-6 py-3 text-[11px] font-bold uppercase tracking-wider text-slate-500">Type</th>
+<th class="px-6 py-3 text-[11px] font-bold uppercase tracking-wider text-slate-500">Nb membres</th>
+<th class="px-6 py-3 text-[11px] font-bold uppercase tracking-wider text-slate-500">Responsable</th>
+<th class="px-6 py-3 text-[11px] font-bold uppercase tracking-wider text-slate-500">Contact</th>
+<th class="px-6 py-3 text-[11px] font-bold uppercase tracking-wider text-slate-500 text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y-[0.5px] divide-outline-variant/30">
+<tr class="hover:bg-primary-fixed/20 transition-colors cursor-pointer group">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded bg-primary/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[18px]">church</span>
+</div>
+<span class="font-bold text-sm text-on-surface">Enseignement Catholique</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="px-2 py-1 bg-surface-container-high rounded text-[10px] font-bold uppercase text-slate-600">Confessionnel</span>
+</td>
+<td class="px-6 py-4 text-sm font-medium">425</td>
+<td class="px-6 py-4 text-sm text-on-surface-variant">Mgr. Jean-Pierre Kouka</td>
+<td class="px-6 py-4 text-sm text-slate-400">+242 06 111 22 33</td>
+<td class="px-6 py-4 text-right">
+<button class="text-slate-400 hover:text-primary group-hover:text-primary transition-colors">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</td>
+</tr>
+<tr class="hover:bg-primary-fixed/20 transition-colors cursor-pointer bg-primary-fixed/5">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded bg-primary/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[18px]">mosque</span>
+</div>
+<span class="font-bold text-sm text-on-surface">Réseau Islamique (RI)</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="px-2 py-1 bg-surface-container-high rounded text-[10px] font-bold uppercase text-slate-600">Confessionnel</span>
+</td>
+<td class="px-6 py-4 text-sm font-medium">112</td>
+<td class="px-6 py-4 text-sm text-on-surface-variant">Imam Ibrahim Diallo</td>
+<td class="px-6 py-4 text-sm text-slate-400">+242 05 999 88 77</td>
+<td class="px-6 py-4 text-right">
+<button class="text-primary">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</td>
+</tr>
+<tr class="hover:bg-primary-fixed/20 transition-colors cursor-pointer group">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded bg-primary/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[18px]">school</span>
+</div>
+<span class="font-bold text-sm text-on-surface">Privé Laïc Indépendant</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="px-2 py-1 bg-surface-container-high rounded text-[10px] font-bold uppercase text-slate-600">Privé Laïc</span>
+</td>
+<td class="px-6 py-4 text-sm font-medium">865</td>
+<td class="px-6 py-4 text-sm text-on-surface-variant">Mme. Clarisse M'Pombo</td>
+<td class="px-6 py-4 text-sm text-slate-400">+242 06 444 55 66</td>
+<td class="px-6 py-4 text-right">
+<button class="text-slate-400 hover:text-primary transition-colors">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Detail View: Member Schools (Asymmetric Layout) -->
+<div class="grid grid-cols-12 gap-8">
+<div class="col-span-8">
+<div class="bg-white rounded-xl ultra-flat-border p-6 mb-8">
+<div class="flex items-center justify-between mb-6">
+<div>
+<h3 class="font-bold text-lg text-on-surface">Établissements : Réseau Islamique</h3>
+<p class="text-xs text-on-surface-variant">Affichage des 112 membres actifs</p>
+</div>
+<button class="text-primary text-xs font-bold uppercase tracking-widest hover:underline flex items-center gap-1">
+                                Exporter la liste <span class="material-symbols-outlined text-[14px]">download</span>
+</button>
+</div>
+<div class="space-y-3">
+<!-- List Item -->
+<div class="flex items-center justify-between p-4 rounded-lg bg-surface-container-low/50 hover:bg-surface-container-low transition-colors border-[0.5px] border-transparent hover:border-outline-variant">
+<div class="flex items-center gap-4">
+<div class="text-[10px] font-bold text-slate-400 w-12 tracking-tighter">BZV-042</div>
+<div>
+<p class="font-bold text-sm">Collège El-Nour</p>
+<p class="text-[11px] text-slate-500">Brazzaville - Poto-Poto</p>
+</div>
+</div>
+<div class="flex items-center gap-8">
+<div class="text-center">
+<p class="text-[10px] uppercase font-bold text-slate-400 mb-0.5">Effectif</p>
+<p class="text-xs font-bold">452</p>
+</div>
+<div class="flex items-center gap-2 px-3 py-1 bg-emerald-50 text-emerald-700 rounded-full border border-emerald-100">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+<span class="text-[10px] font-bold uppercase">Actif</span>
+</div>
+<span class="material-symbols-outlined text-slate-300">chevron_right</span>
+</div>
+</div>
+<!-- List Item -->
+<div class="flex items-center justify-between p-4 rounded-lg bg-surface-container-low/50 hover:bg-surface-container-low transition-colors border-[0.5px] border-transparent hover:border-outline-variant">
+<div class="flex items-center gap-4">
+<div class="text-[10px] font-bold text-slate-400 w-12 tracking-tighter">PNR-118</div>
+<div>
+<p class="font-bold text-sm">Lycée Al-Hidaya</p>
+<p class="text-[11px] text-slate-500">Pointe-Noire - Lumumba</p>
+</div>
+</div>
+<div class="flex items-center gap-8">
+<div class="text-center">
+<p class="text-[10px] uppercase font-bold text-slate-400 mb-0.5">Effectif</p>
+<p class="text-xs font-bold">380</p>
+</div>
+<div class="flex items-center gap-2 px-3 py-1 bg-emerald-50 text-emerald-700 rounded-full border border-emerald-100">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+<span class="text-[10px] font-bold uppercase">Actif</span>
+</div>
+<span class="material-symbols-outlined text-slate-300">chevron_right</span>
+</div>
+</div>
+<!-- List Item -->
+<div class="flex items-center justify-between p-4 rounded-lg bg-surface-container-low/50 hover:bg-surface-container-low transition-colors border-[0.5px] border-transparent hover:border-outline-variant">
+<div class="flex items-center gap-4">
+<div class="text-[10px] font-bold text-slate-400 w-12 tracking-tighter">DLS-005</div>
+<div>
+<p class="font-bold text-sm">Ecole Primaire Bilal</p>
+<p class="text-[11px] text-slate-500">Dolisie - Centre</p>
+</div>
+</div>
+<div class="flex items-center gap-8">
+<div class="text-center">
+<p class="text-[10px] uppercase font-bold text-slate-400 mb-0.5">Effectif</p>
+<p class="text-xs font-bold">215</p>
+</div>
+<div class="flex items-center gap-2 px-3 py-1 bg-amber-50 text-amber-700 rounded-full border border-amber-100">
+<span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
+<span class="text-[10px] font-bold uppercase">En attente</span>
+</div>
+<span class="material-symbols-outlined text-slate-300">chevron_right</span>
+</div>
+</div>
+</div>
+<div class="mt-6 pt-4 border-t border-slate-100 flex justify-center">
+<button class="text-xs font-bold text-primary px-4 py-2 hover:bg-primary/5 transition-colors rounded-lg">Voir tous les établissements</button>
+</div>
+</div>
+</div>
+<div class="col-span-4 space-y-6">
+<div class="bg-surface-container-lowest rounded-xl ultra-flat-border p-6">
+<h4 class="text-xs font-bold uppercase tracking-widest text-slate-400 mb-4">Répartition Géographique</h4>
+<div class="h-48 w-full bg-surface-container-low rounded-lg mb-4 overflow-hidden relative border-[0.5px] border-outline-variant">
+<img class="w-full h-full object-cover opacity-60" data-alt="Stylized topological map of Republic of the Congo with subtle blue data overlays and administrative dots" data-location="Republic of the Congo" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC5n9qeiPyNCHWATMLyedW5tGNiQ_UMyrwwMmyCYNp7T4uWwrmmacq_b2tkKGoKy-buw_TnTquRqXA3S-0uqWSHkLqvqxteJsdHSRmmEHshQUyCXpFKDmtC3zczbFO4kxyBkY1-c_ZZHnP7WCfk4do2jDM8JFt8XMgdTiDAmDos4Fp5bF3eDOpJuDHxo3a4qlspi-kbnj2HTELGWIGX4Arby6X7G8jR6mdC51WYz5OWAgh7kQHGhdpYsHbW-bYQRg5LBzJ7A8zvAiA_"/>
+<div class="absolute inset-0 bg-gradient-to-t from-white/80 to-transparent"></div>
+</div>
+<div class="space-y-2">
+<div class="flex items-center justify-between">
+<span class="text-[11px] font-medium text-on-surface-variant">Brazzaville</span>
+<span class="text-[11px] font-bold">45 établissements</span>
+</div>
+<div class="h-1 bg-slate-100 rounded-full">
+<div class="h-full bg-primary w-[40%]"></div>
+</div>
+<div class="flex items-center justify-between mt-3">
+<span class="text-[11px] font-medium text-on-surface-variant">Pointe-Noire</span>
+<span class="text-[11px] font-bold">32 établissements</span>
+</div>
+<div class="h-1 bg-slate-100 rounded-full">
+<div class="h-full bg-primary w-[28%]"></div>
+</div>
+</div>
+</div>
+<div class="bg-primary/5 rounded-xl ultra-flat-border p-6 border-primary/20">
+<div class="flex items-center gap-2 mb-3">
+<span class="material-symbols-outlined text-primary text-[20px]">verified</span>
+<h4 class="font-bold text-primary">Contrôle de Conformité</h4>
+</div>
+<p class="text-xs text-primary/80 mb-4 leading-relaxed">
+                            Tous les établissements de ce réseau ont été audités lors du cycle 2023-2024. Le taux de déclaration administrative est conforme aux directives ministérielles.
+                        </p>
+<button class="w-full py-2 bg-primary text-white text-[10px] font-bold uppercase tracking-widest rounded-lg">Rapport complet</button>
+</div>
+</div>
+</div>
+</div>
+</main>
+</body></html>

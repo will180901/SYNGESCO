@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+
+<html class="light" lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-background": "#131d24",
+                    "error-container": "#ffdad6",
+                    "tertiary-fixed": "#ffdeaa",
+                    "surface": "#f6f9ff",
+                    "primary-fixed": "#d3e4ff",
+                    "secondary": "#4b607c",
+                    "surface-container": "#e5effa",
+                    "background": "#f6f9ff",
+                    "surface-container-low": "#ecf5ff",
+                    "on-tertiary": "#ffffff",
+                    "on-secondary": "#ffffff",
+                    "inverse-surface": "#28313a",
+                    "tertiary": "#7a5500",
+                    "on-primary": "#ffffff",
+                    "inverse-on-surface": "#e8f2fd",
+                    "secondary-fixed": "#d3e4ff",
+                    "on-error": "#ffffff",
+                    "surface-variant": "#dae4ef",
+                    "surface-bright": "#f6f9ff",
+                    "on-surface-variant": "#414751",
+                    "on-primary-fixed-variant": "#004882",
+                    "on-secondary-fixed": "#041c35",
+                    "inverse-primary": "#a2c9ff",
+                    "on-error-container": "#93000a",
+                    "surface-container-highest": "#dae4ef",
+                    "primary-fixed-dim": "#a2c9ff",
+                    "outline": "#727782",
+                    "surface-container-high": "#dfe9f4",
+                    "outline-variant": "#c1c7d2",
+                    "primary": "#115ea2",
+                    "surface-tint": "#1660a5",
+                    "on-primary-fixed": "#001c38",
+                    "secondary-container": "#cadeff",
+                    "on-tertiary-fixed-variant": "#5f4100",
+                    "primary-container": "#3777bd",
+                    "on-tertiary-container": "#fffbff",
+                    "on-surface": "#131d24",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-dim": "#d1dbe6",
+                    "on-tertiary-fixed": "#271900",
+                    "on-primary-container": "#fdfcff",
+                    "on-secondary-fixed-variant": "#344863",
+                    "secondary-fixed-dim": "#b3c8e8",
+                    "on-secondary-container": "#4e627e",
+                    "tertiary-fixed-dim": "#f9bc4b",
+                    "tertiary-container": "#9a6c00",
+                    "error": "#ba1a1a"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "fontFamily": {
+                    "headline": ["Plus Jakarta Sans"],
+                    "body": ["Plus Jakarta Sans"],
+                    "label": ["Plus Jakarta Sans"]
+            }
+          },
+        },
+      }
+    </script>
+<style>body {
+    font-family: "Plus Jakarta Sans", sans-serif
+    }
+.material-symbols-outlined {
+    font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24
+    }
+.grainy-bg {
+    background-image: url(https://lh3.googleusercontent.com/aida-public/AB6AXuC_N1Cqww2mJS2kiXXNZ3e_F4Xqyq0IIvPLzyCFYtFOd1MjOW9w7eyLDppki7UL-odiDBSi-p53a6DMC4xeEN8UL7xKQyLJfBB6OvjgmMHy9KK1LoWrk5oA55XWRpxu5BAqN0csNttyc13I3b8XosFanbvaSlJJe_lt1b39prM8m8YdF51OD0j9JMNwl4X0UiVitmmM3ZpW0WV1O2ies00BenVa2EHqcwbbZL5yMDbZAFIjvIZ8HgYM26Cef9Ns56ulvaGo8lNla_rM);
+    opacity: 0.03;
+    pointer-events: none;
+    position: fixed;
+    inset: 0;
+    z-index: 50
+    }
+.hairline {
+    border: 0.5px solid #c1c7d2
+    }</style>
+</head>
+<body class="bg-surface text-on-surface selection:bg-primary-fixed">
+<div class="grainy-bg"></div>
+<!-- Sidebar Container -->
+<aside class="w-[280px] fixed left-0 top-0 h-full border-r-[0.5px] border-[#c1c7d2]/30 bg-[#f6f9ff]/70 dark:bg-slate-900/70 backdrop-blur-xl flex flex-col h-full p-4 gap-2 z-50">
+<div class="mb-8 px-2">
+<h1 class="text-xl font-bold tracking-tighter text-[#115ea2]">SYNGESCO</h1>
+<p class="text-[11px] uppercase tracking-[0.1em] text-outline font-semibold">National Portal</p>
+<p class="text-[10px] text-on-surface-variant/70">Supervision Desk</p>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-slate-400 hover:bg-[#115ea2]/5 transition-all duration-200 group" href="#">
+<span class="material-symbols-outlined text-[20px]">history_edu</span>
+<span class="font-medium text-[13px]">Journal d'audit</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 bg-[#115ea2]/10 text-[#115ea2] rounded-md font-semibold transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">map</span>
+<span class="font-medium text-[13px]">Supervision</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-slate-400 hover:bg-[#115ea2]/5 transition-all duration-200 group" href="#">
+<span class="material-symbols-outlined text-[20px]">event_upcoming</span>
+<span class="font-medium text-[13px]">Planification</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-slate-400 hover:bg-[#115ea2]/5 transition-all duration-200 group" href="#">
+<span class="material-symbols-outlined text-[20px]">system_update</span>
+<span class="font-medium text-[13px]">Versions</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-slate-400 hover:bg-[#115ea2]/5 transition-all duration-200 group" href="#">
+<span class="material-symbols-outlined text-[20px]">splitscreen</span>
+<span class="font-medium text-[13px]">Messagerie</span>
+</a>
+</nav>
+<div class="mt-auto space-y-1 pt-4 border-t border-[#c1c7d2]/20">
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-slate-400 hover:bg-[#115ea2]/5 transition-all" href="#">
+<span class="material-symbols-outlined text-[20px]">help</span>
+<span class="font-medium text-[13px]">Aide</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-slate-400 hover:bg-[#115ea2]/5 transition-all" href="#">
+<span class="material-symbols-outlined text-[20px]">contact_support</span>
+<span class="font-medium text-[13px]">Support</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="ml-[280px] min-h-screen flex flex-col relative">
+<!-- Top Bar -->
+<header class="h-[52px] w-full border-b-[0.5px] border-[#c1c7d2]/50 bg-[#f6f9ff]/80 dark:bg-slate-900/80 backdrop-blur-md sticky top-0 z-40 flex items-center justify-between px-6">
+<div class="flex items-center gap-6">
+<h2 class="font-['Plus_Jakarta_Sans'] text-sm font-medium tracking-tight text-[#115ea2]">Rédaction de Circulaire D35</h2>
+<nav class="hidden lg:flex gap-4">
+<span class="text-[#115ea2] border-b-2 border-[#115ea2] pb-1 font-medium text-sm">Audit</span>
+<span class="text-slate-500 hover:text-[#115ea2] transition-colors cursor-pointer text-sm">Sync</span>
+<span class="text-slate-500 hover:text-[#115ea2] transition-colors cursor-pointer text-sm">Tasks</span>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-slate-500 hover:text-primary transition-colors">notifications</button>
+<button class="material-symbols-outlined text-slate-500 hover:text-primary transition-colors">settings</button>
+<div class="w-8 h-8 rounded-full bg-surface-container-highest overflow-hidden border-[0.5px] border-outline-variant">
+<img class="w-full h-full object-cover" data-alt="professional headshot of a senior government official with a neutral background in soft studio lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDb_VhMqblxyzA-spQ8ENU0E77MJKlbxoynhecfZPjlpNn2Rh2DlrsaaW4RhnA-5NkwlvaR9FuHaR5jcTXM9hPXTF68fJ77dxWAJCswX9cw5SZfAG7qm3vfE4cRIRntd-AmeFD6aEPM3O5_O49z-oF3--DETVL4aQuRTF5_hDxXC_BjcRcQ5hZDvYvQaKasKMgv_ZHAuRyU3m6OcNqjrLn-EjGHxP8bBHYfPh-pOh9fpgW3EETmYL3qXOAIQZvBBJf38-jzIsiB6CYo"/>
+</div>
+</div>
+</header>
+<div class="flex-1 p-6 flex flex-col gap-6">
+<!-- Editor & Config Grid -->
+<div class="grid grid-cols-12 gap-6 items-start">
+<!-- Rich Text Editor Section -->
+<div class="col-span-12 xl:col-span-8 flex flex-col gap-4">
+<div class="bg-surface-container-lowest hairline rounded-lg p-1 flex items-center gap-1 shadow-sm overflow-x-auto">
+<button class="p-2 hover:bg-surface-container-low rounded-lg material-symbols-outlined text-[20px]">format_bold</button>
+<button class="p-2 hover:bg-surface-container-low rounded-lg material-symbols-outlined text-[20px]">format_italic</button>
+<button class="p-2 hover:bg-surface-container-low rounded-lg material-symbols-outlined text-[20px]">format_underlined</button>
+<div class="w-px h-4 bg-outline-variant/30 mx-1"></div>
+<button class="p-2 hover:bg-surface-container-low rounded-lg material-symbols-outlined text-[20px]">format_list_bulleted</button>
+<button class="p-2 hover:bg-surface-container-low rounded-lg material-symbols-outlined text-[20px]">format_list_numbered</button>
+<div class="w-px h-4 bg-outline-variant/30 mx-1"></div>
+<button class="p-2 hover:bg-surface-container-low rounded-lg material-symbols-outlined text-[20px]">link</button>
+<button class="p-2 hover:bg-surface-container-low rounded-lg material-symbols-outlined text-[20px]">image</button>
+<button class="p-2 hover:bg-surface-container-low rounded-lg material-symbols-outlined text-[20px]">attachment</button>
+<div class="ml-auto flex items-center gap-2 pr-2">
+<span class="text-[11px] text-outline font-medium uppercase tracking-wider">Auto-save: 12:45</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest hairline rounded-lg shadow-sm min-h-[500px] p-10 flex flex-col relative overflow-hidden">
+<div class="absolute top-0 right-0 p-4">
+<div class="text-[10px] font-bold text-outline-variant tracking-[0.2em] uppercase">SYNGESCO-D35-OFFICIAL</div>
+</div>
+<input class="w-full text-2xl font-bold border-none focus:ring-0 placeholder:text-surface-dim mb-8 text-on-surface bg-transparent" placeholder="Objet de la circulaire..." type="text"/>
+<textarea class="w-full flex-1 border-none focus:ring-0 text-sm leading-relaxed text-on-surface-variant bg-transparent resize-none" placeholder="Rédigez ici le contenu institutionnel..."></textarea>
+<!-- Signature Area -->
+<div class="mt-12 pt-8 border-t-[0.5px] border-outline-variant/20 flex justify-end">
+<div class="text-right">
+<p class="text-xs font-semibold text-primary">Direction Générale de la Supervision</p>
+<p class="text-[11px] text-outline">Kinshasa, le 24 Mai 2024</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Scope Configuration Panel -->
+<div class="col-span-12 xl:col-span-4 space-y-6">
+<section class="bg-surface-container-low hairline rounded-lg p-5">
+<h3 class="text-[11px] font-bold uppercase tracking-wider text-outline mb-4">Portée de Diffusion</h3>
+<div class="space-y-3">
+<label class="flex items-center justify-between p-3 bg-surface-container-lowest hairline rounded-lg cursor-pointer hover:border-primary transition-colors group">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-white transition-colors">
+<span class="material-symbols-outlined text-[20px]">public</span>
+</div>
+<div>
+<p class="text-xs font-semibold">National</p>
+<p class="text-[10px] text-outline">Tous les établissements (24.5k+)</p>
+</div>
+</div>
+<input class="text-primary focus:ring-primary w-4 h-4" name="scope" type="radio"/>
+</label>
+<label class="flex items-center justify-between p-3 bg-surface-container-lowest hairline rounded-lg cursor-pointer hover:border-primary transition-colors group border-primary ring-1 ring-primary/20">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-primary flex items-center justify-center text-white">
+<span class="material-symbols-outlined text-[20px]">domain</span>
+</div>
+<div>
+<p class="text-xs font-semibold">DDE / Province</p>
+<p class="text-[10px] text-outline">Cibles régionales spécifiques</p>
+</div>
+</div>
+<input checked="" class="text-primary focus:ring-primary w-4 h-4" name="scope" type="radio"/>
+</label>
+<label class="flex items-center justify-between p-3 bg-surface-container-lowest hairline rounded-lg cursor-pointer hover:border-primary transition-colors group">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-white transition-colors">
+<span class="material-symbols-outlined text-[20px]">account_balance</span>
+</div>
+<div>
+<p class="text-xs font-semibold">Établissements</p>
+<p class="text-[10px] text-outline">Sélection manuelle (Custom)</p>
+</div>
+</div>
+<input class="text-primary focus:ring-primary w-4 h-4" name="scope" type="radio"/>
+</label>
+</div>
+<div class="mt-6 pt-4 border-t border-outline-variant/30">
+<h4 class="text-[10px] font-bold uppercase text-outline mb-2">Options de Validation</h4>
+<div class="flex items-center gap-2 mb-3">
+<input class="rounded-sm text-primary focus:ring-primary" id="ar" type="checkbox"/>
+<label class="text-[11px] text-on-surface-variant" for="ar">Accusé de réception obligatoire</label>
+</div>
+<div class="flex items-center gap-2">
+<input class="rounded-sm text-primary focus:ring-primary" id="urgent" type="checkbox"/>
+<label class="text-[11px] text-on-surface-variant" for="urgent">Marquer comme Urgent (Flag rouge)</label>
+</div>
+</div>
+<button class="w-full mt-6 bg-primary text-white py-3 px-4 rounded-lg text-sm font-semibold hover:bg-primary/90 transition-all flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[18px]">send</span>
+                            Diffuser la Circulaire
+                        </button>
+</section>
+<!-- Status Summary -->
+<div class="bg-surface-container-highest/50 hairline rounded-lg p-4">
+<div class="flex items-center justify-between mb-4">
+<h3 class="text-[11px] font-bold uppercase tracking-wider text-outline">Dernière Diffusion</h3>
+<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 text-[9px] font-bold uppercase tracking-tighter">Terminée</span>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div>
+<p class="text-[10px] text-outline">Date</p>
+<p class="text-xs font-semibold">22/05/2024</p>
+</div>
+<div>
+<p class="text-[10px] text-outline">Total Cibles</p>
+<p class="text-xs font-semibold">412</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Monitoring Table Section -->
+<section class="flex flex-col gap-4">
+<div class="flex items-center justify-between">
+<div>
+<h3 class="text-[11px] font-bold uppercase tracking-wider text-outline">Suivi des Accusés de Réception</h3>
+<p class="text-[10px] text-on-surface-variant">Real-time delivery &amp; acknowledgment sync</p>
+</div>
+<div class="flex gap-2">
+<button class="px-3 py-1.5 hairline bg-surface-container-lowest text-[11px] font-semibold flex items-center gap-2 hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined text-[16px]">filter_list</span>
+                            Filtrer
+                        </button>
+<button class="px-3 py-1.5 hairline bg-surface-container-lowest text-[11px] font-semibold flex items-center gap-2 hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined text-[16px]">file_download</span>
+                            Exporter CSV
+                        </button>
+</div>
+</div>
+<div class="bg-surface-container-lowest hairline rounded-lg shadow-sm overflow-hidden">
+<table class="w-full border-collapse">
+<thead>
+<tr class="bg-surface-container-low border-b-[0.5px] border-outline-variant/30">
+<th class="text-left px-6 py-3 text-[11px] font-bold text-outline uppercase tracking-wider">Identifiant</th>
+<th class="text-left px-6 py-3 text-[11px] font-bold text-outline uppercase tracking-wider">Établissement / DDE</th>
+<th class="text-left px-6 py-3 text-[11px] font-bold text-outline uppercase tracking-wider">Date Réception</th>
+<th class="text-left px-6 py-3 text-[11px] font-bold text-outline uppercase tracking-wider">Signataire AR</th>
+<th class="text-left px-6 py-3 text-[11px] font-bold text-outline uppercase tracking-wider">Statut</th>
+</tr>
+</thead>
+<tbody class="divide-y-[0.5px] divide-outline-variant/20">
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="px-6 py-4 text-xs font-medium text-primary">#DDE-LUAL-001</td>
+<td class="px-6 py-4">
+<p class="text-xs font-semibold">DDE Lualaba Sud</p>
+<p class="text-[10px] text-outline">Kolwezi Central</p>
+</td>
+<td class="px-6 py-4 text-xs">24/05/2024 - 09:12</td>
+<td class="px-6 py-4 text-xs text-on-surface-variant">Insp. J. Kabulo</td>
+<td class="px-6 py-4">
+<span class="px-2 py-1 rounded bg-emerald-50 text-emerald-600 text-[10px] font-bold uppercase tracking-tighter">Confirmé</span>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="px-6 py-4 text-xs font-medium text-primary">#DDE-KIN-042</td>
+<td class="px-6 py-4">
+<p class="text-xs font-semibold">DDE Kinshasa Ouest</p>
+<p class="text-[10px] text-outline">Gombe Administrative</p>
+</td>
+<td class="px-6 py-4 text-xs text-surface-dim">En attente...</td>
+<td class="px-6 py-4 text-xs text-surface-dim">—</td>
+<td class="px-6 py-4">
+<span class="px-2 py-1 rounded bg-amber-50 text-amber-600 text-[10px] font-bold uppercase tracking-tighter">Délivré</span>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="px-6 py-4 text-xs font-medium text-primary">#DDE-KAT-015</td>
+<td class="px-6 py-4">
+<p class="text-xs font-semibold">DDE Haut-Katanga</p>
+<p class="text-[10px] text-outline">Lubumbashi Est</p>
+</td>
+<td class="px-6 py-4 text-xs">24/05/2024 - 08:45</td>
+<td class="px-6 py-4 text-xs text-on-surface-variant">Dir. M. Ilunga</td>
+<td class="px-6 py-4">
+<span class="px-2 py-1 rounded bg-emerald-50 text-emerald-600 text-[10px] font-bold uppercase tracking-tighter">Confirmé</span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</div>
+<!-- Float Action Button Contextual Logic -->
+<button class="fixed bottom-6 right-6 w-14 h-14 bg-primary text-on-primary rounded-full shadow-lg flex items-center justify-center hover:scale-110 active:scale-95 transition-all duration-200 z-50">
+<span class="material-symbols-outlined text-[24px]">save</span>
+</button>
+</main>
+</body></html>

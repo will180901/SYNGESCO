@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+
+<html class="light" lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SYNGESCO - Module Financier</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-surface": "#131d24",
+                    "background": "#f6f9ff",
+                    "secondary-container": "#cadeff",
+                    "on-primary-fixed": "#001c38",
+                    "on-primary-container": "#fdfcff",
+                    "on-primary": "#ffffff",
+                    "inverse-on-surface": "#e8f2fd",
+                    "on-secondary-container": "#4e627e",
+                    "on-tertiary-container": "#fffbff",
+                    "surface-container-highest": "#dae4ef",
+                    "on-secondary-fixed": "#041c35",
+                    "surface-variant": "#dae4ef",
+                    "surface-dim": "#d1dbe6",
+                    "secondary-fixed-dim": "#b3c8e8",
+                    "on-secondary-fixed-variant": "#344863",
+                    "primary": "#115ea2",
+                    "tertiary-fixed-dim": "#f9bc4b",
+                    "surface-container-high": "#dfe9f4",
+                    "on-tertiary-fixed": "#271900",
+                    "inverse-primary": "#a2c9ff",
+                    "on-error-container": "#93000a",
+                    "secondary-fixed": "#d3e4ff",
+                    "surface": "#f6f9ff",
+                    "surface-tint": "#1660a5",
+                    "outline-variant": "#c1c7d2",
+                    "on-background": "#131d24",
+                    "on-tertiary": "#ffffff",
+                    "on-secondary": "#ffffff",
+                    "surface-container": "#e5effa",
+                    "secondary": "#4b607c",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-bright": "#f6f9ff",
+                    "inverse-surface": "#28313a",
+                    "tertiary-fixed": "#ffdeaa",
+                    "primary-fixed-dim": "#a2c9ff",
+                    "on-primary-fixed-variant": "#004882",
+                    "primary-fixed": "#d3e4ff",
+                    "on-tertiary-fixed-variant": "#5f4100",
+                    "error-container": "#ffdad6",
+                    "on-surface-variant": "#414751",
+                    "tertiary": "#7a5500",
+                    "surface-container-low": "#ecf5ff",
+                    "tertiary-container": "#9a6c00",
+                    "primary-container": "#3777bd",
+                    "on-error": "#ffffff",
+                    "error": "#ba1a1a",
+                    "outline": "#727782"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "fontFamily": {
+                    "headline": ["Plus Jakarta Sans"],
+                    "body": ["Plus Jakarta Sans"],
+                    "label": ["Plus Jakarta Sans"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #f6f9ff; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .grain-overlay {
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+            opacity: 0.03;
+            pointer-events: none;
+        }
+        .hairline-border { border: 0.5px solid #c1c7d2; }
+    </style>
+</head>
+<body class="text-on-surface antialiased overflow-x-hidden">
+<div class="fixed inset-0 grain-overlay z-[9999]"></div>
+<!-- SideNavBar -->
+<nav class="fixed left-0 top-0 h-full w-[208px] border-r border-[#c1c7d2]/30 bg-[#f6f9ff] dark:bg-slate-900 flex flex-col h-full py-4 z-50">
+<div class="px-6 mb-8">
+<h1 class="text-xl font-bold text-[#115ea2] dark:text-blue-500 tracking-tight">SYNGESCO</h1>
+<p class="text-[10px] uppercase tracking-[0.1em] text-slate-500 font-semibold mt-1">Module Financier</p>
+</div>
+<div class="flex-1 space-y-1">
+<a class="flex items-center px-6 py-2.5 text-slate-600 dark:text-slate-400 hover:text-[#115ea2] hover:bg-blue-50 dark:hover:bg-slate-800 transition-all group" href="#">
+<span class="material-symbols-outlined mr-3 text-[20px]" data-icon="dashboard">dashboard</span>
+<span class="plus-jakarta-sans font-medium text-[13px] tracking-wide">Tableau de bord</span>
+</a>
+<a class="flex items-center px-6 py-2.5 text-slate-600 dark:text-slate-400 hover:text-[#115ea2] hover:bg-blue-50 dark:hover:bg-slate-800 transition-all group" href="#">
+<span class="material-symbols-outlined mr-3 text-[20px]" data-icon="payments">payments</span>
+<span class="plus-jakarta-sans font-medium text-[13px] tracking-wide">Grille Tarifaire</span>
+</a>
+<a class="flex items-center px-6 py-2.5 text-[#115ea2] dark:text-blue-400 border-r-2 border-[#115ea2] bg-blue-50/50 dark:bg-blue-900/20 transition-all group" href="#">
+<span class="material-symbols-outlined mr-3 text-[20px]" data-icon="groups">groups</span>
+<span class="plus-jakarta-sans font-medium text-[13px] tracking-wide">Situation par Classe</span>
+</a>
+<a class="flex items-center px-6 py-2.5 text-slate-600 dark:text-slate-400 hover:text-[#115ea2] hover:bg-blue-50 dark:hover:bg-slate-800 transition-all group" href="#">
+<span class="material-symbols-outlined mr-3 text-[20px]" data-icon="person_search">person_search</span>
+<span class="plus-jakarta-sans font-medium text-[13px] tracking-wide">Fiches Individuelles</span>
+</a>
+<a class="flex items-center px-6 py-2.5 text-slate-600 dark:text-slate-400 hover:text-[#115ea2] hover:bg-blue-50 dark:hover:bg-slate-800 transition-all group" href="#">
+<span class="material-symbols-outlined mr-3 text-[20px]" data-icon="receipt_long">receipt_long</span>
+<span class="plus-jakarta-sans font-medium text-[13px] tracking-wide">Historique Reçus</span>
+</a>
+<a class="flex items-center px-6 py-2.5 text-slate-600 dark:text-slate-400 hover:text-[#115ea2] hover:bg-blue-50 dark:hover:bg-slate-800 transition-all group" href="#">
+<span class="material-symbols-outlined mr-3 text-[20px]" data-icon="analytics">analytics</span>
+<span class="plus-jakarta-sans font-medium text-[13px] tracking-wide">Rapports Synthèse</span>
+</a>
+</div>
+<div class="mt-auto space-y-1">
+<a class="flex items-center px-6 py-2.5 text-slate-600 dark:text-slate-400 hover:text-[#115ea2] hover:bg-blue-50 dark:hover:bg-slate-800 transition-all group" href="#">
+<span class="material-symbols-outlined mr-3 text-[20px]" data-icon="settings">settings</span>
+<span class="plus-jakarta-sans font-medium text-[13px] tracking-wide">Paramètres</span>
+</a>
+<a class="flex items-center px-6 py-2.5 text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-900/10 transition-all group" href="#">
+<span class="material-symbols-outlined mr-3 text-[20px]" data-icon="logout">logout</span>
+<span class="plus-jakarta-sans font-medium text-[13px] tracking-wide">Déconnexion</span>
+</a>
+</div>
+</nav>
+<!-- Main Content Area -->
+<main class="ml-[208px] min-h-screen">
+<!-- TopNavBar -->
+<header class="fixed top-0 right-0 w-[calc(100%-208px)] h-[52px] bg-[#f6f9ff]/80 dark:bg-slate-900/80 backdrop-blur-md border-b border-[#c1c7d2]/30 dark:border-slate-800 flex justify-between items-center px-6 z-40">
+<div class="flex items-center gap-4">
+<span class="text-blue-700 dark:text-blue-400 font-semibold plus-jakarta-sans text-sm">Situation par Classe</span>
+<div class="h-4 w-[1px] bg-outline-variant/30"></div>
+<span class="text-slate-500 dark:text-slate-400 plus-jakarta-sans text-sm">Année Scolaire 2023-2024</span>
+</div>
+<div class="flex items-center gap-3">
+<button class="p-1.5 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors active:scale-95 duration-150">
+<span class="material-symbols-outlined text-[20px]" data-icon="notifications">notifications</span>
+</button>
+<button class="p-1.5 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors active:scale-95 duration-150 flex items-center gap-2">
+<span class="material-symbols-outlined text-[20px]" data-icon="account_circle">account_circle</span>
+<span class="text-xs font-medium">Admin</span>
+</button>
+</div>
+</header>
+<!-- Viewport Canvas -->
+<div class="pt-[52px] p-8 max-w-7xl mx-auto space-y-8">
+<!-- Hero Stats: Airy Density Bento -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<!-- Total Dû -->
+<div class="bg-surface-container-lowest hairline-border p-6 rounded-lg transition-all hover:bg-surface-container-low group">
+<div class="flex items-center justify-between mb-4">
+<span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Total Dû</span>
+<div class="w-8 h-8 rounded-full bg-blue-50 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[18px]" data-icon="account_balance">account_balance</span>
+</div>
+</div>
+<div class="flex items-baseline gap-2">
+<span class="text-3xl font-extrabold tracking-tight text-on-surface">12.450.000</span>
+<span class="text-xs font-bold text-slate-400">FCFA</span>
+</div>
+<div class="mt-4 flex items-center gap-2">
+<span class="text-[10px] font-bold text-slate-500 px-2 py-0.5 bg-slate-100 rounded">PRÉVISIONNEL</span>
+</div>
+</div>
+<!-- Total Encaissé -->
+<div class="bg-surface-container-lowest hairline-border p-6 rounded-lg transition-all hover:bg-surface-container-low group">
+<div class="flex items-center justify-between mb-4">
+<span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Total Encaissé</span>
+<div class="w-8 h-8 rounded-full bg-emerald-50 flex items-center justify-center text-emerald-600">
+<span class="material-symbols-outlined text-[18px]" data-icon="payments">payments</span>
+</div>
+</div>
+<div class="flex items-baseline gap-2">
+<span class="text-3xl font-extrabold tracking-tight text-on-surface text-emerald-600">8.125.400</span>
+<span class="text-xs font-bold text-slate-400">FCFA</span>
+</div>
+<div class="mt-4 flex items-center gap-2">
+<div class="w-full bg-slate-100 h-1 rounded-full overflow-hidden">
+<div class="bg-emerald-500 h-full w-[65%]"></div>
+</div>
+<span class="text-[10px] font-bold text-emerald-600 whitespace-nowrap">65% Reçu</span>
+</div>
+</div>
+<!-- Solde Restant -->
+<div class="bg-surface-container-lowest hairline-border p-6 rounded-lg transition-all hover:bg-surface-container-low group">
+<div class="flex items-center justify-between mb-4">
+<span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Solde Restant</span>
+<div class="w-8 h-8 rounded-full bg-error-container/30 flex items-center justify-center text-error">
+<span class="material-symbols-outlined text-[18px]" data-icon="pending_actions">pending_actions</span>
+</div>
+</div>
+<div class="flex items-baseline gap-2">
+<span class="text-3xl font-extrabold tracking-tight text-error">4.324.600</span>
+<span class="text-xs font-bold text-slate-400">FCFA</span>
+</div>
+<div class="mt-4 flex items-center gap-2">
+<span class="text-[10px] font-bold text-error px-2 py-0.5 bg-error-container/30 rounded">EN ATTENTE</span>
+</div>
+</div>
+</div>
+<!-- Content Section: Table & Filters -->
+<div class="bg-surface-container-lowest hairline-border rounded-lg overflow-hidden">
+<!-- Toolbar -->
+<div class="p-4 border-b border-[#c1c7d2]/30 flex flex-wrap items-center justify-between gap-4 bg-surface/50">
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-2">
+<label class="text-[11px] font-bold text-slate-400 uppercase tracking-widest">Classe:</label>
+<select class="text-xs font-semibold bg-transparent border-none focus:ring-0 cursor-pointer text-primary">
+<option>6ème A (45 élèves)</option>
+<option>6ème B (42 élèves)</option>
+<option>5ème A (38 élèves)</option>
+<option>4ème A (40 élèves)</option>
+</select>
+</div>
+<div class="h-4 w-[1px] bg-outline-variant/30"></div>
+<div class="flex items-center gap-2">
+<input class="rounded-[2px] border-outline text-primary focus:ring-primary w-4 h-4" id="late-only" type="checkbox"/>
+<label class="text-xs font-medium text-slate-600" for="late-only">Afficher seulement les arriérés</label>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-[18px] text-slate-400" data-icon="search">search</span>
+<input class="pl-9 pr-4 py-1.5 text-xs bg-surface-container-low border-none rounded-lg w-64 focus:ring-1 focus:ring-primary/20" placeholder="Rechercher un apprenant..." type="text"/>
+</div>
+<button class="p-1.5 rounded-lg border hairline-border text-slate-500 hover:bg-slate-50 transition-all">
+<span class="material-symbols-outlined text-[20px]" data-icon="file_download">file_download</span>
+</button>
+</div>
+</div>
+<!-- Data Table -->
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low/50">
+<th class="px-6 py-3 text-[10px] font-bold text-slate-500 uppercase tracking-widest">Nom &amp; Prénom</th>
+<th class="px-6 py-3 text-[10px] font-bold text-slate-500 uppercase tracking-widest text-right">Montant dû</th>
+<th class="px-6 py-3 text-[10px] font-bold text-slate-500 uppercase tracking-widest text-right">Montant payé</th>
+<th class="px-6 py-3 text-[10px] font-bold text-slate-500 uppercase tracking-widest text-right">Solde</th>
+<th class="px-6 py-3 text-[10px] font-bold text-slate-500 uppercase tracking-widest text-center">Statut</th>
+<th class="px-6 py-3 text-[10px] font-bold text-slate-500 uppercase tracking-widest text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-100">
+<!-- Row 1: À jour -->
+<tr class="hover:bg-blue-50/30 transition-colors group">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center font-bold text-[10px] text-slate-500">MK</div>
+<div>
+<p class="text-[13px] font-semibold text-on-surface">MUKUNA Kalonji</p>
+<p class="text-[11px] text-slate-400">Matricule: SY2023-001</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 text-right text-[13px] font-medium">350.000</td>
+<td class="px-6 py-4 text-right text-[13px] font-medium text-emerald-600">350.000</td>
+<td class="px-6 py-4 text-right text-[13px] font-bold">0</td>
+<td class="px-6 py-4">
+<div class="flex justify-center">
+<span class="px-2 py-0.5 bg-emerald-50 text-emerald-600 text-[10px] font-bold rounded flex items-center gap-1 border border-emerald-100">
+<span class="w-1 h-1 rounded-full bg-emerald-600"></span>
+                                            À JOUR
+                                        </span>
+</div>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="p-1 text-slate-400 hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[18px]" data-icon="visibility">visibility</span>
+</button>
+</td>
+</tr>
+<!-- Row 2: En attente -->
+<tr class="hover:bg-blue-50/30 transition-colors group">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center font-bold text-[10px] text-slate-500">BO</div>
+<div>
+<p class="text-[13px] font-semibold text-on-surface">BAOLIMO Okito</p>
+<p class="text-[11px] text-slate-400">Matricule: SY2023-042</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 text-right text-[13px] font-medium">350.000</td>
+<td class="px-6 py-4 text-right text-[13px] font-medium text-amber-600">200.000</td>
+<td class="px-6 py-4 text-right text-[13px] font-bold">150.000</td>
+<td class="px-6 py-4">
+<div class="flex justify-center">
+<span class="px-2 py-0.5 bg-amber-50 text-amber-600 text-[10px] font-bold rounded flex items-center gap-1 border border-amber-100">
+<span class="w-1 h-1 rounded-full bg-amber-600"></span>
+                                            EN ATTENTE
+                                        </span>
+</div>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="p-1 text-slate-400 hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[18px]" data-icon="visibility">visibility</span>
+</button>
+</td>
+</tr>
+<!-- Row 3: Arriéré -->
+<tr class="hover:bg-blue-50/30 transition-colors group">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center font-bold text-[10px] text-slate-500">TS</div>
+<div>
+<p class="text-[13px] font-semibold text-on-surface">TSHIMANGA Sarah</p>
+<p class="text-[11px] text-slate-400">Matricule: SY2023-115</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 text-right text-[13px] font-medium">350.000</td>
+<td class="px-6 py-4 text-right text-[13px] font-medium text-error">50.000</td>
+<td class="px-6 py-4 text-right text-[13px] font-bold text-error">300.000</td>
+<td class="px-6 py-4">
+<div class="flex justify-center">
+<span class="px-2 py-0.5 bg-error-container/30 text-error text-[10px] font-bold rounded flex items-center gap-1 border border-error/20">
+<span class="w-1 h-1 rounded-full bg-error"></span>
+                                            ARRIÉRÉ
+                                        </span>
+</div>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="p-1 text-slate-400 hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[18px]" data-icon="visibility">visibility</span>
+</button>
+</td>
+</tr>
+<!-- Row 4: À jour -->
+<tr class="hover:bg-blue-50/30 transition-colors group">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center font-bold text-[10px] text-slate-500">KM</div>
+<div>
+<p class="text-[13px] font-semibold text-on-surface">KABEYA Mulumba</p>
+<p class="text-[11px] text-slate-400">Matricule: SY2023-098</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 text-right text-[13px] font-medium">350.000</td>
+<td class="px-6 py-4 text-right text-[13px] font-medium text-emerald-600">350.000</td>
+<td class="px-6 py-4 text-right text-[13px] font-bold">0</td>
+<td class="px-6 py-4">
+<div class="flex justify-center">
+<span class="px-2 py-0.5 bg-emerald-50 text-emerald-600 text-[10px] font-bold rounded flex items-center gap-1 border border-emerald-100">
+<span class="w-1 h-1 rounded-full bg-emerald-600"></span>
+                                            À JOUR
+                                        </span>
+</div>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="p-1 text-slate-400 hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[18px]" data-icon="visibility">visibility</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination Mini -->
+<div class="p-4 bg-surface-container-low/30 border-t border-[#c1c7d2]/30 flex items-center justify-between">
+<span class="text-[11px] font-medium text-slate-500">Affichage de 1-4 sur 45 apprenants</span>
+<div class="flex items-center gap-2">
+<button class="p-1.5 rounded hairline-border bg-surface-container-lowest text-slate-400 cursor-not-allowed">
+<span class="material-symbols-outlined text-[16px]" data-icon="chevron_left">chevron_left</span>
+</button>
+<button class="p-1.5 rounded hairline-border bg-surface-container-lowest text-slate-600 hover:bg-slate-50">
+<span class="material-symbols-outlined text-[16px]" data-icon="chevron_right">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Contextual Insights: Asymmetric Layout -->
+<div class="grid grid-cols-1 md:grid-cols-5 gap-6">
+<!-- Distribution Card -->
+<div class="md:col-span-3 bg-surface-container-lowest hairline-border p-6 rounded-lg">
+<h3 class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-6">Répartition Financière par Type</h3>
+<div class="space-y-6">
+<div class="space-y-2">
+<div class="flex justify-between text-[11px] font-bold">
+<span class="text-slate-600">FRAIS DE SCOLARITÉ</span>
+<span class="text-primary">78%</span>
+</div>
+<div class="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden">
+<div class="h-full bg-primary w-[78%]"></div>
+</div>
+</div>
+<div class="space-y-2">
+<div class="flex justify-between text-[11px] font-bold">
+<span class="text-slate-600">FRAIS D'EXAMENS</span>
+<span class="text-primary">45%</span>
+</div>
+<div class="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden">
+<div class="h-full bg-primary w-[45%]"></div>
+</div>
+</div>
+<div class="space-y-2">
+<div class="flex justify-between text-[11px] font-bold">
+<span class="text-slate-600">FRAIS TECHNIQUES</span>
+<span class="text-primary">92%</span>
+</div>
+<div class="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden">
+<div class="h-full bg-primary w-[92%]"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Quick Reports Card -->
+<div class="md:col-span-2 bg-[#115ea2] p-6 rounded-lg text-white flex flex-col justify-between relative overflow-hidden">
+<div class="absolute -right-4 -bottom-4 opacity-10">
+<span class="material-symbols-outlined text-[140px]" data-icon="print">print</span>
+</div>
+<div>
+<h3 class="text-[11px] font-bold uppercase tracking-[0.2em] text-blue-200/70 mb-2">Actions Rapides</h3>
+<p class="text-xl font-semibold leading-snug">Générer les rapports de solvabilité de la classe</p>
+</div>
+<div class="mt-8 space-y-3">
+<button class="w-full bg-white text-[#115ea2] py-2 text-xs font-bold rounded flex items-center justify-center gap-2 hover:bg-blue-50 transition-colors">
+<span class="material-symbols-outlined text-[18px]" data-icon="picture_as_pdf">picture_as_pdf</span>
+                            Exporter en PDF
+                        </button>
+<button class="w-full bg-blue-400/20 text-blue-100 py-2 text-xs font-bold rounded border border-blue-400/30 flex items-center justify-center gap-2 hover:bg-blue-400/30 transition-colors">
+<span class="material-symbols-outlined text-[18px]" data-icon="mail">mail</span>
+                            Relance par SMS
+                        </button>
+</div>
+</div>
+</div>
+</div>
+</main>
+</body></html>

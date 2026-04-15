@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+
+<html class="light" lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SYNGESCO | Journal d'audit National</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>body {
+    font-family: "Plus Jakarta Sans", sans-serif
+    }
+.material-symbols-outlined {
+    font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24
+    }
+.grainy-bg {
+    background-image: url(https://lh3.googleusercontent.com/aida-public/AB6AXuD8qsJto9KyTuxAVFtLRDgIUOi_wkUtX5qVQ5-X-JUBUGZXNhmv6XR5PGWiZT6cIJtjTHsNQPgLLg45EWBcPU7mK9lxV3ZbOpo1Dm3mn2DD8aLtm6OmVTKpxay6dWRNFQmOPmN1ACgQvONgO5qB8nNvmi-SzjKL-tXWecpAlKQAH_hNw0he9spDqzIZRyYO5X54qn9dU6UY-v4uT9MP4tZd8-j2ahBwC3kpvjAD5OjdlPOo-LHDk85KZHWzi47f-HYfjVLLQNUFn2ie);
+    opacity: 0.03;
+    pointer-events: none;
+    position: fixed;
+    inset: 0;
+    z-index: 50
+    }
+.hairline {
+    border: 0.5px solid #c1c7d2
+    }</style>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-background": "#131d24",
+                    "error-container": "#ffdad6",
+                    "tertiary-fixed": "#ffdeaa",
+                    "surface": "#f6f9ff",
+                    "primary-fixed": "#d3e4ff",
+                    "secondary": "#4b607c",
+                    "surface-container": "#e5effa",
+                    "background": "#f6f9ff",
+                    "surface-container-low": "#ecf5ff",
+                    "on-tertiary": "#ffffff",
+                    "on-secondary": "#ffffff",
+                    "inverse-surface": "#28313a",
+                    "tertiary": "#7a5500",
+                    "on-primary": "#ffffff",
+                    "inverse-on-surface": "#e8f2fd",
+                    "secondary-fixed": "#d3e4ff",
+                    "on-error": "#ffffff",
+                    "surface-variant": "#dae4ef",
+                    "surface-bright": "#f6f9ff",
+                    "on-surface-variant": "#414751",
+                    "on-primary-fixed-variant": "#004882",
+                    "on-secondary-fixed": "#041c35",
+                    "inverse-primary": "#a2c9ff",
+                    "on-error-container": "#93000a",
+                    "surface-container-highest": "#dae4ef",
+                    "primary-fixed-dim": "#a2c9ff",
+                    "outline": "#727782",
+                    "surface-container-high": "#dfe9f4",
+                    "outline-variant": "#c1c7d2",
+                    "primary": "#115ea2",
+                    "surface-tint": "#1660a5",
+                    "on-primary-fixed": "#001c38",
+                    "secondary-container": "#cadeff",
+                    "on-tertiary-fixed-variant": "#5f4100",
+                    "primary-container": "#3777bd",
+                    "on-tertiary-container": "#fffbff",
+                    "on-surface": "#131d24",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-dim": "#d1dbe6",
+                    "on-tertiary-fixed": "#271900",
+                    "on-primary-container": "#fdfcff",
+                    "on-secondary-fixed-variant": "#344863",
+                    "secondary-fixed-dim": "#b3c8e8",
+                    "on-secondary-container": "#4e627e",
+                    "tertiary-fixed-dim": "#f9bc4b",
+                    "tertiary-container": "#9a6c00",
+                    "error": "#ba1a1a"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            }
+          },
+        },
+      }
+    </script>
+</head>
+<body class="bg-surface text-on-surface antialiased overflow-x-hidden selection:bg-primary/20">
+<div class="grainy-bg"></div>
+<!-- SideNavBar Integration -->
+<aside class="w-[280px] fixed left-0 top-0 h-full border-r-[0.5px] border-[#c1c7d2]/30 bg-[#f6f9ff]/70 backdrop-blur-xl flex flex-col p-4 gap-2 z-50">
+<div class="px-3 py-6 mb-4">
+<h1 class="text-xl font-bold tracking-tighter text-[#115ea2]">SYNGESCO</h1>
+<p class="text-[11px] font-semibold text-outline uppercase tracking-widest mt-1">National Portal</p>
+<p class="text-[12px] text-on-surface-variant/70">Supervision Desk</p>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-3 px-4 py-2.5 bg-[#115ea2]/10 text-[#115ea2] rounded-md font-semibold transition-all" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="history_edu">history_edu</span>
+<span class="text-[13px]">Journal d'audit</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2.5 text-slate-600 hover:bg-[#115ea2]/5 transition-all active:translate-x-1 duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="map">map</span>
+<span class="text-[13px]">Supervision</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2.5 text-slate-600 hover:bg-[#115ea2]/5 transition-all active:translate-x-1 duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="event_upcoming">event_upcoming</span>
+<span class="text-[13px]">Planification</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2.5 text-slate-600 hover:bg-[#115ea2]/5 transition-all active:translate-x-1 duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="system_update">system_update</span>
+<span class="text-[13px]">Versions</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2.5 text-slate-600 hover:bg-[#115ea2]/5 transition-all active:translate-x-1 duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="split_screen">splitscreen</span>
+<span class="text-[13px]">Messagerie</span>
+</a>
+</nav>
+<div class="mt-auto pt-6 space-y-1 border-t border-[#c1c7d2]/20">
+<a class="flex items-center gap-3 px-4 py-2.5 text-slate-600 hover:bg-[#115ea2]/5 transition-all" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="help">help</span>
+<span class="text-[13px]">Aide</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2.5 text-slate-600 hover:bg-[#115ea2]/5 transition-all" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="contact_support">contact_support</span>
+<span class="text-[13px]">Support</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="ml-[280px] min-h-screen flex flex-col">
+<!-- TopNavBar Integration -->
+<header class="h-[52px] w-full border-b-[0.5px] border-[#c1c7d2]/50 bg-[#f6f9ff]/80 backdrop-blur-md sticky top-0 z-40 flex items-center justify-between px-6">
+<div class="flex items-center gap-8">
+<div class="flex items-center gap-6">
+<a class="text-slate-500 hover:text-[#115ea2] transition-colors text-sm font-medium tracking-tight" href="#">Audit</a>
+<a class="text-slate-500 hover:text-[#115ea2] transition-colors text-sm font-medium tracking-tight" href="#">Sync</a>
+<a class="text-slate-500 hover:text-[#115ea2] transition-colors text-sm font-medium tracking-tight" href="#">Tasks</a>
+<a class="text-slate-500 hover:text-[#115ea2] transition-colors text-sm font-medium tracking-tight" href="#">Versions</a>
+<a class="text-slate-500 hover:text-[#115ea2] transition-colors text-sm font-medium tracking-tight" href="#">Message</a>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="text-slate-500 hover:text-[#115ea2] transition-colors p-1.5 active:scale-95 duration-150">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="text-slate-500 hover:text-[#115ea2] transition-colors p-1.5 active:scale-95 duration-150">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+<div class="h-8 w-8 rounded-full overflow-hidden border border-[#c1c7d2]/30">
+<img alt="Superviseur Profile" class="w-full h-full object-cover" data-alt="professional headshot of a government official in a suit with a neutral confident expression and soft studio lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDp7XzHWGJXnZHqbOSZS8ULM4kjVhcUcFZXCHAULwivOUZLU0vPVTCYkww28W6k44cRrX88tx6khFTSu_y7Bi6grB09rA7Mn0-BZ_PCHhZ1tz7d6WGqOFjoCgnvL22dbgUcJZd0GJ30MkidmdSsnfq6i5i9TmDnASs9V86I10fRgksoVpXi-jGnkM9zZU1xdJGuGlaOjf98klshA5vo2jZdKPXpwg1DOqvHUuS8VgUgmzoM--HH8tETP72UlU1_wxrrPXOhVniC2pCx"/>
+</div>
+</div>
+</header>
+<!-- Audit Content Shell -->
+<div class="p-8 max-w-7xl mx-auto w-full">
+<!-- Page Header -->
+<div class="flex justify-between items-end mb-8">
+<div>
+<span class="text-[10px] font-extrabold uppercase tracking-[0.2em] text-primary mb-2 block">Système D31</span>
+<h2 class="text-3xl font-semibold tracking-tight text-on-surface">Journal d'audit national</h2>
+<p class="text-on-surface-variant/60 text-sm mt-1">Traçabilité complète des opérations administratives en temps réel.</p>
+</div>
+<button class="bg-primary text-on-primary h-10 px-6 rounded flex items-center gap-2 hover:opacity-90 active:scale-[0.98] transition-all font-medium text-sm">
+<span class="material-symbols-outlined text-[18px]" data-icon="picture_as_pdf">picture_as_pdf</span>
+                    Exporter PDF Signé
+                </button>
+</div>
+<!-- Filters Bar (Editorial Style) -->
+<div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
+<div class="relative">
+<label class="absolute -top-2 left-3 bg-surface px-1 text-[10px] font-bold text-outline uppercase tracking-wider z-10">Utilisateur</label>
+<select class="w-full bg-surface-container-lowest border-[0.5px] border-outline-variant h-11 px-4 text-sm rounded outline-none focus:border-primary transition-colors appearance-none cursor-pointer">
+<option>Tous les agents</option>
+<option>Dr. Tshilombo</option>
+<option>Inspecteur Kabange</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-outline pointer-events-none" data-icon="expand_more">expand_more</span>
+</div>
+<div class="relative">
+<label class="absolute -top-2 left-3 bg-surface px-1 text-[10px] font-bold text-outline uppercase tracking-wider z-10">Module</label>
+<select class="w-full bg-surface-container-lowest border-[0.5px] border-outline-variant h-11 px-4 text-sm rounded outline-none focus:border-primary transition-colors appearance-none cursor-pointer">
+<option>Tous les modules</option>
+<option>Finances</option>
+<option>Logistique</option>
+<option>RH</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-outline pointer-events-none" data-icon="expand_more">expand_more</span>
+</div>
+<div class="relative">
+<label class="absolute -top-2 left-3 bg-surface px-1 text-[10px] font-bold text-outline uppercase tracking-wider z-10">Type opération</label>
+<select class="w-full bg-surface-container-lowest border-[0.5px] border-outline-variant h-11 px-4 text-sm rounded outline-none focus:border-primary transition-colors appearance-none cursor-pointer">
+<option>Toutes les actions</option>
+<option>Création</option>
+<option>Modification</option>
+<option>Suppression</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-outline pointer-events-none" data-icon="expand_more">expand_more</span>
+</div>
+<div class="flex items-center gap-2">
+<div class="relative flex-1">
+<input class="w-full bg-surface-container-lowest border-[0.5px] border-outline-variant h-11 pl-10 pr-4 text-sm rounded outline-none focus:border-primary transition-colors" placeholder="Recherche rapide..." type="text"/>
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-[20px]" data-icon="search">search</span>
+</div>
+</div>
+</div>
+<!-- Dense Audit Table -->
+<div class="bg-surface-container-lowest border-[0.5px] border-outline-variant rounded shadow-sm overflow-hidden">
+<table class="w-full border-collapse text-[13px]">
+<thead>
+<tr class="bg-surface-container-low border-b-[0.5px] border-outline-variant text-left">
+<th class="px-4 py-3 font-semibold text-on-surface-variant uppercase tracking-tighter text-[11px]">Horodatage</th>
+<th class="px-4 py-3 font-semibold text-on-surface-variant uppercase tracking-tighter text-[11px]">Utilisateur</th>
+<th class="px-4 py-3 font-semibold text-on-surface-variant uppercase tracking-tighter text-[11px]">Opération</th>
+<th class="px-4 py-3 font-semibold text-on-surface-variant uppercase tracking-tighter text-[11px]">Module</th>
+<th class="px-4 py-3 font-semibold text-on-surface-variant uppercase tracking-tighter text-[11px]">Entité</th>
+<th class="px-4 py-3 font-semibold text-on-surface-variant uppercase tracking-tighter text-[11px]">Résumé changement</th>
+<th class="px-4 py-3 text-center"></th>
+</tr>
+</thead>
+<tbody class="divide-y-[0.5px] divide-outline-variant/30">
+<!-- Entry 1 -->
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-4 py-3 tabular-nums text-on-surface-variant">24/05 14:22:15</td>
+<td class="px-4 py-3">
+<div class="flex items-center gap-2">
+<div class="w-6 h-6 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center text-[10px] font-bold">MK</div>
+<span class="font-medium">M. KABANGE</span>
+</div>
+</td>
+<td class="px-4 py-3">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold uppercase bg-error-container text-on-error-container">SUPPRESSION</span>
+</td>
+<td class="px-4 py-3 text-on-surface-variant">LOGISTIQUE</td>
+<td class="px-4 py-3 font-medium">Bordereau_#992</td>
+<td class="px-4 py-3 text-on-surface-variant/80 truncate max-w-[200px]">Suppression d'un bon de commande obsolète...</td>
+<td class="px-4 py-3 text-right">
+<button class="opacity-0 group-hover:opacity-100 transition-opacity text-primary">
+<span class="material-symbols-outlined text-[18px]" data-icon="visibility">visibility</span>
+</button>
+</td>
+</tr>
+<!-- Entry 2 -->
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-4 py-3 tabular-nums text-on-surface-variant">24/05 14:18:02</td>
+<td class="px-4 py-3">
+<div class="flex items-center gap-2">
+<div class="w-6 h-6 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center text-[10px] font-bold">ST</div>
+<span class="font-medium">S. TSHISEKEDI</span>
+</div>
+</td>
+<td class="px-4 py-3">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold uppercase bg-primary-container text-on-primary-container">CRÉATION</span>
+</td>
+<td class="px-4 py-3 text-on-surface-variant">RH</td>
+<td class="px-4 py-3 font-medium">Agent_DR301</td>
+<td class="px-4 py-3 text-on-surface-variant/80 truncate max-w-[200px]">Nouvel enregistrement : Inspecteur Adjoint...</td>
+<td class="px-4 py-3 text-right">
+<button class="opacity-0 group-hover:opacity-100 transition-opacity text-primary">
+<span class="material-symbols-outlined text-[18px]" data-icon="visibility">visibility</span>
+</button>
+</td>
+</tr>
+<!-- Entry 3 -->
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-4 py-3 tabular-nums text-on-surface-variant">24/05 13:45:50</td>
+<td class="px-4 py-3">
+<div class="flex items-center gap-2">
+<div class="w-6 h-6 rounded-full bg-tertiary-fixed text-on-tertiary-fixed flex items-center justify-center text-[10px] font-bold">AD</div>
+<span class="font-medium">A. DIOP</span>
+</div>
+</td>
+<td class="px-4 py-3">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold uppercase bg-surface-container-highest text-on-surface-variant">MODIFICATION</span>
+</td>
+<td class="px-4 py-3 text-on-surface-variant">FINANCES</td>
+<td class="px-4 py-3 font-medium">Budget_Q2_2024</td>
+<td class="px-4 py-3 text-on-surface-variant/80 truncate max-w-[200px]">Ajustement des lignes d'équipement informatique...</td>
+<td class="px-4 py-3 text-right">
+<button class="opacity-0 group-hover:opacity-100 transition-opacity text-primary">
+<span class="material-symbols-outlined text-[18px]" data-icon="visibility">visibility</span>
+</button>
+</td>
+</tr>
+<!-- More entries for density -->
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-4 py-3 tabular-nums text-on-surface-variant">24/05 13:20:11</td>
+<td class="px-4 py-3">
+<div class="flex items-center gap-2">
+<div class="w-6 h-6 rounded-full bg-slate-200 text-slate-700 flex items-center justify-center text-[10px] font-bold">SY</div>
+<span class="font-medium">SYSTEME</span>
+</div>
+</td>
+<td class="px-4 py-3">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold uppercase bg-surface-container-highest text-on-surface-variant">SYNC</span>
+</td>
+<td class="px-4 py-3 text-on-surface-variant">GLOBAL</td>
+<td class="px-4 py-3 font-medium">Base_Centrale</td>
+<td class="px-4 py-3 text-on-surface-variant/80 truncate max-w-[200px]">Synchronisation automatique des nœuds régionaux.</td>
+<td class="px-4 py-3 text-right">
+<button class="opacity-0 group-hover:opacity-100 transition-opacity text-primary">
+<span class="material-symbols-outlined text-[18px]" data-icon="visibility">visibility</span>
+</button>
+</td>
+</tr>
+<!-- Repeating pattern to show depth -->
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-4 py-3 tabular-nums text-on-surface-variant">24/05 12:55:00</td>
+<td class="px-4 py-3">
+<div class="flex items-center gap-2">
+<div class="w-6 h-6 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center text-[10px] font-bold">MK</div>
+<span class="font-medium">M. KABANGE</span>
+</div>
+</td>
+<td class="px-4 py-3">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold uppercase bg-primary-container text-on-primary-container">CRÉATION</span>
+</td>
+<td class="px-4 py-3 text-on-surface-variant">LOGISTIQUE</td>
+<td class="px-4 py-3 font-medium">Stock_Lubumbashi</td>
+<td class="px-4 py-3 text-on-surface-variant/80 truncate max-w-[200px]">Inventaire initial saisi pour le dépôt A1.</td>
+<td class="px-4 py-3 text-right">
+<button class="opacity-0 group-hover:opacity-100 transition-opacity text-primary">
+<span class="material-symbols-outlined text-[18px]" data-icon="visibility">visibility</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+<!-- Table Footer/Pagination -->
+<div class="bg-surface-container-low/50 px-4 py-2 border-t-[0.5px] border-outline-variant flex justify-between items-center text-[11px] font-semibold text-outline uppercase tracking-wider">
+<span>Affichage 1 - 50 sur 4,281 entrées</span>
+<div class="flex gap-2">
+<button class="h-6 w-6 flex items-center justify-center border border-outline-variant rounded hover:bg-white transition-colors">
+<span class="material-symbols-outlined text-[14px]" data-icon="chevron_left">chevron_left</span>
+</button>
+<button class="h-6 w-6 flex items-center justify-center bg-primary text-white rounded">1</button>
+<button class="h-6 w-6 flex items-center justify-center border border-outline-variant rounded hover:bg-white transition-colors">2</button>
+<button class="h-6 w-6 flex items-center justify-center border border-outline-variant rounded hover:bg-white transition-colors">
+<span class="material-symbols-outlined text-[14px]" data-icon="chevron_right">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Bento Status Footer -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-12">
+<div class="bg-surface-container-lowest border-[0.5px] border-outline-variant p-5 rounded">
+<div class="flex justify-between items-start mb-4">
+<span class="text-[10px] font-bold text-outline uppercase tracking-[0.1em]">Activité 24h</span>
+<span class="material-symbols-outlined text-primary" data-icon="monitoring">monitoring</span>
+</div>
+<div class="text-2xl font-semibold text-on-surface tabular-nums">+1,402</div>
+<div class="text-[11px] text-green-600 font-medium flex items-center gap-1 mt-1">
+<span class="material-symbols-outlined text-[14px]" data-icon="trending_up">trending_up</span>
+                        8% par rapport à hier
+                    </div>
+</div>
+<div class="bg-surface-container-lowest border-[0.5px] border-outline-variant p-5 rounded">
+<div class="flex justify-between items-start mb-4">
+<span class="text-[10px] font-bold text-outline uppercase tracking-[0.1em]">Alertes Sécurité</span>
+<span class="material-symbols-outlined text-error" data-icon="verified_user">verified_user</span>
+</div>
+<div class="text-2xl font-semibold text-on-surface tabular-nums">0</div>
+<div class="text-[11px] text-on-surface-variant/60 font-medium mt-1">Aucune anomalie détectée</div>
+</div>
+<div class="bg-surface-container-lowest border-[0.5px] border-outline-variant p-5 rounded">
+<div class="flex justify-between items-start mb-4">
+<span class="text-[10px] font-bold text-outline uppercase tracking-[0.1em]">Dernier Export PDF</span>
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="history">history</span>
+</div>
+<div class="text-sm font-semibold text-on-surface">Hier, 18:00</div>
+<div class="text-[11px] text-on-surface-variant/60 font-medium mt-1">Généré par Direction Supervision</div>
+</div>
+</div>
+</div>
+</main>
+</body></html>

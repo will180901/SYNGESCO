@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+
+<html class="light" lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SYNGESCO - Gestion des Utilisateurs</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=JetBrains+Mono&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-tint": "#1660a5",
+                    "on-primary-fixed-variant": "#004882",
+                    "on-surface-variant": "#414751",
+                    "tertiary-fixed": "#ffdeaa",
+                    "on-tertiary-fixed-variant": "#5f4100",
+                    "tertiary-container": "#9a6c00",
+                    "tertiary": "#7a5500",
+                    "on-secondary": "#ffffff",
+                    "on-tertiary-fixed": "#271900",
+                    "inverse-on-surface": "#e8f2fd",
+                    "secondary-container": "#cadeff",
+                    "surface-container-low": "#ecf5ff",
+                    "on-primary": "#ffffff",
+                    "on-primary-fixed": "#001c38",
+                    "on-primary-container": "#fdfcff",
+                    "surface-container": "#e5effa",
+                    "primary-fixed": "#d3e4ff",
+                    "on-tertiary-container": "#fffbff",
+                    "on-tertiary": "#ffffff",
+                    "on-background": "#131d24",
+                    "outline": "#727782",
+                    "on-surface": "#131d24",
+                    "surface-dim": "#d1dbe6",
+                    "background": "#f6f9ff",
+                    "secondary": "#4b607c",
+                    "on-error": "#ffffff",
+                    "surface-bright": "#f6f9ff",
+                    "surface-container-highest": "#dae4ef",
+                    "inverse-primary": "#a2c9ff",
+                    "secondary-fixed-dim": "#b3c8e8",
+                    "surface-container-lowest": "#ffffff",
+                    "primary": "#115ea2",
+                    "on-error-container": "#93000a",
+                    "inverse-surface": "#28313a",
+                    "tertiary-fixed-dim": "#f9bc4b",
+                    "surface-variant": "#dae4ef",
+                    "on-secondary-container": "#4e627e",
+                    "on-secondary-fixed": "#041c35",
+                    "surface": "#f6f9ff",
+                    "secondary-fixed": "#d3e4ff",
+                    "on-secondary-fixed-variant": "#344863",
+                    "surface-container-high": "#dfe9f4",
+                    "error": "#ba1a1a",
+                    "primary-container": "#3777bd",
+                    "primary-fixed-dim": "#a2c9ff",
+                    "outline-variant": "#c1c7d2",
+                    "error-container": "#ffdad6"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "fontFamily": {
+                    "headline": ["Plus Jakarta Sans"],
+                    "body": ["Plus Jakarta Sans"],
+                    "label": ["Plus Jakarta Sans"],
+                    "mono": ["JetBrains Mono"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #f6f9ff; }
+        .grain-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 9999;
+            opacity: 0.03;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        }
+        .thin-border { border: 0.5px solid #c1c7d2; }
+        .glass-nav { backdrop-filter: blur(12px); border-bottom: 0.5px solid rgba(193, 199, 210, 0.5); }
+    </style>
+</head>
+<body class="text-on-surface">
+<div class="grain-overlay"></div>
+<!-- SideNavBar (Authority: JSON) -->
+<aside class="fixed left-0 top-0 bottom-0 w-[280px] border-r border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-950/80 backdrop-blur-xl flex flex-col h-full p-4 gap-y-2 z-50">
+<div class="flex items-center gap-3 px-2 py-4 mb-4">
+<div class="w-10 h-10 bg-primary flex items-center justify-center rounded-lg">
+<span class="material-symbols-outlined text-white" style="font-variation-settings: 'FILL' 1;">account_balance</span>
+</div>
+<div>
+<h1 class="text-xl font-black text-blue-700 dark:text-blue-400 leading-none">SYNGESCO</h1>
+<p class="text-[10px] font-bold uppercase tracking-[0.1em] text-slate-500 mt-1">Supervision Nationale</p>
+</div>
+</div>
+<button class="w-full py-3 px-4 mb-6 bg-primary text-white text-xs font-bold rounded-lg flex items-center justify-center gap-2 transition-transform hover:scale-[1.02] active:opacity-80">
+<span class="material-symbols-outlined text-sm">add</span>
+            Nouvelle Alerte
+        </button>
+<nav class="space-y-1 flex-1">
+<div class="px-2 py-2 text-[11px] font-semibold text-slate-400 uppercase tracking-wider">Menu Principal</div>
+<a class="flex items-center gap-3 px-4 py-2.5 text-slate-600 dark:text-slate-400 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 rounded-md transition-transform duration-200 hover:translate-x-1 group" href="#">
+<span class="material-symbols-outlined text-[20px]">dashboard</span>
+<span class="text-sm font-medium">Vue d'ensemble</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2.5 text-slate-600 dark:text-slate-400 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 rounded-md transition-transform duration-200 hover:translate-x-1 group" href="#">
+<span class="material-symbols-outlined text-[20px]">warning</span>
+<span class="text-sm font-medium">Alertes Scolaires</span>
+</a>
+<!-- Active State: Gestion Utilisateurs -->
+<a class="flex items-center gap-3 px-4 py-2.5 bg-blue-50 dark:bg-blue-900/20 text-blue-700 dark:text-blue-400 font-semibold rounded-md transition-transform duration-200 group" href="#">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">group</span>
+<span class="text-sm">Gestion Utilisateurs</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2.5 text-slate-600 dark:text-slate-400 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 rounded-md transition-transform duration-200 hover:translate-x-1 group" href="#">
+<span class="material-symbols-outlined text-[20px]">security</span>
+<span class="text-sm font-medium">Rôles &amp; Permissions</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2.5 text-slate-600 dark:text-slate-400 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 rounded-md transition-transform duration-200 hover:translate-x-1 group" href="#">
+<span class="material-symbols-outlined text-[20px]">analytics</span>
+<span class="text-sm font-medium">Rapports Nationaux</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2.5 text-slate-600 dark:text-slate-400 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 rounded-md transition-transform duration-200 hover:translate-x-1 group" href="#">
+<span class="material-symbols-outlined text-[20px]">tune</span>
+<span class="text-sm font-medium">Paramètres</span>
+</a>
+</nav>
+<div class="mt-auto border-t border-slate-200/50 pt-4 space-y-1">
+<a class="flex items-center gap-3 px-4 py-2.5 text-slate-500 hover:bg-slate-100 rounded-md" href="#">
+<span class="material-symbols-outlined text-[20px]">help</span>
+<span class="text-sm font-medium">Aide</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2.5 text-red-600 hover:bg-red-50 rounded-md" href="#">
+<span class="material-symbols-outlined text-[20px]">logout</span>
+<span class="text-sm font-medium">Déconnexion</span>
+</a>
+</div>
+</aside>
+<!-- TopNavBar (Authority: JSON) -->
+<header class="fixed top-0 right-0 left-[280px] h-[52px] z-40 bg-white/70 dark:bg-slate-900/70 backdrop-blur-md border-b border-slate-200/50 dark:border-slate-800/50 flex items-center justify-between px-6 w-full">
+<div class="flex items-center gap-6">
+<div class="relative w-64 group">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-lg group-focus-within:text-primary transition-colors">search</span>
+<input class="w-full bg-slate-100/50 dark:bg-slate-800/50 border-none rounded-full py-1.5 pl-10 pr-4 text-xs focus:ring-1 focus:ring-primary/20 outline-none transition-all" placeholder="Rechercher..." type="text"/>
+</div>
+<nav class="hidden md:flex items-center gap-6">
+<a class="text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 text-sm font-medium transition-colors" href="#">Dashboard</a>
+<a class="text-blue-700 dark:text-blue-400 border-b-2 border-blue-700 dark:border-blue-400 pb-1 text-sm font-semibold" href="#">Configurations</a>
+<a class="text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 text-sm font-medium transition-colors" href="#">Système</a>
+</nav>
+</div>
+<div class="flex items-center gap-3">
+<button class="p-2 text-slate-500 hover:bg-slate-100/50 rounded-full transition-colors relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-primary rounded-full border-2 border-white"></span>
+</button>
+<button class="p-2 text-slate-500 hover:bg-slate-100/50 rounded-full transition-colors">
+<span class="material-symbols-outlined">settings</span>
+</button>
+<div class="h-6 w-px bg-slate-200 mx-2"></div>
+<div class="flex items-center gap-3 pl-2">
+<span class="text-xs font-semibold text-slate-700">Admin National</span>
+<img alt="Profil Administrateur" class="w-8 h-8 rounded-lg object-cover ring-2 ring-white" data-alt="professional portrait of an african administrative officer in a business suit with a neutral background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBqLXi3jaIceDX4DDU08lkUW9wOYogs3FMKiK_mt9hgRg4EzgViErh5LN0GICvMgKKTrqAr-BhIi0LelqraJABZ1J5DkadwNr42QJWhmANUfjBGAMhy5bx54P77yTJrXUO3lAHrje9TWzkXg-q4FCPVX6k6mopFbXntnHOmMYRelh05mdwiaszQO4PYmpc5Fzpv-FIB2-mmbgxiylX7ZceP2i0QNqYPsPErzWsbOTU9hhiGr-aYxuNU35EUuhZhmcSC65VaiuOHDcw4"/>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="pl-[280px] pt-[52px] min-h-screen bg-surface">
+<div class="p-8 max-w-7xl mx-auto">
+<!-- Page Header -->
+<div class="flex items-end justify-between mb-8">
+<div>
+<h2 class="text-3xl font-bold tracking-tight text-on-surface leading-tight">Gestion des comptes</h2>
+<p class="text-slate-500 mt-1 font-medium">Administration globale et supervision des accès du système SYNGESCO.</p>
+</div>
+<button class="bg-primary hover:bg-primary/90 text-white px-5 py-2.5 rounded-lg font-semibold text-sm flex items-center gap-2 transition-all shadow-sm">
+<span class="material-symbols-outlined text-[18px]">person_add</span>
+                    Créer un compte
+                </button>
+</div>
+<!-- Bento Filter Bar -->
+<div class="grid grid-cols-12 gap-4 mb-6">
+<div class="col-span-12 lg:col-span-8 bg-surface-container-lowest thin-border rounded-xl p-2 flex items-center gap-2">
+<div class="flex-1 flex items-center bg-slate-50 rounded-lg px-4 py-2 border border-slate-100">
+<span class="material-symbols-outlined text-slate-400 mr-3">filter_list</span>
+<input class="bg-transparent border-none p-0 focus:ring-0 text-sm w-full placeholder:text-slate-400" placeholder="Filtrer par nom, identifiant ou email..." type="text"/>
+</div>
+<div class="h-8 w-px bg-slate-200"></div>
+<select class="bg-transparent border-none text-xs font-semibold text-slate-600 focus:ring-0 cursor-pointer">
+<option>Rôle: Tous</option>
+<option>Administrateur</option>
+<option>Contrôleur DDE</option>
+<option>Directeur École</option>
+</select>
+<div class="h-8 w-px bg-slate-200"></div>
+<select class="bg-transparent border-none text-xs font-semibold text-slate-600 focus:ring-0 cursor-pointer">
+<option>Statut: Tous</option>
+<option>Actif</option>
+<option>Suspendu</option>
+</select>
+</div>
+<div class="col-span-12 lg:col-span-4 bg-surface-container-lowest thin-border rounded-xl p-2 flex items-center justify-between px-4">
+<div class="flex items-center gap-3">
+<span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Périmètre:</span>
+<span class="text-xs font-bold text-primary bg-primary/10 px-3 py-1 rounded-full">Tout le territoire</span>
+</div>
+<button class="p-1.5 hover:bg-slate-100 rounded-lg transition-colors">
+<span class="material-symbols-outlined text-slate-400">map</span>
+</button>
+</div>
+</div>
+<!-- Main Data Table Container -->
+<div class="bg-surface-container-lowest thin-border rounded-xl overflow-hidden">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-slate-50/50 border-b border-slate-200/50">
+<th class="px-6 py-4 text-[10px] font-bold uppercase tracking-widest text-slate-400">Identifiant</th>
+<th class="px-6 py-4 text-[10px] font-bold uppercase tracking-widest text-slate-400">Utilisateur</th>
+<th class="px-6 py-4 text-[10px] font-bold uppercase tracking-widest text-slate-400">Rôle &amp; Périmètre</th>
+<th class="px-6 py-4 text-[10px] font-bold uppercase tracking-widest text-slate-400">Statut</th>
+<th class="px-6 py-4 text-[10px] font-bold uppercase tracking-widest text-slate-400">Connexion</th>
+<th class="px-6 py-4 text-[10px] font-bold uppercase tracking-widest text-slate-400 text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-100">
+<!-- Row 1 -->
+<tr class="group hover:bg-slate-50/80 transition-colors">
+<td class="px-6 py-4">
+<span class="font-mono text-xs text-primary font-medium tracking-tight">USR-2024-001</span>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-blue-100 text-primary flex items-center justify-center text-xs font-bold">MK</div>
+<div>
+<div class="text-sm font-semibold text-on-surface">MUKUNA Kadi</div>
+<div class="text-[11px] text-slate-500">kadi.mukuna@ministere.cd</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex flex-col gap-1">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold bg-blue-100 text-blue-800 w-fit">ADMIN SYSTÈME</span>
+<span class="text-[11px] text-slate-600 font-medium">Ministère Éducation</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                                    ACTIF
+                                </span>
+</td>
+<td class="px-6 py-4">
+<div class="text-[11px] text-slate-600 font-medium">Aujourd'hui, 09:42</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center justify-end gap-1">
+<button class="p-1.5 text-slate-400 hover:text-primary hover:bg-primary/5 rounded-lg transition-all" title="Voir profil">
+<span class="material-symbols-outlined text-[20px]">visibility</span>
+</button>
+<button class="p-1.5 text-slate-400 hover:text-primary hover:bg-primary/5 rounded-lg transition-all" title="Modifier">
+<span class="material-symbols-outlined text-[20px]">edit</span>
+</button>
+<button class="p-1.5 text-slate-400 hover:text-primary hover:bg-primary/5 rounded-lg transition-all" title="Réinitialiser mdp">
+<span class="material-symbols-outlined text-[20px]">lock_reset</span>
+</button>
+<button class="p-1.5 text-slate-400 hover:text-error hover:bg-error/5 rounded-lg transition-all" title="Suspendre">
+<span class="material-symbols-outlined text-[20px]">person_off</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="group hover:bg-slate-50/80 transition-colors">
+<td class="px-6 py-4">
+<span class="font-mono text-xs text-primary font-medium tracking-tight">USR-2024-042</span>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-slate-200 text-slate-600 flex items-center justify-center text-xs font-bold">BT</div>
+<div>
+<div class="text-sm font-semibold text-on-surface">BOKELO Thérèse</div>
+<div class="text-[11px] text-slate-500">t.bokelo@dde-kin-est.cd</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex flex-col gap-1">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold bg-slate-100 text-slate-700 w-fit">CONTRÔLEUR DDE</span>
+<span class="text-[11px] text-slate-600 font-medium">DDE Kinshasa-Est</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-bold bg-red-50 text-red-700">
+<span class="w-1.5 h-1.5 rounded-full bg-red-500"></span>
+                                    SUSPENDU
+                                </span>
+</td>
+<td class="px-6 py-4">
+<div class="text-[11px] text-slate-500 font-medium italic">Il y a 3 jours</div>
+</td>
+<td class="px-6 py-4 text-right">
+<div class="flex items-center justify-end gap-1">
+<button class="p-1.5 text-slate-400 hover:text-primary hover:bg-primary/5 rounded-lg transition-all">
+<span class="material-symbols-outlined text-[20px]">visibility</span>
+</button>
+<button class="p-1.5 text-slate-400 hover:text-primary hover:bg-primary/5 rounded-lg transition-all">
+<span class="material-symbols-outlined text-[20px]">edit</span>
+</button>
+<button class="p-1.5 text-slate-400 hover:text-primary hover:bg-primary/5 rounded-lg transition-all">
+<span class="material-symbols-outlined text-[20px]">lock_reset</span>
+</button>
+<button class="p-1.5 text-emerald-600 hover:bg-emerald-50 rounded-lg transition-all" title="Réactiver">
+<span class="material-symbols-outlined text-[20px]">person_check</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="group hover:bg-slate-50/80 transition-colors">
+<td class="px-6 py-4">
+<span class="font-mono text-xs text-primary font-medium tracking-tight">USR-2024-118</span>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-orange-100 text-orange-700 flex items-center justify-center text-xs font-bold">JM</div>
+<div>
+<div class="text-sm font-semibold text-on-surface">JEAN-MARC L.</div>
+<div class="text-[11px] text-slate-500">jml@lycee-kabambare.cd</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex flex-col gap-1">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold bg-orange-50 text-orange-800 w-fit">DIRECTEUR ÉCOLE</span>
+<span class="text-[11px] text-slate-600 font-medium">Lycée Kabambare</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                                    ACTIF
+                                </span>
+</td>
+<td class="px-6 py-4">
+<div class="text-[11px] text-slate-600 font-medium">Hier, 16:15</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center justify-end gap-1">
+<button class="p-1.5 text-slate-400 hover:text-primary hover:bg-primary/5 rounded-lg transition-all">
+<span class="material-symbols-outlined text-[20px]">visibility</span>
+</button>
+<button class="p-1.5 text-slate-400 hover:text-primary hover:bg-primary/5 rounded-lg transition-all">
+<span class="material-symbols-outlined text-[20px]">edit</span>
+</button>
+<button class="p-1.5 text-slate-400 hover:text-primary hover:bg-primary/5 rounded-lg transition-all">
+<span class="material-symbols-outlined text-[20px]">lock_reset</span>
+</button>
+<button class="p-1.5 text-slate-400 hover:text-error hover:bg-error/5 rounded-lg transition-all">
+<span class="material-symbols-outlined text-[20px]">person_off</span>
+</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+<!-- Pagination Minimalist -->
+<div class="px-6 py-4 border-t border-slate-100 flex items-center justify-between">
+<span class="text-xs text-slate-400 font-medium tracking-tight">Affichage de 1 à 3 sur 142 utilisateurs</span>
+<div class="flex gap-2">
+<button class="p-1 thin-border rounded text-slate-400 hover:bg-slate-50 disabled:opacity-30" disabled="">
+<span class="material-symbols-outlined text-sm">chevron_left</span>
+</button>
+<div class="flex items-center gap-1">
+<button class="w-7 h-7 bg-primary text-white text-xs font-bold rounded flex items-center justify-center">1</button>
+<button class="w-7 h-7 hover:bg-slate-100 text-slate-600 text-xs font-bold rounded flex items-center justify-center">2</button>
+<button class="w-7 h-7 hover:bg-slate-100 text-slate-600 text-xs font-bold rounded flex items-center justify-center">3</button>
+</div>
+<button class="p-1 thin-border rounded text-slate-400 hover:bg-slate-50">
+<span class="material-symbols-outlined text-sm">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Global Stats Overlay -->
+<div class="mt-8 grid grid-cols-1 md:grid-cols-4 gap-4">
+<div class="bg-surface-container-low p-4 rounded-xl border border-white/50 flex flex-col gap-1">
+<span class="text-[10px] font-bold text-slate-400 uppercase">Total Comptes</span>
+<span class="text-2xl font-bold text-on-surface">1,284</span>
+</div>
+<div class="bg-surface-container-low p-4 rounded-xl border border-white/50 flex flex-col gap-1">
+<span class="text-[10px] font-bold text-emerald-600 uppercase">Actifs</span>
+<span class="text-2xl font-bold text-on-surface">1,150</span>
+</div>
+<div class="bg-surface-container-low p-4 rounded-xl border border-white/50 flex flex-col gap-1">
+<span class="text-[10px] font-bold text-red-500 uppercase">Suspendus</span>
+<span class="text-2xl font-bold text-on-surface">34</span>
+</div>
+<div class="bg-surface-container-low p-4 rounded-xl border border-white/50 flex flex-col gap-1">
+<span class="text-[10px] font-bold text-blue-600 uppercase">Nouvelles demandes</span>
+<span class="text-2xl font-bold text-on-surface">12</span>
+</div>
+</div>
+</div>
+</main>
+</body></html>

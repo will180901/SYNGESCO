@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+
+<html class="light" lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SYNGESCO - Gestion des Affectations Enseignants</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "secondary-fixed": "#d3e4ff",
+                        "on-primary-fixed-variant": "#004882",
+                        "primary-fixed-dim": "#a2c9ff",
+                        "surface-container-lowest": "#ffffff",
+                        "primary-fixed": "#d3e4ff",
+                        "secondary": "#4b607c",
+                        "primary": "#115ea2",
+                        "primary-container": "#3777bd",
+                        "on-error": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "surface-bright": "#f6f9ff",
+                        "on-primary": "#ffffff",
+                        "on-surface": "#131d24",
+                        "tertiary-fixed": "#ffdeaa",
+                        "on-tertiary-fixed-variant": "#5f4100",
+                        "inverse-primary": "#a2c9ff",
+                        "on-tertiary-fixed": "#271900",
+                        "inverse-surface": "#28313a",
+                        "on-secondary-container": "#4e627e",
+                        "secondary-container": "#cadeff",
+                        "outline-variant": "#c1c7d2",
+                        "on-surface-variant": "#414751",
+                        "error-container": "#ffdad6",
+                        "outline": "#727782",
+                        "surface": "#f6f9ff",
+                        "on-tertiary": "#ffffff",
+                        "surface-container-highest": "#dae4ef",
+                        "error": "#ba1a1a",
+                        "background": "#f6f9ff",
+                        "surface-dim": "#d1dbe6",
+                        "surface-container-low": "#ecf5ff",
+                        "surface-container": "#e5effa",
+                        "tertiary-fixed-dim": "#f9bc4b",
+                        "tertiary": "#7a5500",
+                        "on-secondary-fixed-variant": "#344863",
+                        "on-secondary-fixed": "#041c35",
+                        "on-secondary": "#ffffff",
+                        "on-background": "#131d24",
+                        "surface-tint": "#1660a5",
+                        "surface-container-high": "#dfe9f4",
+                        "on-primary-fixed": "#001c38",
+                        "secondary-fixed-dim": "#b3c8e8",
+                        "surface-variant": "#dae4ef",
+                        "on-tertiary-container": "#fffbff",
+                        "on-primary-container": "#fdfcff",
+                        "tertiary-container": "#9a6c00",
+                        "inverse-on-surface": "#e8f2fd"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["Plus Jakarta Sans"],
+                        "body": ["Plus Jakarta Sans"],
+                        "label": ["Plus Jakarta Sans"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .fractal-noise-grain {
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+            opacity: 0.03;
+            pointer-events: none;
+        }
+        .glass-panel {
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+        .hairline-border { border: 0.5px solid #c1c7d2; }
+    </style>
+</head>
+<body class="bg-surface-container-low text-on-surface antialiased overflow-hidden">
+<!-- Texture Overlay -->
+<div class="fixed inset-0 fractal-noise-grain z-50"></div>
+<!-- SideNavBar -->
+<nav class="fixed left-0 top-0 h-screen w-[280px] border-r-[0.5px] border-slate-300/50 dark:border-slate-700/50 bg-slate-50/80 dark:bg-slate-900/80 backdrop-blur-md flex flex-col py-6 px-4 z-40">
+<div class="mb-10 px-2 flex items-center gap-3">
+<div class="w-10 h-10 bg-primary flex items-center justify-center rounded-lg text-white font-bold text-xl">S</div>
+<div>
+<h1 class="text-xl font-semibold tracking-tighter text-blue-800 dark:text-blue-300">SYNGESCO</h1>
+<p class="text-[10px] font-bold text-slate-500 uppercase tracking-widest leading-none mt-1">Gestion Scolaire RDC</p>
+</div>
+</div>
+<div class="space-y-1 flex-1">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-500 dark:text-slate-400 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 transition-colors group" href="#">
+<span class="material-symbols-outlined text-[20px]">dashboard</span>
+<span class="font-medium text-sm tracking-tight">Tableau de Bord</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-blue-700 dark:text-blue-400 font-bold border-r-2 border-blue-700 dark:border-blue-400 bg-slate-200/50 group" href="#">
+<span class="material-symbols-outlined text-[20px]">group</span>
+<span class="font-medium text-sm tracking-tight">Personnel</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-500 dark:text-slate-400 hover:bg-slate-200/50 transition-colors group" href="#">
+<span class="material-symbols-outlined text-[20px]">badge</span>
+<span class="font-medium text-sm tracking-tight">Élèves</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-500 dark:text-slate-400 hover:bg-slate-200/50 transition-colors group" href="#">
+<span class="material-symbols-outlined text-[20px]">payments</span>
+<span class="font-medium text-sm tracking-tight">Finances</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-500 dark:text-slate-400 hover:bg-slate-200/50 transition-colors group" href="#">
+<span class="material-symbols-outlined text-[20px]">analytics</span>
+<span class="font-medium text-sm tracking-tight">Rapports</span>
+</a>
+</div>
+<div class="mt-auto space-y-1 border-t border-slate-300/50 pt-4">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-500 hover:text-slate-800 transition-colors group" href="#">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+<span class="font-medium text-sm tracking-tight">Paramètres</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-500 hover:text-red-600 transition-colors group" href="#">
+<span class="material-symbols-outlined text-[20px]">logout</span>
+<span class="font-medium text-sm tracking-tight">Déconnexion</span>
+</a>
+</div>
+</nav>
+<!-- TopNavBar -->
+<header class="fixed top-0 right-0 left-[280px] h-[52px] border-b-[0.5px] border-slate-300/50 bg-slate-50/80 backdrop-blur-md flex items-center justify-between px-6 z-40">
+<div class="flex items-center gap-4 flex-1">
+<div class="relative w-full max-w-md">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-lg">search</span>
+<input class="w-full bg-surface-container-lowest border-none h-8 pl-10 text-xs font-medium rounded-lg ring-1 ring-outline-variant focus:ring-primary focus:ring-2 transition-all" placeholder="Rechercher un enseignant ou une classe..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="w-8 h-8 flex items-center justify-center rounded-full hover:bg-slate-100 transition-colors">
+<span class="material-symbols-outlined text-slate-600 text-xl">history</span>
+</button>
+<button class="w-8 h-8 flex items-center justify-center rounded-full hover:bg-slate-100 transition-colors relative">
+<span class="material-symbols-outlined text-slate-600 text-xl">notifications</span>
+<span class="absolute top-1 right-1 w-2 h-2 bg-error rounded-full border-2 border-white"></span>
+</button>
+<div class="h-6 w-[0.5px] bg-slate-300"></div>
+<div class="flex items-center gap-2">
+<span class="text-xs font-bold uppercase tracking-wider text-slate-600">Admin</span>
+<div class="w-8 h-8 rounded-full overflow-hidden bg-slate-200">
+<img class="w-full h-full object-cover" data-alt="portrait of a professional Congolese school administrator in business attire, clean lighting, professional office background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBhI7Ug06QMbQKv9jEpIXgj3G9Ifwt23-TKVaOkrhsTnlCqONQfEM8u29cA5Inj0eASbh9hMjGHqf_xFAmlHn5TXLwHZJGZ7n7O5WXzFY0tQ0RGWPkBkCMfDjSKfG-OpXSu2Xt01l6yxPcH9g5Kf8_klt5gN1U7ZrTyXK5_GIn48DPKboQ7ZbuhtHXCaKVsKEop8g28WFnPJ4zKBTKXU6flfYt9lzoVPzloe18H6xhGyvGj3gJZObiF-JGfU-FT6KkkmOewfX5Svgo_"/>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="pl-[280px] pt-[52px] h-screen overflow-y-auto bg-surface-container-low">
+<div class="p-8 max-w-7xl mx-auto space-y-8">
+<!-- Page Header -->
+<div class="flex items-end justify-between">
+<div>
+<div class="flex items-center gap-2 mb-1">
+<span class="text-[10px] font-extrabold uppercase tracking-[0.15em] text-primary bg-primary/10 px-2 py-0.5 rounded">Module C15</span>
+<span class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Rép. du Congo</span>
+</div>
+<h2 class="text-3xl font-bold tracking-tight text-on-surface">Affectations Enseignants</h2>
+<p class="text-slate-500 text-sm mt-1">Gérez les charges horaires et les nominations des professeurs principaux par classe.</p>
+</div>
+<div class="flex gap-3">
+<button class="flex items-center gap-2 bg-surface-container-lowest hairline-border px-4 py-2 rounded-lg text-sm font-semibold text-slate-700 hover:bg-surface-container-high transition-all active:scale-[0.98]">
+<span class="material-symbols-outlined text-lg">download</span>
+                        Exporter la grille
+                    </button>
+<button class="flex items-center gap-2 bg-primary px-4 py-2 rounded-lg text-sm font-semibold text-white hover:opacity-90 transition-all active:scale-[0.98]">
+<span class="material-symbols-outlined text-lg">add</span>
+                        Nouvelle Affectation
+                    </button>
+</div>
+</div>
+<!-- Dashboard Bento Grid -->
+<div class="grid grid-cols-12 gap-6">
+<!-- Left: Form & Teacher Selection -->
+<div class="col-span-12 lg:col-span-4 space-y-6">
+<div class="bg-surface-container-lowest hairline-border rounded-xl p-6 relative overflow-hidden">
+<div class="relative z-10">
+<h3 class="text-xs font-extrabold uppercase tracking-widest text-slate-400 mb-6 flex items-center gap-2">
+<span class="material-symbols-outlined text-base">edit_note</span>
+                                Nouvelle Affectation
+                            </h3>
+<form class="space-y-5">
+<div>
+<label class="block text-[10px] font-bold uppercase text-slate-500 tracking-wider mb-1.5">Sélectionner Enseignant</label>
+<select class="w-full bg-surface-container-low border-none rounded-lg text-sm font-medium h-10 ring-1 ring-outline-variant focus:ring-primary focus:ring-2 transition-all">
+<option>M. Jean-Paul MOKOKO (Mathématiques)</option>
+<option>Mme. Sarah BAKALA (Français)</option>
+<option>M. David NGOMA (Physique-Chimie)</option>
+</select>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div>
+<label class="block text-[10px] font-bold uppercase text-slate-500 tracking-wider mb-1.5">Matière</label>
+<select class="w-full bg-surface-container-low border-none rounded-lg text-sm font-medium h-10 ring-1 ring-outline-variant focus:ring-primary">
+<option>Mathématiques</option>
+<option>Géométrie</option>
+<option>Arithmétique</option>
+</select>
+</div>
+<div>
+<label class="block text-[10px] font-bold uppercase text-slate-500 tracking-wider mb-1.5">Classe</label>
+<select class="w-full bg-surface-container-low border-none rounded-lg text-sm font-medium h-10 ring-1 ring-outline-variant focus:ring-primary">
+<option>2nde C1</option>
+<option>1ère D2</option>
+<option>Terminale C</option>
+</select>
+</div>
+</div>
+<div>
+<label class="block text-[10px] font-bold uppercase text-slate-500 tracking-wider mb-1.5">Volume Horaire Hebdomadaire</label>
+<div class="relative">
+<input class="w-full bg-surface-container-low border-none rounded-lg text-sm font-medium h-10 ring-1 ring-outline-variant focus:ring-primary pl-4 pr-10" type="number" value="6"/>
+<span class="absolute right-3 top-1/2 -translate-y-1/2 text-[10px] font-bold text-slate-400">HEURES</span>
+</div>
+</div>
+<div class="pt-4 border-t border-slate-100 flex items-center justify-between">
+<div>
+<span class="text-[10px] font-bold text-slate-400 uppercase block leading-none mb-1">Charge Totale</span>
+<span class="text-2xl font-extrabold tracking-tight text-error">21h/sem</span>
+</div>
+<span class="material-symbols-outlined text-error" style="font-variation-settings: 'FILL' 1;">warning</span>
+</div>
+<!-- Alert Component -->
+<div class="bg-error-container/30 border border-error/20 p-3 rounded-lg flex gap-3">
+<span class="material-symbols-outlined text-error text-lg">info</span>
+<p class="text-[11px] text-on-error-container font-medium leading-tight">
+                                        Attention : La charge horaire dépasse la limite réglementaire de 18h/semaine pour cet enseignant.
+                                    </p>
+</div>
+<button class="w-full bg-primary text-white font-bold py-3 rounded-lg text-sm transition-all hover:opacity-90 active:scale-[0.98]" type="button">
+                                    Enregistrer l'affectation
+                                </button>
+</form>
+</div>
+</div>
+<!-- Professor Principal Assignment -->
+<div class="bg-surface-container-highest/50 hairline-border rounded-xl p-6">
+<h3 class="text-[10px] font-extrabold uppercase tracking-widest text-slate-600 mb-4">Nomination Professeur Principal</h3>
+<div class="space-y-4">
+<div class="flex items-center gap-4 bg-surface-container-lowest p-3 rounded-lg hairline-border">
+<div class="w-10 h-10 bg-blue-100 rounded flex items-center justify-center text-blue-700">
+<span class="material-symbols-outlined">school</span>
+</div>
+<div class="flex-1">
+<p class="text-xs font-bold">Classe : Terminale C</p>
+<p class="text-[10px] text-slate-500">Actuel : Aucun désigné</p>
+</div>
+<button class="text-primary text-[10px] font-extrabold uppercase hover:underline">Désigner</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Right: Active Assignments Table -->
+<div class="col-span-12 lg:col-span-8 space-y-6">
+<!-- Current Teacher Profile Snippet -->
+<div class="bg-primary-container/10 border-l-4 border-primary p-6 rounded-xl flex items-center justify-between">
+<div class="flex items-center gap-4">
+<div class="w-14 h-14 rounded-full overflow-hidden hairline-border">
+<img class="w-full h-full object-cover" data-alt="close up headshot of a professional African male teacher in a light blue shirt, warm academic environment lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDGsed3SIgluwWrNcw9gHlWjddpJ8Wb3iTfFByn6F9Eg987U5WUCeedTJ4l9v0OMTp9s2o74bMmHTPqHs81Ly8xQ9AMmOc5qpC5_l-Y3DOF1R2j2sqMKUJ0CpPiS0QGCS6q5qxJyBlMkIVlWOoQ03l7k7FW3_Vzh2glZGUIW-Y0GewExz8OcnaD-daXfzaQ2Z1gND92yjYPqvRzG3id2ZFuVlC-921609WhJD0A-ZyLRwT935rI46awvrMOB_f8cVwyAThxqjGZpfj0"/>
+</div>
+<div>
+<h4 class="text-lg font-bold text-primary">M. Jean-Paul MOKOKO</h4>
+<div class="flex items-center gap-3 mt-0.5">
+<span class="text-xs font-medium text-slate-600 flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">history_edu</span> Catégorie A1
+                                    </span>
+<span class="text-[10px] font-bold px-2 py-0.5 bg-green-100 text-green-700 rounded-full">DISPONIBLE</span>
+</div>
+</div>
+</div>
+<div class="text-right">
+<p class="text-[10px] font-bold text-slate-400 uppercase">Grille 2023-2024</p>
+<p class="text-sm font-semibold text-slate-700">Brazzaville, Secteur 2</p>
+</div>
+</div>
+<!-- Assignments Table -->
+<div class="bg-surface-container-lowest hairline-border rounded-xl overflow-hidden shadow-sm">
+<div class="p-6 border-b border-slate-100 flex items-center justify-between">
+<h3 class="text-sm font-bold text-on-surface">Grille des Affectations Actives</h3>
+<div class="flex gap-2">
+<span class="text-[10px] font-bold text-slate-400 uppercase mr-2">Filtres :</span>
+<button class="text-[10px] font-extrabold uppercase tracking-tight text-primary">Tous</button>
+<button class="text-[10px] font-extrabold uppercase tracking-tight text-slate-400">Secondaire</button>
+</div>
+</div>
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low/50">
+<th class="px-6 py-3 text-[10px] font-extrabold uppercase text-slate-500 tracking-wider">Matière / Discipline</th>
+<th class="px-6 py-3 text-[10px] font-extrabold uppercase text-slate-500 tracking-wider">Classe</th>
+<th class="px-6 py-3 text-[10px] font-extrabold uppercase text-slate-500 tracking-wider">Vol. Horaire</th>
+<th class="px-6 py-3 text-[10px] font-extrabold uppercase text-slate-500 tracking-wider">Status</th>
+<th class="px-6 py-3 text-[10px] font-extrabold uppercase text-slate-500 tracking-wider text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-100">
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded bg-blue-50 text-blue-600 flex items-center justify-center font-bold text-xs">MA</div>
+<span class="text-sm font-semibold">Mathématiques Générales</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="text-sm font-medium text-slate-600 bg-slate-100 px-2 py-1 rounded">2nde C1</span>
+</td>
+<td class="px-6 py-4">
+<span class="text-sm font-bold text-on-surface">6h / sem</span>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-1.5 text-xs font-bold text-primary">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+                                            Principal
+                                        </div>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="p-2 hover:bg-slate-200 rounded-lg transition-colors text-slate-400 hover:text-slate-700">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+</button>
+<button class="p-2 hover:bg-red-50 rounded-lg transition-colors text-slate-400 hover:text-error">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+</button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded bg-indigo-50 text-indigo-600 flex items-center justify-center font-bold text-xs">GE</div>
+<span class="text-sm font-semibold">Géométrie Descriptive</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="text-sm font-medium text-slate-600 bg-slate-100 px-2 py-1 rounded">1ère D2</span>
+</td>
+<td class="px-6 py-4">
+<span class="text-sm font-bold text-on-surface">4h / sem</span>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-1.5 text-xs font-bold text-slate-400">
+<span class="w-1.5 h-1.5 rounded-full bg-slate-300"></span>
+                                            Standard
+                                        </div>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="p-2 hover:bg-slate-200 rounded-lg transition-colors text-slate-400 hover:text-slate-700">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+</button>
+<button class="p-2 hover:bg-red-50 rounded-lg transition-colors text-slate-400 hover:text-error">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+</button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded bg-amber-50 text-amber-600 flex items-center justify-center font-bold text-xs">AR</div>
+<span class="text-sm font-semibold">Arithmétique Avancée</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="text-sm font-medium text-slate-600 bg-slate-100 px-2 py-1 rounded">Terminale C</span>
+</td>
+<td class="px-6 py-4">
+<span class="text-sm font-bold text-on-surface">11h / sem</span>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-1.5 text-xs font-bold text-slate-400">
+<span class="w-1.5 h-1.5 rounded-full bg-slate-300"></span>
+                                            Spécialité
+                                        </div>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="p-2 hover:bg-slate-200 rounded-lg transition-colors text-slate-400 hover:text-slate-700">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+</button>
+<button class="p-2 hover:bg-red-50 rounded-lg transition-colors text-slate-400 hover:text-error">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+<div class="p-6 bg-slate-50 border-t border-slate-100 flex justify-between items-center">
+<span class="text-[10px] font-extrabold uppercase text-slate-400 tracking-wider">Fin de la grille active</span>
+<div class="flex items-center gap-2">
+<span class="text-sm font-bold text-slate-400">Total :</span>
+<span class="text-sm font-bold text-error">21 Heures / semaine</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer-style Info Banner (Asymmetric Layout) -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-12 pb-12">
+<div class="bg-surface-container-highest/20 p-6 rounded-xl hairline-border flex gap-4">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">info</span>
+<div>
+<h5 class="text-xs font-bold uppercase tracking-widest text-slate-700 mb-2">Règlements Ministériels (Congo)</h5>
+<p class="text-xs text-slate-500 leading-relaxed">Conformément à la circulaire n°042/MEPSA, la charge horaire hebdomadaire d'un enseignant certifié ne doit pas excéder 18 heures, sauf dérogation spéciale accordée par l'inspection académique de la zone de Brazzaville.</p>
+</div>
+</div>
+<div class="bg-secondary-container/10 p-6 rounded-xl hairline-border flex gap-4">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">help</span>
+<div>
+<h5 class="text-xs font-bold uppercase tracking-widest text-slate-700 mb-2">Assistance Module C15</h5>
+<p class="text-xs text-slate-500 leading-relaxed">En cas d'erreur sur les matières disponibles, veuillez contacter l'administrateur système ou consulter le guide de configuration des programmes scolaires nationaux.</p>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Contextual FAB (Only on relevant pages) -->
+<button class="fixed bottom-8 right-8 w-14 h-14 bg-primary text-white rounded-full shadow-lg flex items-center justify-center hover:scale-105 active:scale-95 transition-all z-50">
+<span class="material-symbols-outlined text-3xl">add_task</span>
+</button>
+</body></html>

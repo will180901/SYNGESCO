@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+
+<html lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SYNGESCO - Actualités Établissement</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-background": "#131d24",
+                    "surface-container-high": "#dfe9f4",
+                    "on-primary": "#ffffff",
+                    "on-secondary-container": "#4e627e",
+                    "surface-container-low": "#ecf5ff",
+                    "primary-fixed": "#d3e4ff",
+                    "on-error-container": "#93000a",
+                    "surface-variant": "#dae4ef",
+                    "on-primary-fixed-variant": "#004882",
+                    "on-error": "#ffffff",
+                    "inverse-primary": "#a2c9ff",
+                    "outline": "#727782",
+                    "inverse-surface": "#28313a",
+                    "primary": "#115ea2",
+                    "on-secondary": "#ffffff",
+                    "error-container": "#ffdad6",
+                    "secondary-container": "#cadeff",
+                    "on-secondary-fixed-variant": "#344863",
+                    "background": "#f6f9ff",
+                    "tertiary-fixed-dim": "#f9bc4b",
+                    "surface": "#f6f9ff",
+                    "inverse-on-surface": "#e8f2fd",
+                    "tertiary-fixed": "#ffdeaa",
+                    "on-tertiary": "#ffffff",
+                    "tertiary-container": "#9a6c00",
+                    "on-surface": "#131d24",
+                    "secondary": "#4b607c",
+                    "on-tertiary-container": "#fffbff",
+                    "surface-bright": "#f6f9ff",
+                    "on-primary-fixed": "#001c38",
+                    "surface-dim": "#d1dbe6",
+                    "secondary-fixed-dim": "#b3c8e8",
+                    "surface-container-highest": "#dae4ef",
+                    "on-tertiary-fixed-variant": "#5f4100",
+                    "primary-container": "#3777bd",
+                    "on-tertiary-fixed": "#271900",
+                    "tertiary": "#7a5500",
+                    "primary-fixed-dim": "#a2c9ff",
+                    "outline-variant": "#c1c7d2",
+                    "on-surface-variant": "#414751",
+                    "on-secondary-fixed": "#041c35",
+                    "surface-tint": "#1660a5",
+                    "secondary-fixed": "#d3e4ff",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-container": "#e5effa",
+                    "on-primary-container": "#fdfcff",
+                    "error": "#ba1a1a"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "fontFamily": {
+                    "headline": ["Plus Jakarta Sans"],
+                    "body": ["Plus Jakarta Sans"],
+                    "label": ["Plus Jakarta Sans"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .grain-overlay {
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+            opacity: 0.03;
+            pointer-events: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background min-h-screen font-body relative">
+<div class="fixed inset-0 grain-overlay z-[100]"></div>
+<!-- Top Navigation Bar -->
+<header class="fixed top-0 w-full z-50 bg-white/80 backdrop-blur-md border-b-[0.5px] border-slate-200 flex justify-between items-center px-4 h-16 w-full">
+<div class="flex items-center gap-3">
+<button class="flex items-center justify-center w-10 h-10 rounded-lg hover:bg-slate-100/50 transition-all">
+<span class="material-symbols-outlined text-primary">arrow_back</span>
+</button>
+<div>
+<h1 class="text-xl font-bold tracking-tight text-blue-900 leading-none">Actualités</h1>
+<p class="text-[10px] font-semibold uppercase tracking-[0.05em] text-slate-500">République du Congo</p>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<button class="w-10 h-10 flex items-center justify-center rounded-lg hover:bg-slate-100/50 transition-transform active:scale-95">
+<span class="material-symbols-outlined text-blue-700">notifications</span>
+</button>
+<div class="w-8 h-8 rounded-full bg-primary-container flex items-center justify-center overflow-hidden border-[0.5px] border-outline-variant">
+<img class="w-full h-full object-cover" data-alt="portrait of a professional woman with a friendly smile, soft natural lighting, office background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuARPJG9UJ0CFJvjrYWySGyRysIkbWaLyp1Pk3WwH1PjJ8HVYJ8haoyCiYhXKAG-mhpnzXdyw3uMdclsveb6WFafBtCpDVkLotF6Zw65_2k1olzpqi4HljgajvGGR94NoYUQA6NNXC2-ralt5U44Sd9BFNI_Gtf557MHsXx85YsHLXymjTBJK5FdONIgxntytL5KXeB7bCMIJ2T41qRXkVq3jr6fnpblOB_U_HiLDyTgP8hopOXUtNFsvYIYx91hD8oZOO1v3SknxLCy"/>
+</div>
+</div>
+</header>
+<main class="pt-20 pb-8 px-4 max-w-2xl mx-auto">
+<!-- Content Focus Hero -->
+<section class="mb-8">
+<div class="relative rounded-xl overflow-hidden h-48 mb-6 border-[0.5px] border-outline-variant">
+<img class="w-full h-full object-cover" data-alt="modern airy school building facade with large glass windows reflecting blue sky and Congolese national colors integrated into architecture" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA3XlN1gZLHJuAocpaoLoL84h2IuJ0pX8B6_N5CNVG5MYx1V3QMUUeWqxLUSGjRhVCIAlBK0uHKlTmnGNwouU2LEbSYnA_ThOfsTc1CxplurQVa6T0mvZfCdJcKdDBpOvtAMMmZIeHaqOktY0HSOVFFtfw0LsO439ggEjAlrQwiZcHdxV5FaKPzIDmS_PFKdy9GsMzOZ1dXqVr4uONHICF6edlPtincD-93DdphdlSFB2X_9frnUuxhWuVc_q9jGIa0Pe97G2z_Ktsl"/>
+<div class="absolute inset-0 bg-gradient-to-t from-blue-900/80 to-transparent"></div>
+<div class="absolute bottom-4 left-4 right-4">
+<span class="bg-blue-600 text-white text-[10px] font-semibold px-2 py-1 rounded mb-2 inline-block uppercase tracking-wider">À la une</span>
+<h2 class="text-white text-lg font-bold leading-tight">Calendrier des examens d'État 2024 : Les dates officielles publiées par le Ministère.</h2>
+</div>
+</div>
+<!-- Horizontal Filter Scroll -->
+<div class="flex gap-2 overflow-x-auto pb-4 no-scrollbar">
+<button class="whitespace-nowrap px-5 py-2 rounded-full bg-primary text-white text-sm font-semibold shadow-sm">Tous</button>
+<button class="whitespace-nowrap px-5 py-2 rounded-full bg-surface-container-lowest border-[0.5px] border-outline-variant text-slate-600 text-sm font-medium hover:bg-surface-container-low transition-colors">Établissement</button>
+<button class="whitespace-nowrap px-5 py-2 rounded-full bg-surface-container-lowest border-[0.5px] border-outline-variant text-slate-600 text-sm font-medium hover:bg-surface-container-low transition-colors">Ministère</button>
+<button class="whitespace-nowrap px-5 py-2 rounded-full bg-surface-container-lowest border-[0.5px] border-outline-variant text-slate-600 text-sm font-medium hover:bg-surface-container-low transition-colors">Circulaires</button>
+</div>
+</section>
+<!-- Feed List -->
+<div class="space-y-4">
+<!-- Feed Item 1: New Institution News -->
+<article class="bg-surface-container-lowest border-[0.5px] border-outline-variant rounded-xl p-4 flex gap-4 transition-transform active:scale-[0.99]">
+<div class="flex-1">
+<div class="flex items-center gap-2 mb-2">
+<span class="bg-blue-50 text-blue-700 text-[10px] font-bold px-2 py-0.5 rounded border-[0.5px] border-blue-200 uppercase tracking-tighter">Établissement</span>
+<div class="flex items-center gap-1 text-primary animate-pulse">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">fiber_new</span>
+<span class="text-[10px] font-bold uppercase tracking-widest">Nouveau</span>
+</div>
+</div>
+<h3 class="text-blue-900 font-bold leading-snug mb-1">Réunion Parents-Professeurs - Trimestre 2</h3>
+<p class="text-on-surface-variant text-xs line-clamp-2 mb-3 leading-relaxed">Nous invitons tous les parents à la session de remise des livrets de notes qui se tiendra ce samedi à partir de 8h00 dans la grande salle...</p>
+<div class="flex items-center justify-between">
+<span class="text-[10px] font-medium text-slate-400">Il y a 2 heures • 14 Mars 2024</span>
+<button class="text-primary text-[10px] font-bold uppercase tracking-wider flex items-center gap-1">
+                            Lire plus <span class="material-symbols-outlined text-xs">chevron_right</span>
+</button>
+</div>
+</div>
+</article>
+<!-- Feed Item 2: Ministry Notice -->
+<article class="bg-surface-container-lowest border-[0.5px] border-outline-variant rounded-xl p-4 flex gap-4">
+<div class="flex-1">
+<div class="flex items-center gap-2 mb-2">
+<span class="bg-red-50 text-error text-[10px] font-bold px-2 py-0.5 rounded border-[0.5px] border-error-container uppercase tracking-tighter">Ministère</span>
+<span class="text-[10px] font-medium text-slate-400">Hier • 13 Mars 2024</span>
+</div>
+<h3 class="text-blue-900 font-bold leading-snug mb-1">Mise à jour des protocoles sanitaires scolaires</h3>
+<p class="text-on-surface-variant text-xs line-clamp-2 mb-3 leading-relaxed">Conformément aux nouvelles directives du Ministère de l'Enseignement Primaire, Secondaire et de l'Alphabétisation, de nouvelles mesures...</p>
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-1 text-[10px] font-semibold text-slate-500">
+<span class="material-symbols-outlined text-sm">attachment</span> 1 Document PDF
+                        </div>
+</div>
+</div>
+<div class="w-20 h-20 rounded-lg bg-slate-100 flex-shrink-0 overflow-hidden border-[0.5px] border-outline-variant">
+<img class="w-full h-full object-cover" data-alt="formal document with official seal and signature resting on a dark wood desk with professional lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB-KrGhD_FzAR7pXU4QUzqiLrLCEeFJlbNT9gywOjGbQQn5m9hwPJvdTxCy1XA-CiE1aSR3SDeTNItupqYuNcrCh9YvHY5hhxx9LRwQT0W9xrEa5ET8-4HOgtvlvj969ZNGSG5Nv9sCF0EFL0t4-9iicLScZjJbjSqrqbxkTYOv1De8wKPX6JAZBc6ZoBLMbcvJLZEc0c-E_Dl2kyyl_wNOBMPXvTod_Ua-TLLnd_-iS8bR9_VDMCwPlDEvckn38b75rtPs_ivy9dh6"/>
+</div>
+</article>
+<!-- Feed Item 3: Circular -->
+<article class="bg-surface-container-lowest border-[0.5px] border-outline-variant rounded-xl p-4">
+<div class="flex items-center gap-2 mb-2">
+<span class="bg-blue-50 text-blue-700 text-[10px] font-bold px-2 py-0.5 rounded border-[0.5px] border-blue-200 uppercase tracking-tighter">Circulaire</span>
+<span class="text-[10px] font-medium text-slate-400">12 Mars 2024</span>
+</div>
+<h3 class="text-blue-900 font-bold leading-snug mb-2">Organisation de la semaine culturelle et sportive</h3>
+<div class="grid grid-cols-2 gap-2 mb-3">
+<div class="h-24 rounded-lg overflow-hidden border-[0.5px] border-outline-variant">
+<img class="w-full h-full object-cover" data-alt="group of students in blue uniforms participating in an outdoor cultural event in Brazzaville, sunlight filtering through trees" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBn9CkncPKCNOD5nHBdmiK_dJeKSx1G4KjwdxLDS1akofgLhaMuuoVoNX6O-TAnoSocSaeIlv6JGZOY6pDn4NZd_y-tBvLmwzMeeBoUTJfjVdkeAKRKK9EaPmh_LXNYFuVxIbRNMh_XEnea-pkQeaHyhrpLWApySXmQAsAXMACt45M9qHZgj2lNx2ulqtvmQPi7AYnKWurczjaljCIpSSQiDD_lty358jmpWax2A5DH0gXA8vtzQ7htyQFPkWgAVfwE6-k1BfhZLFAv"/>
+</div>
+<div class="h-24 rounded-lg overflow-hidden border-[0.5px] border-outline-variant">
+<img class="w-full h-full object-cover" data-alt="outdoor school sports field with children playing soccer, dynamic motion blur, bright sunny day" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDP0g-M19tKSZhETX3pzf2WiOOVowB-eUhvDhKHaPKF7IGp8l6g-RpzahwkuY4ikKk2nbLoOe8Fj2jMbOMKDBhQdRZUa1-qM60ZditCF1Q23ZX4DEC9XXAoPGI2T95JX7X6sNoI7B0khqe0y48yUNOA0rs0U9MuixlviXLTh44Js6ozH7d4z4ZzUdbBjBcGX28sh-naStWGibkKUHvfwv_YbnT3tTLX2MMOp4ALXlqbu5vrtUSfOASgrjPJUH9URQMxNUPtZ5Rd97oe"/>
+</div>
+</div>
+<p class="text-on-surface-variant text-xs mb-3">La semaine prochaine sera dédiée aux activités parascolaires. Les cours seront suspendus les après-midi pour permettre aux clubs de s'exprimer...</p>
+<div class="pt-3 border-t-[0.5px] border-slate-100 flex justify-between items-center">
+<div class="flex -space-x-2">
+<div class="w-6 h-6 rounded-full border-2 border-white bg-slate-200 overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="smiling african man profile photo" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBDnuv81E1bNICDzfuJIsWkYv3TgnhsDqT7Vs2ni5Kqd98BOUZ45TN1SmmUqrH2lRNrymSRjI3JaZtVh1smcP063fWlbFGn57zDWVknvMU2rqZQsYy8ZhcPon_f6WPeqqEwZH3mEJugvLh7hdZKLGzR-st8RakyytQ3paWBMqdI1Qaw3RKXSOthRz-G_fxQHpUhFNEYdsAlluPQAH36wSuOn1IxM-DJmRRfKU43S9WnZnfT4Bc_SinXSiVKcgdWggK63USBhucYcXJQ"/>
+</div>
+<div class="w-6 h-6 rounded-full border-2 border-white bg-slate-200 overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="portrait of a young african woman" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDBpFtAbU5TrdpmVrRmW3nkTVuhshhcqQjyaGyFcqRsphfAgWz8mW3nWzs3a2grFAePryA2GH3VNJo-0nnKQSrrwwrS5aBg2BUF0R2v3YosgWNSLlTeZVKu7HwO3Z0s2946wVT8LkPVFsSRdfwFMrIe_rU7mpaeczuWSr159TSkrosMHdMVeVqol7i5VLM8shoxFZKNE4yT4KYajH_YQIQNravmMdDG2jz0i4RJnHqBcKD_8n3GGFsnvYO_kOcZKnCFhSqnq5u8Ah0N"/>
+</div>
+<div class="w-6 h-6 rounded-full border-2 border-white bg-blue-100 flex items-center justify-center text-[8px] font-bold text-blue-600">+12</div>
+</div>
+<span class="text-[10px] text-slate-500 font-medium">124 vues</span>
+</div>
+</article>
+<!-- Feed Item 4: Institution News (Old) -->
+<article class="bg-surface-container-lowest border-[0.5px] border-outline-variant rounded-xl p-4 flex gap-4">
+<div class="flex-1">
+<div class="flex items-center gap-2 mb-2">
+<span class="bg-blue-50 text-blue-700 text-[10px] font-bold px-2 py-0.5 rounded border-[0.5px] border-blue-200 uppercase tracking-tighter">Établissement</span>
+<span class="text-[10px] font-medium text-slate-400">10 Mars 2024</span>
+</div>
+<h3 class="text-blue-900 font-bold leading-snug mb-1">Travaux de maintenance du laboratoire de chimie</h3>
+<p class="text-on-surface-variant text-xs line-clamp-2 leading-relaxed">L'accès au laboratoire sera restreint pendant une durée de 48 heures pour renouvellement des équipements...</p>
+</div>
+</article>
+</div>
+<!-- Floating Action Button - Contextual for Requests/Feedback -->
+<button class="fixed bottom-6 right-6 w-14 h-14 bg-primary text-white rounded-full shadow-lg flex items-center justify-center hover:scale-105 active:scale-95 transition-all z-40">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">add</span>
+</button>
+</main>
+<!-- Bottom Nav Bar - Mapped from JSON -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center px-2 py-3 pb-safe bg-white/80 backdrop-blur-md border-t-[0.5px] border-slate-200 z-50">
+<a class="flex flex-col items-center justify-center bg-blue-50 text-blue-700 rounded-lg p-2 transition-all scale-95" href="#">
+<span class="material-symbols-outlined" data-icon="newspaper">newspaper</span>
+<span class="text-[9px] font-semibold uppercase tracking-[0.05em] mt-1">Feed</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-400 p-2 hover:text-blue-600 transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="school">school</span>
+<span class="text-[9px] font-semibold uppercase tracking-[0.05em] mt-1">Portal</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-400 p-2 hover:text-blue-600 transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="description">description</span>
+<span class="text-[9px] font-semibold uppercase tracking-[0.05em] mt-1">Requests</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-400 p-2 hover:text-blue-600 transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="text-[9px] font-semibold uppercase tracking-[0.05em] mt-1">Profile</span>
+</a>
+</nav>
+</body></html>

@@ -1,0 +1,1006 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CG-08 — Feedback & Communication · SYNGESCO Design System</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --syn-blue-50:#EFF4FB;--syn-blue-100:#D6E4F5;--syn-blue-200:#ADC9EB;
+  --syn-blue-300:#7AABDF;--syn-blue-400:#4A87CE;--syn-blue-500:#2563B8;
+  --syn-blue-600:#1A4FA0;--syn-blue-700:#1A3A6C;--syn-blue-800:#122A52;--syn-blue-900:#0B1C38;
+  --syn-gray-50:#F7F9FC;--syn-gray-100:#EDF1F7;--syn-gray-200:#D8E2ED;
+  --syn-gray-300:#B8C9DB;--syn-gray-400:#8A9BB0;--syn-gray-500:#6B7A8D;
+  --syn-gray-600:#4A5568;--syn-gray-700:#3A4A5E;--syn-gray-800:#1E2D42;--syn-gray-900:#0F1724;
+  --syn-success-bg:#EDF7F1;--syn-success-border:#A8D5B8;--syn-success-text:#2D7A4F;--syn-success-main:#2D7A4F;
+  --syn-error-bg:#FAEAEA;--syn-error-border:#E8AAAA;--syn-error-text:#B44343;--syn-error-main:#B44343;
+  --syn-warning-bg:#FEF6E8;--syn-warning-border:#F0C878;--syn-warning-text:#B5752A;--syn-warning-main:#B5752A;
+  --syn-info-bg:#EFF4FB;--syn-info-border:#ADC9EB;--syn-info-text:#2563B8;--syn-info-main:#2563B8;
+  --syn-bg-page:#F0F4F8;--syn-bg-surface:#FFFFFF;--syn-bg-elevated:#FFFFFF;
+  --syn-bg-sunken:#EDF1F7;--syn-bg-glass:rgba(255,255,255,0.72);--syn-bg-overlay:rgba(15,23,36,0.52);
+  --syn-text-primary:#0F1724;--syn-text-secondary:#3A4A5E;--syn-text-tertiary:#6B7A8D;
+  --syn-text-placeholder:#8A9BB0;--syn-text-disabled:#B8C9DB;--syn-text-inverse:#FFFFFF;
+  --syn-text-accent:#2563B8;--syn-text-accent-mid:#4A87CE;
+  --syn-border-subtle:#EDF1F7;--syn-border-default:#D8E2ED;--syn-border-strong:#B8C9DB;
+  --syn-border-accent:#4A87CE;--syn-border-focus:#4A87CE;
+  --syn-accent:#4A87CE;--syn-accent-hover:#2563B8;--syn-accent-active:#1A4FA0;
+  --syn-accent-subtle:#EFF4FB;--syn-accent-mid:#2563B8;--syn-accent-text:#FFFFFF;
+  --syn-glass-blur:blur(14px) saturate(1.4);--syn-glass-border:rgba(255,255,255,0.30);
+  --syn-radius-xs:4px;--syn-radius-sm:6px;--syn-radius-md:8px;--syn-radius-lg:10px;--syn-radius-xl:12px;
+  --syn-dur-fast:150ms;--syn-dur-normal:200ms;--syn-timing:linear;
+  --grain-url:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='256' height='256' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  --grain-op-btn:0.17;--grain-op-card:0.055;--grain-op-bg:0.028;
+}
+[data-theme="dark"] {
+  --syn-bg-page:#0D1117;--syn-bg-surface:#161B22;--syn-bg-elevated:#1C2230;
+  --syn-bg-sunken:#0A0E14;--syn-bg-glass:rgba(22,27,34,0.78);--syn-bg-overlay:rgba(0,0,0,0.72);
+  --syn-text-primary:#E6EDF3;--syn-text-secondary:#8B949E;--syn-text-tertiary:#6E7681;
+  --syn-text-placeholder:#484F58;--syn-text-disabled:#30363D;--syn-text-inverse:#0D1117;
+  --syn-text-accent:#7AABDF;--syn-text-accent-mid:#4A87CE;
+  --syn-border-subtle:#21262D;--syn-border-default:#30363D;--syn-border-strong:#484F58;
+  --syn-border-accent:#4A87CE;--syn-border-focus:#7AABDF;
+  --syn-accent:#4A87CE;--syn-accent-hover:#7AABDF;--syn-accent-active:#2563B8;
+  --syn-accent-subtle:rgba(26,58,108,0.35);--syn-accent-mid:#2563B8;--syn-accent-text:#FFFFFF;
+  --syn-glass-border:rgba(255,255,255,0.07);
+  --syn-success-bg:rgba(45,122,79,0.12);--syn-success-border:#1A5C32;--syn-success-text:#4ADE80;
+  --syn-error-bg:rgba(180,67,67,0.12);--syn-error-border:#5C1A1A;--syn-error-text:#F87171;
+  --syn-warning-bg:rgba(181,117,42,0.12);--syn-warning-border:#5C3A0D;--syn-warning-text:#FBBF24;
+  --syn-info-bg:rgba(37,99,184,0.12);--syn-info-border:#4A87CE;--syn-info-text:#7AABDF;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{font-size:16px;scroll-behavior:smooth}
+body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-size:13px;line-height:1.6;color:var(--syn-text-primary);background:var(--syn-bg-page);transition:background var(--syn-dur-normal) var(--syn-timing),color var(--syn-dur-normal) var(--syn-timing)}
+body::after{content:'';position:fixed;inset:0;background-image:var(--grain-url);background-size:256px 256px;background-repeat:repeat;opacity:var(--grain-op-bg);pointer-events:none;z-index:0;mix-blend-mode:multiply}
+[data-theme="dark"] body::after{mix-blend-mode:screen;opacity:calc(var(--grain-op-bg)*1.8)}
+a{color:inherit;text-decoration:none}
+.navbar{position:fixed;top:0;left:0;right:0;height:52px;background:var(--syn-bg-glass);backdrop-filter:var(--syn-glass-blur);-webkit-backdrop-filter:var(--syn-glass-blur);border-bottom:0.5px solid var(--syn-border-default);display:flex;align-items:center;padding:0 24px;z-index:200}
+.navbar::after{content:'';position:absolute;inset:0;background-image:var(--grain-url);background-size:256px 256px;opacity:calc(var(--grain-op-card)*0.8);mix-blend-mode:overlay;pointer-events:none}
+[data-theme="dark"] .navbar::after{mix-blend-mode:screen}
+.nav-back{font-size:12px;color:var(--syn-text-tertiary);display:flex;align-items:center;gap:5px}
+.nav-back svg{width:14px;height:14px;stroke:currentColor;stroke-width:1.5;fill:none}
+.nav-sep{width:0.5px;height:16px;background:var(--syn-border-default);margin:0 12px}
+.nav-pill{font-size:10px;font-weight:500;background:var(--syn-accent-subtle);color:var(--syn-text-accent-mid);border:0.5px solid var(--syn-info-border);border-radius:var(--syn-radius-xs);padding:2px 8px}
+.nav-title{font-size:13px;font-weight:600;color:var(--syn-text-primary)}
+.ns{flex:1}
+.toggle-wrap{display:flex;align-items:center;gap:8px}
+.toggle-label{font-size:11px;color:var(--syn-text-tertiary)}
+.toggle-btn{width:40px;height:22px;background:var(--syn-bg-sunken);border:0.5px solid var(--syn-border-default);border-radius:99px;cursor:pointer;position:relative;transition:background var(--syn-dur-normal) var(--syn-timing);outline:none}
+.toggle-btn::before{content:'';position:absolute;top:3px;left:3px;width:14px;height:14px;border-radius:50%;background:var(--syn-accent);transition:transform var(--syn-dur-fast) var(--syn-timing)}
+[data-theme="dark"] .toggle-btn::before{transform:translateX(18px)}
+.layout{display:flex;padding-top:52px;min-height:100vh;position:relative;z-index:1}
+.sidebar{width:208px;flex-shrink:0;position:fixed;top:52px;left:0;bottom:0;overflow-y:auto;scrollbar-width:thin;padding:24px 12px;background:var(--syn-bg-glass);backdrop-filter:var(--syn-glass-blur);-webkit-backdrop-filter:var(--syn-glass-blur);border-right:0.5px solid var(--syn-border-default)}
+.sidebar::after{content:'';position:absolute;inset:0;background-image:var(--grain-url);background-size:256px 256px;opacity:calc(var(--grain-op-card)*1.1);mix-blend-mode:overlay;pointer-events:none}
+[data-theme="dark"] .sidebar::after{mix-blend-mode:screen}
+.sb-group-label{font-size:10px;font-weight:500;color:var(--syn-text-placeholder);letter-spacing:0.07em;text-transform:uppercase;padding:0 8px;margin:20px 0 6px}
+.sb-group-label:first-child{margin-top:0}
+.sb-item{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:var(--syn-radius-xs);font-size:12px;color:var(--syn-text-secondary);transition:background var(--syn-dur-fast) var(--syn-timing),color var(--syn-dur-fast) var(--syn-timing);cursor:pointer}
+.sb-item:hover{background:var(--syn-accent-subtle);color:var(--syn-text-accent)}
+.sb-item.active{background:var(--syn-accent-subtle);color:var(--syn-accent);font-weight:500}
+.sb-num{width:16px;height:16px;border-radius:3px;background:var(--syn-accent-subtle);color:var(--syn-text-accent-mid);font-size:9px;font-weight:600;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.sb-item.active .sb-num{background:var(--syn-accent-mid);color:white}
+.content{flex:1;margin-left:208px;padding:40px 48px 80px;max-width:1000px}
+section{padding-top:8px;margin-bottom:56px;scroll-margin-top:72px}
+section:last-child{margin-bottom:0}
+.sec-header{display:flex;align-items:flex-start;gap:14px;margin-bottom:24px;padding-bottom:16px;border-bottom:0.5px solid var(--syn-border-subtle)}
+.sec-num{width:32px;height:32px;border-radius:var(--syn-radius-sm);background:var(--syn-accent);color:white;font-size:12px;font-weight:600;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px;position:relative;overflow:hidden}
+.sec-num::after{content:'';position:absolute;inset:0;background-image:var(--grain-url);background-size:128px 128px;opacity:var(--grain-op-btn);mix-blend-mode:overlay;pointer-events:none}
+[data-theme="dark"] .sec-num::after{mix-blend-mode:screen}
+.sec-title{font-size:18px;font-weight:600;color:var(--syn-text-primary);letter-spacing:-0.01em;margin-bottom:4px}
+.sec-desc{font-size:12.5px;color:var(--syn-text-secondary);line-height:1.6;max-width:620px}
+.prose{font-size:13px;color:var(--syn-text-secondary);line-height:1.7;margin-bottom:16px;max-width:680px}
+.prose strong{color:var(--syn-text-primary);font-weight:500}
+.subsec-title{font-size:13px;font-weight:600;color:var(--syn-text-primary);margin-bottom:12px;margin-top:24px}
+code{font-family:'Courier New',monospace;background:var(--syn-bg-sunken);padding:1px 5px;border-radius:3px;font-size:11px;color:var(--syn-text-accent-mid)}
+
+/* ── COMP CARD ── */
+.comp-card{background:var(--syn-bg-glass);backdrop-filter:var(--syn-glass-blur);-webkit-backdrop-filter:var(--syn-glass-blur);border:0.5px solid var(--syn-border-default);border-radius:var(--syn-radius-md);overflow:hidden;margin-bottom:12px;position:relative}
+.comp-card::after{content:'';position:absolute;inset:0;background-image:var(--grain-url);background-size:256px 256px;opacity:var(--grain-op-card);mix-blend-mode:overlay;pointer-events:none}
+[data-theme="dark"] .comp-card::after{mix-blend-mode:screen}
+.comp-header{padding:10px 16px;border-bottom:0.5px solid var(--syn-border-subtle);background:var(--syn-bg-sunken);font-size:11px;font-weight:500;color:var(--syn-text-tertiary);display:flex;align-items:center;justify-content:space-between;letter-spacing:0.04em}
+.comp-body{padding:20px}
+
+/* ═══════════════════════════
+   TOAST SYSTEM
+═══════════════════════════ */
+#toast-container{
+  position:fixed;top:68px;left:50%;transform:translateX(-50%);
+  z-index:500;display:flex;flex-direction:column;gap:8px;
+  pointer-events:none;align-items:center;min-width:320px;
+}
+.toast{
+  pointer-events:all;min-width:320px;max-width:420px;
+  padding:12px 14px;border-radius:var(--syn-radius-md);
+  background:var(--syn-bg-glass);
+  backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);
+  border:0.5px solid;
+  display:flex;align-items:flex-start;gap:10px;
+  transform:translateY(-20px);opacity:0;
+  transition:transform var(--syn-dur-normal) var(--syn-timing),opacity var(--syn-dur-normal) var(--syn-timing);
+  position:relative;overflow:hidden;
+}
+.toast::after{
+  content:'';position:absolute;inset:0;
+  background-image:var(--grain-url);background-size:128px 128px;
+  opacity:calc(var(--grain-op-card)*1.6);mix-blend-mode:overlay;pointer-events:none;border-radius:inherit;
+}
+[data-theme="dark"] .toast::after{mix-blend-mode:screen}
+.toast.show{transform:translateY(0);opacity:1}
+.toast.hide{transform:translateY(-20px);opacity:0}
+.toast-success{border-color:var(--syn-success-border)}
+.toast-error{border-color:var(--syn-error-border)}
+.toast-warning{border-color:var(--syn-warning-border)}
+.toast-info{border-color:var(--syn-info-border)}
+.toast-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0;margin-top:4px}
+.toast-body{flex:1;position:relative;z-index:1}
+.toast-title{font-size:12px;font-weight:600;color:var(--syn-text-primary);line-height:1.3}
+.toast-desc{font-size:11px;color:var(--syn-text-secondary);margin-top:2px;line-height:1.4}
+.toast-action{font-size:11px;font-weight:500;color:var(--syn-text-accent-mid);margin-top:6px;cursor:pointer;text-decoration:underline}
+.toast-close{
+  width:20px;height:20px;border-radius:3px;border:none;background:none;
+  cursor:pointer;color:var(--syn-text-tertiary);display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;margin-top:0;transition:background var(--syn-dur-fast) var(--syn-timing);position:relative;z-index:1;
+}
+.toast-close:hover{background:var(--syn-bg-sunken);color:var(--syn-text-primary)}
+.toast-close svg{width:12px;height:12px;stroke:currentColor;stroke-width:2;fill:none}
+.toast-progress{
+  position:absolute;bottom:0;left:0;
+  height:2px;border-radius:0 0 0 var(--syn-radius-md);
+  transition:width 4s linear;width:100%;
+}
+.toast-success .toast-progress{background:var(--syn-success-main)}
+.toast-error .toast-progress{background:var(--syn-error-main)}
+.toast-warning .toast-progress{background:var(--syn-warning-main)}
+.toast-info .toast-progress{background:var(--syn-info-main)}
+
+/* Toast static display (for documentation) */
+.toast-static{
+  padding:12px 14px;border-radius:var(--syn-radius-md);
+  background:var(--syn-bg-glass);
+  backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);
+  border:0.5px solid;display:flex;align-items:flex-start;gap:10px;
+  margin-bottom:8px;position:relative;overflow:hidden;
+}
+.toast-static::after{content:'';position:absolute;inset:0;background-image:var(--grain-url);background-size:128px 128px;opacity:calc(var(--grain-op-card)*1.4);mix-blend-mode:overlay;pointer-events:none}
+[data-theme="dark"] .toast-static::after{mix-blend-mode:screen}
+
+/* ═══════════════════════════
+   ALERTES INLINE
+═══════════════════════════ */
+.alert{
+  padding:12px 14px;border-radius:var(--syn-radius-sm);
+  border:0.5px solid;display:flex;align-items:flex-start;gap:10px;
+  margin-bottom:8px;position:relative;overflow:hidden;
+}
+.alert-success{background:var(--syn-success-bg);border-color:var(--syn-success-border)}
+.alert-error{background:var(--syn-error-bg);border-color:var(--syn-error-border)}
+.alert-warning{background:var(--syn-warning-bg);border-color:var(--syn-warning-border)}
+.alert-info{background:var(--syn-info-bg);border-color:var(--syn-info-border)}
+.alert-icon{width:16px;height:16px;flex-shrink:0;margin-top:1px}
+.alert-icon svg{width:100%;height:100%;stroke:currentColor;stroke-width:1.5;fill:none}
+.alert-success .alert-icon{color:var(--syn-success-text)}
+.alert-error .alert-icon{color:var(--syn-error-text)}
+.alert-warning .alert-icon{color:var(--syn-warning-text)}
+.alert-info .alert-icon{color:var(--syn-info-text)}
+.alert-body{flex:1}
+.alert-title{font-size:12px;font-weight:600;margin-bottom:2px}
+.alert-success .alert-title{color:var(--syn-success-text)}
+.alert-error .alert-title{color:var(--syn-error-text)}
+.alert-warning .alert-title{color:var(--syn-warning-text)}
+.alert-info .alert-title{color:var(--syn-info-text)}
+.alert-desc{font-size:11.5px;color:var(--syn-text-secondary);line-height:1.5}
+.alert-action{font-size:11px;font-weight:500;margin-top:6px;cursor:pointer}
+.alert-success .alert-action{color:var(--syn-success-text)}
+.alert-error .alert-action{color:var(--syn-error-text)}
+.alert-warning .alert-action{color:var(--syn-warning-text)}
+.alert-info .alert-action{color:var(--syn-info-text)}
+.alert-dismiss{
+  width:18px;height:18px;border-radius:3px;border:none;background:none;
+  cursor:pointer;color:var(--syn-text-tertiary);display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;transition:background var(--syn-dur-fast) var(--syn-timing);
+}
+.alert-dismiss:hover{background:rgba(0,0,0,0.08)}
+.alert-dismiss svg{width:10px;height:10px;stroke:currentColor;stroke-width:2;fill:none}
+
+/* ═══════════════════════════
+   MODAL
+═══════════════════════════ */
+.modal-overlay{
+  position:fixed;inset:0;z-index:400;
+  background:var(--syn-bg-overlay);
+  display:none;align-items:center;justify-content:center;padding:20px;
+  backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);
+}
+.modal-overlay.open .modal-panel{
+  animation:modal-in var(--syn-dur-normal) var(--syn-timing) forwards;
+}
+@keyframes modal-in{
+  from{opacity:0;transform:scale(0.96) translateY(-8px)}
+  to{opacity:1;transform:scale(1) translateY(0)}
+}
+@keyframes modal-out{
+  from{opacity:1;transform:scale(1)}
+  to{opacity:0;transform:scale(0.96)}
+}
+.modal-panel{
+  background:var(--syn-bg-surface);
+  border:0.5px solid var(--syn-border-default);
+  border-radius:var(--syn-radius-xl);
+  width:100%;overflow:hidden;position:relative;
+}
+.modal-sm{max-width:380px}
+.modal-md{max-width:520px}
+.modal-lg{max-width:720px}
+.modal-header{
+  padding:18px 20px 14px;border-bottom:0.5px solid var(--syn-border-subtle);
+  display:flex;align-items:flex-start;justify-content:space-between;gap:12px;
+}
+.modal-title{font-size:15px;font-weight:600;color:var(--syn-text-primary);letter-spacing:-0.01em}
+.modal-subtitle{font-size:12px;color:var(--syn-text-tertiary);margin-top:3px}
+.modal-close-btn{
+  width:28px;height:28px;border-radius:var(--syn-radius-xs);border:0.5px solid var(--syn-border-default);
+  background:var(--syn-bg-surface);color:var(--syn-text-tertiary);
+  display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;
+  transition:all var(--syn-dur-fast) var(--syn-timing);
+}
+.modal-close-btn:hover{background:var(--syn-bg-sunken);color:var(--syn-text-primary);border-color:var(--syn-border-strong)}
+.modal-close-btn svg{width:14px;height:14px;stroke:currentColor;stroke-width:1.5;fill:none}
+.modal-body{padding:20px}
+.modal-footer{
+  padding:14px 20px;border-top:0.5px solid var(--syn-border-subtle);
+  display:flex;align-items:center;justify-content:flex-end;gap:8px;
+  background:var(--syn-bg-sunken);
+}
+
+/* ═══════════════════════════
+   DRAWER
+═══════════════════════════ */
+.drawer-overlay{
+  position:fixed;inset:0;z-index:400;
+  background:var(--syn-bg-overlay);
+  display:none;
+  backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);
+}
+.drawer-panel{
+  position:absolute;top:0;right:0;bottom:0;
+  width:440px;max-width:90vw;
+  background:var(--syn-bg-surface);
+  border-left:0.5px solid var(--syn-border-default);
+  display:flex;flex-direction:column;
+  transform:translateX(100%);
+  transition:transform var(--syn-dur-normal) var(--syn-timing);
+}
+.drawer-overlay.open .drawer-panel{transform:translateX(0)}
+.drawer-header{
+  padding:18px 20px 14px;border-bottom:0.5px solid var(--syn-border-subtle);
+  display:flex;align-items:flex-start;justify-content:space-between;
+}
+.drawer-title{font-size:15px;font-weight:600;color:var(--syn-text-primary);letter-spacing:-0.01em}
+.drawer-subtitle{font-size:12px;color:var(--syn-text-tertiary);margin-top:3px}
+.drawer-body{flex:1;overflow-y:auto;padding:20px;scrollbar-width:thin}
+.drawer-footer{
+  padding:14px 20px;border-top:0.5px solid var(--syn-border-subtle);
+  display:flex;align-items:center;justify-content:flex-end;gap:8px;
+  background:var(--syn-bg-sunken);
+}
+
+/* ═══════════════════════════
+   BOUTONS (mini version)
+═══════════════════════════ */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-weight:500;border:none;cursor:pointer;border-radius:var(--syn-radius-xs);transition:background var(--syn-dur-fast) var(--syn-timing),border-color var(--syn-dur-fast) var(--syn-timing);position:relative;overflow:hidden;white-space:nowrap;outline:none;font-size:12px;padding:7px 14px}
+.btn::after{content:'';position:absolute;inset:0;background-image:var(--grain-url);background-size:128px 128px;opacity:0;mix-blend-mode:overlay;pointer-events:none}
+.btn-primary{background:var(--syn-accent);color:white}
+.btn-primary::after{opacity:var(--grain-op-btn)}
+[data-theme="dark"] .btn-primary::after{mix-blend-mode:screen}
+.btn-primary:hover{background:var(--syn-accent-hover)}
+.btn-ghost{background:transparent;color:var(--syn-text-secondary);border:0.5px solid var(--syn-border-strong)}
+.btn-ghost:hover{background:var(--syn-bg-sunken);border-color:var(--syn-border-accent);color:var(--syn-text-primary)}
+.btn-danger{background:var(--syn-error-main);color:white}
+.btn-danger::after{opacity:var(--grain-op-btn)}
+.btn-danger:hover{background:#9A3535}
+.btn:focus-visible{outline:2px solid var(--syn-border-focus);outline-offset:2px}
+
+/* ═══════════════════════════
+   LOADING STATES
+═══════════════════════════ */
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes shimmer{0%{background-position:-200% center}100%{background-position:200% center}}
+
+.spinner-sm{width:14px;height:14px;border:2px solid var(--syn-border-default);border-top-color:var(--syn-accent);border-radius:50%;animation:spin 600ms linear infinite;display:inline-block}
+.spinner-md{width:20px;height:20px;border:2px solid var(--syn-border-default);border-top-color:var(--syn-accent);border-radius:50%;animation:spin 600ms linear infinite;display:inline-block}
+.spinner-lg{width:28px;height:28px;border:2.5px solid var(--syn-border-default);border-top-color:var(--syn-accent);border-radius:50%;animation:spin 600ms linear infinite;display:inline-block}
+.spinner-white-sm{width:12px;height:12px;border:1.5px solid rgba(255,255,255,0.3);border-top-color:white;border-radius:50%;animation:spin 600ms linear infinite;display:inline-block}
+
+/* Progress bars */
+.prog-indeterminate{height:3px;background:var(--syn-border-default);border-radius:2px;overflow:hidden;position:relative}
+.prog-indeterminate::after{content:'';position:absolute;top:0;left:0;height:100%;width:40%;background:var(--syn-accent);border-radius:2px;animation:prog-slide 1.4s linear infinite}
+@keyframes prog-slide{0%{left:-40%}100%{left:100%}}
+
+.prog-determinate{height:3px;background:var(--syn-border-default);border-radius:2px;overflow:hidden}
+.prog-fill{height:100%;border-radius:2px;background:var(--syn-accent);transition:width 0.3s var(--syn-timing)}
+
+/* Skeleton */
+.skel{border-radius:3px;background:linear-gradient(90deg,var(--syn-border-subtle) 25%,var(--syn-border-default) 50%,var(--syn-border-subtle) 75%);background-size:200% 100%;animation:shimmer 1.4s linear infinite}
+
+/* Component overlay */
+.loading-overlay{
+  position:absolute;inset:0;
+  background:rgba(255,255,255,0.75);
+  backdrop-filter:blur(2px);
+  display:flex;align-items:center;justify-content:center;
+  border-radius:inherit;z-index:10;
+}
+[data-theme="dark"] .loading-overlay{background:rgba(22,27,34,0.75)}
+
+/* ═══ SPEC TABLE ═══ */
+.token-table{width:100%;border-collapse:collapse}
+.token-table th{font-size:10px;font-weight:500;color:var(--syn-text-tertiary);letter-spacing:0.06em;text-transform:uppercase;padding:6px 10px;border-bottom:0.5px solid var(--syn-border-default);text-align:left;background:var(--syn-bg-sunken)}
+.token-table td{padding:7px 10px;border-bottom:0.5px solid var(--syn-border-subtle);font-size:11.5px;vertical-align:middle}
+.token-table tr:hover td{background:var(--syn-accent-subtle)}
+.token-table tr:last-child td{border-bottom:none}
+.tok{font-family:'Courier New',monospace;font-size:11px;color:var(--syn-text-accent-mid)}
+
+/* ═══ RULES ═══ */
+.rule-block{padding:10px 14px;border-radius:var(--syn-radius-sm);font-size:12px;margin-bottom:6px;display:flex;align-items:flex-start;gap:10px}
+.rule-block::before{content:'';width:2.5px;min-height:16px;border-radius:2px;flex-shrink:0;margin-top:1px}
+.rule-block.forbidden{background:var(--syn-error-bg);color:var(--syn-error-text)}
+.rule-block.forbidden::before{background:var(--syn-error-main)}
+.rule-block.required{background:var(--syn-success-bg);color:var(--syn-success-text)}
+.rule-block.required::before{background:var(--syn-success-main)}
+.rule-block.warning{background:var(--syn-warning-bg);color:var(--syn-warning-text)}
+.rule-block.warning::before{background:var(--syn-warning-main)}
+.rule-title{font-weight:600}
+.rule-detail{font-size:11px;margin-top:2px;opacity:0.85}
+</style>
+</head>
+<body>
+
+<!-- TOAST CONTAINER (global, top-center) -->
+<div id="toast-container"></div>
+
+<!-- MODAL DEMO -->
+<div class="modal-overlay" id="modal-confirm" onclick="closeModalIfOverlay(event,'modal-confirm')">
+  <div class="modal-panel modal-md">
+    <div class="modal-header">
+      <div>
+        <div class="modal-title">Publier les bulletins — Confirmation</div>
+        <div class="modal-subtitle">Terminale A · 36 bulletins · Trimestre 2</div>
+      </div>
+      <button class="modal-close-btn" onclick="closeModal('modal-confirm')">
+        <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <div style="padding:12px 14px;background:var(--syn-info-bg);border:0.5px solid var(--syn-info-border);border-radius:var(--syn-radius-sm);font-size:12px;color:var(--syn-info-text)">
+          <strong>36 bulletins</strong> seront publiés et immédiatement visibles pour les parents et apprenants. Cette action est irréversible sans validation du directeur.
+        </div>
+        <div>
+          <div style="font-size:12px;font-weight:500;color:var(--syn-text-secondary);margin-bottom:8px">Récapitulatif</div>
+          <div style="display:flex;flex-direction:column;gap:5px">
+            <div style="display:flex;justify-content:space-between;font-size:12px"><span style="color:var(--syn-text-tertiary)">Classe</span><span style="font-weight:500">Terminale A</span></div>
+            <div style="display:flex;justify-content:space-between;font-size:12px"><span style="color:var(--syn-text-tertiary)">Période</span><span style="font-weight:500">Trimestre 2 · 2025–2026</span></div>
+            <div style="display:flex;justify-content:space-between;font-size:12px"><span style="color:var(--syn-text-tertiary)">Bulletins à publier</span><span style="font-weight:500;color:var(--syn-success-text)">36 / 36</span></div>
+            <div style="display:flex;justify-content:space-between;font-size:12px"><span style="color:var(--syn-text-tertiary)">Validé par</span><span style="font-weight:500">Directeur Kimba</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeModal('modal-confirm')">Annuler</button>
+      <button class="btn btn-primary" onclick="closeModal('modal-confirm');showToast('success','Bulletins publiés','36 bulletins Terminale A sont maintenant visibles.')">Publier les bulletins</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL DANGER -->
+<div class="modal-overlay" id="modal-danger" onclick="closeModalIfOverlay(event,'modal-danger')">
+  <div class="modal-panel modal-sm">
+    <div class="modal-header">
+      <div>
+        <div class="modal-title">Supprimer le compte</div>
+        <div class="modal-subtitle">Cette action est définitive et irréversible</div>
+      </div>
+      <button class="modal-close-btn" onclick="closeModal('modal-danger')">
+        <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <div style="padding:12px 14px;background:var(--syn-error-bg);border:0.5px solid var(--syn-error-border);border-radius:var(--syn-radius-sm);font-size:12px;color:var(--syn-error-text);margin-bottom:14px">
+        Le dossier de <strong>Ngoma Jean-Baptiste</strong> sera supprimé définitivement, incluant notes, bulletins et historique de paiement.
+      </div>
+      <div style="font-size:12px;color:var(--syn-text-secondary)">Saisissez <strong style="color:var(--syn-text-primary);font-family:'Courier New',monospace">SUPPRIMER</strong> pour confirmer :</div>
+      <input type="text" style="width:100%;margin-top:8px;padding:7px 10px;background:var(--syn-bg-surface);border:0.5px solid var(--syn-error-border);border-radius:var(--syn-radius-xs);font-family:'Plus Jakarta Sans',sans-serif;font-size:13px;color:var(--syn-text-primary);outline:none" placeholder="Saisir SUPPRIMER">
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeModal('modal-danger')">Annuler</button>
+      <button class="btn btn-danger" onclick="closeModal('modal-danger');showToast('error','Compte supprimé','Le dossier a été archivé définitivement.')">Supprimer définitivement</button>
+    </div>
+  </div>
+</div>
+
+<!-- DRAWER DEMO -->
+<div class="drawer-overlay" id="drawer-apprenant" onclick="closeDrawerIfOverlay(event,'drawer-apprenant')">
+  <div class="drawer-panel">
+    <div class="drawer-header">
+      <div>
+        <div class="drawer-title">Ngoma Jean-Baptiste</div>
+        <div class="drawer-subtitle">Terminale A · Matricule SYN-2025-00847</div>
+      </div>
+      <button class="modal-close-btn" onclick="closeDrawer('drawer-apprenant')">
+        <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="drawer-body">
+      <div style="display:flex;flex-direction:column;gap:20px">
+        <!-- Stats -->
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px">
+          <div style="text-align:center;padding:12px;background:var(--syn-bg-sunken);border-radius:var(--syn-radius-sm)">
+            <div style="font-size:20px;font-weight:600;color:var(--syn-success-text);letter-spacing:-0.02em">15,4</div>
+            <div style="font-size:10px;color:var(--syn-text-tertiary)">Moyenne T2</div>
+          </div>
+          <div style="text-align:center;padding:12px;background:var(--syn-bg-sunken);border-radius:var(--syn-radius-sm)">
+            <div style="font-size:20px;font-weight:600;color:var(--syn-text-primary);letter-spacing:-0.02em">2</div>
+            <div style="font-size:10px;color:var(--syn-text-tertiary)">Absences</div>
+          </div>
+          <div style="text-align:center;padding:12px;background:var(--syn-bg-sunken);border-radius:var(--syn-radius-sm)">
+            <div style="font-size:20px;font-weight:600;color:var(--syn-success-text);letter-spacing:-0.02em">3/3</div>
+            <div style="font-size:10px;color:var(--syn-text-tertiary)">Frais payés</div>
+          </div>
+        </div>
+        <!-- Info fields -->
+        <div>
+          <div style="font-size:11px;font-weight:500;color:var(--syn-text-tertiary);letter-spacing:0.05em;text-transform:uppercase;margin-bottom:10px">Informations personnelles</div>
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:0.5px solid var(--syn-border-subtle)"><span style="font-size:12px;color:var(--syn-text-tertiary)">Date de naissance</span><span style="font-size:12px;font-weight:500">14 mars 2008</span></div>
+            <div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:0.5px solid var(--syn-border-subtle)"><span style="font-size:12px;color:var(--syn-text-tertiary)">Lieu de naissance</span><span style="font-size:12px;font-weight:500">Brazzaville</span></div>
+            <div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:0.5px solid var(--syn-border-subtle)"><span style="font-size:12px;color:var(--syn-text-tertiary)">Tuteur légal</span><span style="font-size:12px;font-weight:500">Ngoma Henri</span></div>
+            <div style="display:flex;justify-content:space-between;padding:8px 0"><span style="font-size:12px;color:var(--syn-text-tertiary)">Contact tuteur</span><span style="font-size:12px;font-weight:500">+242 06 123 45 67</span></div>
+          </div>
+        </div>
+        <!-- Recent activity -->
+        <div>
+          <div style="font-size:11px;font-weight:500;color:var(--syn-text-tertiary);letter-spacing:0.05em;text-transform:uppercase;margin-bottom:10px">Activité récente</div>
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <div style="display:flex;gap:10px;align-items:flex-start;padding:8px 10px;background:var(--syn-bg-sunken);border-radius:var(--syn-radius-xs)">
+              <div style="width:6px;height:6px;border-radius:50%;background:var(--syn-success-main);flex-shrink:0;margin-top:4px"></div>
+              <div><div style="font-size:12px;font-weight:500">Bulletin T2 publié</div><div style="font-size:11px;color:var(--syn-text-tertiary)">Moy. 15,4 · Rang 3/36 · il y a 2 jours</div></div>
+            </div>
+            <div style="display:flex;gap:10px;align-items:flex-start;padding:8px 10px;background:var(--syn-bg-sunken);border-radius:var(--syn-radius-xs)">
+              <div style="width:6px;height:6px;border-radius:50%;background:var(--syn-info-main);flex-shrink:0;margin-top:4px"></div>
+              <div><div style="font-size:12px;font-weight:500">Paiement enregistré</div><div style="font-size:11px;color:var(--syn-text-tertiary)">45 000 FCFA · 3ème tranche · il y a 5 jours</div></div>
+            </div>
+            <div style="display:flex;gap:10px;align-items:flex-start;padding:8px 10px;background:var(--syn-bg-sunken);border-radius:var(--syn-radius-xs)">
+              <div style="width:6px;height:6px;border-radius:50%;background:var(--syn-warning-main);flex-shrink:0;margin-top:4px"></div>
+              <div><div style="font-size:12px;font-weight:500">Absence justifiée</div><div style="font-size:11px;color:var(--syn-text-tertiary)">Maladie · 2 jours · il y a 3 semaines</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="drawer-footer">
+      <button class="btn btn-ghost" onclick="closeDrawer('drawer-apprenant')">Fermer</button>
+      <button class="btn btn-primary">Modifier le dossier</button>
+    </div>
+  </div>
+</div>
+
+<nav class="navbar">
+  <a class="nav-back" href="index.html">
+    <svg viewBox="0 0 16 16"><polyline points="10 3 5 8 10 13"/></svg>Design System
+  </a>
+  <div class="nav-sep"></div>
+  <span class="nav-pill">CG-08</span>&nbsp;&nbsp;
+  <span class="nav-title">Feedback &amp; Communication</span>
+  <div class="ns"></div>
+  <div class="toggle-wrap">
+    <span class="toggle-label" id="lbl">Clair</span>
+    <button class="toggle-btn" onclick="toggleTheme()" aria-label="Basculer thème"></button>
+  </div>
+</nav>
+
+<div class="layout">
+<aside class="sidebar">
+  <div class="sb-group-label">Notifications</div>
+  <div class="sb-item active" onclick="goTo('toasts-anatomy')"><div class="sb-num">1</div>Toasts — Anatomie</div>
+  <div class="sb-item" onclick="goTo('toasts-demo')"><div class="sb-num">2</div>Toasts — Démo live</div>
+
+  <div class="sb-group-label">Alertes</div>
+  <div class="sb-item" onclick="goTo('alerts')"><div class="sb-num">3</div>Alertes inline</div>
+
+  <div class="sb-group-label">Panneaux</div>
+  <div class="sb-item" onclick="goTo('modals')"><div class="sb-num">4</div>Modales</div>
+  <div class="sb-item" onclick="goTo('drawers')"><div class="sb-num">5</div>Drawers</div>
+
+  <div class="sb-group-label">Chargement</div>
+  <div class="sb-item" onclick="goTo('loading')"><div class="sb-num">6</div>États de chargement</div>
+  <div class="sb-item" onclick="goTo('empty')"><div class="sb-num">7</div>États vides</div>
+  <div class="sb-item" onclick="goTo('regles')"><div class="sb-num">8</div>Règles</div>
+</aside>
+
+<main class="content">
+
+<!-- ═══ 1. TOASTS ANATOMY ═══ -->
+<section id="toasts-anatomy">
+  <div class="sec-header">
+    <div class="sec-num">1</div>
+    <div>
+      <div class="sec-title">Toasts — Anatomie &amp; Variantes</div>
+      <div class="sec-desc">Position : haut, centré horizontalement. Glassmorphism + grain. 4 variantes sémantiques. Bordure de la couleur sémantique.</div>
+    </div>
+  </div>
+
+  <!-- 4 toasts static -->
+  <div class="toast-static toast-success">
+    <div class="toast-dot" style="background:var(--syn-success-main);margin-top:3px"></div>
+    <div class="toast-body">
+      <div class="toast-title">Bulletin publié avec succès</div>
+      <div class="toast-desc">6ème A · Trimestre 2 · 32 bulletins maintenant visibles pour les parents</div>
+      <div class="toast-action">Voir les bulletins →</div>
+    </div>
+    <button class="toast-close"><svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+    <div class="toast-progress" style="background:var(--syn-success-main);width:60%"></div>
+  </div>
+
+  <div class="toast-static toast-error">
+    <div class="toast-dot" style="background:var(--syn-error-main);margin-top:3px"></div>
+    <div class="toast-body">
+      <div class="toast-title">Synchronisation échouée</div>
+      <div class="toast-desc">Connexion perdue depuis 3 min · Données sauvegardées localement · Retry automatique</div>
+      <div class="toast-action" style="color:var(--syn-error-text)">Réessayer maintenant →</div>
+    </div>
+    <button class="toast-close"><svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+    <div class="toast-progress" style="background:var(--syn-error-main);width:30%"></div>
+  </div>
+
+  <div class="toast-static toast-warning">
+    <div class="toast-dot" style="background:var(--syn-warning-main);margin-top:3px"></div>
+    <div class="toast-body">
+      <div class="toast-title">3 absences non justifiées</div>
+      <div class="toast-desc">Loemba Patrick · 6ème C · Les parents ont été notifiés par SMS</div>
+    </div>
+    <button class="toast-close"><svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+    <div class="toast-progress" style="background:var(--syn-warning-main);width:80%"></div>
+  </div>
+
+  <div class="toast-static toast-info">
+    <div class="toast-dot" style="background:var(--syn-info-main);margin-top:3px"></div>
+    <div class="toast-body">
+      <div class="toast-title">Nouvelle circulaire ministérielle</div>
+      <div class="toast-desc">Organisation des examens BEPC 2026 · Voir les détails</div>
+    </div>
+    <button class="toast-close"><svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+    <div class="toast-progress" style="background:var(--syn-info-main);width:45%"></div>
+  </div>
+
+  <!-- Specs -->
+  <table class="token-table" style="margin-top:14px">
+    <tr><th>Propriété</th><th>Valeur</th><th>Règle</th></tr>
+    <tr><td style="font-weight:500">Position</td><td class="tok">top: 68px · left: 50% · translateX(-50%)</td><td style="font-size:11px;color:var(--syn-text-tertiary)">Centré horizontalement, sous la navbar</td></tr>
+    <tr><td style="font-weight:500">Background</td><td class="tok">--syn-bg-glass (rgba,0.72)</td><td style="font-size:11px;color:var(--syn-text-tertiary)">Glassmorphism obligatoire</td></tr>
+    <tr><td style="font-weight:500">backdrop-filter</td><td class="tok">blur(14px) saturate(1.4)</td><td style="font-size:11px;color:var(--syn-text-tertiary)">Même valeur que sidebar et topbar</td></tr>
+    <tr><td style="font-weight:500">border</td><td class="tok">0.5px solid · couleur sémantique</td><td style="font-size:11px;color:var(--syn-text-tertiary)">Border de la couleur de l'état (success/error…)</td></tr>
+    <tr><td style="font-weight:500">Progress bar</td><td class="tok">height: 2px · position: absolute bottom</td><td style="font-size:11px;color:var(--syn-text-tertiary)">Indicateur de durée (4 secondes par défaut)</td></tr>
+    <tr><td style="font-weight:500">Animation in</td><td class="tok">translateY(-20px)→0 · opacity 0→1 · 200ms</td><td style="font-size:11px;color:var(--syn-text-tertiary)">Glisse depuis le haut</td></tr>
+    <tr><td style="font-weight:500">Min-width</td><td class="tok">320px · max-width: 420px</td><td style="font-size:11px;color:var(--syn-text-tertiary)">Ni trop petit ni trop large</td></tr>
+  </table>
+</section>
+
+<!-- ═══ 2. TOASTS DEMO ═══ -->
+<section id="toasts-demo">
+  <div class="sec-header">
+    <div class="sec-num">2</div>
+    <div>
+      <div class="sec-title">Toasts — Démo interactive</div>
+      <div class="sec-desc">Déclencher les 4 variantes. Les toasts apparaissent en haut centré avec auto-dismiss 4 secondes.</div>
+    </div>
+  </div>
+
+  <div class="comp-card">
+    <div class="comp-header">Déclencher un toast — cliquer les boutons</div>
+    <div class="comp-body" style="display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn btn-ghost" style="border-color:var(--syn-success-border);color:var(--syn-success-text)" onclick="showToast('success','Bulletin publié avec succès','6ème A · 32 bulletins visibles pour les parents.')">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+        Succès
+      </button>
+      <button class="btn btn-ghost" style="border-color:var(--syn-error-border);color:var(--syn-error-text)" onclick="showToast('error','Synchronisation échouée','Connexion perdue · Données sauvegardées localement.')">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+        Erreur
+      </button>
+      <button class="btn btn-ghost" style="border-color:var(--syn-warning-border);color:var(--syn-warning-text)" onclick="showToast('warning','3 absences non justifiées','Loemba Patrick · SMS envoyé aux parents.')">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        Alerte
+      </button>
+      <button class="btn btn-ghost" style="border-color:var(--syn-info-border);color:var(--syn-info-text)" onclick="showToast('info','Nouvelle circulaire ministérielle','Organisation des examens BEPC 2026.')">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        Info
+      </button>
+      <button class="btn btn-primary" onclick="['success','error','warning','info'].forEach((t,i)=>setTimeout(()=>showToast(t,'Toast '+t,'Message de démonstration #'+(i+1)),i*600))">
+        Stack de 4 toasts
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 3. ALERTES INLINE ═══ -->
+<section id="alerts">
+  <div class="sec-header">
+    <div class="sec-num">3</div>
+    <div>
+      <div class="sec-title">Alertes inline</div>
+      <div class="sec-desc">Intégrées dans le contenu de la page. Pas de glassmorphism — fond sémantique opaque. Cliquer ✕ pour fermer.</div>
+    </div>
+  </div>
+
+  <div id="alert-container">
+    <div class="alert alert-success" id="al-ok">
+      <div class="alert-icon"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+      <div class="alert-body">
+        <div class="alert-title">Synchronisation réussie</div>
+        <div class="alert-desc">Toutes les données locales ont été synchronisées avec le serveur national. Dernière sync : 14h32.</div>
+        <div class="alert-action">Voir le rapport de synchronisation →</div>
+      </div>
+      <button class="alert-dismiss" onclick="dismissAlert('al-ok')"><svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+    </div>
+
+    <div class="alert alert-error" id="al-err">
+      <div class="alert-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></div>
+      <div class="alert-body">
+        <div class="alert-title">Erreur de validation — Notes manquantes</div>
+        <div class="alert-desc">4 apprenants de Terminale A n'ont pas de note de Mathématiques pour le trimestre 2. Le bulletin ne peut pas être généré sans cette note.</div>
+        <div class="alert-action">Compléter les notes manquantes →</div>
+      </div>
+      <button class="alert-dismiss" onclick="dismissAlert('al-err')"><svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+    </div>
+
+    <div class="alert alert-warning" id="al-warn">
+      <div class="alert-icon"><svg viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div>
+      <div class="alert-body">
+        <div class="alert-title">Budget SMS presque épuisé</div>
+        <div class="alert-desc">Il reste 312 SMS sur 500 alloués ce mois. À ce rythme, le budget sera épuisé dans 4 jours. Veuillez recharger ou ajuster la configuration des alertes.</div>
+        <div class="alert-action">Gérer le budget SMS →</div>
+      </div>
+      <button class="alert-dismiss" onclick="dismissAlert('al-warn')"><svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+    </div>
+
+    <div class="alert alert-info" id="al-info">
+      <div class="alert-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></div>
+      <div class="alert-body">
+        <div class="alert-title">Mise à jour disponible — SYNGESCO v1.2.3</div>
+        <div class="alert-desc">Une nouvelle version de l'application desktop est disponible. Elle inclut des corrections de bugs et des améliorations de performance pour les connexions lentes.</div>
+        <div class="alert-action">Installer la mise à jour →</div>
+      </div>
+      <button class="alert-dismiss" onclick="dismissAlert('al-info')"><svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+    </div>
+  </div>
+
+  <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
+    <button class="btn btn-ghost" style="font-size:11px" onclick="restoreAlerts()">Restaurer les alertes</button>
+    <span style="font-size:11px;color:var(--syn-text-tertiary);display:flex;align-items:center">← Cliquer ✕ sur chaque alerte pour la fermer</span>
+  </div>
+</section>
+
+<!-- ═══ 4. MODALES ═══ -->
+<section id="modals">
+  <div class="sec-header">
+    <div class="sec-num">4</div>
+    <div>
+      <div class="sec-title">Modales — Structure &amp; Variantes</div>
+      <div class="sec-desc">Surface opaque (pas de glassmorphism sur les modales). Overlay semi-transparent + blur. Animation scale 96%→100%.</div>
+    </div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px">
+    <!-- Trigger cards -->
+    <div class="comp-card">
+      <div class="comp-header">Modale de confirmation — MD</div>
+      <div class="comp-body" style="display:flex;flex-direction:column;gap:12px">
+        <div style="font-size:12px;color:var(--syn-text-secondary)">Utilisée pour les actions importantes nécessitant une confirmation explicite (publier bulletins, valider paiement, etc.)</div>
+        <button class="btn btn-primary" onclick="openModal('modal-confirm')">Ouvrir la modale</button>
+      </div>
+    </div>
+    <div class="comp-card">
+      <div class="comp-header">Modale destructive — SM</div>
+      <div class="comp-body" style="display:flex;flex-direction:column;gap:12px">
+        <div style="font-size:12px;color:var(--syn-text-secondary)">Pour les actions irréversibles (suppression, archivage définitif). Confirmation textuelle obligatoire.</div>
+        <button class="btn btn-danger" onclick="openModal('modal-danger')">Ouvrir la modale danger</button>
+      </div>
+    </div>
+  </div>
+
+  <table class="token-table">
+    <tr><th>Propriété</th><th>Valeur</th><th>Règle</th></tr>
+    <tr><td style="font-weight:500">Overlay</td><td class="tok">--syn-bg-overlay · backdrop-filter:blur(4px)</td><td style="font-size:11px;color:var(--syn-text-tertiary)">Léger flou derrière l'overlay</td></tr>
+    <tr><td style="font-weight:500">Panel background</td><td class="tok">--syn-bg-surface (opaque)</td><td style="font-size:11px;color:var(--syn-text-tertiary)">Jamais de glassmorphism sur les modales</td></tr>
+    <tr><td style="font-weight:500">Tailles</td><td class="tok">SM:380px · MD:520px · LG:720px</td><td style="font-size:11px;color:var(--syn-text-tertiary)">max-width responsive</td></tr>
+    <tr><td style="font-weight:500">border-radius</td><td class="tok">--syn-radius-xl (12px)</td><td style="font-size:11px;color:var(--syn-text-tertiary)">Plus arrondi que les cartes</td></tr>
+    <tr><td style="font-weight:500">Animation</td><td class="tok">scale(0.96)→scale(1) · opacity 0→1 · 200ms</td><td style="font-size:11px;color:var(--syn-text-tertiary)">Apparaît légèrement en dessous de sa position finale</td></tr>
+    <tr><td style="font-weight:500">Footer</td><td class="tok">--syn-bg-sunken · border-top · flex-end</td><td style="font-size:11px;color:var(--syn-text-tertiary)">Actions à droite. Ghost d'abord, Primary ensuite</td></tr>
+  </table>
+</section>
+
+<!-- ═══ 5. DRAWERS ═══ -->
+<section id="drawers">
+  <div class="sec-header">
+    <div class="sec-num">5</div>
+    <div>
+      <div class="sec-title">Drawers — Panneaux latéraux</div>
+      <div class="sec-desc">Glisse depuis la droite. Surface opaque. Largeur fixe 440px. Contenu scrollable. Fermeture via overlay ou bouton.</div>
+    </div>
+  </div>
+
+  <div class="comp-card">
+    <div class="comp-header">Drawer — Dossier apprenant (vue rapide)</div>
+    <div class="comp-body" style="display:flex;gap:16px;align-items:flex-start">
+      <div style="flex:1">
+        <div style="font-size:12px;color:var(--syn-text-secondary);margin-bottom:12px">Le drawer est utilisé pour les aperçus rapides sans quitter la page courante. Utile pour consulter un dossier sans navigation complète.</div>
+        <div style="display:flex;flex-direction:column;gap:6px;font-size:11px;color:var(--syn-text-tertiary)">
+          <div>→ Largeur fixe : 440px</div>
+          <div>→ Surface : --syn-bg-surface (opaque, pas de glass)</div>
+          <div>→ Animation : translateX(100%) → translateX(0), 200ms linear</div>
+          <div>→ Fermeture : clic sur l'overlay ou bouton X</div>
+          <div>→ Contenu scrollable avec scrollbar discrète</div>
+        </div>
+      </div>
+      <button class="btn btn-primary" onclick="openDrawer('drawer-apprenant')">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+        Ouvrir le drawer
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 6. LOADING ═══ -->
+<section id="loading">
+  <div class="sec-header">
+    <div class="sec-num">6</div>
+    <div>
+      <div class="sec-title">États de chargement</div>
+      <div class="sec-desc">Spinners, progress bars, overlay de composant et skeleton. Chaque contexte a son composant de chargement approprié.</div>
+    </div>
+  </div>
+
+  <!-- Spinners -->
+  <div class="comp-card">
+    <div class="comp-header">Spinners — 3 tailles</div>
+    <div class="comp-body" style="display:flex;align-items:center;gap:24px;flex-wrap:wrap">
+      <div style="display:flex;flex-direction:column;align-items:center;gap:8px">
+        <div class="spinner-sm"></div>
+        <div style="font-size:10px;color:var(--syn-text-tertiary);text-align:center">SM · 14px<br>Dans les champs</div>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:8px">
+        <div class="spinner-md"></div>
+        <div style="font-size:10px;color:var(--syn-text-tertiary);text-align:center">MD · 20px<br>Standard</div>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:8px">
+        <div class="spinner-lg"></div>
+        <div style="font-size:10px;color:var(--syn-text-tertiary);text-align:center">LG · 28px<br>Page entière</div>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:8px">
+        <button class="btn btn-primary" style="cursor:wait">
+          <div class="spinner-white-sm"></div>
+          Traitement en cours
+        </button>
+        <div style="font-size:10px;color:var(--syn-text-tertiary);text-align:center">Spinner blanc<br>Dans les boutons</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Progress bars -->
+  <div class="comp-card">
+    <div class="comp-header">Progress bars — Déterminée &amp; Indéterminée</div>
+    <div class="comp-body" style="display:flex;flex-direction:column;gap:16px">
+      <div>
+        <div style="display:flex;justify-content:space-between;margin-bottom:6px">
+          <span style="font-size:12px;color:var(--syn-text-secondary)">Synchronisation des données</span>
+          <span style="font-size:12px;font-weight:500;color:var(--syn-accent)">68%</span>
+        </div>
+        <div class="prog-determinate"><div class="prog-fill" style="width:68%"></div></div>
+        <div style="font-size:10px;color:var(--syn-text-tertiary);margin-top:4px">Déterminée — progression connue</div>
+      </div>
+      <div>
+        <div style="margin-bottom:6px;font-size:12px;color:var(--syn-text-secondary)">Connexion au serveur national…</div>
+        <div class="prog-indeterminate"></div>
+        <div style="font-size:10px;color:var(--syn-text-tertiary);margin-top:4px">Indéterminée — durée inconnue (animation infinie)</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Overlay loading -->
+  <div class="comp-card">
+    <div class="comp-header">Overlay de composant</div>
+    <div class="comp-body">
+      <div style="position:relative;background:var(--syn-bg-sunken);border-radius:var(--syn-radius-md);padding:20px;min-height:80px">
+        <!-- Contenu fictif -->
+        <div style="height:14px;background:var(--syn-border-default);border-radius:3px;margin-bottom:8px;width:70%"></div>
+        <div style="height:14px;background:var(--syn-border-default);border-radius:3px;margin-bottom:8px;width:50%"></div>
+        <div style="height:14px;background:var(--syn-border-default);border-radius:3px;width:80%"></div>
+        <!-- Loading overlay -->
+        <div class="loading-overlay">
+          <div style="display:flex;flex-direction:column;align-items:center;gap:10px">
+            <div class="spinner-md"></div>
+            <div style="font-size:11px;color:var(--syn-text-secondary)">Chargement des données…</div>
+          </div>
+        </div>
+      </div>
+      <div style="font-size:11px;color:var(--syn-text-tertiary);margin-top:8px">Overlay sur le composant uniquement — pas sur toute la page. Background semi-transparent + léger flou.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 7. EMPTY STATES ═══ -->
+<section id="empty">
+  <div class="sec-header">
+    <div class="sec-num">7</div>
+    <div>
+      <div class="sec-title">États vides — Quand il n'y a rien à afficher</div>
+      <div class="sec-desc">3 niveaux : vide (aucune donnée), résultat nul (filtre sans résultat), erreur (impossible de charger).</div>
+    </div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px">
+
+    <!-- Empty / No data -->
+    <div class="comp-card">
+      <div class="comp-header">Vide — Pas encore de données</div>
+      <div class="comp-body">
+        <div style="text-align:center;padding:20px 10px">
+          <div style="width:40px;height:40px;border-radius:var(--syn-radius-md);background:var(--syn-accent-subtle);border:0.5px solid var(--syn-info-border);display:flex;align-items:center;justify-content:center;margin:0 auto 12px;color:var(--syn-accent)">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><line x1="9" y1="15" x2="15" y2="15"/></svg>
+          </div>
+          <div style="font-size:13px;font-weight:500;color:var(--syn-text-primary);margin-bottom:6px">Aucun bulletin</div>
+          <div style="font-size:11px;color:var(--syn-text-tertiary);line-height:1.5;margin-bottom:12px">Les bulletins apparaîtront ici après la saisie des notes du trimestre.</div>
+          <button class="btn btn-primary" style="font-size:11px">Saisir les notes</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- No results (filter) -->
+    <div class="comp-card">
+      <div class="comp-header">Résultat nul — Filtre actif</div>
+      <div class="comp-body">
+        <div style="text-align:center;padding:20px 10px">
+          <div style="width:40px;height:40px;border-radius:var(--syn-radius-md);background:var(--syn-bg-sunken);border:0.5px solid var(--syn-border-default);display:flex;align-items:center;justify-content:center;margin:0 auto 12px;color:var(--syn-text-placeholder)">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          </div>
+          <div style="font-size:13px;font-weight:500;color:var(--syn-text-primary);margin-bottom:6px">Aucun résultat</div>
+          <div style="font-size:11px;color:var(--syn-text-tertiary);line-height:1.5;margin-bottom:12px">Aucun apprenant ne correspond à la recherche « <strong style="color:var(--syn-text-secondary)">Mbemba</strong> » dans la classe sélectionnée.</div>
+          <button class="btn btn-ghost" style="font-size:11px">Réinitialiser les filtres</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Error state -->
+    <div class="comp-card">
+      <div class="comp-header">Erreur — Impossible de charger</div>
+      <div class="comp-body">
+        <div style="text-align:center;padding:20px 10px">
+          <div style="width:40px;height:40px;border-radius:var(--syn-radius-md);background:var(--syn-error-bg);border:0.5px solid var(--syn-error-border);display:flex;align-items:center;justify-content:center;margin:0 auto 12px;color:var(--syn-error-text)">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          </div>
+          <div style="font-size:13px;font-weight:500;color:var(--syn-text-primary);margin-bottom:6px">Erreur de chargement</div>
+          <div style="font-size:11px;color:var(--syn-text-tertiary);line-height:1.5;margin-bottom:12px">Impossible de récupérer les données. Vérifiez la connexion au réseau local.</div>
+          <div style="display:flex;gap:6px;justify-content:center">
+            <button class="btn btn-ghost" style="font-size:11px">Détails</button>
+            <button class="btn btn-primary" style="font-size:11px">Réessayer</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 8. RÈGLES ═══ -->
+<section id="regles">
+  <div class="sec-header">
+    <div class="sec-num">8</div>
+    <div>
+      <div class="sec-title">Règles absolues — Feedback &amp; Communication</div>
+      <div class="sec-desc">Ces règles définissent où et comment chaque composant de feedback apparaît dans SYNGESCO.</div>
+    </div>
+  </div>
+
+  <div style="margin-bottom:20px">
+    <div class="subsec-title">Toasts — Règles strictes</div>
+    <div class="rule-block required"><div><div class="rule-title">Position : haut, centré horizontalement — obligatoire</div><div class="rule-detail">top: 68px (juste sous la navbar 52px + 16px de marge). Centré horizontalement via left:50% + translateX(-50%). Jamais en bas, jamais dans un coin.</div></div></div>
+    <div class="rule-block required"><div><div class="rule-title">Glassmorphism obligatoire sur les toasts</div><div class="rule-detail">Les toasts sont l'un des 4 composants autorisés à utiliser le glass. Pas de surface opaque sur les toasts.</div></div></div>
+    <div class="rule-block required"><div><div class="rule-title">Barre de progression : 4 secondes par défaut, auto-dismiss</div><div class="rule-detail">La barre de progression visible en bas du toast se vide sur 4 secondes. Le toast se ferme automatiquement. Toujours prévoir un bouton de fermeture manuelle.</div></div></div>
+    <div class="rule-block forbidden"><div><div class="rule-title">Jamais plus de 3 toasts simultanés à l'écran</div><div class="rule-detail">Si un 4ème toast arrive, le plus ancien est supprimé. Le stack ne dépasse pas 3 éléments.</div></div></div>
+  </div>
+
+  <div style="margin-bottom:20px">
+    <div class="subsec-title">Modales &amp; Drawers</div>
+    <div class="rule-block required"><div><div class="rule-title">Modales : surface opaque (--syn-bg-surface), pas de glass</div><div class="rule-detail">Les modales ne sont pas dans la liste des composants glassmorphism. Elles utilisent --syn-bg-surface avec un overlay derrière.</div></div></div>
+    <div class="rule-block required"><div><div class="rule-title">Modale destructive : confirmation textuelle obligatoire</div><div class="rule-detail">Toute action irréversible (suppression, archivage définitif) doit demander une confirmation textuelle ("Saisir SUPPRIMER") avant activation du bouton.</div></div></div>
+    <div class="rule-block required"><div><div class="rule-title">Fermeture par clic sur l'overlay obligatoire</div><div class="rule-detail">Cliquer sur l'overlay semi-transparent ferme la modale ou le drawer. Toujours prévoir ce comportement.</div></div></div>
+    <div class="rule-block warning"><div><div class="rule-title">Drawer : fermeture impossible si formulaire non sauvegardé</div><div class="rule-detail">Si le drawer contient un formulaire avec des modifications non sauvegardées, intercepter la fermeture et afficher une alerte de confirmation.</div></div></div>
+  </div>
+
+  <div>
+    <div class="subsec-title">Alertes inline</div>
+    <div class="rule-block required"><div><div class="rule-title">Alertes inline : pas de glassmorphism — fond sémantique opaque</div><div class="rule-detail">Contrairement aux toasts, les alertes inline utilisent le fond sémantique (--syn-success-bg, etc.) sans backdrop-filter.</div></div></div>
+    <div class="rule-block required"><div><div class="rule-title">Icône obligatoire en début d'alerte</div><div class="rule-detail">Chaque alerte inline commence par un SVG 16px de la couleur sémantique. L'icône renforce la signification sémantique sans que l'utilisateur ait à lire le texte.</div></div></div>
+    <div class="rule-block warning"><div><div class="rule-title">Limiter les alertes permanentes à 2 maximum par page</div><div class="rule-detail">Au-delà de 2 alertes inline, la page devient difficile à lire. Consolider les alertes de même type ou utiliser un récapitulatif.</div></div></div>
+  </div>
+</section>
+
+</main>
+</div>
+
+<script>
+/* ── THEME ── */
+function toggleTheme(){const h=document.documentElement;const d=h.getAttribute('data-theme')==='dark';h.setAttribute('data-theme',d?'light':'dark');document.getElementById('lbl').textContent=d?'Clair':'Sombre'}
+function goTo(id){document.getElementById(id)?.scrollIntoView({behavior:'smooth'})}
+
+/* ── TOASTS ── */
+const TOAST_CONFIG={
+  success:{dot:'var(--syn-success-main)',cls:'toast-success'},
+  error:{dot:'var(--syn-error-main)',cls:'toast-error'},
+  warning:{dot:'var(--syn-warning-main)',cls:'toast-warning'},
+  info:{dot:'var(--syn-info-main)',cls:'toast-info'},
+};
+let toastCount=0;
+function showToast(type,title,desc){
+  const cfg=TOAST_CONFIG[type];
+  const id='toast-'+Date.now()+'-'+(++toastCount);
+  const container=document.getElementById('toast-container');
+  // Limit to 3
+  const existing=container.querySelectorAll('.toast');
+  if(existing.length>=3)dismissToast(existing[0]);
+  const t=document.createElement('div');
+  t.className=`toast ${cfg.cls}`;t.id=id;
+  t.innerHTML=`
+    <div class="toast-dot" style="background:${cfg.dot};flex-shrink:0;margin-top:3px"></div>
+    <div class="toast-body" style="position:relative;z-index:1">
+      <div class="toast-title">${title}</div>
+      <div class="toast-desc">${desc}</div>
+    </div>
+    <button class="toast-close" onclick="dismissToast(document.getElementById('${id}'))"><svg viewBox="0 0 24 24" width="12" height="12" stroke="currentColor" stroke-width="2" fill="none"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+    <div class="toast-progress"></div>`;
+  container.appendChild(t);
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{
+    t.classList.add('show');
+    const prog=t.querySelector('.toast-progress');
+    prog.style.transition='width 4s linear';
+    setTimeout(()=>prog.style.width='0%',50);
+  }));
+  const tid=setTimeout(()=>dismissToast(t),4200);
+  t._tid=tid;
+}
+function dismissToast(el){
+  if(!el)return;
+  clearTimeout(el._tid);
+  el.classList.remove('show');el.classList.add('hide');
+  setTimeout(()=>el.remove(),250);
+}
+
+/* ── ALERTS ── */
+function dismissAlert(id){
+  const el=document.getElementById(id);if(!el)return;
+  el.style.transition='opacity 200ms linear, max-height 200ms linear';
+  el.style.opacity='0';el.style.maxHeight=el.offsetHeight+'px';
+  setTimeout(()=>{el.style.maxHeight='0';el.style.padding='0';el.style.margin='0';el.style.border='none';},200);
+  setTimeout(()=>el.remove(),420);
+}
+function restoreAlerts(){
+  const c=document.getElementById('alert-container');
+  if(c.querySelector('#al-ok')||c.querySelector('#al-err'))return;
+  location.reload();
+}
+
+/* ── MODALS ── */
+function openModal(id){const m=document.getElementById(id);m.style.display='flex';requestAnimationFrame(()=>m.classList.add('open'))}
+function closeModal(id){const m=document.getElementById(id);m.classList.remove('open');setTimeout(()=>m.style.display='none',250)}
+function closeModalIfOverlay(e,id){if(e.target===document.getElementById(id))closeModal(id)}
+
+/* ── DRAWER ── */
+function openDrawer(id){const d=document.getElementById(id);d.style.display='block';requestAnimationFrame(()=>requestAnimationFrame(()=>d.classList.add('open')))}
+function closeDrawer(id){const d=document.getElementById(id);d.classList.remove('open');setTimeout(()=>d.style.display='none',250)}
+function closeDrawerIfOverlay(e,id){if(e.target===document.getElementById(id))closeDrawer(id)}
+
+/* ── SCROLLSPY ── */
+const obs=new IntersectionObserver((e)=>{e.forEach(en=>{if(en.isIntersecting){document.querySelectorAll('.sb-item').forEach(i=>i.classList.remove('active'));const map={'toasts-anatomy':'toasts-anatomy','toasts-demo':'toasts-demo','alerts':'alerts','modals':'modals','drawers':'drawers','loading':'loading','empty':'empty','regles':'regles'};const k=map[en.target.id];if(k)document.querySelector(`.sb-item[onclick*="${k}"]`)?.classList.add('active')}})},{threshold:0.2,rootMargin:'-52px 0px 0px 0px'});
+document.querySelectorAll('section[id]').forEach(s=>obs.observe(s));
+</script>
+</body>
+</html>

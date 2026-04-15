@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+
+<html class="light" lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SYNGESCO - Nouveau mot de passe</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface-container": "#e5effa",
+                      "on-secondary-fixed-variant": "#344863",
+                      "primary-container": "#3777bd",
+                      "on-surface-variant": "#414751",
+                      "tertiary-fixed-dim": "#f9bc4b",
+                      "surface-container-low": "#ecf5ff",
+                      "inverse-on-surface": "#e8f2fd",
+                      "tertiary-container": "#9a6c00",
+                      "primary-fixed-dim": "#a2c9ff",
+                      "surface-container-high": "#dfe9f4",
+                      "on-tertiary-fixed": "#271900",
+                      "surface-variant": "#dae4ef",
+                      "secondary-container": "#cadeff",
+                      "surface": "#f6f9ff",
+                      "on-primary-fixed-variant": "#004882",
+                      "surface-dim": "#d1dbe6",
+                      "primary-fixed": "#d3e4ff",
+                      "surface-container-highest": "#dae4ef",
+                      "outline": "#727782",
+                      "surface-container-lowest": "#ffffff",
+                      "surface-bright": "#f6f9ff",
+                      "on-primary-fixed": "#001c38",
+                      "on-secondary-container": "#4e627e",
+                      "on-error": "#ffffff",
+                      "tertiary": "#7a5500",
+                      "surface-tint": "#1660a5",
+                      "error": "#ba1a1a",
+                      "on-tertiary-container": "#fffbff",
+                      "on-tertiary-fixed-variant": "#5f4100",
+                      "on-surface": "#131d24",
+                      "on-secondary": "#ffffff",
+                      "tertiary-fixed": "#ffdeaa",
+                      "secondary-fixed-dim": "#b3c8e8",
+                      "on-primary-container": "#fdfcff",
+                      "secondary": "#4b607c",
+                      "on-secondary-fixed": "#041c35",
+                      "inverse-surface": "#28313a",
+                      "on-error-container": "#93000a",
+                      "secondary-fixed": "#d3e4ff",
+                      "inverse-primary": "#a2c9ff",
+                      "on-tertiary": "#ffffff",
+                      "outline-variant": "#c1c7d2",
+                      "primary": "#115ea2",
+                      "on-background": "#131d24",
+                      "error-container": "#ffdad6",
+                      "background": "#f6f9ff",
+                      "on-primary": "#ffffff"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "fontFamily": {
+                      "headline": ["Plus Jakarta Sans"],
+                      "body": ["Plus Jakarta Sans"],
+                      "label": ["Plus Jakarta Sans"]
+              }
+            },
+          }
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-image: 
+                radial-gradient(at 0% 0%, hsla(210, 100%, 98%, 1) 0, transparent 50%), 
+                radial-gradient(at 50% 0%, hsla(220, 100%, 95%, 1) 0, transparent 50%),
+                url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3Base%3Bfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+            background-blend-mode: overlay;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 0.5px solid rgba(193, 199, 210, 0.5);
+        }
+
+        .grain-texture {
+            position: relative;
+        }
+        .grain-texture::after {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3Base%3Bfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+            opacity: 0.03;
+            pointer-events: none;
+            border-radius: inherit;
+        }
+
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+    </style>
+</head>
+<body class="bg-background min-h-screen flex flex-col items-center">
+<!-- TopAppBar Mock (Suppressed according to rule for focus screens, but placeholder identity needed) -->
+<header class="w-full flex justify-center pt-12 pb-4">
+<div class="flex flex-col items-center gap-2"><div class="mb-6">
+<h1 class="text-2xl font-bold tracking-tight text-primary font-headline">SYNGESCO</h1>
+<div class="h-[2px] w-8 bg-tertiary-fixed-dim mx-auto mt-1"></div>
+</div></div>
+</header>
+<main class="flex-grow flex items-center justify-center px-6 w-full max-w-lg">
+<!-- Auth Card -->
+<div class="glass-card w-full p-8 rounded-xl flex flex-col gap-6 grain-texture">
+<div class="space-y-1">
+<h1 class="text-[20px] font-semibold text-on-surface tracking-tight">Nouveau mot de passe</h1>
+<p class="text-[13px] text-outline leading-relaxed">
+                    Sécurisez votre compte SYNGESCO avec un mot de passe robuste conforme aux normes institutionnelles.
+                </p>
+</div>
+<form class="space-y-5">
+<!-- Field: New Password -->
+<div class="space-y-1.5">
+<label class="block text-[11px] font-semibold text-on-surface uppercase tracking-[0.05em]">
+                        NOUVEAU MOT DE PASSE
+                    </label>
+<div class="relative">
+<input class="w-full h-11 px-4 bg-surface-container-lowest border-[0.5px] border-outline-variant rounded-lg focus:ring-0 focus:border-primary text-sm transition-all outline-none" placeholder="••••••••••••" type="password"/>
+<button class="absolute right-3 top-1/2 -translate-y-1/2 text-outline hover:text-primary transition-colors" type="button">
+<span class="material-symbols-outlined text-[20px]">visibility</span>
+</button>
+</div>
+</div>
+<!-- Strength Indicator -->
+<div class="space-y-2">
+<div class="flex gap-1.5 h-1">
+<div class="flex-1 bg-error rounded-full"></div>
+<div class="flex-1 bg-tertiary-fixed-dim rounded-full"></div>
+<div class="flex-1 bg-surface-container-highest rounded-full"></div>
+<div class="flex-1 bg-surface-container-highest rounded-full"></div>
+</div>
+<p class="text-[11px] font-semibold text-tertiary uppercase tracking-[0.05em]">
+                        FORCE DU MOT DE PASSE : MOYEN
+                    </p>
+</div>
+<!-- Security Rules -->
+<div class="bg-surface-container-low p-4 rounded-lg border-[0.5px] border-outline-variant/30 space-y-3">
+<p class="text-[11px] font-semibold text-outline uppercase tracking-[0.05em]">RÈGLES DE SÉCURITÉ</p>
+<ul class="space-y-2">
+<li class="flex items-center gap-2.5 text-[12px] text-[#115ea2]">
+<span class="material-symbols-outlined text-[16px]">check_circle</span>
+                            Au moins 8 caractères
+                        </li>
+<li class="flex items-center gap-2.5 text-[12px] text-[#115ea2]">
+<span class="material-symbols-outlined text-[16px]">check_circle</span>
+                            Une majuscule et une minuscule
+                        </li>
+<li class="flex items-center gap-2.5 text-[12px] text-slate-400">
+<span class="material-symbols-outlined text-[16px]">radio_button_unchecked</span>
+                            Au moins un chiffre
+                        </li>
+<li class="flex items-center gap-2.5 text-[12px] text-slate-400">
+<span class="material-symbols-outlined text-[16px]">radio_button_unchecked</span>
+                            Un caractère spécial (!@#$...)
+                        </li>
+</ul>
+</div>
+<!-- Field: Confirm Password -->
+<div class="space-y-1.5">
+<label class="block text-[11px] font-semibold text-on-surface uppercase tracking-[0.05em]">
+                        CONFIRMER LE MOT DE PASSE
+                    </label>
+<input class="w-full h-11 px-4 bg-surface-container-lowest border-[0.5px] border-outline-variant rounded-lg focus:ring-0 focus:border-primary text-sm transition-all outline-none" placeholder="••••••••••••" type="password"/>
+</div>
+<!-- Primary Action -->
+<button class="w-full h-11 bg-primary text-white font-medium rounded-lg flex items-center justify-center gap-2 hover:opacity-90 active:scale-[0.98] transition-all relative overflow-hidden grain-texture" type="submit">
+<span class="material-symbols-outlined text-[20px]" data-weight="fill" style="font-variation-settings: 'FILL' 1;">shield_with_heart</span>
+                    Enregistrer le mot de passe
+                </button>
+</form>
+<div class="flex justify-center pt-2">
+<a class="text-[12px] font-semibold text-primary hover:underline uppercase tracking-wider" href="#">
+                    RETOUR À LA CONNEXION
+                </a>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<!-- Grain Overlay for entire screen texture depth -->
+<div class="fixed inset-0 pointer-events-none opacity-[0.02] mix-blend-overlay">
+<svg viewbox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+<filter id="noiseFilterPage">
+<feturbulence basefrequency="0.65" numoctaves="3" stitchtiles="stitch" type="fractalNoise"></feturbulence>
+</filter>
+<rect filter="url(#noiseFilterPage)" height="100%" width="100%"></rect>
+</svg>
+</div>
+</body></html>

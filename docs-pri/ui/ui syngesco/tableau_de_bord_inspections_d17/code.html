@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+
+<html class="light" lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SYNGESCO - Tableau de bord D17</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary-fixed-variant": "#004882",
+                        "on-secondary-fixed": "#041c35",
+                        "background": "#f6f9ff",
+                        "primary": "#115ea2",
+                        "outline": "#727782",
+                        "on-error-container": "#93000a",
+                        "surface": "#f6f9ff",
+                        "on-tertiary-container": "#fffbff",
+                        "on-surface": "#131d24",
+                        "error": "#ba1a1a",
+                        "primary-fixed-dim": "#a2c9ff",
+                        "error-container": "#ffdad6",
+                        "tertiary-fixed": "#ffdeaa",
+                        "tertiary-container": "#9a6c00",
+                        "surface-container-highest": "#dae4ef",
+                        "surface-container-high": "#dfe9f4",
+                        "secondary-fixed": "#d3e4ff",
+                        "inverse-surface": "#28313a",
+                        "tertiary-fixed-dim": "#f9bc4b",
+                        "surface-tint": "#1660a5",
+                        "inverse-primary": "#a2c9ff",
+                        "on-tertiary-fixed": "#271900",
+                        "primary-fixed": "#d3e4ff",
+                        "on-surface-variant": "#414751",
+                        "primary-container": "#3777bd",
+                        "on-tertiary": "#ffffff",
+                        "on-error": "#ffffff",
+                        "on-tertiary-fixed-variant": "#5f4100",
+                        "outline-variant": "#c1c7d2",
+                        "surface-bright": "#f6f9ff",
+                        "surface-variant": "#dae4ef",
+                        "surface-container": "#e5effa",
+                        "secondary": "#4b607c",
+                        "on-secondary-container": "#4e627e",
+                        "on-secondary-fixed-variant": "#344863",
+                        "on-secondary": "#ffffff",
+                        "on-primary-fixed": "#001c38",
+                        "tertiary": "#7a5500",
+                        "secondary-fixed-dim": "#b3c8e8",
+                        "secondary-container": "#cadeff",
+                        "surface-container-low": "#ecf5ff",
+                        "surface-dim": "#d1dbe6",
+                        "surface-container-lowest": "#ffffff",
+                        "on-primary": "#ffffff",
+                        "on-background": "#131d24",
+                        "inverse-on-surface": "#e8f2fd",
+                        "on-primary-container": "#fdfcff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["Plus Jakarta Sans"],
+                        "body": ["Plus Jakarta Sans"],
+                        "label": ["Plus Jakarta Sans"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #f6f9ff; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .grain-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none; z-index: 9999; opacity: 0.03;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        }
+        .thin-border { border: 0.5px solid #c1c7d2; }
+        .glass-nav { backdrop-filter: blur(12px); border-bottom: 0.5px solid rgba(193, 199, 210, 0.3); }
+        .glass-side { backdrop-filter: blur(12px); border-right: 0.5px solid rgba(193, 199, 210, 0.3); }
+    </style>
+</head>
+<body class="bg-surface-container-low text-on-surface overflow-x-hidden">
+<div class="grain-overlay"></div>
+<!-- SideNavBar (Authority: JSON) -->
+<aside class="fixed left-0 top-0 h-screen w-[280px] flex flex-col py-6 px-4 z-50 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md border-r-[0.5px] border-slate-300/50 dark:border-slate-700/50">
+<div class="mb-10 px-4">
+<h1 class="text-lg font-semibold text-blue-800 dark:text-blue-300 uppercase tracking-wider font-['Plus_Jakarta_Sans']">MINISTÈRE DE L'ENSEIGNEMENT</h1>
+<p class="text-[10px] text-slate-500 font-bold uppercase tracking-[0.2em] mt-1">Supervision Nationale</p>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-3 px-4 py-3 text-blue-700 dark:text-blue-400 font-bold border-r-2 border-blue-700 dark:border-blue-400 hover:bg-blue-50/50 dark:hover:bg-blue-900/20 transition-colors" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-['Plus_Jakarta_Sans'] font-medium text-sm tracking-tight">Tableau de bord</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 dark:text-slate-400 hover:bg-blue-50/50 dark:hover:bg-blue-900/20 transition-colors" href="#">
+<span class="material-symbols-outlined">school</span>
+<span class="font-['Plus_Jakarta_Sans'] font-medium text-sm tracking-tight">Établissements</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 dark:text-slate-400 hover:bg-blue-50/50 dark:hover:bg-blue-900/20 transition-colors" href="#">
+<span class="material-symbols-outlined">analytics</span>
+<span class="font-['Plus_Jakarta_Sans'] font-medium text-sm tracking-tight">Statistiques</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 dark:text-slate-400 hover:bg-blue-50/50 dark:hover:bg-blue-900/20 transition-colors" href="#">
+<span class="material-symbols-outlined">group</span>
+<span class="font-['Plus_Jakarta_Sans'] font-medium text-sm tracking-tight">Personnel</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 dark:text-slate-400 hover:bg-blue-50/50 dark:hover:bg-blue-900/20 transition-colors" href="#">
+<span class="material-symbols-outlined">payments</span>
+<span class="font-['Plus_Jakarta_Sans'] font-medium text-sm tracking-tight">Budget</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 dark:text-slate-400 hover:bg-blue-50/50 dark:hover:bg-blue-900/20 transition-colors" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-['Plus_Jakarta_Sans'] font-medium text-sm tracking-tight">Paramètres</span>
+</a>
+</nav>
+<div class="mt-auto px-4 py-6 border-t-[0.5px] border-outline-variant/30 space-y-4">
+<button class="w-full bg-primary text-on-primary py-3 rounded-lg text-xs font-bold uppercase tracking-widest hover:opacity-90 transition-all flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-sm">add</span>
+                Nouvelle Enquête
+            </button>
+<div class="space-y-1">
+<a class="flex items-center gap-3 text-slate-500 text-xs py-2 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined text-sm">help</span>
+                    Support
+                </a>
+<a class="flex items-center gap-3 text-slate-500 text-xs py-2 hover:text-error transition-colors" href="#">
+<span class="material-symbols-outlined text-sm">logout</span>
+                    Déconnexion
+                </a>
+</div>
+</div>
+</aside>
+<!-- TopNavBar (Authority: JSON) -->
+<header class="fixed top-0 right-0 h-[52px] left-[280px] flex justify-between items-center px-8 z-40 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md border-b-[0.5px] border-slate-300/50 dark:border-slate-700/50">
+<div class="flex items-center gap-8">
+<span class="text-sm font-bold text-slate-800 dark:text-slate-200 tracking-tight">Portail de Supervision <span class="text-primary font-normal mx-2">/</span> <span class="text-slate-500 font-medium">Tableau de bord inspections département (D17)</span></span>
+<div class="hidden lg:flex items-center gap-6">
+<a class="text-blue-700 dark:text-blue-400 border-b border-blue-700 font-['Plus_Jakarta_Sans'] font-normal text-xs uppercase tracking-widest py-[18px]" href="#">Aperçu</a>
+<a class="text-slate-400 dark:text-slate-500 hover:text-blue-600 dark:hover:text-blue-300 font-['Plus_Jakarta_Sans'] font-normal text-xs uppercase tracking-widest py-[18px]" href="#">Rapports</a>
+<a class="text-slate-400 dark:text-slate-500 hover:text-blue-600 dark:hover:text-blue-300 font-['Plus_Jakarta_Sans'] font-normal text-xs uppercase tracking-widest py-[18px]" href="#">Archives</a>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-4 text-slate-400">
+<span class="material-symbols-outlined cursor-pointer hover:text-primary transition-colors">notifications</span>
+<span class="material-symbols-outlined cursor-pointer hover:text-primary transition-colors">history</span>
+</div>
+<button class="bg-surface-container-highest text-on-surface text-[10px] font-bold uppercase tracking-widest px-4 py-1.5 rounded border-[0.5px] border-outline-variant/50 hover:bg-primary hover:text-on-primary transition-all">Exporter</button>
+<div class="w-8 h-8 rounded-full overflow-hidden border-[0.5px] border-outline-variant">
+<img alt="Profil Administrateur" class="w-full h-full object-cover" data-alt="portrait of a professional male administrator in his 40s wearing a clean white shirt in a modern office" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDTaEo33VMURjR6i-LexfXxrsfIYavtmf4TffDOZdV4ouSLw9nuTUDAfmKmObwyJUaqzZ_gXdErXzab1rw_eigcrY9hI1AVLbY1bhh7wA57anWuwc-aC1v-kpRjhpCMiKHHBub5zMvYHeUw81ondwG0ATiTxcoWB4Gn0s5H0dt3k18H2p_D8S5BBAsavhwOu1gDH7pAvboYEaWwsMmosaZSF_CyPN2-rRSfzkR-TcgNKGDDiIAhq3SMsghxafFLVnD6sE2ykI7fMCpM"/>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="ml-[280px] pt-[52px] min-h-screen p-8 bg-surface-container-low">
+<!-- Hero Header -->
+<div class="mb-10">
+<h2 class="text-4xl font-headline font-semibold tracking-tight text-on-surface mb-2">Département de la Bouenza (D17)</h2>
+<p class="text-on-surface-variant font-medium opacity-70">République du Congo — Cycle d'inspection 2023-2024</p>
+</div>
+<!-- KPI Bento Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-10">
+<!-- KPI 1 -->
+<div class="bg-surface-container-lowest thin-border p-6 rounded-xl flex flex-col justify-between group hover:border-primary transition-all">
+<div class="flex justify-between items-start mb-4">
+<span class="text-[10px] font-bold uppercase tracking-[0.15em] text-on-surface-variant">Écoles Inspectées</span>
+<span class="material-symbols-outlined text-primary group-hover:scale-110 transition-transform">school</span>
+</div>
+<div>
+<div class="text-3xl font-headline font-semibold mb-1">84.2%</div>
+<div class="w-full bg-surface-container-highest h-1 rounded-full overflow-hidden">
+<div class="bg-primary h-full w-[84%]"></div>
+</div>
+<p class="text-[11px] mt-2 text-on-surface-variant">+2.4% depuis le mois dernier</p>
+</div>
+</div>
+<!-- KPI 2 -->
+<div class="bg-surface-container-lowest thin-border p-6 rounded-xl flex flex-col justify-between group hover:border-primary transition-all">
+<div class="flex justify-between items-start mb-4">
+<span class="text-[10px] font-bold uppercase tracking-[0.15em] text-on-surface-variant">Rapports en Attente</span>
+<span class="material-symbols-outlined text-tertiary group-hover:scale-110 transition-transform">description</span>
+</div>
+<div>
+<div class="text-3xl font-headline font-semibold mb-1">12</div>
+<p class="text-[11px] text-on-surface-variant">Données en cours de validation</p>
+</div>
+</div>
+<!-- KPI 3 -->
+<div class="bg-surface-container-lowest thin-border p-6 rounded-xl flex flex-col justify-between group hover:border-primary transition-all">
+<div class="flex justify-between items-start mb-4">
+<span class="text-[10px] font-bold uppercase tracking-[0.15em] text-on-surface-variant">Recommandations Ouvertes</span>
+<span class="material-symbols-outlined text-error group-hover:scale-110 transition-transform">priority_high</span>
+</div>
+<div>
+<div class="text-3xl font-headline font-semibold mb-1">45</div>
+<p class="text-[11px] text-on-surface-variant">Action requise par les directeurs d'écoles</p>
+</div>
+</div>
+<!-- KPI 4 -->
+<div class="bg-surface-container-lowest thin-border p-6 rounded-xl flex flex-col justify-between group hover:border-primary transition-all">
+<div class="flex justify-between items-start mb-4">
+<span class="text-[10px] font-bold uppercase tracking-[0.15em] text-on-surface-variant">Taux de Conformité</span>
+<span class="material-symbols-outlined text-green-600 group-hover:scale-110 transition-transform">verified</span>
+</div>
+<div>
+<div class="text-3xl font-headline font-semibold mb-1">71.5%</div>
+<p class="text-[11px] text-on-surface-variant">Moyenne pondérée du département</p>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-12 gap-8">
+<!-- Main Schools Table Section -->
+<section class="col-span-12 lg:col-span-8 space-y-6">
+<div class="bg-surface-container-lowest thin-border rounded-xl overflow-hidden shadow-sm">
+<!-- Table Filters & Header -->
+<div class="px-6 py-5 border-b-[0.5px] border-outline-variant/30 flex flex-col md:flex-row md:items-center justify-between gap-4">
+<h3 class="text-sm font-bold uppercase tracking-widest text-on-surface">Registre des Établissements</h3>
+<div class="flex items-center gap-3">
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-sm">filter_list</span>
+<select class="appearance-none bg-surface-container-low border-[0.5px] border-outline-variant/50 text-[11px] font-medium pl-9 pr-8 py-1.5 rounded-lg focus:ring-0 focus:border-primary outline-none">
+<option>Tous les Statuts</option>
+<option>Conforme</option>
+<option>Avertissement</option>
+<option>Critique</option>
+</select>
+</div>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-sm">calendar_today</span>
+<select class="appearance-none bg-surface-container-low border-[0.5px] border-outline-variant/50 text-[11px] font-medium pl-9 pr-8 py-1.5 rounded-lg focus:ring-0 focus:border-primary outline-none">
+<option>Dernière Inspection</option>
+<option>30 derniers jours</option>
+<option>90 derniers jours</option>
+</select>
+</div>
+</div>
+</div>
+<!-- Table -->
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead>
+<tr class="bg-surface-container-low/50 text-[10px] font-bold uppercase tracking-wider text-on-surface-variant">
+<th class="px-6 py-4">Établissement</th>
+<th class="px-6 py-4">Dernière Inspection</th>
+<th class="px-6 py-4">Score</th>
+<th class="px-6 py-4">Rec. Ouvertes</th>
+<th class="px-6 py-4">Statut</th>
+<th class="px-6 py-4 text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y-[0.5px] divide-outline-variant/20">
+<tr class="hover:bg-surface-container-low/30 transition-colors group">
+<td class="px-6 py-4">
+<div class="text-xs font-semibold text-on-surface">Lycée d'Excellence Madingou</div>
+<div class="text-[10px] text-on-surface-variant">Urbain • Public</div>
+</td>
+<td class="px-6 py-4 text-xs">14 Oct 2023</td>
+<td class="px-6 py-4">
+<div class="flex text-amber-500">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm">star</span>
+</div>
+</td>
+<td class="px-6 py-4 text-xs font-medium">02</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[9px] font-bold uppercase tracking-wider bg-green-100 text-green-700">Conforme</span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="material-symbols-outlined text-slate-400 hover:text-primary transition-colors text-lg">more_vert</button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low/30 transition-colors group">
+<td class="px-6 py-4">
+<div class="text-xs font-semibold text-on-surface">CEG Nkayi 2</div>
+<div class="text-[10px] text-on-surface-variant">Urbain • Public</div>
+</td>
+<td class="px-6 py-4 text-xs">02 Nov 2023</td>
+<td class="px-6 py-4">
+<div class="flex text-amber-500">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm">star</span>
+<span class="material-symbols-outlined text-sm">star</span>
+<span class="material-symbols-outlined text-sm">star</span>
+</div>
+</td>
+<td class="px-6 py-4 text-xs font-medium text-error">14</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[9px] font-bold uppercase tracking-wider bg-amber-100 text-amber-700">Avertissement</span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="material-symbols-outlined text-slate-400 hover:text-primary transition-colors text-lg">more_vert</button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low/30 transition-colors group">
+<td class="px-6 py-4">
+<div class="text-xs font-semibold text-on-surface">École Primaire de Mouyondzi</div>
+<div class="text-[10px] text-on-surface-variant">Rural • Public</div>
+</td>
+<td class="px-6 py-4 text-xs">28 Oct 2023</td>
+<td class="px-6 py-4">
+<div class="flex text-amber-500">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm">star</span>
+<span class="material-symbols-outlined text-sm">star</span>
+<span class="material-symbols-outlined text-sm">star</span>
+<span class="material-symbols-outlined text-sm">star</span>
+</div>
+</td>
+<td class="px-6 py-4 text-xs font-medium text-error">21</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[9px] font-bold uppercase tracking-wider bg-red-100 text-red-700">Critique</span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="material-symbols-outlined text-slate-400 hover:text-primary transition-colors text-lg">more_vert</button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low/30 transition-colors group">
+<td class="px-6 py-4">
+<div class="text-xs font-semibold text-on-surface">Lycée Technique de Loudima</div>
+<div class="text-[10px] text-on-surface-variant">Urbain • Technique</div>
+</td>
+<td class="px-6 py-4 text-xs">15 Nov 2023</td>
+<td class="px-6 py-4">
+<div class="flex text-amber-500">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm">star</span>
+<span class="material-symbols-outlined text-sm">star</span>
+</div>
+</td>
+<td class="px-6 py-4 text-xs font-medium">05</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[9px] font-bold uppercase tracking-wider bg-green-100 text-green-700">Conforme</span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="material-symbols-outlined text-slate-400 hover:text-primary transition-colors text-lg">more_vert</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<!-- Side Synthesis Section -->
+<aside class="col-span-12 lg:col-span-4 space-y-6">
+<!-- Rapport de synthèse départemental -->
+<div class="bg-primary text-on-primary rounded-xl overflow-hidden relative group">
+<div class="absolute inset-0 bg-gradient-to-br from-primary/80 to-blue-900/40 mix-blend-multiply pointer-events-none"></div>
+<div class="relative p-8 z-10">
+<div class="flex items-center gap-3 mb-6">
+<span class="material-symbols-outlined text-3xl">analytics</span>
+<h3 class="text-sm font-bold uppercase tracking-widest">Rapport de Synthèse</h3>
+</div>
+<p class="text-sm font-light opacity-90 leading-relaxed mb-8">Consultez l'analyse consolidée des infrastructures, du matériel pédagogique et de la présence effective pour le département D17.</p>
+<div class="space-y-4">
+<div class="flex items-center justify-between text-xs border-b border-on-primary/20 pb-3">
+<span class="opacity-70">Dernière mise à jour</span>
+<span class="font-bold">Aujourd'hui, 09:42</span>
+</div>
+<div class="flex items-center justify-between text-xs border-b border-on-primary/20 pb-3">
+<span class="opacity-70">Auteur</span>
+<span class="font-bold">Inspecteur Général</span>
+</div>
+</div>
+<button class="mt-8 w-full bg-white text-primary py-4 rounded-lg font-bold text-xs uppercase tracking-widest hover:bg-opacity-95 transition-all flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-lg">download</span>
+                            Télécharger le PDF
+                        </button>
+</div>
+</div>
+<!-- Secondary Info Card -->
+<div class="bg-surface-container-lowest thin-border p-6 rounded-xl">
+<h4 class="text-[10px] font-bold uppercase tracking-[0.2em] text-on-surface-variant mb-4">Répartition Thématique</h4>
+<div class="space-y-5">
+<div>
+<div class="flex justify-between items-end mb-2">
+<span class="text-[11px] font-medium">Infrastructures</span>
+<span class="text-[11px] font-bold">62%</span>
+</div>
+<div class="w-full bg-surface-container-high h-1.5 rounded-full">
+<div class="bg-amber-500 h-full w-[62%] rounded-full"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between items-end mb-2">
+<span class="text-[11px] font-medium">Gouvernance</span>
+<span class="text-[11px] font-bold">78%</span>
+</div>
+<div class="w-full bg-surface-container-high h-1.5 rounded-full">
+<div class="bg-primary h-full w-[78%] rounded-full"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between items-end mb-2">
+<span class="text-[11px] font-medium">Hygiène &amp; Santé</span>
+<span class="text-[11px] font-bold">41%</span>
+</div>
+<div class="w-full bg-surface-container-high h-1.5 rounded-full">
+<div class="bg-error h-full w-[41%] rounded-full"></div>
+</div>
+</div>
+</div>
+<button class="mt-6 w-full text-center text-[10px] font-bold text-primary uppercase tracking-widest hover:underline">Voir tous les indicateurs</button>
+</div>
+</aside>
+</div>
+</main>
+<!-- Contextual FAB (Hidden as per suppression rule for specific views, but here as reference for Dashboard if needed) -->
+<!-- Suppression rule applied: FAB is not necessary on this heavy data screen to prioritize content canvas -->
+</body></html>

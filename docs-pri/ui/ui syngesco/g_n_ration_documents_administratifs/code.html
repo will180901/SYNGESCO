@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+
+<html class="light" lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SYNGESCO - Génération de Documents Administratifs</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-background": "#131d24",
+                        "surface-tint": "#1660a5",
+                        "primary-fixed-dim": "#a2c9ff",
+                        "on-primary-fixed-variant": "#004882",
+                        "surface-dim": "#d1dbe6",
+                        "error": "#ba1a1a",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary-container": "#cadeff",
+                        "on-surface-variant": "#414751",
+                        "outline": "#727782",
+                        "on-secondary-container": "#4e627e",
+                        "tertiary-fixed-dim": "#f9bc4b",
+                        "surface-container-low": "#ecf5ff",
+                        "on-error-container": "#93000a",
+                        "surface-container-highest": "#dae4ef",
+                        "on-tertiary-fixed-variant": "#5f4100",
+                        "on-tertiary-fixed": "#271900",
+                        "on-primary-container": "#fdfcff",
+                        "primary-container": "#3777bd",
+                        "on-surface": "#131d24",
+                        "secondary": "#4b607c",
+                        "secondary-fixed-dim": "#b3c8e8",
+                        "outline-variant": "#c1c7d2",
+                        "secondary-fixed": "#d3e4ff",
+                        "background": "#f6f9ff",
+                        "on-tertiary": "#ffffff",
+                        "surface-container-high": "#dfe9f4",
+                        "on-secondary-fixed-variant": "#344863",
+                        "on-secondary": "#ffffff",
+                        "on-primary-fixed": "#001c38",
+                        "tertiary-container": "#9a6c00",
+                        "error-container": "#ffdad6",
+                        "inverse-on-surface": "#e8f2fd",
+                        "primary-fixed": "#d3e4ff",
+                        "primary": "#115ea2",
+                        "inverse-surface": "#28313a",
+                        "tertiary-fixed": "#ffdeaa",
+                        "on-primary": "#ffffff",
+                        "surface": "#f6f9ff",
+                        "surface-variant": "#dae4ef",
+                        "tertiary": "#7a5500",
+                        "surface-container": "#e5effa",
+                        "surface-bright": "#f6f9ff",
+                        "on-tertiary-container": "#fffbff",
+                        "on-error": "#ffffff",
+                        "on-secondary-fixed": "#041c35",
+                        "inverse-primary": "#a2c9ff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["Plus Jakarta Sans"],
+                        "body": ["Plus Jakarta Sans"],
+                        "label": ["Plus Jakarta Sans"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>body {
+    font-family: "Plus Jakarta Sans", sans-serif
+    }
+.material-symbols-outlined {
+    font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24
+    }
+.grain-texture {
+    background-image: url(https://lh3.googleusercontent.com/aida-public/AB6AXuA9L1_j2-BqmYjm8VgBCJcVrLS2YzDDAkb8Qr5Kguzr1kh6XDYEPTZk8eCxEw5CeCO_fQ8lVCdukOz9Wl_cGPGf39z46FNN6vgyf3LIzirO_fC5MOGzwbdYN42GafndlDLq82URuoD1EINBWfA6P-e3dk5fq7fzSIK1n6tJvtKw4AEGrH8ufMSXdEgtRPuqbscGsRSJp2phWR3wq8gn4MESg5Tp4aRpcXvwkRmfaOkTHu_VMKS5dlqQPac6-fpDU8Sni62YdH1oDejl);
+    opacity: 0.03;
+    pointer-events: none
+    }
+.hairline {
+    border: 0.5px solid #c1c7d2
+    }</style>
+</head>
+<body class="bg-background text-on-surface min-h-screen relative">
+<div class="fixed inset-0 grain-texture z-[100]"></div>
+<!-- SideNavBar (Authority: JSON) -->
+<aside class="fixed left-0 top-0 h-full w-[208px] z-[60] bg-white/70 backdrop-blur-xl flex flex-col py-6 px-4 gap-y-2 border-r border-blue-100/30">
+<div class="mb-8 px-2">
+<h1 class="text-xl font-bold text-blue-900 tracking-tighter">SYNGESCO</h1>
+<p class="text-[10px] text-slate-500 font-medium uppercase tracking-widest">Portail Institutionnel</p>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-500 hover:text-blue-600 hover:bg-blue-50/40 transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="text-sm font-medium">Tableau de bord</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-500 hover:text-blue-600 hover:bg-blue-50/40 transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="groups">groups</span>
+<span class="text-sm font-medium">Personnel</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-500 hover:text-blue-600 hover:bg-blue-50/40 transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="account_balance_wallet">account_balance_wallet</span>
+<span class="text-sm font-medium">Finances</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-500 hover:text-blue-600 hover:bg-blue-50/40 transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="account_balance">account_balance</span>
+<span class="text-sm font-medium">Patrimoine</span>
+</a>
+<!-- Active State: Documents -->
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-blue-700 border-r-2 border-blue-700 font-semibold bg-blue-50/20" href="#">
+<span class="material-symbols-outlined" data-icon="description">description</span>
+<span class="text-sm font-medium">Documents</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-500 hover:text-blue-600 hover:bg-blue-50/40 transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="inventory_2">inventory_2</span>
+<span class="text-sm font-medium">Archives</span>
+</a>
+</nav>
+<div class="mt-auto border-t border-blue-100/30 pt-4">
+<button class="w-full flex items-center gap-3 px-3 py-2 text-slate-500 hover:text-error transition-colors">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+<span class="text-sm font-medium">Déconnexion</span>
+</button>
+</div>
+</aside>
+<!-- TopNavBar (Authority: JSON) -->
+<header class="fixed top-0 right-0 h-[52px] w-[calc(100%-208px)] z-50 bg-white/80 backdrop-blur-md border-b border-blue-100/20 flex justify-between items-center px-6">
+<div class="flex items-center gap-4">
+<div class="relative">
+<span class="absolute inset-y-0 left-0 pl-3 flex items-center text-slate-400">
+<span class="material-symbols-outlined text-lg" data-icon="search">search</span>
+</span>
+<input class="bg-surface-container-low border-none rounded-lg pl-10 pr-4 py-1.5 text-xs w-64 focus:ring-1 focus:ring-primary outline-none" placeholder="Rechercher un dossier..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-5">
+<div class="flex items-center gap-4 text-slate-500">
+<button class="hover:bg-blue-50/50 p-1.5 rounded transition-colors"><span class="material-symbols-outlined text-xl" data-icon="notifications">notifications</span></button>
+<button class="hover:bg-blue-50/50 p-1.5 rounded transition-colors"><span class="material-symbols-outlined text-xl" data-icon="settings">settings</span></button>
+<button class="hover:bg-blue-50/50 p-1.5 rounded transition-colors"><span class="material-symbols-outlined text-xl" data-icon="help">help</span></button>
+</div>
+<div class="h-8 w-8 rounded-full overflow-hidden border border-blue-100">
+<img alt="Utilisateur" class="h-full w-full object-cover" data-alt="professional portrait of a government official in a light grey suit with a clean white background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAIDmivQnGODzjE2xbSVfCgi2QXO7TkOKTu9jfSW8uhQ4PsZnORNwuQB88Oy1MOHc6XSS3buuBsqx0zsZSnOJKpEnFt5QdDX6dGK76bgTN-IyItZLSUaHmh--Gojti5aeBCScoWaodj9MdN8yKr3eCg772Y6HBIfvxvF8vXgVGrA5wsqjSYxIbaY8QkclO2HJiYDozx1EdFigh0kgpHWDlbM1TzsV28_B-VeVrkDL_TkUO_AZ0IHpBk4pjWeRTWdHdWNmooZ3m5miD7"/>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="ml-[208px] pt-[52px] min-h-screen p-8 flex flex-col items-center">
+<!-- Header Section -->
+<div class="w-full max-w-5xl mb-8 flex justify-between items-end">
+<div>
+<h2 class="text-3xl font-bold tracking-tight text-on-surface">Génération documents administratifs</h2>
+<p class="text-on-surface-variant text-sm mt-1">Module C10 • Certification et attestation institutionnelle</p>
+</div>
+<div class="flex gap-2">
+<span class="px-3 py-1 rounded bg-surface-container-highest text-[10px] font-bold uppercase tracking-widest text-on-surface-variant">Session active: 2023-2024</span>
+</div>
+</div>
+<!-- Form Container -->
+<div class="w-full max-w-[560px] bg-surface-container-lowest hairline rounded-xl p-8 mb-12">
+<div class="space-y-6">
+<!-- Apprenant Selector -->
+<div class="space-y-2">
+<label class="text-[11px] font-bold uppercase tracking-wider text-outline">Sélection de l'apprenant</label>
+<div class="relative">
+<select class="w-full bg-surface-container-low border-none rounded-lg px-4 py-3 text-sm appearance-none focus:ring-1 focus:ring-primary">
+<option>Rechercher par nom ou INA...</option>
+<option>MOUKALA Pierre - INA 2023000452</option>
+<option>NGUESSAN Mariam - INA 2023000891</option>
+<option>OKOYA Jean-Paul - INA 2023001023</option>
+</select>
+<span class="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none text-outline">
+<span class="material-symbols-outlined" data-icon="keyboard_arrow_down">keyboard_arrow_down</span>
+</span>
+</div>
+</div>
+<!-- Document Type -->
+<div class="space-y-2">
+<label class="text-[11px] font-bold uppercase tracking-wider text-outline">Type de document</label>
+<div class="grid grid-cols-2 gap-3">
+<button class="flex items-center gap-3 p-3 rounded-lg hairline bg-surface-container-lowest hover:bg-surface-container-low transition-colors text-left group">
+<span class="material-symbols-outlined text-primary group-hover:scale-110 transition-transform" data-icon="school">school</span>
+<span class="text-xs font-semibold">Attestation de scolarité</span>
+</button>
+<button class="flex items-center gap-3 p-3 rounded-lg border-primary border bg-primary/5 text-left group">
+<span class="material-symbols-outlined text-primary group-hover:scale-110 transition-transform" data-icon="verified">verified</span>
+<span class="text-xs font-semibold">Certificat de fréquentation</span>
+</button>
+<button class="flex items-center gap-3 p-3 rounded-lg hairline bg-surface-container-lowest hover:bg-surface-container-low transition-colors text-left group">
+<span class="material-symbols-outlined text-primary group-hover:scale-110 transition-transform" data-icon="history_edu">history_edu</span>
+<span class="text-xs font-semibold">Relevé de notes</span>
+</button>
+<button class="flex items-center gap-3 p-3 rounded-lg hairline bg-surface-container-lowest hover:bg-surface-container-low transition-colors text-left group">
+<span class="material-symbols-outlined text-primary group-hover:scale-110 transition-transform" data-icon="description">description</span>
+<span class="text-xs font-semibold">Certificat de radiation</span>
+</button>
+</div>
+</div>
+<!-- Preview Area -->
+<div class="bg-surface-container-low rounded-lg p-5 space-y-4 relative overflow-hidden">
+<div class="flex justify-between items-start">
+<label class="text-[11px] font-bold uppercase tracking-wider text-outline">Aperçu des données dynamiques</label>
+<span class="material-symbols-outlined text-slate-300" data-icon="preview">preview</span>
+</div>
+<div class="grid grid-cols-2 gap-y-4 gap-x-6">
+<div>
+<p class="text-[10px] text-outline font-medium">NOM COMPLET</p>
+<p class="text-sm font-bold text-blue-900 uppercase">MOUKALA Pierre</p>
+</div>
+<div>
+<p class="text-[10px] text-outline font-medium">NUMÉRO INA</p>
+<p class="text-sm font-bold text-blue-900">2023000452</p>
+</div>
+<div class="col-span-2">
+<p class="text-[10px] text-outline font-medium">DIRECTEUR SIGNATAIRE</p>
+<p class="text-sm font-medium text-on-surface">M. Dieudonné MBONGO (Directeur des Études)</p>
+</div>
+</div>
+</div>
+<!-- Optional Field -->
+<div class="space-y-2">
+<label class="text-[11px] font-bold uppercase tracking-wider text-outline">Objet (Optionnel)</label>
+<input class="w-full bg-surface-container-low border-none rounded-lg px-4 py-3 text-sm focus:ring-1 focus:ring-primary outline-none" placeholder="Ex: Pour valoir ce que de droit..." type="text"/>
+</div>
+<!-- Generate Button -->
+<button class="w-full bg-primary text-on-primary py-4 rounded-lg font-bold flex items-center justify-center gap-3 hover:opacity-90 active:scale-[0.99] transition-all relative overflow-hidden group">
+<div class="absolute inset-0 grain-texture opacity-10"></div>
+<span class="material-symbols-outlined" data-icon="picture_as_pdf">picture_as_pdf</span>
+<span>Générer le PDF</span>
+<span class="material-symbols-outlined text-sm group-hover:translate-x-1 transition-transform" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- History Section -->
+<div class="w-full max-w-5xl">
+<div class="flex items-center gap-3 mb-6">
+<span class="material-symbols-outlined text-outline" data-icon="history">history</span>
+<h3 class="text-lg font-bold tracking-tight">Historique des documents générés</h3>
+</div>
+<div class="bg-surface-container-lowest hairline rounded-xl overflow-hidden">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low/50">
+<th class="px-6 py-4 text-[10px] font-bold text-outline uppercase tracking-widest">Type de document</th>
+<th class="px-6 py-4 text-[10px] font-bold text-outline uppercase tracking-widest">Numéro Unique</th>
+<th class="px-6 py-4 text-[10px] font-bold text-outline uppercase tracking-widest">Date</th>
+<th class="px-6 py-4 text-[10px] font-bold text-outline uppercase tracking-widest">Statut QR Code</th>
+<th class="px-6 py-4 text-[10px] font-bold text-outline uppercase tracking-widest text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-blue-50/50">
+<tr class="hover:bg-surface-container-low/30 transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="h-8 w-8 rounded bg-blue-50 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-lg" data-icon="school">school</span>
+</div>
+<span class="text-sm font-semibold text-blue-900">Attestation de scolarité</span>
+</div>
+</td>
+<td class="px-6 py-4 text-sm font-mono text-slate-500">REF-2024-002194</td>
+<td class="px-6 py-4 text-sm text-on-surface">12 Mai 2024</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-700 text-[10px] font-bold uppercase tracking-wide">
+<span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>
+                                    Actif
+                                </span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="text-primary hover:bg-primary/10 p-2 rounded-lg transition-colors">
+<span class="material-symbols-outlined" data-icon="download">download</span>
+</button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low/30 transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="h-8 w-8 rounded bg-blue-50 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-lg" data-icon="verified">verified</span>
+</div>
+<span class="text-sm font-semibold text-blue-900">Certificat de fréquentation</span>
+</div>
+</td>
+<td class="px-6 py-4 text-sm font-mono text-slate-500">REF-2024-002188</td>
+<td class="px-6 py-4 text-sm text-on-surface">10 Mai 2024</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-700 text-[10px] font-bold uppercase tracking-wide">
+<span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>
+                                    Actif
+                                </span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="text-primary hover:bg-primary/10 p-2 rounded-lg transition-colors">
+<span class="material-symbols-outlined" data-icon="download">download</span>
+</button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low/30 transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="h-8 w-8 rounded bg-blue-50 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-lg" data-icon="description">description</span>
+</div>
+<span class="text-sm font-semibold text-blue-900">Certificat de radiation</span>
+</div>
+</td>
+<td class="px-6 py-4 text-sm font-mono text-slate-500">REF-2024-002150</td>
+<td class="px-6 py-4 text-sm text-on-surface">08 Mai 2024</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-100 text-slate-500 text-[10px] font-bold uppercase tracking-wide">
+<span class="h-1.5 w-1.5 rounded-full bg-slate-400"></span>
+                                    Expiré
+                                </span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="text-primary hover:bg-primary/10 p-2 rounded-lg transition-colors">
+<span class="material-symbols-outlined" data-icon="download">download</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+<div class="p-4 bg-surface-container-low/20 flex justify-between items-center text-xs text-outline font-medium">
+<p>Affichage de 3 sur 156 documents générés</p>
+<div class="flex gap-4">
+<button class="hover:text-primary transition-colors">Précédent</button>
+<button class="hover:text-primary transition-colors">Suivant</button>
+</div>
+</div>
+</div>
+</div>
+</main>
+</body></html>

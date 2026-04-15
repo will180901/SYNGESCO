@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+
+<html class="light" lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SYNGESCO - Création d'Établissement</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-tint": "#115ea2",
+                        "secondary": "#4b607c",
+                        "on-background": "#0f172a",
+                        "surface-container-low": "#ffffff",
+                        "outline": "#e2e8f0",
+                        "surface-container-highest": "#f1f5f9",
+                        "surface-container-lowest": "#ffffff",
+                        "outline-variant": "#cbd5e1",
+                        "primary": "#0f172a",
+                        "background": "#fafafa",
+                        "on-surface": "#0f172a",
+                        "surface": "#fafafa",
+                        "surface-container": "#f8fafc",
+                        "surface-container-high": "#f1f5f9",
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "4px",
+                        "lg": "6px",
+                        "xl": "8px",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Plus Jakarta Sans"],
+                        "body": ["Plus Jakarta Sans"],
+                        "label": ["Plus Jakarta Sans"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .hairline-border {
+            border: 0.5px solid #e2e8f0;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
+        }
+        body {
+            background-color: #fafafa;
+        }
+        /* Style Linear/Vercel: focus rings and inputs */
+        input:focus, select:focus {
+            outline: none !important;
+            box-shadow: 0 0 0 1px #0f172a !important;
+            border-color: #0f172a !important;
+        }
+    </style>
+</head>
+<body class="bg-surface font-body text-on-surface antialiased">
+<!-- SideNavBar -->
+<aside class="fixed top-0 left-0 h-screen w-[260px] z-50 bg-white border-r border-slate-100 flex flex-col py-8 px-4">
+<div class="mb-10 px-4">
+<h1 class="text-xl font-bold text-slate-900 tracking-tight">SYNGESCO</h1>
+<p class="text-[10px] font-semibold uppercase tracking-widest text-slate-400 mt-0.5">République du Congo</p>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-3 px-4 py-2.5 text-slate-500 hover:text-slate-900 transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="dashboard">dashboard</span>
+<span class="text-[13px] font-medium">Tableau de bord</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2.5 text-slate-900 bg-slate-50 rounded-lg transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="school">school</span>
+<span class="text-[13px] font-semibold">Établissements</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2.5 text-slate-500 hover:text-slate-900 transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="groups">groups</span>
+<span class="text-[13px] font-medium">Personnel</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2.5 text-slate-500 hover:text-slate-900 transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="monitoring">monitoring</span>
+<span class="text-[13px] font-medium">Statistiques</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2.5 text-slate-500 hover:text-slate-900 transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="description">description</span>
+<span class="text-[13px] font-medium">Rapports</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2.5 text-slate-500 hover:text-slate-900 transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="verified_user">verified_user</span>
+<span class="text-[13px] font-medium">Inspections</span>
+</a>
+</nav>
+<div class="mt-auto pt-4">
+<a class="flex items-center gap-3 px-4 py-2.5 text-slate-500 hover:text-slate-900 transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="logout">logout</span>
+<span class="text-[13px] font-medium">Déconnexion</span>
+</a>
+</div>
+</aside>
+<!-- TopNavBar -->
+<header class="fixed top-0 right-0 left-[260px] h-[64px] z-40 bg-white/80 backdrop-blur-md border-b border-slate-100 flex justify-between items-center px-8">
+<div class="flex items-center gap-4">
+<span class="text-xs font-medium text-slate-400">Annuaire / Nouvel Établissement</span>
+</div>
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-1">
+<button class="p-2 text-slate-400 hover:text-slate-900 transition-colors">
+<span class="material-symbols-outlined text-[20px]" data-icon="notifications">notifications</span>
+</button>
+<button class="p-2 text-slate-400 hover:text-slate-900 transition-colors">
+<span class="material-symbols-outlined text-[20px]" data-icon="settings">settings</span>
+</button>
+</div>
+<div class="flex items-center gap-3 pl-6 border-l border-slate-100">
+<div class="text-right">
+<p class="text-xs font-bold text-slate-900">Admin Ministère</p>
+<p class="text-[10px] text-slate-400 uppercase tracking-tight">Brazzaville, Congo</p>
+</div>
+<img alt="Profil Administrateur" class="w-8 h-8 rounded-full object-cover border border-slate-100" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCeZZJtlTR_NpedUBiJZ13yakuI1KaWlMfGYrB3pU4p6sCK8K8dO2AyMA1pmLBegKie3fJlp5Dx2HUHPbnGS3j-ywZWRP9SDjy8nshhSdcB4_zY9umgaSHY_P-J0L13h54iu0UIHgG-vSPW4mj3aG5v2Vr75JgU1oywakVZHgJKzzZ4xQqlIu9zdCp2vEt8PXRVNlpUb1jY_sylBgAh-4OfzA_kQN8UaOhmovHnLa8Cl1qv4nmMiCjbEqlXxz2nzmZWQGWcbR-J8qxf"/>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="ml-[260px] pt-[64px] min-h-screen p-12">
+<div class="max-w-5xl mx-auto">
+<!-- Page Header -->
+<div class="flex justify-between items-start mb-12">
+<div>
+<h2 class="text-2xl font-bold text-slate-900 tracking-tight mb-2">Formulaire d'établissement</h2>
+<p class="text-sm text-slate-500">Enregistrement d'une nouvelle structure scolaire dans le fichier national.</p>
+</div>
+<div class="flex gap-3">
+<button class="px-5 py-2 text-xs font-semibold text-slate-600 border border-slate-200 hover:bg-slate-50 transition-colors rounded">Enregistrer brouillon</button>
+<button class="px-6 py-2 text-xs font-bold text-white bg-slate-900 hover:bg-slate-800 transition-colors rounded flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]" data-icon="check_circle">check_circle</span>
+                    Publier l'établissement
+                </button>
+</div>
+</div>
+<div class="grid grid-cols-12 gap-10">
+<!-- Form Body -->
+<div class="col-span-12 lg:col-span-8 space-y-10">
+<!-- Section 1: Identité Officielle -->
+<section class="space-y-6">
+<div class="flex items-center gap-3">
+<h3 class="text-sm font-bold uppercase tracking-widest text-slate-900">1. Identité officielle</h3>
+<div class="h-[0.5px] flex-1 bg-slate-200"></div>
+</div>
+<div class="grid grid-cols-2 gap-x-6 gap-y-4">
+<div class="col-span-2">
+<label class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">Nom complet de l'établissement</label>
+<input class="w-full bg-white border border-slate-200 rounded px-3 py-2 text-[13px]" placeholder="ex: Lycée d'Excellence de Mbounda" type="text"/>
+</div>
+<div>
+<label class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">Numéro d'Agrément</label>
+<input class="w-full bg-white border border-slate-200 rounded px-3 py-2 text-[13px]" placeholder="AGR-2024-001" type="text"/>
+</div>
+<div>
+<label class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">Date de création</label>
+<input class="w-full bg-white border border-slate-200 rounded px-3 py-2 text-[13px]" type="date"/>
+</div>
+</div>
+</section>
+<!-- Section 2: Classification -->
+<section class="space-y-6">
+<div class="flex items-center gap-3">
+<h3 class="text-sm font-bold uppercase tracking-widest text-slate-900">2. Classification &amp; Rattachement</h3>
+<div class="h-[0.5px] flex-1 bg-slate-200"></div>
+</div>
+<div class="grid grid-cols-2 gap-x-6 gap-y-4">
+<div>
+<label class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">Type d'enseignement</label>
+<select class="w-full bg-white border border-slate-200 rounded px-3 py-2 text-[13px]">
+<option>Général</option>
+<option>Technique</option>
+<option>Professionnel</option>
+</select>
+</div>
+<div>
+<label class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">Statut juridique</label>
+<select class="w-full bg-white border border-slate-200 rounded px-3 py-2 text-[13px]">
+<option>Public (État)</option>
+<option>Privé Laïc</option>
+<option>Privé Confessionnel</option>
+</select>
+</div>
+<div class="col-span-2">
+<label class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">DDE de Rattachement (Direction Départementale)</label>
+<select class="w-full bg-white border border-slate-200 rounded px-3 py-2 text-[13px]">
+<option>DDE Brazzaville</option>
+<option>DDE Pointe-Noire</option>
+<option>DDE Niari</option>
+<option>DDE Bouenza</option>
+</select>
+</div>
+</div>
+</section>
+<!-- Section 3: Localisation -->
+<section class="space-y-6">
+<div class="flex items-center gap-3">
+<h3 class="text-sm font-bold uppercase tracking-widest text-slate-900">3. Localisation Géographique</h3>
+<div class="h-[0.5px] flex-1 bg-slate-200"></div>
+</div>
+<div class="grid grid-cols-12 gap-8">
+<div class="col-span-5 space-y-4">
+<div>
+<label class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">Département</label>
+<select class="w-full bg-white border border-slate-200 rounded px-3 py-2 text-[13px]"><option>Brazzaville</option><option>Kouilou</option></select>
+</div>
+<div>
+<label class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">Arrondissement / District</label>
+<select class="w-full bg-white border border-slate-200 rounded px-3 py-2 text-[13px]"><option>Poto-Poto</option><option>Moungali</option></select>
+</div>
+<div>
+<label class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">Quartier / Localité</label>
+<input class="w-full bg-white border border-slate-200 rounded px-3 py-2 text-[13px]" placeholder="Nom du quartier..." type="text"/>
+</div>
+</div>
+<div class="col-span-7 h-[240px] bg-slate-100 rounded border border-slate-200 overflow-hidden relative">
+<img alt="Carte Brazzaville" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuALosCrZ6wErrAC9eAOpVaLog31iwyn6L7AJwRPhEeVOpPlFsvTyeau0Ps8x4Qmv-wID4wIQoPQUvhmbVca0oKw5N69AMNmxHC73iqVZJHIYZL0O-7p3yx6Y4vgR3JsfYNNPZyk-_5f6GBwbprYYpm7c7OGnn5Ka7MOzXh_z8Zv1DkrVTWdmrglp_2FHErF7wbB0-UcugC1m-lhbuBTEjGLN6ODBphgM3t8yEA6SV59ntsUH1BG2oCumkqTblwuQQnYqh57O_4UDcDj"/>
+<div class="absolute bottom-3 right-3 bg-white px-2 py-1 rounded shadow-sm text-[9px] font-mono text-slate-500 border border-slate-100 uppercase">GPS: -4.263, 15.283</div>
+</div>
+</div>
+</section>
+</div>
+<!-- Sidebar Info -->
+<div class="col-span-12 lg:col-span-4 space-y-10">
+<!-- Section 4: Cycles -->
+<section class="space-y-6">
+<div class="flex items-center gap-3">
+<h3 class="text-xs font-bold uppercase tracking-widest text-slate-900">Cycles</h3>
+<div class="h-[0.5px] flex-1 bg-slate-200"></div>
+</div>
+<div class="space-y-2">
+<label class="flex items-center justify-between p-3 border border-slate-100 rounded hover:border-slate-200 transition-colors cursor-pointer group">
+<span class="text-[13px] font-medium text-slate-600 group-hover:text-slate-900">Premier Cycle</span>
+<input checked="" class="rounded border-slate-300 text-slate-900 focus:ring-0" type="checkbox"/>
+</label>
+<label class="flex items-center justify-between p-3 border border-slate-100 rounded hover:border-slate-200 transition-colors cursor-pointer group">
+<span class="text-[13px] font-medium text-slate-600 group-hover:text-slate-900">Second Cycle</span>
+<input checked="" class="rounded border-slate-300 text-slate-900 focus:ring-0" type="checkbox"/>
+</label>
+</div>
+<div class="pt-2">
+<label class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-3">Séries Offertes</label>
+<div class="flex flex-wrap gap-2">
+<span class="px-2.5 py-1 bg-slate-50 border border-slate-100 text-[10px] font-bold text-slate-600 rounded">SÉRIE C</span>
+<span class="px-2.5 py-1 bg-slate-50 border border-slate-100 text-[10px] font-bold text-slate-600 rounded">SÉRIE D</span>
+<span class="px-2.5 py-1 bg-slate-50 border border-slate-100 text-[10px] font-bold text-slate-600 rounded">SÉRIE A</span>
+<button class="px-2.5 py-1 border border-dashed border-slate-200 text-[10px] font-bold text-slate-400 hover:text-slate-600 hover:border-slate-400 rounded transition-all">+ AJOUTER</button>
+</div>
+</div>
+</section>
+<!-- Section 5: Ressources -->
+<section class="space-y-6">
+<div class="flex items-center gap-3">
+<h3 class="text-xs font-bold uppercase tracking-widest text-slate-900">Ressources</h3>
+<div class="h-[0.5px] flex-1 bg-slate-200"></div>
+</div>
+<div class="space-y-4">
+<div>
+<label class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">Nombre de salles</label>
+<input class="w-full bg-white border border-slate-200 rounded px-3 py-2 text-[13px]" type="number" value="12"/>
+</div>
+<div>
+<label class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">Capacité d'accueil</label>
+<input class="w-full bg-white border border-slate-200 rounded px-3 py-2 text-[13px]" type="number" value="600"/>
+</div>
+<div>
+<label class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">Laboratoires scientifiques</label>
+<div class="flex gap-1 p-1 bg-slate-50 border border-slate-100 rounded">
+<button class="flex-1 py-1.5 text-[10px] font-bold rounded bg-white shadow-sm border border-slate-100 text-slate-900">OUI</button>
+<button class="flex-1 py-1.5 text-[10px] font-bold rounded text-slate-400 hover:text-slate-600">NON</button>
+</div>
+</div>
+</div>
+</section>
+<div class="p-5 border border-slate-100 rounded bg-slate-50/50">
+<div class="flex gap-3">
+<span class="material-symbols-outlined text-slate-400 text-[18px]">lock_clock</span>
+<div>
+<p class="text-[11px] font-bold uppercase tracking-tight text-slate-900 mb-1">Validation en attente</p>
+<p class="text-[11px] leading-relaxed text-slate-500">Une fois soumis, cet établissement sera audité par l'inspecteur général avant d'être répertorié officiellement.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</body></html>

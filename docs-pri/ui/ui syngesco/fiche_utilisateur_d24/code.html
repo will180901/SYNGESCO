@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+
+<html class="light" lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SYNGESCO - Fiche Utilisateur Administration</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-tint": "#1660a5",
+                        "on-primary-fixed-variant": "#004882",
+                        "on-surface-variant": "#414751",
+                        "tertiary-fixed": "#ffdeaa",
+                        "on-tertiary-fixed-variant": "#5f4100",
+                        "tertiary-container": "#9a6c00",
+                        "tertiary": "#7a5500",
+                        "on-secondary": "#ffffff",
+                        "on-tertiary-fixed": "#271900",
+                        "inverse-on-surface": "#e8f2fd",
+                        "secondary-container": "#cadeff",
+                        "surface-container-low": "#ecf5ff",
+                        "on-primary": "#ffffff",
+                        "on-primary-fixed": "#001c38",
+                        "on-primary-container": "#fdfcff",
+                        "surface-container": "#e5effa",
+                        "primary-fixed": "#d3e4ff",
+                        "on-tertiary-container": "#fffbff",
+                        "on-tertiary": "#ffffff",
+                        "on-background": "#131d24",
+                        "outline": "#727782",
+                        "on-surface": "#131d24",
+                        "surface-dim": "#d1dbe6",
+                        "background": "#f6f9ff",
+                        "secondary": "#4b607c",
+                        "on-error": "#ffffff",
+                        "surface-bright": "#f6f9ff",
+                        "surface-container-highest": "#dae4ef",
+                        "inverse-primary": "#a2c9ff",
+                        "secondary-fixed-dim": "#b3c8e8",
+                        "surface-container-lowest": "#ffffff",
+                        "primary": "#115ea2",
+                        "on-error-container": "#93000a",
+                        "inverse-surface": "#28313a",
+                        "tertiary-fixed-dim": "#f9bc4b",
+                        "surface-variant": "#dae4ef",
+                        "on-secondary-container": "#4e627e",
+                        "on-secondary-fixed": "#041c35",
+                        "surface": "#f6f9ff",
+                        "secondary-fixed": "#d3e4ff",
+                        "on-secondary-fixed-variant": "#344863",
+                        "surface-container-high": "#dfe9f4",
+                        "error": "#ba1a1a",
+                        "primary-container": "#3777bd",
+                        "primary-fixed-dim": "#a2c9ff",
+                        "outline-variant": "#c1c7d2",
+                        "error-container": "#ffdad6"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["Plus Jakarta Sans"],
+                        "body": ["Plus Jakarta Sans"],
+                        "label": ["Plus Jakarta Sans"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #f6f9ff; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; vertical-align: middle; }
+        .grain-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none; z-index: 9999;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+            opacity: 0.03;
+        }
+        .hairline { border: 0.5px solid #c1c7d2; }
+    </style>
+</head>
+<body class="text-on-background">
+<div class="grain-overlay"></div>
+<!-- SideNavBar -->
+<nav class="fixed left-0 top-0 bottom-0 w-[280px] border-r border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-950/80 backdrop-blur-xl z-50 flex flex-col h-full p-4 gap-y-2">
+<div class="flex items-center gap-3 px-2 mb-8">
+<div class="w-10 h-10 bg-primary rounded-lg flex items-center justify-center text-white shadow-sm">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">account_balance</span>
+</div>
+<div>
+<h1 class="text-xl font-black text-blue-700 dark:text-blue-400 leading-tight">SYNGESCO</h1>
+<p class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Supervision Nationale</p>
+</div>
+</div>
+<div class="flex-1 flex flex-col gap-1">
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-slate-400 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 rounded-md hover:translate-x-1 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-[11px] font-semibold uppercase tracking-wider">Vue d'ensemble</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-slate-400 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 rounded-md hover:translate-x-1 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined">warning</span>
+<span class="text-[11px] font-semibold uppercase tracking-wider">Alertes Scolaires</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 bg-blue-50 dark:bg-blue-900/20 text-blue-700 dark:text-blue-400 font-semibold rounded-md" href="#">
+<span class="material-symbols-outlined">group</span>
+<span class="text-[11px] font-semibold uppercase tracking-wider">Gestion Utilisateurs</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-slate-400 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 rounded-md hover:translate-x-1 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined">security</span>
+<span class="text-[11px] font-semibold uppercase tracking-wider">Rôles &amp; Permissions</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-slate-400 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 rounded-md hover:translate-x-1 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined">analytics</span>
+<span class="text-[11px] font-semibold uppercase tracking-wider">Rapports Nationaux</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-slate-400 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 rounded-md hover:translate-x-1 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined">tune</span>
+<span class="text-[11px] font-semibold uppercase tracking-wider">Paramètres</span>
+</a>
+</div>
+<button class="mb-6 flex items-center justify-center gap-2 bg-primary text-white py-2.5 rounded-lg font-semibold text-sm hover:opacity-90 active:scale-95 transition-all shadow-md">
+<span class="material-symbols-outlined text-sm">add</span>
+            Nouvelle Alerte
+        </button>
+<div class="border-t border-slate-200 dark:border-slate-800 pt-4 flex flex-col gap-1">
+<a class="flex items-center gap-3 px-3 py-2 text-slate-500 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">help</span>
+<span class="text-[11px] font-semibold uppercase tracking-wider">Aide</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-red-600 hover:bg-red-50 dark:hover:bg-red-900/10 rounded-md transition-colors" href="#">
+<span class="material-symbols-outlined">logout</span>
+<span class="text-[11px] font-semibold uppercase tracking-wider">Déconnexion</span>
+</a>
+</div>
+</nav>
+<!-- TopNavBar -->
+<header class="fixed top-0 right-0 left-[280px] h-[52px] z-40 bg-white/70 dark:bg-slate-900/70 backdrop-blur-md border-b border-slate-200/50 dark:border-slate-800/50 flex items-center justify-between px-6">
+<div class="flex items-center gap-4">
+<span class="text-lg font-bold tracking-tight text-slate-900 dark:text-white uppercase">SYNGESCO</span>
+<nav class="flex gap-6 ml-4">
+<a class="text-sm font-semibold text-slate-500 dark:text-slate-400 hover:text-slate-900" href="#">Dashboard</a>
+<a class="text-sm font-semibold text-blue-700 dark:text-blue-400 border-b-2 border-blue-700 dark:border-blue-400 pb-1" href="#">Configurations</a>
+<a class="text-sm font-semibold text-slate-500 dark:text-slate-400 hover:text-slate-900" href="#">Système</a>
+</nav>
+</div>
+<div class="flex items-center gap-3">
+<button class="p-1.5 hover:bg-slate-100/50 rounded-full transition-colors">
+<span class="material-symbols-outlined text-slate-600">notifications</span>
+</button>
+<button class="p-1.5 hover:bg-slate-100/50 rounded-full transition-colors">
+<span class="material-symbols-outlined text-slate-600">settings</span>
+</button>
+<div class="h-8 w-8 rounded-full overflow-hidden hairline ml-2">
+<img alt="Profil Administrateur" class="w-full h-full object-cover" data-alt="portrait of a professional government official in a suit with neutral background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBD6mGnWyWypHuGhe2twCdk6sU70n05BbC5RszUmq84bNq354RvXYiRzSpxGer0gTfmQlvBiJw6MxEyMNWukaeaGXLcREi8Rc0k62yRSrjV47zbG9SLju7S6LFYQM2tZYk32U62p0j4P0_xgNR3cuIvYpjryg0SHUXak9S9SKnwQDQrkoZvoOYP4uJJadc-fVQduSUwJVB1rvaop-_XjUwh_DUFlC4SSTSkLkDaqLkZcxQuvtA5UG1pgvdIIYEP8N2wkjS_Zd6YmiTk"/>
+</div>
+</div>
+</header>
+<!-- Main Content Area -->
+<main class="ml-[280px] pt-[52px] min-h-screen">
+<div class="p-8 max-w-[1200px] mx-auto">
+<!-- Page Header -->
+<div class="flex justify-between items-end mb-8">
+<div>
+<nav class="flex text-[11px] font-bold uppercase tracking-widest text-slate-500 mb-2 gap-2 items-center">
+<a class="hover:text-primary" href="#">Administration</a>
+<span class="material-symbols-outlined text-[12px]">chevron_right</span>
+<a class="hover:text-primary" href="#">Utilisateurs</a>
+<span class="material-symbols-outlined text-[12px]">chevron_right</span>
+<span class="text-primary">Dossier #USR-9842</span>
+</nav>
+<h2 class="text-3xl font-extrabold tracking-tighter text-on-background flex items-center gap-4">
+                        Jean-Baptiste Kabamba
+                        <span class="bg-emerald-100 text-emerald-700 text-[10px] uppercase tracking-widest px-2 py-0.5 rounded hairline">Compte Actif</span>
+</h2>
+</div>
+<div class="flex gap-3">
+<button class="px-4 py-2 border border-outline-variant text-sm font-semibold rounded-lg hover:bg-surface-container-high transition-colors">Exporter Dossier</button>
+<button class="px-4 py-2 bg-primary text-white text-sm font-semibold rounded-lg shadow-sm hover:opacity-95 transition-all">Enregistrer modifications</button>
+</div>
+</div>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-12 gap-6">
+<!-- Section Identité & Périmètre (Left Column) -->
+<div class="col-span-8 flex flex-col gap-6">
+<!-- Section Identité -->
+<section class="bg-surface-container-lowest hairline rounded-xl p-6 shadow-sm">
+<div class="flex items-center gap-2 mb-6">
+<span class="material-symbols-outlined text-primary">badge</span>
+<h3 class="text-sm font-bold uppercase tracking-wider text-slate-900">Identité &amp; Contact</h3>
+</div>
+<div class="grid grid-cols-2 gap-x-8 gap-y-6">
+<div class="space-y-1.5">
+<label class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Prénom</label>
+<input class="w-full bg-surface-container-low border-0 border-b hairline border-transparent focus:border-primary focus:ring-0 text-sm py-2 px-0 font-medium" type="text" value="Jean-Baptiste"/>
+</div>
+<div class="space-y-1.5">
+<label class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Nom</label>
+<input class="w-full bg-surface-container-low border-0 border-b hairline border-transparent focus:border-primary focus:ring-0 text-sm py-2 px-0 font-medium" type="text" value="Kabamba"/>
+</div>
+<div class="space-y-1.5">
+<label class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Email Professionnel</label>
+<input class="w-full bg-surface-container-low border-0 border-b hairline border-transparent focus:border-primary focus:ring-0 text-sm py-2 px-0 font-medium" type="email" value="jb.kabamba@syngesco.gouv.cd"/>
+</div>
+<div class="space-y-1.5">
+<label class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Téléphone</label>
+<input class="w-full bg-surface-container-low border-0 border-b hairline border-transparent focus:border-primary focus:ring-0 text-sm py-2 px-0 font-medium" type="tel" value="+243 81 234 5678"/>
+</div>
+<div class="space-y-1.5">
+<label class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Identifiant (Lecture seule)</label>
+<div class="w-full bg-slate-50 py-2 text-sm font-mono text-slate-600">ID-7729-KAB-2024</div>
+</div>
+<div class="space-y-1.5">
+<label class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Rôle Système</label>
+<select class="w-full border-0 border-b hairline border-transparent focus:border-primary focus:ring-0 text-sm py-2 px-0 font-medium bg-transparent">
+<option>Super Administrateur</option>
+<option selected="">Inspecteur National</option>
+<option>Gestionnaire DDE</option>
+<option>Directeur d'Établissement</option>
+</select>
+</div>
+</div>
+</section>
+<!-- Section Périmètre -->
+<section class="bg-surface-container-lowest hairline rounded-xl p-6 shadow-sm">
+<div class="flex items-center gap-2 mb-6">
+<span class="material-symbols-outlined text-primary">domain</span>
+<h3 class="text-sm font-bold uppercase tracking-wider text-slate-900">Périmètre d'Action</h3>
+</div>
+<div class="grid grid-cols-2 gap-8">
+<div class="space-y-1.5">
+<label class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Type d'Affectation</label>
+<div class="flex gap-4 mt-2">
+<label class="flex items-center gap-2 cursor-pointer">
+<input checked="" class="text-primary focus:ring-primary border-slate-300" name="scope" type="radio"/>
+<span class="text-sm font-medium">National</span>
+</label>
+<label class="flex items-center gap-2 cursor-pointer opacity-50">
+<input class="text-primary focus:ring-primary border-slate-300" name="scope" type="radio"/>
+<span class="text-sm font-medium">DDE</span>
+</label>
+<label class="flex items-center gap-2 cursor-pointer opacity-50">
+<input class="text-primary focus:ring-primary border-slate-300" name="scope" type="radio"/>
+<span class="text-sm font-medium">École</span>
+</label>
+</div>
+</div>
+<div class="space-y-1.5">
+<label class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Entité Liée</label>
+<div class="flex items-center gap-3 p-3 bg-surface-container-low rounded-lg hairline">
+<span class="material-symbols-outlined text-slate-400">account_balance</span>
+<div class="text-sm font-medium">Ministère de l'Enseignement Primaire (Kinshasa)</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Historique des modifications (Timeline Immuable) -->
+<section class="bg-surface-container-lowest hairline rounded-xl p-6 shadow-sm">
+<div class="flex items-center gap-2 mb-6">
+<span class="material-symbols-outlined text-primary">history</span>
+<h3 class="text-sm font-bold uppercase tracking-wider text-slate-900">Audit des Modifications</h3>
+</div>
+<div class="space-y-6 relative before:content-[''] before:absolute before:left-[11px] before:top-2 before:bottom-0 before:w-[1px] before:bg-slate-200">
+<div class="relative pl-8">
+<div class="absolute left-0 top-1 w-[22px] h-[22px] bg-white border border-primary rounded-full flex items-center justify-center z-10">
+<div class="w-2 h-2 bg-primary rounded-full"></div>
+</div>
+<div class="text-sm font-bold">Promotion au grade d'Inspecteur National</div>
+<div class="text-[11px] text-slate-500 uppercase tracking-tighter mt-0.5">Par Admin-01 • 12 Oct 2023, 14:22</div>
+<p class="text-xs text-slate-600 mt-1 italic">Changement de rôle de "Inspecteur Provincial" à "Inspecteur National".</p>
+</div>
+<div class="relative pl-8">
+<div class="absolute left-0 top-1 w-[22px] h-[22px] bg-white border border-slate-300 rounded-full flex items-center justify-center z-10">
+<div class="w-1.5 h-1.5 bg-slate-300 rounded-full"></div>
+</div>
+<div class="text-sm font-medium">Mise à jour du téléphone</div>
+<div class="text-[11px] text-slate-500 uppercase tracking-tighter mt-0.5">Par Utilisateur • 05 Sep 2023, 09:11</div>
+</div>
+<div class="relative pl-8">
+<div class="absolute left-0 top-1 w-[22px] h-[22px] bg-white border border-slate-300 rounded-full flex items-center justify-center z-10">
+<div class="w-1.5 h-1.5 bg-slate-300 rounded-full"></div>
+</div>
+<div class="text-sm font-medium">Création initiale du compte</div>
+<div class="text-[11px] text-slate-500 uppercase tracking-tighter mt-0.5">Automate Système • 20 Jan 2022, 10:00</div>
+</div>
+</div>
+</section>
+</div>
+<!-- Section Sécurité & Connexions (Right Column) -->
+<div class="col-span-4 flex flex-col gap-6">
+<!-- Section Sécurité Actions -->
+<section class="bg-surface-container-lowest hairline rounded-xl p-6 shadow-sm overflow-hidden relative">
+<div class="absolute top-0 right-0 w-32 h-32 bg-primary/5 rounded-full -mr-16 -mt-16 pointer-events-none"></div>
+<div class="flex items-center gap-2 mb-6">
+<span class="material-symbols-outlined text-primary">security</span>
+<h3 class="text-sm font-bold uppercase tracking-wider text-slate-900">Sécurité &amp; Contrôle</h3>
+</div>
+<div class="space-y-4">
+<div class="flex justify-between items-center pb-4 border-b border-slate-100">
+<div>
+<div class="text-xs font-bold uppercase text-slate-500">Statut du compte</div>
+<div class="text-sm font-semibold text-emerald-600">Actif &amp; Vérifié</div>
+</div>
+<div class="w-2 h-2 bg-emerald-500 rounded-full animate-pulse"></div>
+</div>
+<button class="w-full flex items-center justify-center gap-2 py-2.5 bg-slate-50 hover:bg-slate-100 hairline rounded-lg text-sm font-semibold text-slate-900 transition-colors">
+<span class="material-symbols-outlined text-lg">lock_reset</span>
+                                Réinitialiser mdp
+                            </button>
+<button class="w-full flex items-center justify-center gap-2 py-2.5 border border-red-200 text-red-600 hover:bg-red-50 rounded-lg text-sm font-semibold transition-colors">
+<span class="material-symbols-outlined text-lg">no_accounts</span>
+                                Révoquer sessions
+                            </button>
+<div class="mt-4 p-3 bg-blue-50/50 rounded-lg text-[11px] text-blue-700 leading-relaxed italic border-l-2 border-blue-400">
+                                La révocation déconnectera l'utilisateur de tous ses appareils mobiles et navigateurs instantanément.
+                            </div>
+</div>
+</section>
+<!-- Historique Connexions -->
+<section class="bg-surface-container-lowest hairline rounded-xl p-6 shadow-sm">
+<div class="flex items-center gap-2 mb-6">
+<span class="material-symbols-outlined text-primary">login</span>
+<h3 class="text-sm font-bold uppercase tracking-wider text-slate-900">Dernières Activités</h3>
+</div>
+<div class="space-y-4">
+<div class="flex items-start gap-3">
+<div class="w-8 h-8 rounded bg-surface-container-low flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-slate-500 text-sm">laptop</span>
+</div>
+<div>
+<div class="text-xs font-bold">Chrome / Windows (Kinshasa)</div>
+<div class="text-[10px] text-slate-500 font-medium">Aujourd'hui, 08:45 • IP 197.242.x.x</div>
+</div>
+</div>
+<div class="flex items-start gap-3">
+<div class="w-8 h-8 rounded bg-surface-container-low flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-slate-500 text-sm">smartphone</span>
+</div>
+<div>
+<div class="text-xs font-bold">SYNGESCO App / Android</div>
+<div class="text-[10px] text-slate-500 font-medium">Hier, 19:12 • IP 41.243.x.x</div>
+</div>
+</div>
+<div class="flex items-start gap-3">
+<div class="w-8 h-8 rounded bg-surface-container-low flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-slate-500 text-sm">laptop</span>
+</div>
+<div>
+<div class="text-xs font-bold">Firefox / MacOS</div>
+<div class="text-[10px] text-slate-500 font-medium">25 Oct, 14:02 • IP 197.242.x.x</div>
+</div>
+</div>
+<div class="flex items-start gap-3">
+<div class="w-8 h-8 rounded bg-surface-container-low flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-slate-500 text-sm">laptop</span>
+</div>
+<div>
+<div class="text-xs font-bold">Chrome / Windows</div>
+<div class="text-[10px] text-slate-500 font-medium">24 Oct, 09:30 • IP 197.242.x.x</div>
+</div>
+</div>
+<div class="flex items-start gap-3">
+<div class="w-8 h-8 rounded bg-red-50 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-red-500 text-sm">error</span>
+</div>
+<div>
+<div class="text-xs font-bold text-red-600">Échec de connexion</div>
+<div class="text-[10px] text-red-500 font-medium">23 Oct, 22:15 • IP inconnue</div>
+</div>
+</div>
+</div>
+<button class="w-full mt-6 text-[10px] font-bold uppercase tracking-widest text-primary hover:underline text-center">Voir tout l'historique</button>
+</section>
+<!-- Profile Card Summary -->
+<div class="bg-primary p-6 rounded-xl text-white shadow-lg relative overflow-hidden">
+<div class="absolute top-0 right-0 w-32 h-32 bg-white/10 rounded-full -mr-10 -mt-10 blur-2xl"></div>
+<div class="flex items-center gap-4 relative z-10">
+<div class="w-12 h-12 rounded-full border-2 border-white/30 p-1">
+<img class="w-full h-full object-cover rounded-full" data-alt="close up headshot of a dignified african man in official attire with warm soft lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC0ZZwD62LHETE__bu-JMzCNHv8dFPTjNq8i9yneLDDqo0UsNI2rIuiQk6wxLy-Tdkqyb9tHRUkXiTKBb_ol8mXstxm25uNUKqkoqkV81R5FqI9h5aeSEro0GuxMOixBemwjSECUVqR_aAfJcMwZvl9K0gB8CWFLejJUkYfclV_QzVlSNEVj8WN2Zd8hr3VTsENLQFdG4ybNU-OfFrtUHqlkB5mv37wOzjiqW-Au6WYQwlCwIjDGyDpga8RsaBmK5hIdnWr6ORT2YsD"/>
+</div>
+<div>
+<div class="text-xs font-medium text-white/70 uppercase">Inspecteur National</div>
+<div class="text-lg font-bold leading-tight">J.B. Kabamba</div>
+</div>
+</div>
+<div class="mt-6 grid grid-cols-2 gap-4 relative z-10 border-t border-white/10 pt-4">
+<div>
+<div class="text-[10px] text-white/60 uppercase">Alertes traitées</div>
+<div class="text-xl font-black">142</div>
+</div>
+<div>
+<div class="text-[10px] text-white/60 uppercase">Score Intégrité</div>
+<div class="text-xl font-black">98%</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</body></html>

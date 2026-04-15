@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+
+<html class="light" lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SYNGESCO - Configuration Grille Tarifaire</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-surface": "#131d24",
+                    "background": "#f6f9ff",
+                    "secondary-container": "#cadeff",
+                    "on-primary-fixed": "#001c38",
+                    "on-primary-container": "#fdfcff",
+                    "on-primary": "#ffffff",
+                    "inverse-on-surface": "#e8f2fd",
+                    "on-secondary-container": "#4e627e",
+                    "on-tertiary-container": "#fffbff",
+                    "surface-container-highest": "#dae4ef",
+                    "on-secondary-fixed": "#041c35",
+                    "surface-variant": "#dae4ef",
+                    "surface-dim": "#d1dbe6",
+                    "secondary-fixed-dim": "#b3c8e8",
+                    "on-secondary-fixed-variant": "#344863",
+                    "primary": "#115ea2",
+                    "tertiary-fixed-dim": "#f9bc4b",
+                    "surface-container-high": "#dfe9f4",
+                    "on-tertiary-fixed": "#271900",
+                    "inverse-primary": "#a2c9ff",
+                    "on-error-container": "#93000a",
+                    "secondary-fixed": "#d3e4ff",
+                    "surface": "#f6f9ff",
+                    "surface-tint": "#1660a5",
+                    "outline-variant": "#c1c7d2",
+                    "on-background": "#131d24",
+                    "on-tertiary": "#ffffff",
+                    "on-secondary": "#ffffff",
+                    "surface-container": "#e5effa",
+                    "secondary": "#4b607c",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-bright": "#f6f9ff",
+                    "inverse-surface": "#28313a",
+                    "tertiary-fixed": "#ffdeaa",
+                    "primary-fixed-dim": "#a2c9ff",
+                    "on-primary-fixed-variant": "#004882",
+                    "primary-fixed": "#d3e4ff",
+                    "on-tertiary-fixed-variant": "#5f4100",
+                    "error-container": "#ffdad6",
+                    "on-surface-variant": "#414751",
+                    "tertiary": "#7a5500",
+                    "surface-container-low": "#ecf5ff",
+                    "tertiary-container": "#9a6c00",
+                    "primary-container": "#3777bd",
+                    "on-error": "#ffffff",
+                    "error": "#ba1a1a",
+                    "outline": "#727782"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "fontFamily": {
+                    "headline": ["Plus Jakarta Sans"],
+                    "body": ["Plus Jakarta Sans"],
+                    "label": ["Plus Jakarta Sans"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .grain-overlay {
+            pointer-events: none;
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+            opacity: 0.03;
+        }
+        .custom-scrollbar::-webkit-scrollbar { width: 4px; height: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #c1c7d2; border-radius: 10px; }
+        .hairline-border { border: 0.5px solid rgba(193, 199, 210, 0.5); }
+    </style>
+</head>
+<body class="bg-background text-on-surface overflow-hidden">
+<div class="grain-overlay"></div>
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 h-full w-[208px] bg-[#f6f9ff] dark:bg-slate-900 border-r border-[#c1c7d2]/30 flex flex-col h-full py-4 z-50">
+<div class="px-6 mb-8">
+<h1 class="text-xl font-bold text-[#115ea2] dark:text-blue-500 tracking-tight">SYNGESCO</h1>
+<p class="text-[10px] uppercase tracking-[0.2em] text-slate-500 font-semibold mt-1">Module Financier</p>
+</div>
+<nav class="flex-1 flex flex-col gap-1 px-3">
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-slate-400 hover:bg-blue-50 dark:hover:bg-slate-800 transition-all text-[13px] font-medium tracking-wide" href="#">
+<span class="material-symbols-outlined text-[20px]">dashboard</span>
+                Tableau de bord
+            </a>
+<a class="flex items-center gap-3 px-3 py-2 text-[#115ea2] dark:text-blue-400 border-r-2 border-[#115ea2] bg-blue-50/50 dark:bg-blue-900/20 text-[13px] font-semibold tracking-wide" href="#">
+<span class="material-symbols-outlined text-[20px]">payments</span>
+                Grille Tarifaire
+            </a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-slate-400 hover:bg-blue-50 dark:hover:bg-slate-800 transition-all text-[13px] font-medium tracking-wide" href="#">
+<span class="material-symbols-outlined text-[20px]">groups</span>
+                Situation par Classe
+            </a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-slate-400 hover:bg-blue-50 dark:hover:bg-slate-800 transition-all text-[13px] font-medium tracking-wide" href="#">
+<span class="material-symbols-outlined text-[20px]">person_search</span>
+                Fiches Individuelles
+            </a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-slate-400 hover:bg-blue-50 dark:hover:bg-slate-800 transition-all text-[13px] font-medium tracking-wide" href="#">
+<span class="material-symbols-outlined text-[20px]">receipt_long</span>
+                Historique Reçus
+            </a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-slate-400 hover:bg-blue-50 dark:hover:bg-slate-800 transition-all text-[13px] font-medium tracking-wide" href="#">
+<span class="material-symbols-outlined text-[20px]">analytics</span>
+                Rapports Synthèse
+            </a>
+</nav>
+<div class="px-3 mt-auto flex flex-col gap-1">
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-slate-400 hover:bg-blue-50 dark:hover:bg-slate-800 transition-all text-[13px] font-medium tracking-wide" href="#">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+                Paramètres
+            </a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-slate-400 hover:bg-blue-50 dark:hover:bg-slate-800 transition-all text-[13px] font-medium tracking-wide" href="#">
+<span class="material-symbols-outlined text-[20px]">logout</span>
+                Déconnexion
+            </a>
+</div>
+</aside>
+<!-- TopNavBar -->
+<header class="fixed top-0 right-0 w-[calc(100%-208px)] h-[52px] bg-[#f6f9ff]/80 dark:bg-slate-900/80 backdrop-blur-md border-b border-[#c1c7d2]/30 dark:border-slate-800 flex justify-between items-center px-6 z-40">
+<div class="flex items-center gap-4">
+<span class="plus-jakarta-sans font-semibold text-sm text-blue-700 dark:text-blue-400">Configuration Financière 2024-2025</span>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors rounded-lg">
+<span class="material-symbols-outlined text-[20px]">notifications</span>
+</button>
+<button class="p-2 text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors rounded-lg">
+<span class="material-symbols-outlined text-[20px]">account_circle</span>
+</button>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="ml-[208px] pt-[52px] h-screen overflow-y-auto bg-surface-container-low custom-scrollbar">
+<div class="p-6 max-w-7xl mx-auto space-y-6">
+<!-- Page Hero / Action Section -->
+<section class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 bg-surface-container-lowest p-6 hairline-border rounded-lg">
+<div>
+<h2 class="text-2xl font-bold tracking-tight text-on-surface">Grille Tarifaire Annuelle</h2>
+<p class="text-sm text-slate-500 mt-1">Définissez les montants applicables pour chaque niveau d'étude et catégorie de frais.</p>
+</div>
+<div class="flex gap-3">
+<button class="px-4 py-2.5 text-sm font-semibold border-0.5 border-outline-variant bg-surface-container-lowest hover:bg-surface-container-high transition-colors text-on-surface flex items-center gap-2 hairline-border rounded-lg">
+<span class="material-symbols-outlined text-[18px]">cloud_download</span>
+                        Importer (.csv)
+                    </button>
+<button class="px-6 py-2.5 bg-primary hover:bg-primary/90 text-white text-sm font-semibold transition-all active:scale-95 flex items-center gap-2 rounded-lg">
+<span class="material-symbols-outlined text-[18px]">check_circle</span>
+                        Activer la grille
+                    </button>
+</div>
+</section>
+<!-- Bento Info Cards -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+<div class="bg-surface-container-lowest p-5 hairline-border rounded-lg">
+<p class="text-[11px] font-bold uppercase tracking-widest text-slate-400 mb-2">Total Prévisionnel</p>
+<div class="flex items-baseline gap-2">
+<span class="text-2xl font-extrabold text-primary">124.5M</span>
+<span class="text-xs font-medium text-slate-400">FCFA</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-5 hairline-border rounded-lg">
+<p class="text-[11px] font-bold uppercase tracking-widest text-slate-400 mb-2">Niveaux Configurés</p>
+<div class="flex items-baseline gap-2">
+<span class="text-2xl font-extrabold text-on-surface">12 / 12</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-5 hairline-border rounded-lg">
+<p class="text-[11px] font-bold uppercase tracking-widest text-slate-400 mb-2">Dernière Mise à Jour</p>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-tertiary">history</span>
+<span class="text-sm font-medium text-on-surface">Aujourd'hui, 09:42</span>
+</div>
+</div>
+</div>
+<!-- Configuration Table Container -->
+<section class="bg-surface-container-lowest hairline-border rounded-lg overflow-hidden">
+<div class="p-4 border-b border-outline-variant/30 bg-surface-container-low/50 flex justify-between items-center">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">table_rows</span>
+<span class="text-sm font-bold uppercase tracking-wider text-on-surface-variant">Matrice des Tarifs</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="text-[11px] text-slate-500 font-medium">Devise:</span>
+<span class="px-2 py-1 bg-secondary-fixed text-on-secondary-fixed text-[10px] font-bold rounded">FCFA</span>
+</div>
+</div>
+<div class="overflow-x-auto custom-scrollbar">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low/30">
+<th class="p-4 text-[11px] font-bold text-slate-400 uppercase tracking-widest sticky left-0 bg-surface-container-lowest z-10 hairline-border border-l-0 border-t-0">Catégories de Frais</th>
+<th class="p-4 text-[11px] font-bold text-slate-500 uppercase tracking-widest border-b border-outline-variant/30">6ème</th>
+<th class="p-4 text-[11px] font-bold text-slate-500 uppercase tracking-widest border-b border-outline-variant/30">5ème</th>
+<th class="p-4 text-[11px] font-bold text-slate-500 uppercase tracking-widest border-b border-outline-variant/30">4ème</th>
+<th class="p-4 text-[11px] font-bold text-slate-500 uppercase tracking-widest border-b border-outline-variant/30">3ème</th>
+<th class="p-4 text-[11px] font-bold text-slate-500 uppercase tracking-widest border-b border-outline-variant/30">2nde</th>
+<th class="p-4 text-[11px] font-bold text-slate-500 uppercase tracking-widest border-b border-outline-variant/30">1ère</th>
+<th class="p-4 text-[11px] font-bold text-slate-500 uppercase tracking-widest border-b border-outline-variant/30">Tle</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/10">
+<!-- Inscription -->
+<tr class="group hover:bg-blue-50/30 transition-colors">
+<td class="p-4 sticky left-0 bg-surface-container-lowest z-10 hairline-border border-l-0 group-hover:bg-blue-50/30">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded bg-primary/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[18px]">assignment_turned_in</span>
+</div>
+<div>
+<p class="text-sm font-semibold text-on-surface">Inscription</p>
+<p class="text-[10px] text-slate-400">Paiement Unique</p>
+</div>
+</div>
+</td>
+<td class="p-3"><input class="w-full bg-surface-container-low border-0 focus:ring-1 focus:ring-primary rounded px-3 py-2 text-sm font-medium text-right" type="text" value="25 000"/></td>
+<td class="p-3"><input class="w-full bg-surface-container-low border-0 focus:ring-1 focus:ring-primary rounded px-3 py-2 text-sm font-medium text-right" type="text" value="25 000"/></td>
+<td class="p-3"><input class="w-full bg-surface-container-low border-0 focus:ring-1 focus:ring-primary rounded px-3 py-2 text-sm font-medium text-right" type="text" value="25 000"/></td>
+<td class="p-3"><input class="w-full bg-surface-container-low border-0 focus:ring-1 focus:ring-primary rounded px-3 py-2 text-sm font-medium text-right" type="text" value="30 000"/></td>
+<td class="p-3"><input class="w-full bg-surface-container-low border-0 focus:ring-1 focus:ring-primary rounded px-3 py-2 text-sm font-medium text-right" type="text" value="35 000"/></td>
+<td class="p-3"><input class="w-full bg-surface-container-low border-0 focus:ring-1 focus:ring-primary rounded px-3 py-2 text-sm font-medium text-right" type="text" value="35 000"/></td>
+<td class="p-3"><input class="w-full bg-surface-container-low border-0 focus:ring-1 focus:ring-primary rounded px-3 py-2 text-sm font-medium text-right" type="text" value="40 000"/></td>
+</tr>
+<!-- Scolarité T1 -->
+<tr class="group hover:bg-blue-50/30 transition-colors">
+<td class="p-4 sticky left-0 bg-surface-container-lowest z-10 hairline-border border-l-0 group-hover:bg-blue-50/30">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded bg-tertiary/10 flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined text-[18px]">looks_one</span>
+</div>
+<div>
+<p class="text-sm font-semibold text-on-surface">Scolarité T1</p>
+<p class="text-[10px] text-slate-400">Échéance: Octobre</p>
+</div>
+</div>
+</td>
+<td class="p-3"><input class="w-full bg-surface-container-low border-0 focus:ring-1 focus:ring-primary rounded px-3 py-2 text-sm font-medium text-right" type="text" value="45 000"/></td>
+<td class="p-3"><input class="w-full bg-surface-container-low border-0 focus:ring-1 focus:ring-primary rounded px-3 py-2 text-sm font-medium text-right" type="text" value="45 000"/></td>
+<td class="p-3"><input class="w-full bg-surface-container-low border-0 focus:ring-1 focus:ring-primary rounded px-3 py-2 text-sm font-medium text-right" type="text" value="50 000"/></td>
+<td class="p-3"><input class="w-full bg-surface-container-low border-0 focus:ring-1 focus:ring-primary rounded px-3 py-2 text-sm font-medium text-right" type="text" value="50 000"/></td>
+<td class="p-3"><input class="w-full bg-surface-container-low border-0 focus:ring-1 focus:ring-primary rounded px-3 py-2 text-sm font-medium text-right" type="text" value="60 000"/></td>
+<td class="p-3"><input class="w-full bg-surface-container-low border-0 focus:ring-1 focus:ring-primary rounded px-3 py-2 text-sm font-medium text-right" type="text" value="60 000"/></td>
+<td class="p-3"><input class="w-full bg-surface-container-low border-0 focus:ring-1 focus:ring-primary rounded px-3 py-2 text-sm font-medium text-right" type="text" value="75 000"/></td>
+</tr>
+<!-- Scolarité T2 -->
+<tr class="group hover:bg-blue-50/30 transition-colors">
+<td class="p-4 sticky left-0 bg-surface-container-lowest z-10 hairline-border border-l-0 group-hover:bg-blue-50/30">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded bg-tertiary/10 flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined text-[18px]">looks_two</span>
+</div>
+<div>
+<p class="text-sm font-semibold text-on-surface">Scolarité T2</p>
+<p class="text-[10px] text-slate-400">Échéance: Janvier</p>
+</div>
+</div>
+</td>
+<td class="p-3"><input class="w-full bg-surface-container-low border-0 focus:ring-1 focus:ring-primary rounded px-3 py-2 text-sm font-medium text-right" type="text" value="45 000"/></td>
+<td class="p-3"><input class="w-full bg-surface-container-low border-0 focus:ring-1 focus:ring-primary rounded px-3 py-2 text-sm font-medium text-right" type="text" value="45 000"/></td>
+<td class="p-3"><input class="w-full bg-surface-container-low border-0 focus:ring-1 focus:ring-primary rounded px-3 py-2 text-sm font-medium text-right" type="text" value="50 000"/></td>
+<td class="p-3"><input class="w-full bg-surface-container-low border-0 focus:ring-1 focus:ring-primary rounded px-3 py-2 text-sm font-medium text-right" type="text" value="50 000"/></td>
+<td class="p-3"><input class="w-full bg-surface-container-low border-0 focus:ring-1 focus:ring-primary rounded px-3 py-2 text-sm font-medium text-right" type="text" value="60 000"/></td>
+<td class="p-3"><input class="w-full bg-surface-container-low border-0 focus:ring-1 focus:ring-primary rounded px-3 py-2 text-sm font-medium text-right" type="text" value="60 000"/></td>
+<td class="p-3"><input class="w-full bg-surface-container-low border-0 focus:ring-1 focus:ring-primary rounded px-3 py-2 text-sm font-medium text-right" type="text" value="75 000"/></td>
+</tr>
+<!-- Scolarité T3 -->
+<tr class="group hover:bg-blue-50/30 transition-colors">
+<td class="p-4 sticky left-0 bg-surface-container-lowest z-10 hairline-border border-l-0 group-hover:bg-blue-50/30">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded bg-tertiary/10 flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined text-[18px]">looks_3</span>
+</div>
+<div>
+<p class="text-sm font-semibold text-on-surface">Scolarité T3</p>
+<p class="text-[10px] text-slate-400">Échéance: Avril</p>
+</div>
+</div>
+</td>
+<td class="p-3"><input class="w-full bg-surface-container-low border-0 focus:ring-1 focus:ring-primary rounded px-3 py-2 text-sm font-medium text-right" type="text" value="30 000"/></td>
+<td class="p-3"><input class="w-full bg-surface-container-low border-0 focus:ring-1 focus:ring-primary rounded px-3 py-2 text-sm font-medium text-right" type="text" value="30 000"/></td>
+<td class="p-3"><input class="w-full bg-surface-container-low border-0 focus:ring-1 focus:ring-primary rounded px-3 py-2 text-sm font-medium text-right" type="text" value="30 000"/></td>
+<td class="p-3"><input class="w-full bg-surface-container-low border-0 focus:ring-1 focus:ring-primary rounded px-3 py-2 text-sm font-medium text-right" type="text" value="40 000"/></td>
+<td class="p-3"><input class="w-full bg-surface-container-low border-0 focus:ring-1 focus:ring-primary rounded px-3 py-2 text-sm font-medium text-right" type="text" value="45 000"/></td>
+<td class="p-3"><input class="w-full bg-surface-container-low border-0 focus:ring-1 focus:ring-primary rounded px-3 py-2 text-sm font-medium text-right" type="text" value="45 000"/></td>
+<td class="p-3"><input class="w-full bg-surface-container-low border-0 focus:ring-1 focus:ring-primary rounded px-3 py-2 text-sm font-medium text-right" type="text" value="50 000"/></td>
+</tr>
+<!-- Tenues -->
+<tr class="group hover:bg-blue-50/30 transition-colors">
+<td class="p-4 sticky left-0 bg-surface-container-lowest z-10 hairline-border border-l-0 group-hover:bg-blue-50/30">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded bg-secondary/10 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[18px]">checkroom</span>
+</div>
+<div>
+<p class="text-sm font-semibold text-on-surface">Tenues</p>
+<p class="text-[10px] text-slate-400">Kit Complet</p>
+</div>
+</div>
+</td>
+<td class="p-3"><input class="w-full bg-surface-container-low border-0 focus:ring-1 focus:ring-primary rounded px-3 py-2 text-sm font-medium text-right" type="text" value="15 000"/></td>
+<td class="p-3"><input class="w-full bg-surface-container-low border-0 focus:ring-1 focus:ring-primary rounded px-3 py-2 text-sm font-medium text-right" type="text" value="15 000"/></td>
+<td class="p-3"><input class="w-full bg-surface-container-low border-0 focus:ring-1 focus:ring-primary rounded px-3 py-2 text-sm font-medium text-right" type="text" value="15 000"/></td>
+<td class="p-3"><input class="w-full bg-surface-container-low border-0 focus:ring-1 focus:ring-primary rounded px-3 py-2 text-sm font-medium text-right" type="text" value="15 000"/></td>
+<td class="p-3"><input class="w-full bg-surface-container-low border-0 focus:ring-1 focus:ring-primary rounded px-3 py-2 text-sm font-medium text-right" type="text" value="20 000"/></td>
+<td class="p-3"><input class="w-full bg-surface-container-low border-0 focus:ring-1 focus:ring-primary rounded px-3 py-2 text-sm font-medium text-right" type="text" value="20 000"/></td>
+<td class="p-3"><input class="w-full bg-surface-container-low border-0 focus:ring-1 focus:ring-primary rounded px-3 py-2 text-sm font-medium text-right" type="text" value="20 000"/></td>
+</tr>
+</tbody>
+<tfoot>
+<tr class="bg-surface-container-low font-bold">
+<td class="p-4 sticky left-0 bg-surface-container-low z-10 border-r border-outline-variant/30">Total par Niveau</td>
+<td class="p-4 text-right text-sm text-primary">160 000</td>
+<td class="p-4 text-right text-sm text-primary">160 000</td>
+<td class="p-4 text-right text-sm text-primary">170 000</td>
+<td class="p-4 text-right text-sm text-primary">185 000</td>
+<td class="p-4 text-right text-sm text-primary">225 000</td>
+<td class="p-4 text-right text-sm text-primary">225 000</td>
+<td class="p-4 text-right text-sm text-primary">260 000</td>
+</tr>
+</tfoot>
+</table>
+</div>
+</section>
+<!-- Bottom Note -->
+<div class="flex items-start gap-4 p-4 bg-secondary-container/20 hairline-border rounded-lg">
+<span class="material-symbols-outlined text-primary">info</span>
+<p class="text-xs text-on-secondary-container leading-relaxed">
+                    Les modifications apportées à cette grille ne seront effectives qu'après avoir cliqué sur le bouton <span class="font-bold">"Activer la grille"</span>. Cela générera automatiquement les fiches de paiement pour tous les élèves inscrits dans ces niveaux pour l'année scolaire en cours.
+                </p>
+</div>
+</div>
+</main>
+</body></html>

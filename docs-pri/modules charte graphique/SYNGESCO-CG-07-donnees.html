@@ -1,0 +1,1008 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CG-07 — Données & Contenu · SYNGESCO Design System</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+<style>
+:root {
+  --syn-blue-50:#EFF4FB;--syn-blue-100:#D6E4F5;--syn-blue-200:#ADC9EB;
+  --syn-blue-300:#7AABDF;--syn-blue-400:#4A87CE;--syn-blue-500:#2563B8;
+  --syn-blue-600:#1A4FA0;--syn-blue-700:#1A3A6C;--syn-blue-800:#122A52;--syn-blue-900:#0B1C38;
+  --syn-gray-50:#F7F9FC;--syn-gray-100:#EDF1F7;--syn-gray-200:#D8E2ED;
+  --syn-gray-300:#B8C9DB;--syn-gray-400:#8A9BB0;--syn-gray-500:#6B7A8D;
+  --syn-gray-600:#4A5568;--syn-gray-700:#3A4A5E;--syn-gray-800:#1E2D42;--syn-gray-900:#0F1724;
+  --syn-success-bg:#EDF7F1;--syn-success-border:#A8D5B8;--syn-success-text:#2D7A4F;--syn-success-main:#2D7A4F;
+  --syn-error-bg:#FAEAEA;--syn-error-border:#E8AAAA;--syn-error-text:#B44343;--syn-error-main:#B44343;
+  --syn-warning-bg:#FEF6E8;--syn-warning-border:#F0C878;--syn-warning-text:#B5752A;--syn-warning-main:#B5752A;
+  --syn-info-bg:#EFF4FB;--syn-info-border:#ADC9EB;--syn-info-text:#2563B8;--syn-info-main:#2563B8;
+  --syn-bg-page:#F0F4F8;--syn-bg-surface:#FFFFFF;--syn-bg-elevated:#FFFFFF;
+  --syn-bg-sunken:#EDF1F7;--syn-bg-glass:rgba(255,255,255,0.72);--syn-bg-overlay:rgba(15,23,36,0.48);
+  --syn-text-primary:#0F1724;--syn-text-secondary:#3A4A5E;--syn-text-tertiary:#6B7A8D;
+  --syn-text-placeholder:#8A9BB0;--syn-text-disabled:#B8C9DB;--syn-text-inverse:#FFFFFF;
+  --syn-text-accent:#2563B8;--syn-text-accent-mid:#4A87CE;
+  --syn-border-subtle:#EDF1F7;--syn-border-default:#D8E2ED;--syn-border-strong:#B8C9DB;
+  --syn-border-accent:#4A87CE;--syn-border-focus:#4A87CE;
+  --syn-accent:#4A87CE;--syn-accent-hover:#2563B8;--syn-accent-active:#1A4FA0;
+  --syn-accent-subtle:#EFF4FB;--syn-accent-mid:#2563B8;--syn-accent-text:#FFFFFF;
+  --syn-glass-blur:blur(14px) saturate(1.4);--syn-glass-border:rgba(255,255,255,0.30);
+  --syn-radius-xs:4px;--syn-radius-sm:6px;--syn-radius-md:8px;--syn-radius-lg:10px;--syn-radius-xl:12px;
+  --syn-dur-fast:150ms;--syn-dur-normal:200ms;--syn-timing:linear;
+  --grain-url:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='256' height='256' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  --grain-op-btn:0.17;--grain-op-card:0.055;--grain-op-bg:0.028;
+}
+[data-theme="dark"] {
+  --syn-bg-page:#0D1117;--syn-bg-surface:#161B22;--syn-bg-elevated:#1C2230;
+  --syn-bg-sunken:#0A0E14;--syn-bg-glass:rgba(22,27,34,0.78);--syn-bg-overlay:rgba(0,0,0,0.65);
+  --syn-text-primary:#E6EDF3;--syn-text-secondary:#8B949E;--syn-text-tertiary:#6E7681;
+  --syn-text-placeholder:#484F58;--syn-text-disabled:#30363D;--syn-text-inverse:#0D1117;
+  --syn-text-accent:#7AABDF;--syn-text-accent-mid:#4A87CE;
+  --syn-border-subtle:#21262D;--syn-border-default:#30363D;--syn-border-strong:#484F58;
+  --syn-border-accent:#4A87CE;--syn-border-focus:#7AABDF;
+  --syn-accent:#4A87CE;--syn-accent-hover:#7AABDF;--syn-accent-active:#2563B8;
+  --syn-accent-subtle:rgba(26,58,108,0.35);--syn-accent-mid:#2563B8;--syn-accent-text:#FFFFFF;
+  --syn-glass-border:rgba(255,255,255,0.07);
+  --syn-success-bg:rgba(45,122,79,0.12);--syn-success-border:#1A5C32;--syn-success-text:#4ADE80;
+  --syn-error-bg:rgba(180,67,67,0.12);--syn-error-border:#5C1A1A;--syn-error-text:#F87171;
+  --syn-warning-bg:rgba(181,117,42,0.12);--syn-warning-border:#5C3A0D;--syn-warning-text:#FBBF24;
+  --syn-info-bg:rgba(37,99,184,0.12);--syn-info-border:#4A87CE;--syn-info-text:#7AABDF;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{font-size:16px;scroll-behavior:smooth}
+body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-size:13px;line-height:1.6;color:var(--syn-text-primary);background:var(--syn-bg-page);transition:background var(--syn-dur-normal) var(--syn-timing),color var(--syn-dur-normal) var(--syn-timing)}
+body::after{content:'';position:fixed;inset:0;background-image:var(--grain-url);background-size:256px 256px;background-repeat:repeat;opacity:var(--grain-op-bg);pointer-events:none;z-index:0;mix-blend-mode:multiply}
+[data-theme="dark"] body::after{mix-blend-mode:screen;opacity:calc(var(--grain-op-bg)*1.8)}
+a{color:inherit;text-decoration:none}
+.navbar{position:fixed;top:0;left:0;right:0;height:52px;background:var(--syn-bg-glass);backdrop-filter:var(--syn-glass-blur);-webkit-backdrop-filter:var(--syn-glass-blur);border-bottom:0.5px solid var(--syn-border-default);display:flex;align-items:center;padding:0 24px;z-index:200}
+.navbar::after{content:'';position:absolute;inset:0;background-image:var(--grain-url);background-size:256px 256px;opacity:calc(var(--grain-op-card)*0.8);mix-blend-mode:overlay;pointer-events:none}
+[data-theme="dark"] .navbar::after{mix-blend-mode:screen}
+.nav-back{font-size:12px;color:var(--syn-text-tertiary);display:flex;align-items:center;gap:5px}
+.nav-back svg{width:14px;height:14px;stroke:currentColor;stroke-width:1.5;fill:none}
+.nav-sep{width:0.5px;height:16px;background:var(--syn-border-default);margin:0 12px}
+.nav-pill{font-size:10px;font-weight:500;background:var(--syn-accent-subtle);color:var(--syn-text-accent-mid);border:0.5px solid var(--syn-info-border);border-radius:var(--syn-radius-xs);padding:2px 8px}
+.nav-title{font-size:13px;font-weight:600;color:var(--syn-text-primary)}
+.ns{flex:1}
+.toggle-wrap{display:flex;align-items:center;gap:8px}
+.toggle-label{font-size:11px;color:var(--syn-text-tertiary)}
+.toggle-btn{width:40px;height:22px;background:var(--syn-bg-sunken);border:0.5px solid var(--syn-border-default);border-radius:99px;cursor:pointer;position:relative;transition:background var(--syn-dur-normal) var(--syn-timing);outline:none}
+.toggle-btn::before{content:'';position:absolute;top:3px;left:3px;width:14px;height:14px;border-radius:50%;background:var(--syn-accent);transition:transform var(--syn-dur-fast) var(--syn-timing)}
+[data-theme="dark"] .toggle-btn::before{transform:translateX(18px)}
+.layout{display:flex;padding-top:52px;min-height:100vh;position:relative;z-index:1}
+.sidebar{width:208px;flex-shrink:0;position:fixed;top:52px;left:0;bottom:0;overflow-y:auto;scrollbar-width:thin;padding:24px 12px;background:var(--syn-bg-glass);backdrop-filter:var(--syn-glass-blur);-webkit-backdrop-filter:var(--syn-glass-blur);border-right:0.5px solid var(--syn-border-default)}
+.sidebar::after{content:'';position:absolute;inset:0;background-image:var(--grain-url);background-size:256px 256px;opacity:calc(var(--grain-op-card)*1.1);mix-blend-mode:overlay;pointer-events:none}
+[data-theme="dark"] .sidebar::after{mix-blend-mode:screen}
+.sb-group-label{font-size:10px;font-weight:500;color:var(--syn-text-placeholder);letter-spacing:0.07em;text-transform:uppercase;padding:0 8px;margin:20px 0 6px}
+.sb-group-label:first-child{margin-top:0}
+.sb-item{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:var(--syn-radius-xs);font-size:12px;color:var(--syn-text-secondary);transition:background var(--syn-dur-fast) var(--syn-timing),color var(--syn-dur-fast) var(--syn-timing);cursor:pointer}
+.sb-item:hover{background:var(--syn-accent-subtle);color:var(--syn-text-accent)}
+.sb-item.active{background:var(--syn-accent-subtle);color:var(--syn-accent);font-weight:500}
+.sb-num{width:16px;height:16px;border-radius:3px;background:var(--syn-accent-subtle);color:var(--syn-text-accent-mid);font-size:9px;font-weight:600;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.sb-item.active .sb-num{background:var(--syn-accent-mid);color:white}
+.content{flex:1;margin-left:208px;padding:40px 48px 80px;max-width:1000px}
+section{padding-top:8px;margin-bottom:56px;scroll-margin-top:72px}
+section:last-child{margin-bottom:0}
+.sec-header{display:flex;align-items:flex-start;gap:14px;margin-bottom:24px;padding-bottom:16px;border-bottom:0.5px solid var(--syn-border-subtle)}
+.sec-num{width:32px;height:32px;border-radius:var(--syn-radius-sm);background:var(--syn-accent);color:white;font-size:12px;font-weight:600;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px;position:relative;overflow:hidden}
+.sec-num::after{content:'';position:absolute;inset:0;background-image:var(--grain-url);background-size:128px 128px;opacity:var(--grain-op-btn);mix-blend-mode:overlay;pointer-events:none}
+[data-theme="dark"] .sec-num::after{mix-blend-mode:screen}
+.sec-title{font-size:18px;font-weight:600;color:var(--syn-text-primary);letter-spacing:-0.01em;margin-bottom:4px}
+.sec-desc{font-size:12.5px;color:var(--syn-text-secondary);line-height:1.6;max-width:620px}
+.prose{font-size:13px;color:var(--syn-text-secondary);line-height:1.7;margin-bottom:16px;max-width:680px}
+.prose strong{color:var(--syn-text-primary);font-weight:500}
+.subsec-title{font-size:13px;font-weight:600;color:var(--syn-text-primary);margin-bottom:12px;margin-top:24px}
+code{font-family:'Courier New',monospace;background:var(--syn-bg-sunken);padding:1px 5px;border-radius:3px;font-size:11px;color:var(--syn-text-accent-mid)}
+
+/* ── COMP CARD ── */
+.comp-card{background:var(--syn-bg-glass);backdrop-filter:var(--syn-glass-blur);-webkit-backdrop-filter:var(--syn-glass-blur);border:0.5px solid var(--syn-border-default);border-radius:var(--syn-radius-md);overflow:hidden;margin-bottom:12px;position:relative}
+.comp-card::after{content:'';position:absolute;inset:0;background-image:var(--grain-url);background-size:256px 256px;opacity:var(--grain-op-card);mix-blend-mode:overlay;pointer-events:none}
+[data-theme="dark"] .comp-card::after{mix-blend-mode:screen}
+.comp-header{padding:10px 16px;border-bottom:0.5px solid var(--syn-border-subtle);background:var(--syn-bg-sunken);font-size:11px;font-weight:500;color:var(--syn-text-tertiary);display:flex;align-items:center;justify-content:space-between;letter-spacing:0.04em}
+.comp-body{padding:20px}
+
+/* ═══════════════════════════
+   TABLEAUX
+═══════════════════════════ */
+.data-table{width:100%;border-collapse:collapse;font-size:13px}
+.data-table thead th{
+  padding:8px 12px;
+  font-size:10px;font-weight:500;
+  color:var(--syn-text-tertiary);
+  letter-spacing:0.06em;text-transform:uppercase;
+  border-bottom:0.5px solid var(--syn-border-default);
+  text-align:left;background:var(--syn-bg-sunken);
+  cursor:pointer;user-select:none;white-space:nowrap;
+  transition:color var(--syn-dur-fast) var(--syn-timing);
+}
+.data-table thead th:hover{color:var(--syn-text-primary)}
+.data-table thead th.sort-asc::after{content:' ↑';color:var(--syn-accent)}
+.data-table thead th.sort-desc::after{content:' ↓';color:var(--syn-accent)}
+.data-table tbody tr{
+  border-bottom:0.5px solid var(--syn-border-subtle);
+  transition:background var(--syn-dur-fast) var(--syn-timing);
+}
+.data-table tbody tr:last-child{border-bottom:none}
+.data-table tbody tr:hover{background:var(--syn-accent-subtle)}
+.data-table tbody tr.selected{background:var(--syn-accent-subtle)}
+.data-table tbody td{padding:9px 12px;vertical-align:middle;color:var(--syn-text-primary)}
+.data-table tbody td.secondary{color:var(--syn-text-secondary)}
+.data-table tbody td.tertiary{color:var(--syn-text-tertiary);font-size:11px}
+/* Checkbox */
+.table-check{
+  width:15px;height:15px;border:0.5px solid var(--syn-border-strong);
+  border-radius:3px;background:var(--syn-bg-surface);
+  appearance:none;-webkit-appearance:none;cursor:pointer;
+  transition:all var(--syn-dur-fast) var(--syn-timing);outline:none;
+  position:relative;
+}
+.table-check:checked{background:var(--syn-accent);border-color:var(--syn-accent)}
+.table-check:checked::after{content:'';position:absolute;left:3px;top:1px;width:7px;height:6px;border:1.5px solid white;border-top:none;border-left:none;transform:rotate(45deg)}
+/* Badge in table */
+.t-badge{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:500;padding:2px 7px;border-radius:var(--syn-radius-xs);border:0.5px solid}
+.t-badge-ok{background:var(--syn-success-bg);color:var(--syn-success-text);border-color:var(--syn-success-border)}
+.t-badge-warn{background:var(--syn-warning-bg);color:var(--syn-warning-text);border-color:var(--syn-warning-border)}
+.t-badge-err{background:var(--syn-error-bg);color:var(--syn-error-text);border-color:var(--syn-error-border)}
+.t-badge-neu{background:var(--syn-bg-sunken);color:var(--syn-text-tertiary);border-color:var(--syn-border-default)}
+/* Row actions */
+.row-actions{display:flex;gap:4px;opacity:0;transition:opacity var(--syn-dur-fast) var(--syn-timing)}
+tr:hover .row-actions{opacity:1}
+.row-btn{width:26px;height:26px;border-radius:var(--syn-radius-xs);border:0.5px solid var(--syn-border-default);background:var(--syn-bg-surface);color:var(--syn-text-tertiary);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all var(--syn-dur-fast) var(--syn-timing)}
+.row-btn:hover{border-color:var(--syn-border-accent);color:var(--syn-text-accent);background:var(--syn-accent-subtle)}
+.row-btn svg{width:12px;height:12px;stroke:currentColor;stroke-width:1.5;fill:none}
+/* Skeleton */
+@keyframes shimmer{0%{background-position:-200% center}100%{background-position:200% center}}
+.skel{height:13px;border-radius:3px;background:linear-gradient(90deg,var(--syn-border-subtle) 25%,var(--syn-border-default) 50%,var(--syn-border-subtle) 75%);background-size:200% 100%;animation:shimmer 1.4s linear infinite}
+/* Empty state */
+.empty-state{text-align:center;padding:48px 20px}
+.empty-icon{width:40px;height:40px;border-radius:var(--syn-radius-md);background:var(--syn-bg-sunken);border:0.5px solid var(--syn-border-default);display:flex;align-items:center;justify-content:center;margin:0 auto 14px;color:var(--syn-text-placeholder)}
+.empty-icon svg{width:20px;height:20px;stroke:currentColor;stroke-width:1.5;fill:none}
+.empty-title{font-size:14px;font-weight:500;color:var(--syn-text-primary);margin-bottom:6px}
+.empty-desc{font-size:12px;color:var(--syn-text-tertiary);max-width:280px;margin:0 auto 16px}
+
+/* ═══════════════════════════
+   DATA CARDS
+═══════════════════════════ */
+.kpi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:12px}
+.kpi-card{background:var(--syn-bg-glass);backdrop-filter:var(--syn-glass-blur);-webkit-backdrop-filter:var(--syn-glass-blur);border:0.5px solid var(--syn-border-default);border-radius:var(--syn-radius-md);padding:16px;position:relative;overflow:hidden;cursor:default;transition:border-color var(--syn-dur-fast) var(--syn-timing)}
+.kpi-card:hover{border-color:var(--syn-border-accent)}
+.kpi-card::after{content:'';position:absolute;inset:0;background-image:var(--grain-url);background-size:128px 128px;opacity:var(--grain-op-card);mix-blend-mode:overlay;pointer-events:none}
+[data-theme="dark"] .kpi-card::after{mix-blend-mode:screen}
+.kpi-label{font-size:10px;font-weight:500;color:var(--syn-text-tertiary);letter-spacing:0.06em;text-transform:uppercase;margin-bottom:6px;display:flex;align-items:center;justify-content:space-between}
+.kpi-value{font-size:28px;font-weight:600;color:var(--syn-text-primary);letter-spacing:-0.02em;line-height:1;margin-bottom:6px}
+.kpi-trend{font-size:11px;font-weight:500;display:flex;align-items:center;gap:4px}
+.kpi-desc{font-size:11px;color:var(--syn-text-placeholder)}
+.kpi-icon{width:30px;height:30px;border-radius:var(--syn-radius-sm);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.kpi-icon svg{width:14px;height:14px;stroke:currentColor;stroke-width:1.5;fill:none}
+/* Progress bar */
+.prog-bar{height:4px;background:var(--syn-border-default);border-radius:2px;overflow:hidden;margin-top:8px}
+.prog-fill{height:100%;border-radius:2px;transition:width 0.5s var(--syn-timing)}
+
+/* ═══════════════════════════
+   ACCORDÉONS
+═══════════════════════════ */
+.accordion{border:0.5px solid var(--syn-border-default);border-radius:var(--syn-radius-md);overflow:hidden}
+.accordion-item{border-bottom:0.5px solid var(--syn-border-subtle)}
+.accordion-item:last-child{border-bottom:none}
+.accordion-trigger{
+  width:100%;display:flex;align-items:center;justify-content:space-between;
+  padding:14px 16px;text-align:left;cursor:pointer;
+  background:var(--syn-bg-surface);color:var(--syn-text-primary);
+  font-family:'Plus Jakarta Sans',system-ui,sans-serif;
+  font-size:13px;font-weight:500;border:none;
+  transition:background var(--syn-dur-fast) var(--syn-timing),color var(--syn-dur-fast) var(--syn-timing);
+}
+.accordion-trigger:hover{background:var(--syn-bg-sunken)}
+.accordion-trigger.open{color:var(--syn-accent)}
+.accordion-icon{width:16px;height:16px;color:var(--syn-text-tertiary);transition:transform var(--syn-dur-fast) var(--syn-timing);flex-shrink:0}
+.accordion-icon svg{width:100%;height:100%;stroke:currentColor;stroke-width:1.5;fill:none}
+.accordion-trigger.open .accordion-icon{transform:rotate(180deg);color:var(--syn-accent)}
+.accordion-content{overflow:hidden;transition:height var(--syn-dur-normal) var(--syn-timing);height:0}
+.accordion-inner{padding:14px 16px;background:var(--syn-bg-surface);border-top:0.5px solid var(--syn-border-subtle)}
+.accordion-meta{font-size:11px;color:var(--syn-text-tertiary);margin-left:auto;margin-right:12px}
+
+/* ═══════════════════════════
+   CHART CONTAINERS
+═══════════════════════════ */
+.chart-wrap{background:var(--syn-bg-glass);backdrop-filter:var(--syn-glass-blur);-webkit-backdrop-filter:var(--syn-glass-blur);border:0.5px solid var(--syn-border-default);border-radius:var(--syn-radius-lg);overflow:hidden;margin-bottom:12px;position:relative}
+.chart-wrap::after{content:'';position:absolute;inset:0;background-image:var(--grain-url);background-size:256px 256px;opacity:var(--grain-op-card);mix-blend-mode:overlay;pointer-events:none;z-index:5}
+[data-theme="dark"] .chart-wrap::after{mix-blend-mode:screen}
+.chart-head{padding:14px 20px 10px;border-bottom:0.5px solid var(--syn-border-subtle);display:flex;align-items:flex-start;justify-content:space-between}
+.chart-title{font-size:13px;font-weight:600;color:var(--syn-text-primary)}
+.chart-sub{font-size:11px;color:var(--syn-text-tertiary);margin-top:2px}
+.chart-badge{font-size:9px;font-weight:500;padding:2px 7px;border-radius:var(--syn-radius-xs);background:var(--syn-warning-bg);color:var(--syn-warning-text);border:0.5px solid var(--syn-warning-border)}
+.chart-standard-badge{font-size:9px;font-weight:500;padding:2px 7px;border-radius:var(--syn-radius-xs);background:var(--syn-info-bg);color:var(--syn-info-text);border:0.5px solid var(--syn-info-border)}
+.chart-legend{display:flex;gap:16px;flex-wrap:wrap;padding:8px 20px 12px}
+.legend-item{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--syn-text-secondary)}
+.legend-color{width:12px;height:3px;border-radius:2px;flex-shrink:0}
+.chart-body{padding:16px 20px 20px}
+canvas{display:block;max-width:100%}
+
+/* Heatmap */
+.heatmap-container{padding:16px 20px 20px;overflow-x:auto}
+.hm-table{border-collapse:collapse;width:100%}
+.hm-table th{font-size:9px;font-weight:500;color:var(--syn-text-tertiary);text-align:center;padding:4px 8px;letter-spacing:0.05em;text-transform:uppercase;white-space:nowrap}
+.hm-table th:first-child{text-align:left;min-width:90px}
+.hm-cell{display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:600;height:32px;margin:2px;border-radius:4px;cursor:default;transition:transform var(--syn-dur-fast) var(--syn-timing)}
+.hm-cell:hover{transform:scale(1.04)}
+.hm-dept{font-size:11px;font-weight:500;color:var(--syn-text-secondary);padding:2px 8px}
+
+/* Radar SVG */
+.radar-svg-wrap{display:flex;gap:20px;align-items:center;padding:16px 20px 20px}
+
+/* Donut KPI */
+.donut-layout{display:flex;gap:24px;align-items:center;padding:16px 20px 20px}
+.donut-svg-wrap{position:relative;flex-shrink:0}
+.donut-center-text{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.donut-kpi-rows{flex:1;display:flex;flex-direction:column;gap:12px}
+.donut-kpi-row{display:flex;align-items:center;gap:10px}
+.donut-kpi-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.donut-kpi-label{font-size:12px;color:var(--syn-text-secondary);flex:1}
+.donut-kpi-val{font-size:14px;font-weight:600;color:var(--syn-text-primary)}
+.donut-kpi-bar{height:3px;background:var(--syn-border-subtle);border-radius:2px;overflow:hidden;margin-top:4px}
+.donut-kpi-fill{height:100%;border-radius:2px}
+
+/* ═══ RULES ═══ */
+.rule-block{padding:10px 14px;border-radius:var(--syn-radius-sm);font-size:12px;margin-bottom:6px;display:flex;align-items:flex-start;gap:10px}
+.rule-block::before{content:'';width:2.5px;min-height:16px;border-radius:2px;flex-shrink:0;margin-top:1px}
+.rule-block.forbidden{background:var(--syn-error-bg);color:var(--syn-error-text)}
+.rule-block.forbidden::before{background:var(--syn-error-main)}
+.rule-block.required{background:var(--syn-success-bg);color:var(--syn-success-text)}
+.rule-block.required::before{background:var(--syn-success-main)}
+.rule-block.warning{background:var(--syn-warning-bg);color:var(--syn-warning-text)}
+.rule-block.warning::before{background:var(--syn-warning-main)}
+.rule-title{font-weight:600}
+.rule-detail{font-size:11px;margin-top:2px;opacity:0.85}
+.copy-feedback{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--syn-bg-elevated);color:var(--syn-text-primary);border:0.5px solid var(--syn-border-default);border-radius:var(--syn-radius-md);padding:8px 16px;font-size:12px;font-weight:500;z-index:999;opacity:0;transition:opacity var(--syn-dur-fast) var(--syn-timing);pointer-events:none}
+.copy-feedback.show{opacity:1}
+</style>
+</head>
+<body>
+
+<nav class="navbar">
+  <a class="nav-back" href="index.html">
+    <svg viewBox="0 0 16 16"><polyline points="10 3 5 8 10 13"/></svg>Design System
+  </a>
+  <div class="nav-sep"></div>
+  <span class="nav-pill">CG-07</span>&nbsp;&nbsp;
+  <span class="nav-title">Données &amp; Contenu</span>
+  <div class="ns"></div>
+  <div class="toggle-wrap">
+    <span class="toggle-label" id="lbl">Clair</span>
+    <button class="toggle-btn" onclick="toggleTheme()" aria-label="Basculer thème"></button>
+  </div>
+</nav>
+
+<div class="layout">
+<aside class="sidebar">
+  <div class="sb-group-label">Données</div>
+  <div class="sb-item active" onclick="goTo('tables')"><div class="sb-num">1</div>Tableaux</div>
+  <div class="sb-item" onclick="goTo('table-adv')"><div class="sb-num">2</div>Tri &amp; Sélection</div>
+  <div class="sb-item" onclick="goTo('cards')"><div class="sb-num">3</div>Cartes de données</div>
+  <div class="sb-item" onclick="goTo('accordions')"><div class="sb-num">4</div>Accordéons</div>
+
+  <div class="sb-group-label">Graphiques</div>
+  <div class="sb-item" onclick="goTo('chart-bar')"><div class="sb-num">5</div>Barres</div>
+  <div class="sb-item" onclick="goTo('chart-line')"><div class="sb-num">6</div>Courbes</div>
+  <div class="sb-item" onclick="goTo('chart-donut')"><div class="sb-num">7</div>Anneau KPI</div>
+  <div class="sb-item" onclick="goTo('chart-heat')"><div class="sb-num">8</div>Heatmap</div>
+  <div class="sb-item" onclick="goTo('chart-radar')"><div class="sb-num">9</div>Radar</div>
+  <div class="sb-item" onclick="goTo('regles')"><div class="sb-num">10</div>Règles</div>
+</aside>
+
+<main class="content">
+
+<!-- ═══ 1. TABLEAUX ═══ -->
+<section id="tables">
+  <div class="sec-header">
+    <div class="sec-num">1</div>
+    <div>
+      <div class="sec-title">Tableaux — Anatomie et états</div>
+      <div class="sec-desc">Bordures légères uniquement, pas de lignes alternées. Header en fond sunken. Actions de ligne au survol.</div>
+    </div>
+  </div>
+
+  <div class="comp-card">
+    <div class="comp-header">Tableau standard — Résultats Terminale A</div>
+    <div style="overflow-x:auto">
+      <table class="data-table" style="min-width:600px">
+        <thead>
+          <tr>
+            <th style="width:20px;padding:8px 12px"><input type="checkbox" class="table-check" id="chk-all" onchange="toggleAll(this)"></th>
+            <th onclick="sortBy('name')">Apprenant</th>
+            <th onclick="sortBy('class')">Classe</th>
+            <th onclick="sortBy('avg')">Moyenne</th>
+            <th onclick="sortBy('abs')">Absences</th>
+            <th onclick="sortBy('status')">Statut</th>
+            <th style="width:80px"></th>
+          </tr>
+        </thead>
+        <tbody id="main-table-body">
+          <tr>
+            <td><input type="checkbox" class="table-check"></td>
+            <td style="font-weight:500">Ngoma Jean-Baptiste</td>
+            <td class="secondary">Terminale A</td>
+            <td style="font-weight:600;color:var(--syn-success-text)">15,4</td>
+            <td class="tertiary">2 jours</td>
+            <td><span class="t-badge t-badge-ok">Admis</span></td>
+            <td>
+              <div class="row-actions">
+                <div class="row-btn" title="Modifier"><svg viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></div>
+                <div class="row-btn" title="Voir"><svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></div>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td><input type="checkbox" class="table-check"></td>
+            <td style="font-weight:500">Mouamba Carine</td>
+            <td class="secondary">4ème B</td>
+            <td style="font-weight:600;color:var(--syn-warning-text)">10,2</td>
+            <td class="tertiary">7 jours</td>
+            <td><span class="t-badge t-badge-warn">Vigilance</span></td>
+            <td>
+              <div class="row-actions">
+                <div class="row-btn" title="Modifier"><svg viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></div>
+                <div class="row-btn" title="Voir"><svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></div>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td><input type="checkbox" class="table-check"></td>
+            <td style="font-weight:500">Loemba Patrick</td>
+            <td class="secondary">6ème C</td>
+            <td style="font-weight:600;color:var(--syn-error-text)">7,8</td>
+            <td class="tertiary">12 jours</td>
+            <td><span class="t-badge t-badge-err">À risque</span></td>
+            <td>
+              <div class="row-actions">
+                <div class="row-btn" title="Modifier"><svg viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></div>
+                <div class="row-btn" title="Voir"><svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></div>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td><input type="checkbox" class="table-check"></td>
+            <td style="font-weight:500">Bitsindou Aimée</td>
+            <td class="secondary">Terminale A</td>
+            <td style="font-weight:600;color:var(--syn-success-text)">13,7</td>
+            <td class="tertiary">1 jour</td>
+            <td><span class="t-badge t-badge-ok">Admis</span></td>
+            <td>
+              <div class="row-actions">
+                <div class="row-btn" title="Modifier"><svg viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></div>
+                <div class="row-btn" title="Voir"><svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></div>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td><input type="checkbox" class="table-check"></td>
+            <td style="font-weight:500">Mabiala Serge</td>
+            <td class="secondary">3ème A</td>
+            <td style="font-weight:600;color:var(--syn-text-primary)">11,5</td>
+            <td class="tertiary">4 jours</td>
+            <td><span class="t-badge t-badge-neu">En cours</span></td>
+            <td>
+              <div class="row-actions">
+                <div class="row-btn" title="Modifier"><svg viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></div>
+                <div class="row-btn" title="Voir"><svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></div>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div style="padding:10px 16px;border-top:0.5px solid var(--syn-border-subtle);background:var(--syn-bg-sunken);display:flex;align-items:center;justify-content:space-between">
+      <div style="font-size:11px;color:var(--syn-text-tertiary)">Affichage de 5 sur 847 apprenants</div>
+      <div style="font-size:11px;color:var(--syn-text-tertiary)">✦ Survoler une ligne pour voir les actions · Cliquer en-tête pour trier</div>
+    </div>
+  </div>
+
+  <!-- Skeleton loading -->
+  <div class="comp-card">
+    <div class="comp-header">État chargement — Skeleton</div>
+    <div style="overflow:hidden">
+      <table class="data-table" style="min-width:400px">
+        <thead><tr><th>Apprenant</th><th>Classe</th><th>Moyenne</th><th>Statut</th></tr></thead>
+        <tbody>
+          <tr><td><div class="skel" style="width:140px"></div></td><td><div class="skel" style="width:70px"></div></td><td><div class="skel" style="width:40px"></div></td><td><div class="skel" style="width:60px"></div></td></tr>
+          <tr><td><div class="skel" style="width:120px"></div></td><td><div class="skel" style="width:80px"></div></td><td><div class="skel" style="width:35px"></div></td><td><div class="skel" style="width:55px"></div></td></tr>
+          <tr><td><div class="skel" style="width:150px"></div></td><td><div class="skel" style="width:65px"></div></td><td><div class="skel" style="width:42px"></div></td><td><div class="skel" style="width:70px"></div></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 2. TRI & SÉLECTION ═══ -->
+<section id="table-adv">
+  <div class="sec-header">
+    <div class="sec-num">2</div>
+    <div>
+      <div class="sec-title">État vide &amp; Sélection multiple</div>
+      <div class="sec-desc">Comment le tableau réagit quand il n'y a pas de données, et la barre d'actions de sélection multiple.</div>
+    </div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+    <!-- Empty state -->
+    <div class="comp-card">
+      <div class="comp-header">État vide</div>
+      <table class="data-table">
+        <thead><tr><th>Apprenant</th><th>Statut</th></tr></thead>
+        <tbody>
+          <tr><td colspan="2">
+            <div class="empty-state">
+              <div class="empty-icon"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/></svg></div>
+              <div class="empty-title">Aucun apprenant trouvé</div>
+              <div class="empty-desc">Aucun apprenant ne correspond aux filtres actifs. Essayez de modifier les critères de recherche.</div>
+              <button style="padding:6px 14px;background:var(--syn-accent);color:white;border-radius:4px;border:none;font-family:'Plus Jakarta Sans',sans-serif;font-size:12px;font-weight:500;cursor:pointer;position:relative;overflow:hidden">
+                Réinitialiser les filtres
+                <div style="position:absolute;inset:0;background-image:var(--grain-url);background-size:64px 64px;opacity:var(--grain-op-btn);mix-blend-mode:overlay;pointer-events:none"></div>
+              </button>
+            </div>
+          </td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Selection bar -->
+    <div class="comp-card">
+      <div class="comp-header">Barre de sélection multiple</div>
+      <div class="comp-body" style="display:flex;flex-direction:column;gap:10px">
+        <!-- Selection bar -->
+        <div style="display:flex;align-items:center;gap:10px;padding:8px 12px;background:var(--syn-accent-subtle);border:0.5px solid var(--syn-info-border);border-radius:var(--syn-radius-sm)">
+          <input type="checkbox" class="table-check" checked>
+          <span style="font-size:12px;font-weight:500;color:var(--syn-accent);flex:1">3 apprenants sélectionnés</span>
+          <button style="font-size:11px;padding:4px 10px;background:transparent;color:var(--syn-text-secondary);border:0.5px solid var(--syn-border-strong);border-radius:4px;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif">Exporter</button>
+          <button style="font-size:11px;padding:4px 10px;background:transparent;color:var(--syn-warning-text);border:0.5px solid var(--syn-warning-border);border-radius:4px;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif">Alerter parents</button>
+          <button style="font-size:11px;padding:4px 10px;background:transparent;color:var(--syn-text-tertiary);border:none;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif">Désélectionner</button>
+        </div>
+        <div style="font-size:11px;color:var(--syn-text-tertiary)">La barre s'affiche au-dessus du tableau quand au moins 1 ligne est cochée. Background --syn-accent-subtle · border --syn-info-border.</div>
+
+        <!-- Row states -->
+        <div style="margin-top:8px">
+          <div style="font-size:11px;font-weight:500;color:var(--syn-text-secondary);margin-bottom:8px">États de ligne</div>
+          <div style="display:flex;flex-direction:column;gap:4px">
+            <div style="display:flex;align-items:center;gap:10px;padding:8px 10px;border:0.5px solid var(--syn-border-subtle);border-radius:var(--syn-radius-xs);font-size:11px;color:var(--syn-text-secondary)">
+              <div style="width:10px;height:10px;border-radius:50%;background:var(--syn-border-default)"></div> Default — background transparent
+            </div>
+            <div style="display:flex;align-items:center;gap:10px;padding:8px 10px;border:0.5px solid var(--syn-border-subtle);border-radius:var(--syn-radius-xs);background:var(--syn-accent-subtle);font-size:11px;color:var(--syn-text-primary)">
+              <div style="width:10px;height:10px;border-radius:50%;background:var(--syn-accent-mid)"></div> Hover / Selected — --syn-accent-subtle
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 3. CARTES DE DONNÉES ═══ -->
+<section id="cards">
+  <div class="sec-header">
+    <div class="sec-num">3</div>
+    <div>
+      <div class="sec-title">Cartes de données — KPI &amp; Statistiques</div>
+      <div class="sec-desc">3 variantes : KPI simple, KPI avec tendance, KPI avec barre de progression.</div>
+    </div>
+  </div>
+
+  <div class="kpi-grid">
+    <!-- KPI simple -->
+    <div class="kpi-card">
+      <div class="kpi-label">
+        Taux de présence
+        <div class="kpi-icon" style="background:var(--syn-accent-subtle);color:var(--syn-accent)"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/></svg></div>
+      </div>
+      <div class="kpi-value">87%</div>
+      <div class="kpi-trend" style="color:var(--syn-success-text)">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+        +3.2% vs mois précédent
+      </div>
+    </div>
+
+    <!-- KPI avec progress -->
+    <div class="kpi-card">
+      <div class="kpi-label">
+        Recouvrement frais
+        <div class="kpi-icon" style="background:var(--syn-warning-bg);color:var(--syn-warning-main)"><svg viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg></div>
+      </div>
+      <div class="kpi-value">62%</div>
+      <div class="prog-bar"><div class="prog-fill" style="width:62%;background:var(--syn-warning-main)"></div></div>
+      <div class="kpi-desc" style="margin-top:4px">1 924 500 FCFA collectés / 3 104 000 FCFA attendus</div>
+    </div>
+
+    <!-- KPI avec sous-stats -->
+    <div class="kpi-card">
+      <div class="kpi-label">
+        Moyenne générale
+        <div class="kpi-icon" style="background:var(--syn-success-bg);color:var(--syn-success-main)"><svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
+      </div>
+      <div class="kpi-value">14,8</div>
+      <div class="kpi-trend" style="color:var(--syn-text-placeholder)">
+        → Stable depuis le T1
+      </div>
+      <div style="display:flex;gap:10px;margin-top:8px">
+        <div style="flex:1;text-align:center;padding:5px;background:var(--syn-bg-sunken);border-radius:var(--syn-radius-xs)">
+          <div style="font-size:11px;font-weight:600;color:var(--syn-success-text)">74%</div>
+          <div style="font-size:9px;color:var(--syn-text-tertiary)">≥ 10/20</div>
+        </div>
+        <div style="flex:1;text-align:center;padding:5px;background:var(--syn-bg-sunken);border-radius:var(--syn-radius-xs)">
+          <div style="font-size:11px;font-weight:600;color:var(--syn-error-text)">26%</div>
+          <div style="font-size:9px;color:var(--syn-text-tertiary)">&lt; 10/20</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 4. ACCORDÉONS ═══ -->
+<section id="accordions">
+  <div class="sec-header">
+    <div class="sec-num">4</div>
+    <div>
+      <div class="sec-title">Accordéons — Sections collapsibles</div>
+      <div class="sec-desc">Animation de hauteur 200ms linear. Cliquer pour déplier / replier.</div>
+    </div>
+  </div>
+
+  <div class="accordion">
+    <div class="accordion-item">
+      <button class="accordion-trigger open" onclick="toggleAccordion(this)">
+        <span>Administration scolaire</span>
+        <span class="accordion-meta">4 sous-modules</span>
+        <div class="accordion-icon"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></div>
+      </button>
+      <div class="accordion-content" style="height:auto">
+        <div class="accordion-inner">
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <div style="display:flex;align-items:center;gap:10px;padding:8px 10px;background:var(--syn-bg-sunken);border-radius:var(--syn-radius-xs)">
+              <div style="width:6px;height:6px;border-radius:50%;background:var(--syn-success-main)"></div>
+              <div style="font-size:12px;font-weight:500;color:var(--syn-text-primary);flex:1">Gestion des inscriptions</div>
+              <span style="font-size:10px;font-weight:500;background:var(--syn-success-bg);color:var(--syn-success-text);border:0.5px solid var(--syn-success-border);border-radius:3px;padding:1px 6px">Actif</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px;padding:8px 10px;background:var(--syn-bg-sunken);border-radius:var(--syn-radius-xs)">
+              <div style="width:6px;height:6px;border-radius:50%;background:var(--syn-success-main)"></div>
+              <div style="font-size:12px;font-weight:500;color:var(--syn-text-primary);flex:1">Suivi des absences</div>
+              <span style="font-size:10px;font-weight:500;background:var(--syn-success-bg);color:var(--syn-success-text);border:0.5px solid var(--syn-success-border);border-radius:3px;padding:1px 6px">Actif</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px;padding:8px 10px;background:var(--syn-bg-sunken);border-radius:var(--syn-radius-xs)">
+              <div style="width:6px;height:6px;border-radius:50%;background:var(--syn-warning-main)"></div>
+              <div style="font-size:12px;font-weight:500;color:var(--syn-text-primary);flex:1">Gestion financière</div>
+              <span style="font-size:10px;font-weight:500;background:var(--syn-warning-bg);color:var(--syn-warning-text);border:0.5px solid var(--syn-warning-border);border-radius:3px;padding:1px 6px">Partiel</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="accordion-item">
+      <button class="accordion-trigger" onclick="toggleAccordion(this)">
+        <span>Pédagogie &amp; évaluation</span>
+        <span class="accordion-meta">6 sous-modules</span>
+        <div class="accordion-icon"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></div>
+      </button>
+      <div class="accordion-content" style="height:0">
+        <div class="accordion-inner">
+          <p style="font-size:12px;color:var(--syn-text-secondary)">Gestion des notes, bulletins, emplois du temps, évaluations, examens officiels (V2).</p>
+        </div>
+      </div>
+    </div>
+    <div class="accordion-item">
+      <button class="accordion-trigger" onclick="toggleAccordion(this)">
+        <span>Communication &amp; notifications</span>
+        <span class="accordion-meta">3 sous-modules</span>
+        <div class="accordion-icon"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></div>
+      </button>
+      <div class="accordion-content" style="height:0">
+        <div class="accordion-inner">
+          <p style="font-size:12px;color:var(--syn-text-secondary)">Messagerie, alertes automatiques, circulaires ministérielles, SMS parents.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 5. GRAPHIQUE BARRES ═══ -->
+<section id="chart-bar">
+  <div class="sec-header">
+    <div class="sec-num">5</div>
+    <div>
+      <div class="sec-title">Type 1 — Graphique en Barres</div>
+      <div class="sec-desc">Palette bleue SYNGESCO · border-radius 4px haut uniquement · Aucun dégradé sur les barres.</div>
+    </div>
+  </div>
+  <div class="chart-wrap">
+    <div class="chart-head">
+      <div>
+        <div class="chart-title">Taux de présence mensuel</div>
+        <div class="chart-sub">Lycée de Bacongo · Année scolaire 2025–2026</div>
+      </div>
+      <span class="chart-standard-badge">Standard</span>
+    </div>
+    <div class="chart-body">
+      <canvas id="barChart" height="200"></canvas>
+    </div>
+    <div style="padding:0 20px 14px;font-size:10px;color:var(--syn-text-tertiary)">
+      ✦ Pas de dégradé sur les barres · border-radius 4px (haut uniquement) · Grille : --syn-border-subtle
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 6. GRAPHIQUE COURBES ═══ -->
+<section id="chart-line">
+  <div class="sec-header">
+    <div class="sec-num">6</div>
+    <div>
+      <div class="sec-title">Type 2 — Graphique en Courbes</div>
+      <div class="sec-desc">Dégradé transparent sous chaque courbe (seul endroit autorisé). Chaque courbe a sa couleur propre.</div>
+    </div>
+  </div>
+  <div class="chart-wrap">
+    <div class="chart-head">
+      <div>
+        <div class="chart-title">Évolution des moyennes générales</div>
+        <div class="chart-sub">Comparatif 3 classes · Trimestres 1–3</div>
+      </div>
+      <span class="chart-standard-badge">Standard</span>
+    </div>
+    <div class="chart-legend">
+      <div class="legend-item"><div class="legend-color" style="background:#2563B8"></div>6ème A</div>
+      <div class="legend-item"><div class="legend-color" style="background:#2D7A4F"></div>4ème B</div>
+      <div class="legend-item"><div class="legend-color" style="background:#B5752A"></div>Terminale C</div>
+    </div>
+    <div class="chart-body">
+      <canvas id="lineChart" height="200"></canvas>
+    </div>
+    <div style="padding:0 20px 14px;font-size:10px;color:var(--syn-text-tertiary)">
+      ✦ <strong style="color:var(--syn-warning-text)">Dégradé AUTORISÉ ici uniquement</strong> — sous chaque courbe de sa couleur, transparent vers 0% en bas
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 7. ANNEAU KPI ═══ -->
+<section id="chart-donut">
+  <div class="sec-header">
+    <div class="sec-num">7</div>
+    <div>
+      <div class="sec-title">Type 3 — Anneau de Performance</div>
+      <div class="sec-desc">Original SYNGESCO. 3 anneaux concentriques, un KPI par anneau. Tableau de bord direction.</div>
+    </div>
+  </div>
+  <div class="chart-wrap">
+    <div class="chart-head">
+      <div>
+        <div class="chart-title">KPI Établissement — Vue d'ensemble</div>
+        <div class="chart-sub">Lycée de Bacongo · 3 indicateurs en un regard</div>
+      </div>
+      <span class="chart-badge">Original SYNGESCO</span>
+    </div>
+    <div class="donut-layout">
+      <!-- SVG Donut -->
+      <div class="donut-svg-wrap">
+        <svg width="180" height="180" viewBox="0 0 180 180">
+          <!-- Track outer (Présence 87%) r=80 -->
+          <circle cx="90" cy="90" r="78" fill="none" stroke="var(--syn-border-default)" stroke-width="12"/>
+          <circle cx="90" cy="90" r="78" fill="none" stroke="#2563B8" stroke-width="12" stroke-linecap="round"
+            stroke-dasharray="420" stroke-dashoffset="55" transform="rotate(-90 90 90)"/>
+          <!-- Track middle (Paiements 62%) r=62 -->
+          <circle cx="90" cy="90" r="62" fill="none" stroke="var(--syn-border-default)" stroke-width="12"/>
+          <circle cx="90" cy="90" r="62" fill="none" stroke="#2D7A4F" stroke-width="12" stroke-linecap="round"
+            stroke-dasharray="390" stroke-dashoffset="148" transform="rotate(-90 90 90)"/>
+          <!-- Track inner (Réussite 74%) r=46 -->
+          <circle cx="90" cy="90" r="46" fill="none" stroke="var(--syn-border-default)" stroke-width="12"/>
+          <circle cx="90" cy="90" r="46" fill="none" stroke="#B5752A" stroke-width="12" stroke-linecap="round"
+            stroke-dasharray="289" stroke-dashoffset="75" transform="rotate(-90 90 90)"/>
+        </svg>
+        <div class="donut-center-text">
+          <div style="font-size:26px;font-weight:600;color:var(--syn-text-primary);letter-spacing:-0.02em">87%</div>
+          <div style="font-size:10px;color:var(--syn-text-tertiary)">Présence</div>
+        </div>
+      </div>
+      <!-- KPI list -->
+      <div class="donut-kpi-rows">
+        <div>
+          <div class="donut-kpi-row">
+            <div class="donut-kpi-dot" style="background:#2563B8"></div>
+            <div class="donut-kpi-label">Taux de présence</div>
+            <div class="donut-kpi-val">87%</div>
+          </div>
+          <div class="donut-kpi-bar"><div class="donut-kpi-fill" style="width:87%;background:#2563B8"></div></div>
+        </div>
+        <div>
+          <div class="donut-kpi-row">
+            <div class="donut-kpi-dot" style="background:#2D7A4F"></div>
+            <div class="donut-kpi-label">Recouvrement frais</div>
+            <div class="donut-kpi-val">62%</div>
+          </div>
+          <div class="donut-kpi-bar"><div class="donut-kpi-fill" style="width:62%;background:#2D7A4F"></div></div>
+        </div>
+        <div>
+          <div class="donut-kpi-row">
+            <div class="donut-kpi-dot" style="background:#B5752A"></div>
+            <div class="donut-kpi-label">Taux de réussite</div>
+            <div class="donut-kpi-val">74%</div>
+          </div>
+          <div class="donut-kpi-bar"><div class="donut-kpi-fill" style="width:74%;background:#B5752A"></div></div>
+        </div>
+        <div style="margin-top:8px;font-size:10px;color:var(--syn-text-tertiary);padding:8px 10px;background:var(--syn-bg-sunken);border-radius:var(--syn-radius-xs)">
+          3 KPI en un seul composant · Anneau externe = indicateur principal · Usage : tableau de bord direction, rapport mensuel
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 8. HEATMAP ═══ -->
+<section id="chart-heat">
+  <div class="sec-header">
+    <div class="sec-num">8</div>
+    <div>
+      <div class="sec-title">Type 4 — Carte Thermique Matricielle</div>
+      <div class="sec-desc">Original SYNGESCO. Vue nationale : 8 départements × 5 indicateurs. Intensité bleue = performance.</div>
+    </div>
+  </div>
+  <div class="chart-wrap">
+    <div class="chart-head">
+      <div>
+        <div class="chart-title">Performance par département &amp; indicateur</div>
+        <div class="chart-sub">Vue nationale — Ministère de l'Enseignement</div>
+      </div>
+      <span class="chart-badge">Original SYNGESCO</span>
+    </div>
+    <div class="heatmap-container">
+      <table class="hm-table">
+        <tr>
+          <th></th>
+          <th>Présence</th><th>Résultats</th><th>Paiements</th><th>Inspections</th><th>Effectifs</th>
+        </tr>
+        <tr><td class="hm-dept">Brazzaville</td><td><div class="hm-cell" style="background:#2563B8;color:#fff">87%</div></td><td><div class="hm-cell" style="background:#2563B8;color:#fff">74%</div></td><td><div class="hm-cell" style="background:#2563B8;color:#fff">82%</div></td><td><div class="hm-cell" style="background:#1A4FA0;color:#fff">91%</div></td><td><div class="hm-cell" style="background:#2563B8;color:#fff">88%</div></td></tr>
+        <tr><td class="hm-dept">Pointe-Noire</td><td><div class="hm-cell" style="background:#2563B8;color:#fff">82%</div></td><td><div class="hm-cell" style="background:#2563B8;color:#fff">71%</div></td><td><div class="hm-cell" style="background:#2563B8;color:#fff">78%</div></td><td><div class="hm-cell" style="background:#2563B8;color:#fff">85%</div></td><td><div class="hm-cell" style="background:#2563B8;color:#fff">81%</div></td></tr>
+        <tr><td class="hm-dept">Dolisie</td><td><div class="hm-cell" style="background:#4A87CE;color:#fff">74%</div></td><td><div class="hm-cell" style="background:#4A87CE;color:#fff">65%</div></td><td><div class="hm-cell" style="background:#7AABDF;color:#1A4FA0">61%</div></td><td><div class="hm-cell" style="background:#4A87CE;color:#fff">72%</div></td><td><div class="hm-cell" style="background:#4A87CE;color:#fff">69%</div></td></tr>
+        <tr><td class="hm-dept">Nkayi</td><td><div class="hm-cell" style="background:#7AABDF;color:#1A4FA0">68%</div></td><td><div class="hm-cell" style="background:#ADC9EB;color:#4A87CE">58%</div></td><td><div class="hm-cell" style="background:#ADC9EB;color:#4A87CE">54%</div></td><td><div class="hm-cell" style="background:#7AABDF;color:#1A4FA0">66%</div></td><td><div class="hm-cell" style="background:#7AABDF;color:#1A4FA0">63%</div></td></tr>
+        <tr><td class="hm-dept">Impfondo</td><td><div class="hm-cell" style="background:#ADC9EB;color:#4A87CE">61%</div></td><td><div class="hm-cell" style="background:#D6E4F5;color:#4A87CE">52%</div></td><td><div class="hm-cell" style="background:#D6E4F5;color:#4A87CE">48%</div></td><td><div class="hm-cell" style="background:#ADC9EB;color:#4A87CE">58%</div></td><td><div class="hm-cell" style="background:#ADC9EB;color:#4A87CE">55%</div></td></tr>
+        <tr><td class="hm-dept">Ouesso</td><td><div class="hm-cell" style="background:#D6E4F5;color:#4A87CE">58%</div></td><td><div class="hm-cell" style="background:#EFF4FB;color:#4A87CE">49%</div></td><td><div class="hm-cell" style="background:#EFF4FB;color:#4A87CE">44%</div></td><td><div class="hm-cell" style="background:#D6E4F5;color:#4A87CE">54%</div></td><td><div class="hm-cell" style="background:#D6E4F5;color:#4A87CE">51%</div></td></tr>
+        <tr><td class="hm-dept">Madingou</td><td><div class="hm-cell" style="background:#7AABDF;color:#1A4FA0">71%</div></td><td><div class="hm-cell" style="background:#ADC9EB;color:#4A87CE">61%</div></td><td><div class="hm-cell" style="background:#ADC9EB;color:#4A87CE">57%</div></td><td><div class="hm-cell" style="background:#7AABDF;color:#1A4FA0">69%</div></td><td><div class="hm-cell" style="background:#7AABDF;color:#1A4FA0">65%</div></td></tr>
+        <tr><td class="hm-dept">Sibiti</td><td><div class="hm-cell" style="background:#ADC9EB;color:#4A87CE">64%</div></td><td><div class="hm-cell" style="background:#D6E4F5;color:#4A87CE">55%</div></td><td><div class="hm-cell" style="background:#D6E4F5;color:#4A87CE">51%</div></td><td><div class="hm-cell" style="background:#ADC9EB;color:#4A87CE">62%</div></td><td><div class="hm-cell" style="background:#ADC9EB;color:#4A87CE">58%</div></td></tr>
+      </table>
+      <div style="display:flex;align-items:center;gap:6px;margin-top:12px;font-size:10px;color:var(--syn-text-tertiary)">
+        Intensité :
+        <div style="width:14px;height:10px;border-radius:2px;background:#EFF4FB;border:0.5px solid #D8E2ED"></div>&lt;50%
+        <div style="width:14px;height:10px;border-radius:2px;background:#ADC9EB"></div>50–65%
+        <div style="width:14px;height:10px;border-radius:2px;background:#4A87CE"></div>65–75%
+        <div style="width:14px;height:10px;border-radius:2px;background:#2563B8"></div>75–85%
+        <div style="width:14px;height:10px;border-radius:2px;background:#1A4FA0"></div>&gt;85%
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 9. RADAR ═══ -->
+<section id="chart-radar">
+  <div class="sec-header">
+    <div class="sec-num">9</div>
+    <div>
+      <div class="sec-title">Type 5 — Radar Institutionnel</div>
+      <div class="sec-desc">Original SYNGESCO. 6 axes = 6 domaines d'inspection (MODULE 16). Comparaison de 2 établissements.</div>
+    </div>
+  </div>
+  <div class="chart-wrap">
+    <div class="chart-head">
+      <div>
+        <div class="chart-title">Profil institutionnel — 6 domaines d'évaluation</div>
+        <div class="chart-sub">Lycée de Bacongo vs CEG de Moungali</div>
+      </div>
+      <span class="chart-badge">Original SYNGESCO</span>
+    </div>
+    <div class="chart-legend">
+      <div class="legend-item"><div class="legend-color" style="background:#2563B8"></div>Lycée de Bacongo</div>
+      <div class="legend-item"><div class="legend-color" style="background:#2D7A4F;border-top:2px dashed #2D7A4F;height:0"></div>CEG de Moungali</div>
+    </div>
+    <div class="radar-svg-wrap">
+      <svg width="260" height="260" viewBox="0 0 300 300">
+        <!-- Grid polygons -->
+        <polygon points="150,132 165.6,141 165.6,159 150,168 134.4,159 134.4,141" fill="none" stroke="var(--syn-border-subtle)" stroke-width="1"/>
+        <polygon points="150,114 181.2,132 181.2,168 150,186 118.8,168 118.8,132" fill="none" stroke="var(--syn-border-subtle)" stroke-width="1"/>
+        <polygon points="150,96 196.8,123 196.8,177 150,204 103.2,177 103.2,123" fill="none" stroke="var(--syn-border-subtle)" stroke-width="1"/>
+        <polygon points="150,78 212.4,114 212.4,186 150,222 87.6,186 87.6,114" fill="none" stroke="var(--syn-border-default)" stroke-width="1"/>
+        <polygon points="150,60 227.9,105 227.9,195 150,240 72.1,195 72.1,105" fill="none" stroke="var(--syn-border-default)" stroke-width="1"/>
+        <!-- Axis lines -->
+        <line x1="150" y1="150" x2="150" y2="60" stroke="var(--syn-border-default)" stroke-width="0.5"/>
+        <line x1="150" y1="150" x2="227.9" y2="105" stroke="var(--syn-border-default)" stroke-width="0.5"/>
+        <line x1="150" y1="150" x2="227.9" y2="195" stroke="var(--syn-border-default)" stroke-width="0.5"/>
+        <line x1="150" y1="150" x2="150" y2="240" stroke="var(--syn-border-default)" stroke-width="0.5"/>
+        <line x1="150" y1="150" x2="72.1" y2="195" stroke="var(--syn-border-default)" stroke-width="0.5"/>
+        <line x1="150" y1="150" x2="72.1" y2="105" stroke="var(--syn-border-default)" stroke-width="0.5"/>
+        <!-- Dataset 1 (Lycée Bacongo): 80,72,85,60,68,78 -->
+        <polygon points="150,78 206.1,117.6 216.2,188.25 150,204 97,180.6 89.2,114.9"
+          fill="#2563B8" fill-opacity="0.12" stroke="#2563B8" stroke-width="2"/>
+        <!-- Dataset 2 (CEG Moungali): 65,88,70,80,55,62 -->
+        <polygon points="150,91.5 218.6,110.4 204.6,181.5 150,222 107.1,174.75 101.7,122.1"
+          fill="#2D7A4F" fill-opacity="0.08" stroke="#2D7A4F" stroke-width="1.5" stroke-dasharray="4 2"/>
+        <!-- Axis labels -->
+        <text x="150" y="50" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-size="9" fill="var(--syn-text-secondary)">Administration</text>
+        <text x="237" y="100" text-anchor="start" font-family="Plus Jakarta Sans,sans-serif" font-size="9" fill="var(--syn-text-secondary)">Pédagogie</text>
+        <text x="237" y="202" text-anchor="start" font-family="Plus Jakarta Sans,sans-serif" font-size="9" fill="var(--syn-text-secondary)">Résultats</text>
+        <text x="150" y="256" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-size="9" fill="var(--syn-text-secondary)">Présence</text>
+        <text x="63" y="202" text-anchor="end" font-family="Plus Jakarta Sans,sans-serif" font-size="9" fill="var(--syn-text-secondary)">Infrastructure</text>
+        <text x="63" y="100" text-anchor="end" font-family="Plus Jakarta Sans,sans-serif" font-size="9" fill="var(--syn-text-secondary)">Finance</text>
+        <!-- Score labels -->
+        <text x="158" y="140" font-family="Plus Jakarta Sans,sans-serif" font-size="8" fill="var(--syn-text-tertiary)">20%</text>
+        <text x="158" y="122" font-family="Plus Jakarta Sans,sans-serif" font-size="8" fill="var(--syn-text-tertiary)">40%</text>
+        <text x="158" y="105" font-family="Plus Jakarta Sans,sans-serif" font-size="8" fill="var(--syn-text-tertiary)">60%</text>
+        <text x="158" y="88" font-family="Plus Jakarta Sans,sans-serif" font-size="8" fill="var(--syn-text-tertiary)">80%</text>
+      </svg>
+      <div style="flex:1">
+        <div style="font-size:12px;font-weight:500;color:var(--syn-text-primary);margin-bottom:12px">6 Domaines d'évaluation</div>
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <div style="font-size:11px;color:var(--syn-text-secondary)">Ces 6 axes correspondent exactement aux 6 domaines de la grille d'inspection standardisée du <strong style="color:var(--syn-text-primary)">MODULE 16 — Inspections</strong>.</div>
+          <div style="display:flex;flex-direction:column;gap:5px;font-size:11px;color:var(--syn-text-tertiary)">
+            <div>→ Administration (organisation, direction)</div>
+            <div>→ Pédagogie (méthodes, formation enseignants)</div>
+            <div>→ Résultats scolaires (moyennes, taux réussite)</div>
+            <div>→ Présence (élèves et enseignants)</div>
+            <div>→ Infrastructure (bâtiments, équipements)</div>
+            <div>→ Finance (frais, budget, transparence)</div>
+          </div>
+          <div style="margin-top:6px;padding:8px 10px;background:var(--syn-info-bg);border:0.5px solid var(--syn-info-border);border-radius:var(--syn-radius-xs)">
+            <div style="font-size:11px;font-weight:500;color:var(--syn-info-text)">Usage principal</div>
+            <div style="font-size:10px;color:var(--syn-info-text);opacity:0.85;margin-top:2px">Tableau de bord inspecteur, rapport d'inspection, comparaison inter-établissements anonymisée.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 10. RÈGLES ═══ -->
+<section id="regles">
+  <div class="sec-header">
+    <div class="sec-num">10</div>
+    <div>
+      <div class="sec-title">Règles — Données &amp; Graphiques</div>
+      <div class="sec-desc">Règles absolues pour tous les composants de cette section.</div>
+    </div>
+  </div>
+
+  <div style="margin-bottom:20px">
+    <div class="subsec-title">Tableaux</div>
+    <div class="rule-block forbidden"><div><div class="rule-title">Jamais de lignes alternées colorées dans les tableaux</div><div class="rule-detail">Les lignes de tableau se distinguent par leur bordure subtile et leur hover state. Pas de zebra-striping. Style Linear uniquement.</div></div></div>
+    <div class="rule-block required"><div><div class="rule-title">Actions de ligne : visibles uniquement au survol de la ligne</div><div class="rule-detail">Les boutons d'action (modifier, voir, supprimer) sont opacity:0 par défaut et passent à opacity:1 au survol de la ligne. Jamais persistants.</div></div></div>
+    <div class="rule-block required"><div><div class="rule-title">Header de tableau : --syn-bg-sunken + text-xs/500/tertiary/uppercase</div><div class="rule-detail">Toujours le même style pour les en-têtes. Bordure-bottom: 0.5px --syn-border-default.</div></div></div>
+  </div>
+
+  <div style="margin-bottom:20px">
+    <div class="subsec-title">Graphiques</div>
+    <div class="rule-block forbidden"><div><div class="rule-title">Jamais de dégradé sur les barres (Bar Chart)</div><div class="rule-detail">Les barres sont opaques avec la palette bleue SYNGESCO. Seules les courbes (Line Chart) ont droit aux dégradés.</div></div></div>
+    <div class="rule-block required"><div><div class="rule-title">Dégradé sous les courbes : couleur de la courbe → opacity 0% en bas</div><div class="rule-detail">Chaque courbe a son propre dégradé partant de 22% d'opacité (haut de la courbe) à 0% (bas du graphe). Jamais opaque.</div></div></div>
+    <div class="rule-block required"><div><div class="rule-title">Graphiques adaptatifs au dark mode</div><div class="rule-detail">Les couleurs de grille, axes et labels doivent utiliser les tokens CSS SYNGESCO pour s'adapter automatiquement au changement de thème.</div></div></div>
+    <div class="rule-block warning"><div><div class="rule-title">Heatmap : palette bleue uniquement (--syn-blue-50 à --syn-blue-900)</div><div class="rule-detail">La heatmap SYNGESCO n'utilise que les niveaux de bleu pour coder l'intensité. Jamais de rouge/vert/orange pour les valeurs de la heatmap.</div></div></div>
+  </div>
+</section>
+
+</main>
+</div>
+
+<div class="copy-feedback" id="copy-feedback">Copié</div>
+
+<script>
+/* ── THEME ── */
+let charts=[];
+function toggleTheme(){
+  const h=document.documentElement;
+  const d=h.getAttribute('data-theme')==='dark';
+  h.setAttribute('data-theme',d?'light':'dark');
+  document.getElementById('lbl').textContent=d?'Clair':'Sombre';
+  setTimeout(()=>charts.forEach(c=>updateChartColors(c)),50);
+}
+function goTo(id){document.getElementById(id)?.scrollIntoView({behavior:'smooth'})}
+function getColors(){
+  const d=document.documentElement.getAttribute('data-theme')==='dark';
+  return{
+    grid:d?'#21262D':'#EDF1F7',
+    text:d?'#6E7681':'#6B7A8D',
+    border:d?'#30363D':'#D8E2ED',
+  };
+}
+function updateChartColors(chart){
+  if(!chart)return;
+  const c=getColors();
+  if(chart.options.scales){
+    Object.values(chart.options.scales).forEach(s=>{
+      if(s.grid)s.grid.color=c.grid;
+      if(s.ticks)s.ticks.color=c.text;
+      if(s.border)s.border.color=c.border;
+    });
+  }
+  chart.update();
+}
+
+/* ── BAR CHART ── */
+(function(){
+  const ctx=document.getElementById('barChart');
+  if(!ctx)return;
+  const c=getColors();
+  const barColors=['#2563B8','#4A87CE','#2563B8','#2563B8','#2563B8','#4A87CE'];
+  const chart=new Chart(ctx,{
+    type:'bar',
+    data:{
+      labels:['Janvier','Février','Mars','Avril','Mai','Juin'],
+      datasets:[{
+        label:'Taux de présence (%)',
+        data:[82,78,85,88,86,91],
+        backgroundColor:barColors,
+        borderRadius:{topLeft:4,topRight:4,bottomLeft:0,bottomRight:0},
+        borderSkipped:'bottom',
+        borderWidth:0,
+      }]
+    },
+    options:{
+      responsive:true,maintainAspectRatio:true,
+      plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>`${ctx.parsed.y}%`}}},
+      scales:{
+        x:{grid:{color:c.grid,drawBorder:false},ticks:{color:c.text,font:{family:"'Plus Jakarta Sans',sans-serif",size:11}},border:{color:c.border}},
+        y:{grid:{color:c.grid},ticks:{color:c.text,font:{family:"'Plus Jakarta Sans',sans-serif",size:11},callback:v=>v+'%'},min:0,max:100,border:{display:false}}
+      }
+    }
+  });
+  charts.push(chart);
+})();
+
+/* ── LINE CHART ── */
+(function(){
+  const ctx=document.getElementById('lineChart');
+  if(!ctx)return;
+  const c=getColors();
+  function makeGrad(ctx2,color,r,g,b){
+    const gradient=ctx2.createLinearGradient(0,0,0,220);
+    gradient.addColorStop(0,`rgba(${r},${g},${b},0.22)`);
+    gradient.addColorStop(1,`rgba(${r},${g},${b},0)`);
+    return gradient;
+  }
+  const chart=new Chart(ctx,{
+    type:'line',
+    data:{
+      labels:['Trimestre 1','Trimestre 2','Trimestre 3'],
+      datasets:[
+        {label:'6ème A',data:[14.2,13.8,15.1],borderColor:'#2563B8',backgroundColor:(ctx2)=>makeGrad(ctx2.chart.ctx,'#2563B8',37,99,184),fill:true,tension:0.4,pointBackgroundColor:'#2563B8',pointRadius:4,borderWidth:2},
+        {label:'4ème B',data:[12.6,13.2,13.9],borderColor:'#2D7A4F',backgroundColor:(ctx2)=>makeGrad(ctx2.chart.ctx,'#2D7A4F',45,122,79),fill:true,tension:0.4,pointBackgroundColor:'#2D7A4F',pointRadius:4,borderWidth:2},
+        {label:'Terminale C',data:[11.8,12.5,13.1],borderColor:'#B5752A',backgroundColor:(ctx2)=>makeGrad(ctx2.chart.ctx,'#B5752A',181,117,42),fill:true,tension:0.4,pointBackgroundColor:'#B5752A',pointRadius:4,borderWidth:2},
+      ]
+    },
+    options:{
+      responsive:true,maintainAspectRatio:true,
+      plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>`${ctx.dataset.label}: ${ctx.parsed.y}/20`}}},
+      scales:{
+        x:{grid:{color:c.grid},ticks:{color:c.text,font:{family:"'Plus Jakarta Sans',sans-serif",size:11}},border:{color:c.border}},
+        y:{grid:{color:c.grid},ticks:{color:c.text,font:{family:"'Plus Jakarta Sans',sans-serif",size:11},callback:v=>`${v}/20`},min:10,max:20,border:{display:false}}
+      }
+    }
+  });
+  charts.push(chart);
+})();
+
+/* ── ACCORDION ── */
+function toggleAccordion(btn){
+  const item=btn.closest('.accordion-item');
+  const content=item.querySelector('.accordion-content');
+  const isOpen=btn.classList.contains('open');
+  if(isOpen){
+    content.style.height=content.scrollHeight+'px';
+    requestAnimationFrame(()=>{content.style.height='0'});
+    btn.classList.remove('open');
+  } else {
+    btn.classList.add('open');
+    content.style.height=content.scrollHeight+'px';
+    content.addEventListener('transitionend',()=>{if(btn.classList.contains('open'))content.style.height='auto'},{once:true});
+  }
+}
+
+/* ── TABLE CHECKBOX ── */
+function toggleAll(masterCb){
+  document.querySelectorAll('#main-table-body .table-check').forEach(cb=>cb.checked=masterCb.checked);
+}
+
+/* ── SCROLLSPY ── */
+const obs=new IntersectionObserver((e)=>{e.forEach(en=>{if(en.isIntersecting){document.querySelectorAll('.sb-item').forEach(i=>i.classList.remove('active'));const map={tables:'tables','table-adv':'table-adv',cards:'cards',accordions:'accordions','chart-bar':'chart-bar','chart-line':'chart-line','chart-donut':'chart-donut','chart-heat':'chart-heat','chart-radar':'chart-radar',regles:'regles'};const k=map[en.target.id];if(k)document.querySelector(`.sb-item[onclick*="${k}"]`)?.classList.add('active')}})},{threshold:0.15,rootMargin:'-52px 0px 0px 0px'});
+document.querySelectorAll('section[id]').forEach(s=>obs.observe(s));
+</script>
+</body>
+</html>

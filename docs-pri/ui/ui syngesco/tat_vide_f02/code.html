@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+
+<html class="light" lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-surface": "#131d24",
+                    "error": "#ba1a1a",
+                    "on-tertiary-container": "#fffbff",
+                    "surface": "#f6f9ff",
+                    "error-container": "#ffdad6",
+                    "primary-fixed-dim": "#a2c9ff",
+                    "on-secondary-fixed": "#041c35",
+                    "background": "#f6f9ff",
+                    "on-primary-fixed-variant": "#004882",
+                    "outline": "#727782",
+                    "on-error-container": "#93000a",
+                    "primary": "#115ea2",
+                    "on-surface-variant": "#414751",
+                    "primary-fixed": "#d3e4ff",
+                    "on-tertiary": "#ffffff",
+                    "on-error": "#ffffff",
+                    "primary-container": "#3777bd",
+                    "inverse-surface": "#28313a",
+                    "surface-container-highest": "#dae4ef",
+                    "surface-container-high": "#dfe9f4",
+                    "secondary-fixed": "#d3e4ff",
+                    "tertiary-container": "#9a6c00",
+                    "tertiary-fixed": "#ffdeaa",
+                    "on-tertiary-fixed": "#271900",
+                    "tertiary-fixed-dim": "#f9bc4b",
+                    "surface-tint": "#1660a5",
+                    "inverse-primary": "#a2c9ff",
+                    "secondary": "#4b607c",
+                    "on-primary-fixed": "#001c38",
+                    "on-secondary": "#ffffff",
+                    "on-secondary-fixed-variant": "#344863",
+                    "on-secondary-container": "#4e627e",
+                    "surface-variant": "#dae4ef",
+                    "surface-bright": "#f6f9ff",
+                    "outline-variant": "#c1c7d2",
+                    "on-tertiary-fixed-variant": "#5f4100",
+                    "surface-container": "#e5effa",
+                    "on-background": "#131d24",
+                    "on-primary": "#ffffff",
+                    "surface-dim": "#d1dbe6",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-container-low": "#ecf5ff",
+                    "on-primary-container": "#fdfcff",
+                    "inverse-on-surface": "#e8f2fd",
+                    "tertiary": "#7a5500",
+                    "secondary-fixed-dim": "#b3c8e8",
+                    "secondary-container": "#cadeff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "fontFamily": {
+                    "headline": ["Plus Jakarta Sans"],
+                    "body": ["Plus Jakarta Sans"],
+                    "label": ["Plus Jakarta Sans"]
+            }
+          },
+        },
+      }
+    </script>
+<style>body {
+    font-family: "Plus Jakarta Sans", sans-serif;
+    background-image: radial-gradient(#c1c7d2 0.5px, transparent 0.5px);
+    background-size: 24px 24px;
+    background-attachment: fixed
+    }
+.grain-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.03;
+    background-image: url(https://lh3.googleusercontent.com/aida-public/AB6AXuDguOBV3afJILQ8f217YgGyCpAs5cgEDyjLd72c0Y1PYeluvw0vBOXKeVvND1hedEyKmb_VuPcciXcbho7rRx9_1FaIXPEhWIlqHVqwyNcBl35zu54NAQ0xOXX2H-3CtFXMAGEFKjNgTbIhEEP3imyMBz-w6VYVX1Cb0VZzSpd0rfkEQ9JjhJFjbru1oLGJ1tUI-RNA5uRb1zA_GTAwXR1eXBM1tcFXYbrfGVFNmzHUfmHpuvySL2cTsYibpB6zHsAY_xC6_u7KQ-6f)
+    }
+.material-symbols-outlined {
+    font-variation-settings: "FILL" 0, "wght" 300, "GRAD" 0, "opsz" 24
+    }</style>
+</head>
+<body class="bg-background text-on-surface antialiased">
+<div class="grain-overlay"></div>
+<!-- SideNavBar (As defined in JSON) -->
+<aside class="fixed left-0 top-0 h-screen w-[208px] z-50 bg-slate-50 border-r-[0.5px] border-slate-200 flex flex-col py-4 font-['Plus_Jakarta_Sans'] text-[13px] font-medium transition-all duration-200 ease-in-out">
+<div class="px-6 mb-8">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-primary flex items-center justify-center text-white">
+<span class="material-symbols-outlined text-sm">school</span>
+</div>
+<div>
+<h1 class="text-base font-bold text-slate-900 tracking-tight leading-none">DRC National School</h1>
+<span class="text-[10px] text-slate-500 uppercase tracking-widest font-bold">Admin Portal</span>
+</div>
+</div>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-3 px-6 py-2.5 text-slate-600 hover:bg-slate-100 transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]">dashboard</span>
+<span>Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-6 py-2.5 text-blue-700 border-r-2 border-blue-700 bg-blue-50/50 font-semibold transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]">group</span>
+<span>Students</span>
+</a>
+<a class="flex items-center gap-3 px-6 py-2.5 text-slate-600 hover:bg-slate-100 transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]">school</span>
+<span>Faculty</span>
+</a>
+<a class="flex items-center gap-3 px-6 py-2.5 text-slate-600 hover:bg-slate-100 transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]">menu_book</span>
+<span>Academics</span>
+</a>
+<a class="flex items-center gap-3 px-6 py-2.5 text-slate-600 hover:bg-slate-100 transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]">payments</span>
+<span>Finance</span>
+</a>
+<a class="flex items-center gap-3 px-6 py-2.5 text-slate-600 hover:bg-slate-100 transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]">analytics</span>
+<span>Reports</span>
+</a>
+</nav>
+<div class="mt-auto space-y-1">
+<a class="flex items-center gap-3 px-6 py-2.5 text-slate-600 hover:bg-slate-100 transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]">contact_support</span>
+<span>Support</span>
+</a>
+<a class="flex items-center gap-3 px-6 py-2.5 text-slate-600 hover:bg-slate-100 transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]">logout</span>
+<span>Logout</span>
+</a>
+</div>
+</aside>
+<div class="pl-[208px] min-h-screen flex flex-col">
+<!-- TopNavBar (As defined in JSON) -->
+<header class="h-[52px] w-full sticky top-0 z-40 bg-slate-50/80 backdrop-blur-md border-b-[0.5px] border-slate-200 flex items-center justify-between px-6 font-['Plus_Jakarta_Sans'] font-medium text-sm">
+<div class="flex items-center gap-4 flex-1">
+<div class="relative max-w-md w-full group">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-[18px]">search</span>
+<input class="w-full bg-slate-100/50 border-none rounded-lg py-1.5 pl-10 pr-4 focus:ring-1 focus:ring-primary/20 transition-all text-sm" placeholder="Rechercher un apprenant..." type="text" value="Kambale"/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-2">
+<button class="p-2 text-slate-500 hover:bg-slate-100 rounded-lg transition-colors active:scale-95 duration-150">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="p-2 text-slate-500 hover:bg-slate-100 rounded-lg transition-colors active:scale-95 duration-150">
+<span class="material-symbols-outlined">settings</span>
+</button>
+<button class="p-2 text-slate-500 hover:bg-slate-100 rounded-lg transition-colors active:scale-95 duration-150">
+<span class="material-symbols-outlined">help</span>
+</button>
+</div>
+<div class="h-6 w-[0.5px] bg-slate-200 mx-1"></div>
+<div class="flex items-center gap-3 ml-2">
+<div class="text-right hidden sm:block">
+<p class="text-[12px] leading-none font-bold text-slate-900">Admin SYNGESCO</p>
+<p class="text-[10px] text-slate-500">Superviseur</p>
+</div>
+<img alt="Administrator Profile" class="w-8 h-8 rounded-lg object-cover ring-1 ring-slate-200" data-alt="close-up portrait of a professional administrator in a suit with a neutral background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDA3gtoryFnhAgTxdboJ8Dp3TRlb9_LW_G5xBPhaoMz3ChwPVKVxoZf9Szq4er-1D4jBVmXM8U_NVpaf5hAw06-0ADuhFLWj07K3nbxnhNvG6BLNJpCK9fVtOfYsm-PBVn46X55gLRrDz77jKnVenhidruzc5emiftKI46pLyThn09ikLswYHfR6KZfV7MxTW_AKEbRwDZVR1uaFYuyznrRZ4YHlME-PW16YQoKm2eBMAYSJ-WgZY9OMuRNi0UgrMVpSJDKMeV8Gx2c"/>
+</div>
+</div>
+</header>
+<!-- Main Content Area -->
+<main class="flex-1 p-8 max-w-7xl w-full mx-auto">
+<!-- Header Section -->
+<div class="mb-8 flex justify-between items-end">
+<div>
+<h2 class="text-2xl font-semibold tracking-tight text-on-surface mb-1">Liste des Apprenants</h2>
+<p class="text-sm text-on-surface-variant font-medium">Gestion de la base de données académique</p>
+</div>
+<div class="flex gap-3">
+<button class="flex items-center gap-2 px-4 py-2 border-[0.5px] border-outline-variant bg-surface-container-lowest text-sm font-medium rounded hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined text-[18px]">filter_list</span>
+                        Filtres avancés
+                    </button>
+<button class="flex items-center gap-2 px-4 py-2 bg-primary text-white text-sm font-semibold rounded active:scale-[0.98] transition-all">
+<span class="material-symbols-outlined text-[18px]">person_add</span>
+                        Nouvel apprenant
+                    </button>
+</div>
+</div>
+<!-- Table Container -->
+<div class="bg-surface-container-lowest border-[0.5px] border-outline-variant rounded-lg overflow-hidden flex flex-col min-h-[500px]">
+<!-- Table Header (Visible for context) -->
+<table class="w-full text-left border-collapse">
+<thead class="bg-surface-container-low border-b-[0.5px] border-outline-variant">
+<tr>
+<th class="px-6 py-4 text-[11px] font-bold text-on-surface-variant uppercase tracking-wider w-12">
+<input class="rounded-[2px] border-outline-variant text-primary focus:ring-primary/20" type="checkbox"/>
+</th>
+<th class="px-6 py-4 text-[11px] font-bold text-on-surface-variant uppercase tracking-wider">Nom de l'apprenant</th>
+<th class="px-6 py-4 text-[11px] font-bold text-on-surface-variant uppercase tracking-wider">Matricule</th>
+<th class="px-6 py-4 text-[11px] font-bold text-on-surface-variant uppercase tracking-wider">Classe</th>
+<th class="px-6 py-4 text-[11px] font-bold text-on-surface-variant uppercase tracking-wider">Statut</th>
+<th class="px-6 py-4 text-[11px] font-bold text-on-surface-variant uppercase tracking-wider text-right">Actions</th>
+</tr>
+</thead>
+</table>
+<!-- Empty State Content (Center) -->
+<div class="flex-1 flex flex-col items-center justify-center py-20 px-4 text-center">
+<div class="mb-6 w-20 h-20 bg-surface-container-low rounded-full flex items-center justify-center ring-1 ring-outline-variant/30">
+<span class="material-symbols-outlined text-outline-variant text-[40px]">search_off</span>
+</div>
+<h3 class="text-xl font-semibold text-on-surface mb-2">Aucun résultat trouvé</h3>
+<p class="text-on-surface-variant text-sm max-w-sm mb-8 leading-relaxed">
+                        Aucun apprenant ne correspond à votre recherche. Essayez de modifier les filtres ou le terme recherché.
+                    </p>
+<div class="flex flex-col sm:flex-row gap-3">
+<button class="px-6 py-2.5 border-[0.5px] border-outline-variant text-primary text-sm font-semibold rounded hover:bg-surface-container-low transition-colors">
+                            Réinitialiser les filtres
+                        </button>
+<button class="px-6 py-2.5 text-on-surface-variant text-sm font-medium rounded hover:bg-surface-container-high transition-colors">
+                            Consulter l'aide
+                        </button>
+</div>
+</div>
+<!-- Subtle Table Footer Pattern -->
+<div class="border-t-[0.5px] border-outline-variant bg-surface-container-low/30 px-6 py-3 flex items-center justify-between">
+<div class="text-[11px] font-semibold text-outline tracking-wider uppercase">0 Apprenants trouvés</div>
+<div class="flex gap-2">
+<div class="w-8 h-8 rounded border-[0.5px] border-outline-variant/30 flex items-center justify-center text-outline opacity-50 cursor-not-allowed">
+<span class="material-symbols-outlined text-sm">chevron_left</span>
+</div>
+<div class="w-8 h-8 rounded border-[0.5px] border-outline-variant/30 flex items-center justify-center text-outline opacity-50 cursor-not-allowed">
+<span class="material-symbols-outlined text-sm">chevron_right</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Contextual Insight (Bento-style snippet) -->
+<div class="mt-8 grid grid-cols-1 md:grid-cols-3 gap-6">
+<div class="p-6 bg-surface-container-lowest border-[0.5px] border-outline-variant rounded-lg">
+<div class="flex items-center gap-3 mb-4">
+<span class="material-symbols-outlined text-primary">lightbulb</span>
+<h4 class="text-xs font-bold uppercase tracking-widest text-on-surface-variant">Astuce de recherche</h4>
+</div>
+<p class="text-sm text-on-surface-variant">Utilisez le matricule complet pour une précision maximale dans les archives.</p>
+</div>
+<div class="p-6 bg-surface-container-lowest border-[0.5px] border-outline-variant rounded-lg">
+<div class="flex items-center gap-3 mb-4">
+<span class="material-symbols-outlined text-primary">history</span>
+<h4 class="text-xs font-bold uppercase tracking-widest text-on-surface-variant">Recherches récentes</h4>
+</div>
+<div class="flex flex-wrap gap-2">
+<span class="px-2 py-1 bg-surface-container-low text-[10px] font-bold rounded border-[0.5px] border-outline-variant/50">Terminal S2</span>
+<span class="px-2 py-1 bg-surface-container-low text-[10px] font-bold rounded border-[0.5px] border-outline-variant/50">Boursiers 2023</span>
+</div>
+</div>
+<div class="p-6 bg-primary/5 border-[0.5px] border-primary/20 rounded-lg relative overflow-hidden">
+<div class="flex items-center gap-3 mb-4">
+<span class="material-symbols-outlined text-primary">sync</span>
+<h4 class="text-xs font-bold uppercase tracking-widest text-primary">Base à jour</h4>
+</div>
+<p class="text-sm text-primary/80">Dernière synchronisation effectuée il y a 5 minutes avec le portail national.</p>
+</div>
+</div>
+</main>
+</div>
+</body></html>

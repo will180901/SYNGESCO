@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CG-09 — Animations & Transitions · SYNGESCO Design System</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --syn-blue-50:#EFF4FB;--syn-blue-100:#D6E4F5;--syn-blue-200:#ADC9EB;
+  --syn-blue-300:#7AABDF;--syn-blue-400:#4A87CE;--syn-blue-500:#2563B8;
+  --syn-blue-600:#1A4FA0;--syn-blue-700:#1A3A6C;--syn-blue-800:#122A52;--syn-blue-900:#0B1C38;
+  --syn-gray-50:#F7F9FC;--syn-gray-100:#EDF1F7;--syn-gray-200:#D8E2ED;
+  --syn-gray-300:#B8C9DB;--syn-gray-400:#8A9BB0;--syn-gray-500:#6B7A8D;
+  --syn-gray-600:#4A5568;--syn-gray-700:#3A4A5E;--syn-gray-800:#1E2D42;--syn-gray-900:#0F1724;
+  --syn-success-bg:#EDF7F1;--syn-success-border:#A8D5B8;--syn-success-text:#2D7A4F;--syn-success-main:#2D7A4F;
+  --syn-error-bg:#FAEAEA;--syn-error-border:#E8AAAA;--syn-error-text:#B44343;--syn-error-main:#B44343;
+  --syn-warning-bg:#FEF6E8;--syn-warning-border:#F0C878;--syn-warning-text:#B5752A;--syn-warning-main:#B5752A;
+  --syn-info-bg:#EFF4FB;--syn-info-border:#ADC9EB;--syn-info-text:#2563B8;--syn-info-main:#2563B8;
+  --syn-bg-page:#F0F4F8;--syn-bg-surface:#FFFFFF;--syn-bg-elevated:#FFFFFF;
+  --syn-bg-sunken:#EDF1F7;--syn-bg-glass:rgba(255,255,255,0.72);
+  --syn-text-primary:#0F1724;--syn-text-secondary:#3A4A5E;--syn-text-tertiary:#6B7A8D;
+  --syn-text-placeholder:#8A9BB0;--syn-text-disabled:#B8C9DB;
+  --syn-text-accent:#2563B8;--syn-text-accent-mid:#4A87CE;
+  --syn-border-subtle:#EDF1F7;--syn-border-default:#D8E2ED;--syn-border-strong:#B8C9DB;
+  --syn-border-accent:#4A87CE;--syn-border-focus:#4A87CE;
+  --syn-accent:#4A87CE;--syn-accent-hover:#2563B8;--syn-accent-active:#1A4FA0;
+  --syn-accent-subtle:#EFF4FB;--syn-accent-mid:#2563B8;--syn-accent-text:#FFFFFF;
+  --syn-glass-blur:blur(14px) saturate(1.4);
+  --syn-radius-xs:4px;--syn-radius-sm:6px;--syn-radius-md:8px;--syn-radius-lg:10px;--syn-radius-xl:12px;
+  /* ANIMATION TOKENS — source de vérité */
+  --syn-dur-instant:0ms;
+  --syn-dur-fast:150ms;
+  --syn-dur-normal:200ms;
+  --syn-dur-moderate:250ms;
+  --syn-dur-slow:350ms;
+  --syn-dur-page:300ms;
+  --syn-timing:linear;
+  --syn-timing-appear:cubic-bezier(0,0,0.2,1);
+  --syn-timing-dismiss:cubic-bezier(0.4,0,1,1);
+  --grain-url:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='256' height='256' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  --grain-op-btn:0.17;--grain-op-card:0.055;--grain-op-bg:0.028;
+}
+[data-theme="dark"] {
+  --syn-bg-page:#0D1117;--syn-bg-surface:#161B22;--syn-bg-elevated:#1C2230;
+  --syn-bg-sunken:#0A0E14;--syn-bg-glass:rgba(22,27,34,0.78);
+  --syn-text-primary:#E6EDF3;--syn-text-secondary:#8B949E;--syn-text-tertiary:#6E7681;
+  --syn-text-placeholder:#484F58;--syn-text-disabled:#30363D;
+  --syn-text-accent:#7AABDF;--syn-text-accent-mid:#4A87CE;
+  --syn-border-subtle:#21262D;--syn-border-default:#30363D;--syn-border-strong:#484F58;
+  --syn-border-accent:#4A87CE;--syn-border-focus:#7AABDF;
+  --syn-accent:#4A87CE;--syn-accent-hover:#7AABDF;--syn-accent-active:#2563B8;
+  --syn-accent-subtle:rgba(26,58,108,0.35);--syn-accent-mid:#2563B8;--syn-accent-text:#FFFFFF;
+  --syn-success-bg:rgba(45,122,79,0.12);--syn-success-border:#1A5C32;--syn-success-text:#4ADE80;
+  --syn-error-bg:rgba(180,67,67,0.12);--syn-error-border:#5C1A1A;--syn-error-text:#F87171;
+  --syn-warning-bg:rgba(181,117,42,0.12);--syn-warning-border:#5C3A0D;--syn-warning-text:#FBBF24;
+  --syn-info-bg:rgba(37,99,184,0.12);--syn-info-border:#4A87CE;--syn-info-text:#7AABDF;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{font-size:16px;scroll-behavior:smooth}
+body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-size:13px;line-height:1.6;color:var(--syn-text-primary);background:var(--syn-bg-page);transition:background var(--syn-dur-normal) var(--syn-timing),color var(--syn-dur-normal) var(--syn-timing)}
+body::after{content:'';position:fixed;inset:0;background-image:var(--grain-url);background-size:256px 256px;background-repeat:repeat;opacity:var(--grain-op-bg);pointer-events:none;z-index:0;mix-blend-mode:multiply}
+[data-theme="dark"] body::after{mix-blend-mode:screen;opacity:calc(var(--grain-op-bg)*1.8)}
+a{color:inherit;text-decoration:none}
+
+/* NAV */
+.navbar{position:fixed;top:0;left:0;right:0;height:52px;background:var(--syn-bg-glass);backdrop-filter:var(--syn-glass-blur);-webkit-backdrop-filter:var(--syn-glass-blur);border-bottom:0.5px solid var(--syn-border-default);display:flex;align-items:center;padding:0 24px;z-index:200}
+.navbar::after{content:'';position:absolute;inset:0;background-image:var(--grain-url);background-size:256px 256px;opacity:calc(var(--grain-op-card)*0.8);mix-blend-mode:overlay;pointer-events:none}
+[data-theme="dark"] .navbar::after{mix-blend-mode:screen}
+.nav-back{font-size:12px;color:var(--syn-text-tertiary);display:flex;align-items:center;gap:5px}
+.nav-back svg{width:14px;height:14px;stroke:currentColor;stroke-width:1.5;fill:none}
+.nav-sep{width:0.5px;height:16px;background:var(--syn-border-default);margin:0 12px}
+.nav-pill{font-size:10px;font-weight:500;background:var(--syn-accent-subtle);color:var(--syn-text-accent-mid);border:0.5px solid var(--syn-info-border);border-radius:var(--syn-radius-xs);padding:2px 8px}
+.nav-title{font-size:13px;font-weight:600;color:var(--syn-text-primary)}
+.ns{flex:1}
+.toggle-wrap{display:flex;align-items:center;gap:8px}
+.toggle-label{font-size:11px;color:var(--syn-text-tertiary)}
+.toggle-btn{width:40px;height:22px;background:var(--syn-bg-sunken);border:0.5px solid var(--syn-border-default);border-radius:99px;cursor:pointer;position:relative;transition:background var(--syn-dur-normal) var(--syn-timing);outline:none}
+.toggle-btn::before{content:'';position:absolute;top:3px;left:3px;width:14px;height:14px;border-radius:50%;background:var(--syn-accent);transition:transform var(--syn-dur-fast) var(--syn-timing)}
+[data-theme="dark"] .toggle-btn::before{transform:translateX(18px)}
+
+/* LAYOUT */
+.layout{display:flex;padding-top:52px;min-height:100vh;position:relative;z-index:1}
+.sidebar{width:208px;flex-shrink:0;position:fixed;top:52px;left:0;bottom:0;overflow-y:auto;scrollbar-width:thin;padding:24px 12px;background:var(--syn-bg-glass);backdrop-filter:var(--syn-glass-blur);-webkit-backdrop-filter:var(--syn-glass-blur);border-right:0.5px solid var(--syn-border-default)}
+.sidebar::after{content:'';position:absolute;inset:0;background-image:var(--grain-url);background-size:256px 256px;opacity:calc(var(--grain-op-card)*1.1);mix-blend-mode:overlay;pointer-events:none}
+[data-theme="dark"] .sidebar::after{mix-blend-mode:screen}
+.sb-group-label{font-size:10px;font-weight:500;color:var(--syn-text-placeholder);letter-spacing:0.07em;text-transform:uppercase;padding:0 8px;margin:20px 0 6px}
+.sb-group-label:first-child{margin-top:0}
+.sb-item{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:var(--syn-radius-xs);font-size:12px;color:var(--syn-text-secondary);transition:background var(--syn-dur-fast) var(--syn-timing),color var(--syn-dur-fast) var(--syn-timing);cursor:pointer}
+.sb-item:hover{background:var(--syn-accent-subtle);color:var(--syn-text-accent)}
+.sb-item.active{background:var(--syn-accent-subtle);color:var(--syn-accent);font-weight:500}
+.sb-num{width:16px;height:16px;border-radius:3px;background:var(--syn-accent-subtle);color:var(--syn-text-accent-mid);font-size:9px;font-weight:600;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.sb-item.active .sb-num{background:var(--syn-accent-mid);color:white}
+.content{flex:1;margin-left:208px;padding:40px 48px 80px;max-width:1000px}
+section{padding-top:8px;margin-bottom:56px;scroll-margin-top:72px}
+.sec-header{display:flex;align-items:flex-start;gap:14px;margin-bottom:24px;padding-bottom:16px;border-bottom:0.5px solid var(--syn-border-subtle)}
+.sec-num{width:32px;height:32px;border-radius:var(--syn-radius-sm);background:var(--syn-accent);color:white;font-size:12px;font-weight:600;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px;position:relative;overflow:hidden}
+.sec-num::after{content:'';position:absolute;inset:0;background-image:var(--grain-url);background-size:128px 128px;opacity:var(--grain-op-btn);mix-blend-mode:overlay;pointer-events:none}
+[data-theme="dark"] .sec-num::after{mix-blend-mode:screen}
+.sec-title{font-size:18px;font-weight:600;color:var(--syn-text-primary);letter-spacing:-0.01em;margin-bottom:4px}
+.sec-desc{font-size:12.5px;color:var(--syn-text-secondary);line-height:1.6;max-width:620px}
+.subsec-title{font-size:13px;font-weight:600;color:var(--syn-text-primary);margin-bottom:12px;margin-top:24px}
+code{font-family:'Courier New',monospace;background:var(--syn-bg-sunken);padding:1px 5px;border-radius:3px;font-size:11px;color:var(--syn-text-accent-mid)}
+
+/* COMP CARD */
+.comp-card{background:var(--syn-bg-glass);backdrop-filter:var(--syn-glass-blur);-webkit-backdrop-filter:var(--syn-glass-blur);border:0.5px solid var(--syn-border-default);border-radius:var(--syn-radius-md);overflow:hidden;margin-bottom:12px;position:relative}
+.comp-card::after{content:'';position:absolute;inset:0;background-image:var(--grain-url);background-size:256px 256px;opacity:var(--grain-op-card);mix-blend-mode:overlay;pointer-events:none}
+[data-theme="dark"] .comp-card::after{mix-blend-mode:screen}
+.comp-header{padding:10px 16px;border-bottom:0.5px solid var(--syn-border-subtle);background:var(--syn-bg-sunken);font-size:11px;font-weight:500;color:var(--syn-text-tertiary);display:flex;align-items:center;justify-content:space-between;letter-spacing:0.04em}
+.comp-body{padding:20px}
+
+/* TOKEN TABLE */
+.token-table{width:100%;border-collapse:collapse}
+.token-table th{font-size:10px;font-weight:500;color:var(--syn-text-tertiary);letter-spacing:0.06em;text-transform:uppercase;padding:6px 10px;border-bottom:0.5px solid var(--syn-border-default);text-align:left;background:var(--syn-bg-sunken)}
+.token-table td{padding:7px 10px;border-bottom:0.5px solid var(--syn-border-subtle);font-size:11.5px;vertical-align:middle}
+.token-table tr:last-child td{border-bottom:none}
+.tok{font-family:'Courier New',monospace;font-size:11px;color:var(--syn-text-accent-mid);cursor:pointer}
+.tok:hover{color:var(--syn-accent)}
+
+/* RULES */
+.rule-block{padding:10px 14px;border-radius:var(--syn-radius-sm);font-size:12px;margin-bottom:6px;display:flex;align-items:flex-start;gap:10px}
+.rule-block::before{content:'';width:2.5px;min-height:16px;border-radius:2px;flex-shrink:0;margin-top:1px}
+.rule-block.forbidden{background:var(--syn-error-bg);color:var(--syn-error-text)}
+.rule-block.forbidden::before{background:var(--syn-error-main)}
+.rule-block.required{background:var(--syn-success-bg);color:var(--syn-success-text)}
+.rule-block.required::before{background:var(--syn-success-main)}
+.rule-block.warning{background:var(--syn-warning-bg);color:var(--syn-warning-text)}
+.rule-block.warning::before{background:var(--syn-warning-main)}
+.rule-title{font-weight:600}
+.rule-detail{font-size:11px;margin-top:2px;opacity:0.85}
+
+/* ═══════════════════════════
+   DEMO COMPONENTS
+═══════════════════════════ */
+
+/* Speed comparison bar */
+.speed-row{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.speed-token{font-family:'Courier New',monospace;font-size:11px;color:var(--syn-text-accent-mid);min-width:120px;flex-shrink:0}
+.speed-track{flex:1;height:6px;background:var(--syn-border-subtle);border-radius:3px;overflow:hidden;position:relative}
+.speed-fill{height:100%;border-radius:3px;background:var(--syn-accent);transition:width 0.4s ease}
+.speed-val{font-size:11px;font-weight:600;color:var(--syn-text-primary);min-width:36px;text-align:right;font-family:'Courier New',monospace}
+.speed-use{font-size:11px;color:var(--syn-text-tertiary)}
+
+/* Curve visualizer */
+.curve-card{
+  background:var(--syn-bg-surface);
+  border:0.5px solid var(--syn-border-default);
+  border-radius:var(--syn-radius-md);
+  padding:14px 16px;
+  display:flex;flex-direction:column;align-items:center;gap:10px;
+}
+.curve-label{font-size:11px;font-weight:600;color:var(--syn-text-primary);text-align:center}
+.curve-formula{font-family:'Courier New',monospace;font-size:10px;color:var(--syn-text-accent-mid);text-align:center}
+.curve-desc{font-size:10px;color:var(--syn-text-tertiary);text-align:center;line-height:1.4}
+
+/* Interactive demo boxes */
+.demo-stage{
+  height:80px;background:var(--syn-bg-sunken);border-radius:var(--syn-radius-md);
+  display:flex;align-items:center;justify-content:center;
+  position:relative;overflow:hidden;cursor:pointer;
+  border:0.5px solid var(--syn-border-default);
+  margin-bottom:8px;
+}
+.demo-stage:hover .demo-hint{opacity:0}
+.demo-hint{position:absolute;font-size:10px;color:var(--syn-text-placeholder);transition:opacity var(--syn-dur-fast) var(--syn-timing);pointer-events:none}
+.demo-dot{
+  width:20px;height:20px;border-radius:50%;
+  background:var(--syn-accent);
+  position:absolute;left:16px;
+}
+.demo-stage:hover .demo-dot{
+  left:calc(100% - 36px);
+}
+
+/* Button demos with live transitions */
+.btn-demo{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-weight:500;
+  border:none;cursor:pointer;border-radius:var(--syn-radius-xs);
+  position:relative;overflow:hidden;white-space:nowrap;outline:none;
+  font-size:12px;padding:8px 16px;color:white;background:var(--syn-accent);
+}
+.btn-demo::after{content:'';position:absolute;inset:0;background-image:var(--grain-url);background-size:128px 128px;opacity:var(--grain-op-btn);mix-blend-mode:overlay;pointer-events:none}
+[data-theme="dark"] .btn-demo::after{mix-blend-mode:screen}
+
+/* Micro-interaction demos */
+.micro-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.micro-card{
+  background:var(--syn-bg-surface);
+  border:0.5px solid var(--syn-border-default);
+  border-radius:var(--syn-radius-md);
+  padding:16px;
+  display:flex;flex-direction:column;gap:12px;
+  align-items:center;text-align:center;
+}
+.micro-title{font-size:11px;font-weight:500;color:var(--syn-text-primary)}
+.micro-token{font-family:'Courier New',monospace;font-size:10px;color:var(--syn-text-accent-mid)}
+
+/* HOVER - color shift */
+.mi-hover-btn{
+  padding:8px 18px;background:var(--syn-accent);color:white;
+  border-radius:var(--syn-radius-xs);border:none;
+  font-family:'Plus Jakarta Sans',sans-serif;font-size:12px;font-weight:500;
+  cursor:pointer;
+  transition:background var(--syn-dur-fast) var(--syn-timing);
+  position:relative;overflow:hidden;
+}
+.mi-hover-btn::after{content:'';position:absolute;inset:0;background-image:var(--grain-url);background-size:128px 128px;opacity:var(--grain-op-btn);mix-blend-mode:overlay;pointer-events:none}
+[data-theme="dark"] .mi-hover-btn::after{mix-blend-mode:screen}
+.mi-hover-btn:hover{background:var(--syn-accent-hover)}
+.mi-hover-btn:active{background:var(--syn-accent-active)}
+
+/* FOCUS - ring */
+.mi-focus-input{
+  padding:7px 10px;background:var(--syn-bg-surface);
+  border:0.5px solid var(--syn-border-default);
+  border-radius:var(--syn-radius-xs);
+  font-family:'Plus Jakarta Sans',sans-serif;font-size:13px;
+  color:var(--syn-text-primary);outline:none;width:100%;
+  transition:border-color var(--syn-dur-fast) var(--syn-timing);
+}
+.mi-focus-input:focus{border-color:var(--syn-border-accent)}
+
+/* SWITCH animation */
+.mi-switch{
+  width:36px;height:20px;border-radius:99px;
+  background:var(--syn-border-strong);border:0.5px solid var(--syn-border-strong);
+  cursor:pointer;position:relative;
+  transition:background var(--syn-dur-fast) var(--syn-timing),border-color var(--syn-dur-fast) var(--syn-timing);
+}
+.mi-switch.on{background:var(--syn-accent);border-color:var(--syn-accent)}
+.mi-switch-thumb{
+  position:absolute;top:2px;left:2px;
+  width:14px;height:14px;border-radius:50%;background:white;
+  transition:transform var(--syn-dur-fast) var(--syn-timing);
+}
+.mi-switch.on .mi-switch-thumb{transform:translateX(16px)}
+
+/* CHEVRON rotation */
+.mi-chevron-btn{
+  padding:8px 16px;background:var(--syn-bg-surface);
+  border:0.5px solid var(--syn-border-default);
+  border-radius:var(--syn-radius-xs);
+  font-family:'Plus Jakarta Sans',sans-serif;font-size:12px;font-weight:500;
+  color:var(--syn-text-secondary);cursor:pointer;
+  display:flex;align-items:center;gap:6px;
+  transition:background var(--syn-dur-fast) var(--syn-timing),color var(--syn-dur-fast) var(--syn-timing);
+}
+.mi-chevron-btn:hover{background:var(--syn-bg-sunken);color:var(--syn-text-primary)}
+.mi-chevron-icon{width:14px;height:14px;transition:transform var(--syn-dur-normal) var(--syn-timing)}
+.mi-chevron-icon svg{width:100%;height:100%;stroke:currentColor;stroke-width:1.5;fill:none}
+.mi-chevron-btn.open .mi-chevron-icon{transform:rotate(180deg)}
+
+/* FADE IN */
+@keyframes syn-fade-in{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+@keyframes syn-fade-out{from{opacity:1;transform:translateY(0)}to{opacity:0;transform:translateY(-4px)}}
+@keyframes syn-slide-right{from{transform:translateX(100%)}to{transform:translateX(0)}}
+@keyframes syn-scale-in{from{opacity:0;transform:scale(0.96)}to{opacity:1;transform:scale(1)}}
+@keyframes syn-spin{to{transform:rotate(360deg)}}
+@keyframes syn-pulse{0%,100%{opacity:1}50%{opacity:0.5}}
+@keyframes syn-progress-shimmer{0%{background-position:-200% center}100%{background-position:200% center}}
+
+/* Appear / dismiss demo */
+.appear-demo{
+  background:var(--syn-bg-surface);border:0.5px solid var(--syn-border-default);
+  border-radius:var(--syn-radius-md);padding:14px 16px;
+  font-size:12px;font-weight:500;color:var(--syn-text-primary);
+  display:none;
+}
+.appear-demo.visible{
+  display:block;
+  animation:syn-fade-in var(--syn-dur-normal) var(--syn-timing-appear) forwards;
+}
+
+/* Page transition demo box */
+.page-demo{
+  background:var(--syn-bg-surface);border:0.5px solid var(--syn-border-default);
+  border-radius:var(--syn-radius-md);padding:16px;
+  min-height:70px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:12px;font-weight:500;color:var(--syn-text-secondary);
+  transition:opacity var(--syn-dur-page) var(--syn-timing);
+}
+
+/* Trigger button style */
+.trigger-btn{
+  padding:7px 14px;border-radius:var(--syn-radius-xs);
+  font-size:12px;font-weight:500;cursor:pointer;border:0.5px solid var(--syn-border-strong);
+  background:var(--syn-bg-surface);color:var(--syn-text-secondary);
+  font-family:'Plus Jakarta Sans',sans-serif;
+  transition:all var(--syn-dur-fast) var(--syn-timing);
+}
+.trigger-btn:hover{background:var(--syn-bg-sunken);border-color:var(--syn-border-accent);color:var(--syn-text-accent)}
+.trigger-btn.primary{background:var(--syn-accent);color:white;border-color:var(--syn-accent);position:relative;overflow:hidden}
+.trigger-btn.primary::after{content:'';position:absolute;inset:0;background-image:var(--grain-url);background-size:64px 64px;opacity:var(--grain-op-btn);mix-blend-mode:overlay;pointer-events:none}
+[data-theme="dark"] .trigger-btn.primary::after{mix-blend-mode:screen}
+.trigger-btn.primary:hover{background:var(--syn-accent-hover)}
+
+/* Timing comparator */
+.timing-comparator{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.timing-col{display:flex;flex-direction:column;gap:8px}
+.timing-label{font-size:10px;font-weight:500;color:var(--syn-text-tertiary);letter-spacing:0.06em;text-transform:uppercase;text-align:center;padding:6px;background:var(--syn-bg-sunken);border-radius:var(--syn-radius-xs)}
+.timing-label.primary-label{background:var(--syn-accent-subtle);color:var(--syn-text-accent-mid);border:0.5px solid var(--syn-info-border)}
+.timing-track{height:40px;background:var(--syn-bg-sunken);border-radius:var(--syn-radius-xs);position:relative;overflow:hidden;cursor:pointer;border:0.5px solid var(--syn-border-subtle)}
+.timing-ball{
+  width:28px;height:28px;border-radius:50%;
+  background:var(--syn-accent);
+  position:absolute;top:50%;left:6px;transform:translateY(-50%);
+}
+.timing-track.fire .timing-ball-fast{transition:left 150ms linear}
+.timing-track.fire .timing-ball-fast{left:calc(100% - 34px)!important}
+.timing-track.fire .timing-ball-normal{transition:left 200ms linear}
+.timing-track.fire .timing-ball-normal{left:calc(100% - 34px)!important}
+.timing-track.fire .timing-ball-slow{transition:left 350ms linear}
+.timing-track.fire .timing-ball-slow{left:calc(100% - 34px)!important}
+</style>
+</head>
+<body>
+
+<nav class="navbar">
+  <a class="nav-back" href="index.html">
+    <svg viewBox="0 0 16 16"><polyline points="10 3 5 8 10 13"/></svg>Design System
+  </a>
+  <div class="nav-sep"></div>
+  <span class="nav-pill">CG-09</span>&nbsp;&nbsp;
+  <span class="nav-title">Animations &amp; Transitions</span>
+  <div class="ns"></div>
+  <div class="toggle-wrap">
+    <span class="toggle-label" id="lbl">Clair</span>
+    <button class="toggle-btn" onclick="toggleTheme()" aria-label="Basculer thème"></button>
+  </div>
+</nav>
+
+<div class="layout">
+<aside class="sidebar">
+  <div class="sb-group-label">Fondations</div>
+  <div class="sb-item active" onclick="goTo('durees')"><div class="sb-num">1</div>Durées</div>
+  <div class="sb-item" onclick="goTo('courbes')"><div class="sb-num">2</div>Courbes</div>
+  <div class="sb-item" onclick="goTo('comparateur')"><div class="sb-num">3</div>Comparateur</div>
+
+  <div class="sb-group-label">Applications</div>
+  <div class="sb-item" onclick="goTo('micro')"><div class="sb-num">4</div>Micro-interactions</div>
+  <div class="sb-item" onclick="goTo('apparition')"><div class="sb-num">5</div>Apparition</div>
+  <div class="sb-item" onclick="goTo('keyframes')"><div class="sb-num">6</div>Keyframes standards</div>
+  <div class="sb-item" onclick="goTo('forbidden')"><div class="sb-num">7</div>Effets interdits</div>
+  <div class="sb-item" onclick="goTo('regles')"><div class="sb-num">8</div>Règles</div>
+</aside>
+
+<main class="content">
+
+<!-- ═══ 1. DURÉES ═══ -->
+<section id="durees">
+  <div class="sec-header">
+    <div class="sec-num">1</div>
+    <div>
+      <div class="sec-title">Tokens de durée — L'échelle SYNGESCO</div>
+      <div class="sec-desc">6 valeurs de durée. Chaque composant a sa durée assignée. Jamais de valeur hors de cette échelle.</div>
+    </div>
+  </div>
+
+  <div class="comp-card">
+    <div class="comp-header">Échelle complète des durées</div>
+    <div class="comp-body" style="display:flex;flex-direction:column;gap:10px">
+
+      <div class="speed-row">
+        <span class="speed-token">--syn-dur-instant</span>
+        <div class="speed-track"><div class="speed-fill" style="width:0%"></div></div>
+        <span class="speed-val">0ms</span>
+        <span class="speed-use">Focus outline, états disabled (instantané)</span>
+      </div>
+      <div class="speed-row">
+        <span class="speed-token">--syn-dur-fast</span>
+        <div class="speed-track"><div class="speed-fill" style="width:22%"></div></div>
+        <span class="speed-val">150ms</span>
+        <span class="speed-use">Boutons, badges, nav items, checkboxes, hover couleur</span>
+      </div>
+      <div class="speed-row">
+        <span class="speed-token">--syn-dur-normal</span>
+        <div class="speed-track"><div class="speed-fill" style="width:29%"></div></div>
+        <span class="speed-val">200ms</span>
+        <span class="speed-use">Toasts, modales, thème clair/sombre, accordéons</span>
+      </div>
+      <div class="speed-row">
+        <span class="speed-token">--syn-dur-moderate</span>
+        <div class="speed-track"><div class="speed-fill" style="width:37%"></div></div>
+        <span class="speed-val">250ms</span>
+        <span class="speed-use">Skeleton appear, progress bars, glassmorphism</span>
+      </div>
+      <div class="speed-row">
+        <span class="speed-token">--syn-dur-slow</span>
+        <div class="speed-track"><div class="speed-fill" style="width:52%"></div></div>
+        <span class="speed-val">350ms</span>
+        <span class="speed-use">Drawer slide, transitions de page, état vide appear</span>
+      </div>
+      <div class="speed-row">
+        <span class="speed-token">--syn-dur-page</span>
+        <div class="speed-track"><div class="speed-fill" style="width:45%"></div></div>
+        <span class="speed-val">300ms</span>
+        <span class="speed-use">Fade entre vues, navigation principale</span>
+      </div>
+
+      <div style="margin-top:8px;padding:10px 14px;background:var(--syn-info-bg);border:0.5px solid var(--syn-info-border);border-radius:var(--syn-radius-sm);font-size:11px;color:var(--syn-info-text)">
+        <strong>Règle d'or :</strong> SYNGESCO est un outil institutionnel utilisé toute la journée. Les animations doivent être furtives et utiles, jamais décoratives. La durée maximum pour une interaction courante est 200ms — au-delà l'interface paraît lente.
+      </div>
+    </div>
+  </div>
+
+  <!-- Tableau d'assignation -->
+  <table class="token-table">
+    <tr><th>Composant</th><th>Token durée</th><th>Propriétés animées</th><th>Justification</th></tr>
+    <tr><td style="font-weight:500">Bouton (hover/active)</td><td><span class="tok">--syn-dur-fast (150ms)</span></td><td style="font-family:'Courier New',monospace;font-size:11px;color:var(--syn-text-secondary)">background, border-color, color</td><td style="font-size:11px;color:var(--syn-text-tertiary)">Feedback immédiat au clic</td></tr>
+    <tr><td style="font-weight:500">Input focus</td><td><span class="tok">--syn-dur-fast (150ms)</span></td><td style="font-family:'Courier New',monospace;font-size:11px;color:var(--syn-text-secondary)">border-color</td><td style="font-size:11px;color:var(--syn-text-tertiary)">La bordure change en focusant</td></tr>
+    <tr><td style="font-weight:500">Nav item (sidebar)</td><td><span class="tok">--syn-dur-fast (150ms)</span></td><td style="font-family:'Courier New',monospace;font-size:11px;color:var(--syn-text-secondary)">background, color</td><td style="font-size:11px;color:var(--syn-text-tertiary)">Navigation répétée toute la journée</td></tr>
+    <tr><td style="font-weight:500">Toggle switch</td><td><span class="tok">--syn-dur-fast (150ms)</span></td><td style="font-family:'Courier New',monospace;font-size:11px;color:var(--syn-text-secondary)">background, transform (thumb)</td><td style="font-size:11px;color:var(--syn-text-tertiary)">Feedback physique du mouvement</td></tr>
+    <tr><td style="font-weight:500">Toast (entrée/sortie)</td><td><span class="tok">--syn-dur-normal (200ms)</span></td><td style="font-family:'Courier New',monospace;font-size:11px;color:var(--syn-text-secondary)">opacity, transform Y</td><td style="font-size:11px;color:var(--syn-text-tertiary)">Assez rapide, assez visible</td></tr>
+    <tr><td style="font-weight:500">Modale (entrée)</td><td><span class="tok">--syn-dur-normal (200ms)</span></td><td style="font-family:'Courier New',monospace;font-size:11px;color:var(--syn-text-secondary)">opacity, scale</td><td style="font-size:11px;color:var(--syn-text-tertiary)">Panneau important — signale sa priorité</td></tr>
+    <tr><td style="font-weight:500">Accordéon (height)</td><td><span class="tok">--syn-dur-normal (200ms)</span></td><td style="font-family:'Courier New',monospace;font-size:11px;color:var(--syn-text-secondary)">height</td><td style="font-size:11px;color:var(--syn-text-tertiary)">Révèle du contenu progressivement</td></tr>
+    <tr><td style="font-weight:500">Drawer (slide)</td><td><span class="tok">--syn-dur-slow (350ms)</span></td><td style="font-family:'Courier New',monospace;font-size:11px;color:var(--syn-text-secondary)">transform X</td><td style="font-size:11px;color:var(--syn-text-tertiary)">Grand mouvement spatial — doit être lisible</td></tr>
+    <tr><td style="font-weight:500">Thème clair/sombre</td><td><span class="tok">--syn-dur-normal (200ms)</span></td><td style="font-family:'Courier New',monospace;font-size:11px;color:var(--syn-text-secondary)">background, color (body)</td><td style="font-size:11px;color:var(--syn-text-tertiary)">Transition douce de tout l'écran</td></tr>
+    <tr><td style="font-weight:500">Chevron rotation</td><td><span class="tok">--syn-dur-normal (200ms)</span></td><td style="font-family:'Courier New',monospace;font-size:11px;color:var(--syn-text-secondary)">transform rotate</td><td style="font-size:11px;color:var(--syn-text-tertiary)">Signal d'état d'un composant parent</td></tr>
+  </table>
+</section>
+
+<!-- ═══ 2. COURBES ═══ -->
+<section id="courbes">
+  <div class="sec-header">
+    <div class="sec-num">2</div>
+    <div>
+      <div class="sec-title">Courbes d'easing — 3 valeurs</div>
+      <div class="sec-desc">SYNGESCO utilise 3 courbes uniquement. Linear pour les interactions répétées, deux cubic-bezier pour apparition/disparition.</div>
+    </div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px">
+
+    <!-- Linear -->
+    <div class="curve-card">
+      <div class="curve-label">--syn-timing</div>
+      <svg width="80" height="80" viewBox="0 0 80 80">
+        <rect x="5" y="5" width="70" height="70" fill="none" stroke="var(--syn-border-default)" stroke-width="0.5" rx="4"/>
+        <line x1="5" y1="75" x2="75" y2="5" stroke="var(--syn-accent)" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="5" cy="75" r="3" fill="var(--syn-accent)"/>
+        <circle cx="75" cy="5" r="3" fill="var(--syn-accent)"/>
+      </svg>
+      <div class="curve-formula">linear</div>
+      <div class="curve-desc">Vitesse constante du début à la fin. Mécanique et précis. <strong>Usage : interactions répétées, hover, états.</strong></div>
+    </div>
+
+    <!-- Appear (ease-out) -->
+    <div class="curve-card">
+      <div class="curve-label">--syn-timing-appear</div>
+      <svg width="80" height="80" viewBox="0 0 80 80">
+        <rect x="5" y="5" width="70" height="70" fill="none" stroke="var(--syn-border-default)" stroke-width="0.5" rx="4"/>
+        <!-- cubic-bezier(0,0,0.2,1) — ease-out like -->
+        <path d="M5,75 C5,75 5,5 75,5" fill="none" stroke="var(--syn-border-subtle)" stroke-width="1" stroke-dasharray="3 2"/>
+        <path d="M5,75 C35,75 61,8 75,5" fill="none" stroke="var(--syn-accent)" stroke-width="2"/>
+        <circle cx="5" cy="75" r="3" fill="var(--syn-accent)"/>
+        <circle cx="75" cy="5" r="3" fill="var(--syn-accent)"/>
+      </svg>
+      <div class="curve-formula">cubic-bezier(0, 0, 0.2, 1)</div>
+      <div class="curve-desc">Démarre vite, décélère en fin. Naturel, comme un objet qui arrive. <strong>Usage : modales, toasts, apparition.</strong></div>
+    </div>
+
+    <!-- Dismiss (ease-in) -->
+    <div class="curve-card">
+      <div class="curve-label">--syn-timing-dismiss</div>
+      <svg width="80" height="80" viewBox="0 0 80 80">
+        <rect x="5" y="5" width="70" height="70" fill="none" stroke="var(--syn-border-default)" stroke-width="0.5" rx="4"/>
+        <path d="M5,75 C5,75 5,5 75,5" fill="none" stroke="var(--syn-border-subtle)" stroke-width="1" stroke-dasharray="3 2"/>
+        <path d="M5,75 C19,72 45,5 75,5" fill="none" stroke="var(--syn-accent)" stroke-width="2"/>
+        <circle cx="5" cy="75" r="3" fill="var(--syn-accent)"/>
+        <circle cx="75" cy="5" r="3" fill="var(--syn-accent)"/>
+      </svg>
+      <div class="curve-formula">cubic-bezier(0.4, 0, 1, 1)</div>
+      <div class="curve-desc">Démarre lentement, accélère. Comme un objet qui part. <strong>Usage : fermeture de modales, dismiss de toasts.</strong></div>
+    </div>
+  </div>
+
+  <div style="padding:12px 14px;background:var(--syn-warning-bg);border:0.5px solid var(--syn-warning-border);border-radius:var(--syn-radius-sm);font-size:12px;color:var(--syn-warning-text)">
+    <strong>Pas de spring élastique dans SYNGESCO.</strong> Malgré leur popularité (Framer Motion, CSS spring), les animations élastiques (rebond) sont inadaptées à un outil institutionnel sérieux utilisé par des directeurs d'école et des inspecteurs. Elles distraient sans apporter de valeur fonctionnelle.
+  </div>
+</section>
+
+<!-- ═══ 3. COMPARATEUR ═══ -->
+<section id="comparateur">
+  <div class="sec-header">
+    <div class="sec-num">3</div>
+    <div>
+      <div class="sec-title">Comparateur de vitesses — Démo live</div>
+      <div class="sec-desc">Voir visuellement la différence entre 150ms, 200ms et 350ms. Cliquer "Lancer" pour déclencher simultanément.</div>
+    </div>
+  </div>
+
+  <div class="comp-card">
+    <div class="comp-header">Comparaison simultanée — Même distance, durées différentes</div>
+    <div class="comp-body">
+      <div class="timing-comparator" id="timing-comp">
+        <div class="timing-col">
+          <div class="timing-label">Fast — 150ms</div>
+          <div class="timing-track" id="tt-fast">
+            <div class="timing-ball" id="tb-fast" style="transition:none"></div>
+          </div>
+          <div style="font-size:10px;color:var(--syn-text-tertiary);text-align:center">Boutons, hover, nav items</div>
+        </div>
+        <div class="timing-col">
+          <div class="timing-label primary-label">Normal — 200ms ★</div>
+          <div class="timing-track" id="tt-normal">
+            <div class="timing-ball" id="tb-normal" style="background:var(--syn-success-main);transition:none"></div>
+          </div>
+          <div style="font-size:10px;color:var(--syn-text-tertiary);text-align:center">Toasts, modales, thème</div>
+        </div>
+        <div class="timing-col">
+          <div class="timing-label">Slow — 350ms</div>
+          <div class="timing-track" id="tt-slow">
+            <div class="timing-ball" id="tb-slow" style="background:var(--syn-warning-main);transition:none"></div>
+          </div>
+          <div style="font-size:10px;color:var(--syn-text-tertiary);text-align:center">Drawer, page transition</div>
+        </div>
+      </div>
+      <div style="display:flex;justify-content:center;margin-top:16px">
+        <button class="trigger-btn primary" onclick="launchComparator()">Lancer la démo</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 4. MICRO-INTERACTIONS ═══ -->
+<section id="micro">
+  <div class="sec-header">
+    <div class="sec-num">4</div>
+    <div>
+      <div class="sec-title">Micro-interactions — Démo de chaque composant</div>
+      <div class="sec-desc">Interagir directement avec chaque composant pour voir sa micro-interaction réelle.</div>
+    </div>
+  </div>
+
+  <div class="micro-grid">
+
+    <!-- Hover bouton -->
+    <div class="micro-card">
+      <div class="micro-title">Bouton — Hover &amp; Active</div>
+      <button class="mi-hover-btn">Survoler / Cliquer</button>
+      <div class="micro-token">150ms · linear</div>
+      <div style="font-size:10px;color:var(--syn-text-tertiary)">background change · grain permanent</div>
+    </div>
+
+    <!-- Focus input -->
+    <div class="micro-card">
+      <div class="micro-title">Input — Focus</div>
+      <input type="text" class="mi-focus-input" placeholder="Cliquer pour focus…">
+      <div class="micro-token">150ms · linear</div>
+      <div style="font-size:10px;color:var(--syn-text-tertiary)">border-color: --syn-border-default → --syn-border-accent</div>
+    </div>
+
+    <!-- Toggle switch -->
+    <div class="micro-card">
+      <div class="micro-title">Toggle Switch</div>
+      <div class="mi-switch" id="mi-sw1" onclick="this.classList.toggle('on')">
+        <div class="mi-switch-thumb"></div>
+      </div>
+      <div class="micro-token">150ms · linear</div>
+      <div style="font-size:10px;color:var(--syn-text-tertiary)">background + thumb translateX(16px)</div>
+    </div>
+
+    <!-- Chevron -->
+    <div class="micro-card">
+      <div class="micro-title">Accordéon — Chevron</div>
+      <button class="mi-chevron-btn" id="mi-chev" onclick="this.classList.toggle('open')">
+        Section
+        <div class="mi-chevron-icon"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></div>
+      </button>
+      <div class="micro-token">200ms · linear</div>
+      <div style="font-size:10px;color:var(--syn-text-tertiary)">transform: rotate(0) → rotate(180deg)</div>
+    </div>
+
+    <!-- Spinner -->
+    <div class="micro-card">
+      <div class="micro-title">Spinner de chargement</div>
+      <div style="width:22px;height:22px;border:2px solid var(--syn-border-default);border-top-color:var(--syn-accent);border-radius:50%;animation:syn-spin 600ms linear infinite"></div>
+      <div class="micro-token">600ms · linear · infini</div>
+      <div style="font-size:10px;color:var(--syn-text-tertiary)">rotate 360° en boucle — border-top colorée</div>
+    </div>
+
+    <!-- Pulse -->
+    <div class="micro-card">
+      <div class="micro-title">Statut sync — Pulse</div>
+      <div style="display:flex;align-items:center;gap:8px">
+        <div style="width:8px;height:8px;border-radius:50%;background:var(--syn-success-main);animation:syn-pulse 2s linear infinite"></div>
+        <span style="font-size:11px;font-weight:500;color:var(--syn-success-text)">Synchronisé</span>
+      </div>
+      <div class="micro-token">2s · linear · infini</div>
+      <div style="font-size:10px;color:var(--syn-text-tertiary)">opacity 1 → 0.5 → 1 · signale activité</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══ 5. APPARITION ═══ -->
+<section id="apparition">
+  <div class="sec-header">
+    <div class="sec-num">5</div>
+    <div>
+      <div class="sec-title">Patterns d'apparition &amp; disparition</div>
+      <div class="sec-desc">Comment les éléments entrent et sortent de l'interface. 3 patterns standards.</div>
+    </div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px">
+
+    <!-- Fade + slide from top (toast) -->
+    <div class="comp-card">
+      <div class="comp-header">Pattern Toast — Y slide</div>
+      <div class="comp-body" style="display:flex;flex-direction:column;gap:10px">
+        <div id="appear-toast" style="background:var(--syn-bg-surface);border:0.5px solid var(--syn-success-border);border-radius:var(--syn-radius-md);padding:10px 12px;display:none">
+          <div style="font-size:11px;font-weight:600;color:var(--syn-text-primary)">Bulletin publié</div>
+          <div style="font-size:10px;color:var(--syn-text-tertiary)">6ème A · 32 bulletins</div>
+        </div>
+        <button class="trigger-btn" onclick="triggerAppear('appear-toast', 'translateY(-20px)', '200ms', 'cubic-bezier(0,0,0.2,1)')">Déclencher</button>
+        <div style="font-size:10px;color:var(--syn-text-tertiary)">translateY(-20px) → 0 · opacity 0→1 · 200ms · appear</div>
+      </div>
+    </div>
+
+    <!-- Scale (modal) -->
+    <div class="comp-card">
+      <div class="comp-header">Pattern Modale — Scale</div>
+      <div class="comp-body" style="display:flex;flex-direction:column;gap:10px">
+        <div id="appear-modal" style="background:var(--syn-bg-surface);border:0.5px solid var(--syn-border-default);border-radius:var(--syn-radius-md);padding:10px 12px;display:none">
+          <div style="font-size:11px;font-weight:600;color:var(--syn-text-primary)">Confirmation requise</div>
+          <div style="font-size:10px;color:var(--syn-text-tertiary)">Cette action est irréversible</div>
+        </div>
+        <button class="trigger-btn" onclick="triggerAppear('appear-modal', 'scale(0.96)', '200ms', 'cubic-bezier(0,0,0.2,1)')">Déclencher</button>
+        <div style="font-size:10px;color:var(--syn-text-tertiary)">scale(0.96) → scale(1) · opacity 0→1 · 200ms · appear</div>
+      </div>
+    </div>
+
+    <!-- Slide from right (drawer) -->
+    <div class="comp-card">
+      <div class="comp-header">Pattern Drawer — X slide</div>
+      <div class="comp-body" style="display:flex;flex-direction:column;gap:10px">
+        <div id="appear-drawer" style="background:var(--syn-bg-surface);border:0.5px solid var(--syn-border-default);border-radius:var(--syn-radius-md);padding:10px 12px;display:none">
+          <div style="font-size:11px;font-weight:600;color:var(--syn-text-primary)">Dossier apprenant</div>
+          <div style="font-size:10px;color:var(--syn-text-tertiary)">Ngoma Jean-Baptiste</div>
+        </div>
+        <button class="trigger-btn" onclick="triggerAppear('appear-drawer', 'translateX(40px)', '350ms', 'cubic-bezier(0,0,0.2,1)')">Déclencher</button>
+        <div style="font-size:10px;color:var(--syn-text-tertiary)">translateX(40px) → 0 · opacity 0→1 · 350ms · appear</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Stagger -->
+  <div class="comp-card">
+    <div class="comp-header">Stagger — Apparition en cascade (listes)</div>
+    <div class="comp-body">
+      <div id="stagger-list" style="display:flex;flex-direction:column;gap:8px"></div>
+      <div style="display:flex;gap:8px;margin-top:12px">
+        <button class="trigger-btn" onclick="triggerStagger()">Animer la liste</button>
+        <span style="font-size:11px;color:var(--syn-text-tertiary);display:flex;align-items:center">Délai : 50ms entre chaque item · 150ms d'animation chacun</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 6. KEYFRAMES ═══ -->
+<section id="keyframes">
+  <div class="sec-header">
+    <div class="sec-num">6</div>
+    <div>
+      <div class="sec-title">Keyframes standards SYNGESCO</div>
+      <div class="sec-desc">6 animations nommées utilisables dans tout le système. Documentation de référence pour l'implémentation.</div>
+    </div>
+  </div>
+
+  <table class="token-table">
+    <tr><th>Nom</th><th>Effet</th><th>Durée</th><th>Usage</th></tr>
+    <tr>
+      <td><span class="tok">syn-fade-in</span></td>
+      <td style="font-family:'Courier New',monospace;font-size:11px;color:var(--syn-text-secondary)">opacity 0→1 · translateY(4px)→0</td>
+      <td style="font-family:'Courier New',monospace;font-size:11px">200ms</td>
+      <td style="font-size:11px;color:var(--syn-text-tertiary)">Apparition générale de contenu</td>
+    </tr>
+    <tr>
+      <td><span class="tok">syn-fade-out</span></td>
+      <td style="font-family:'Courier New',monospace;font-size:11px;color:var(--syn-text-secondary)">opacity 1→0 · translateY(0)→(-4px)</td>
+      <td style="font-family:'Courier New',monospace;font-size:11px">150ms</td>
+      <td style="font-size:11px;color:var(--syn-text-tertiary)">Fermeture rapide de contenu</td>
+    </tr>
+    <tr>
+      <td><span class="tok">syn-slide-right</span></td>
+      <td style="font-family:'Courier New',monospace;font-size:11px;color:var(--syn-text-secondary)">translateX(100%)→translateX(0)</td>
+      <td style="font-family:'Courier New',monospace;font-size:11px">350ms</td>
+      <td style="font-size:11px;color:var(--syn-text-tertiary)">Drawer depuis la droite</td>
+    </tr>
+    <tr>
+      <td><span class="tok">syn-scale-in</span></td>
+      <td style="font-family:'Courier New',monospace;font-size:11px;color:var(--syn-text-secondary)">scale(0.96)→scale(1) · opacity 0→1</td>
+      <td style="font-family:'Courier New',monospace;font-size:11px">200ms</td>
+      <td style="font-size:11px;color:var(--syn-text-tertiary)">Modales, dropdowns</td>
+    </tr>
+    <tr>
+      <td><span class="tok">syn-spin</span></td>
+      <td style="font-family:'Courier New',monospace;font-size:11px;color:var(--syn-text-secondary)">rotate(0)→rotate(360deg)</td>
+      <td style="font-family:'Courier New',monospace;font-size:11px">600ms · ∞</td>
+      <td style="font-size:11px;color:var(--syn-text-tertiary)">Spinners de chargement</td>
+    </tr>
+    <tr>
+      <td><span class="tok">syn-pulse</span></td>
+      <td style="font-family:'Courier New',monospace;font-size:11px;color:var(--syn-text-secondary)">opacity 1→0.5→1</td>
+      <td style="font-family:'Courier New',monospace;font-size:11px">2s · ∞</td>
+      <td style="font-size:11px;color:var(--syn-text-tertiary)">Dot de statut synchronisation</td>
+    </tr>
+    <tr>
+      <td><span class="tok">syn-progress-shimmer</span></td>
+      <td style="font-family:'Courier New',monospace;font-size:11px;color:var(--syn-text-secondary)">background-position -200%→200%</td>
+      <td style="font-family:'Courier New',monospace;font-size:11px">1.4s · ∞</td>
+      <td style="font-size:11px;color:var(--syn-text-tertiary)">Skeleton loading (CG-07)</td>
+    </tr>
+  </table>
+
+  <!-- Live demos keyframes -->
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px">
+    <div class="comp-card">
+      <div class="comp-header">syn-fade-in</div>
+      <div class="comp-body" style="display:flex;flex-direction:column;gap:8px;align-items:center">
+        <div id="kf-fade" style="padding:8px 16px;background:var(--syn-accent);color:white;border-radius:4px;font-size:12px;font-weight:500;position:relative;overflow:hidden">
+          Contenu
+          <div style="position:absolute;inset:0;background-image:var(--grain-url);background-size:64px 64px;opacity:var(--grain-op-btn);mix-blend-mode:overlay"></div>
+        </div>
+        <button class="trigger-btn" style="font-size:11px" onclick="replayKF('kf-fade','syn-fade-in 200ms cubic-bezier(0,0,0.2,1)')">Rejouer</button>
+      </div>
+    </div>
+    <div class="comp-card">
+      <div class="comp-header">syn-scale-in</div>
+      <div class="comp-body" style="display:flex;flex-direction:column;gap:8px;align-items:center">
+        <div id="kf-scale" style="padding:8px 16px;background:var(--syn-bg-surface);border:0.5px solid var(--syn-border-default);border-radius:8px;font-size:12px;font-weight:500;color:var(--syn-text-primary)">
+          Modale panel
+        </div>
+        <button class="trigger-btn" style="font-size:11px" onclick="replayKF('kf-scale','syn-scale-in 200ms cubic-bezier(0,0,0.2,1)')">Rejouer</button>
+      </div>
+    </div>
+    <div class="comp-card">
+      <div class="comp-header">syn-spin</div>
+      <div class="comp-body" style="display:flex;flex-direction:column;gap:8px;align-items:center">
+        <div style="width:22px;height:22px;border:2px solid var(--syn-border-default);border-top-color:var(--syn-accent);border-radius:50%;animation:syn-spin 600ms linear infinite"></div>
+        <div style="font-size:10px;color:var(--syn-text-tertiary)">Toujours actif · 600ms linear</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 7. INTERDITS ═══ -->
+<section id="forbidden">
+  <div class="sec-header">
+    <div class="sec-num">7</div>
+    <div>
+      <div class="sec-title">Effets &amp; animations interdits</div>
+      <div class="sec-desc">Ces effets brisent le caractère institutionnel de SYNGESCO. Chacun avec sa justification.</div>
+    </div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+    <div style="background:var(--syn-error-bg);border:0.5px solid var(--syn-error-border);border-radius:var(--syn-radius-md);padding:14px 16px">
+      <div style="font-size:11px;font-weight:600;color:var(--syn-error-text);margin-bottom:10px;letter-spacing:0.04em;text-transform:uppercase">Animations Interdites</div>
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <div style="display:flex;gap:8px;align-items:flex-start">
+          <div style="font-size:14px;color:var(--syn-error-main);flex-shrink:0;line-height:1.2">✗</div>
+          <div><div style="font-size:12px;font-weight:500;color:var(--syn-error-text)">Spring / Rebond</div><div style="font-size:11px;color:var(--syn-error-text);opacity:0.8">Distrait dans un outil professionnel · Jamais de bounce, elastic, back-easing</div></div>
+        </div>
+        <div style="display:flex;gap:8px;align-items:flex-start">
+          <div style="font-size:14px;color:var(--syn-error-main);flex-shrink:0;line-height:1.2">✗</div>
+          <div><div style="font-size:12px;font-weight:500;color:var(--syn-error-text)">Animations &gt; 400ms</div><div style="font-size:11px;color:var(--syn-error-text);opacity:0.8">Au-delà l'interface paraît lente · Maximum absolu : 350ms</div></div>
+        </div>
+        <div style="display:flex;gap:8px;align-items:flex-start">
+          <div style="font-size:14px;color:var(--syn-error-main);flex-shrink:0;line-height:1.2">✗</div>
+          <div><div style="font-size:12px;font-weight:500;color:var(--syn-error-text)">Rotate / Flip d'icônes hors chevrons</div><div style="font-size:11px;color:var(--syn-error-text);opacity:0.8">Seuls les chevrons d'accordéon et de select ont droit à la rotation</div></div>
+        </div>
+        <div style="display:flex;gap:8px;align-items:flex-start">
+          <div style="font-size:14px;color:var(--syn-error-main);flex-shrink:0;line-height:1.2">✗</div>
+          <div><div style="font-size:12px;font-weight:500;color:var(--syn-error-text)">Animations sur fond de page</div><div style="font-size:11px;color:var(--syn-error-text);opacity:0.8">Le fond est statique · Pas de particules, gradients animés, vagues</div></div>
+        </div>
+        <div style="display:flex;gap:8px;align-items:flex-start">
+          <div style="font-size:14px;color:var(--syn-error-main);flex-shrink:0;line-height:1.2">✗</div>
+          <div><div style="font-size:12px;font-weight:500;color:var(--syn-error-text)">Parallax &amp; scroll-driven animations</div><div style="font-size:11px;color:var(--syn-error-text);opacity:0.8">L'interface est une application, pas un site marketing</div></div>
+        </div>
+        <div style="display:flex;gap:8px;align-items:flex-start">
+          <div style="font-size:14px;color:var(--syn-error-main);flex-shrink:0;line-height:1.2">✗</div>
+          <div><div style="font-size:12px;font-weight:500;color:var(--syn-error-text)">Shake / Vibration sur erreur</div><div style="font-size:11px;color:var(--syn-error-text);opacity:0.8">Anxiogène · Utiliser une bordure rouge et un message d'erreur à la place</div></div>
+        </div>
+      </div>
+    </div>
+    <div style="background:var(--syn-success-bg);border:0.5px solid var(--syn-success-border);border-radius:var(--syn-radius-md);padding:14px 16px">
+      <div style="font-size:11px;font-weight:600;color:var(--syn-success-text);margin-bottom:10px;letter-spacing:0.04em;text-transform:uppercase">Animations Autorisées</div>
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <div style="display:flex;gap:8px;align-items:flex-start">
+          <div style="font-size:14px;color:var(--syn-success-main);flex-shrink:0;line-height:1.2">✓</div>
+          <div><div style="font-size:12px;font-weight:500;color:var(--syn-success-text)">Hover couleur (150ms linear)</div><div style="font-size:11px;color:var(--syn-success-text);opacity:0.8">Background, color, border-color sur tout élément interactif</div></div>
+        </div>
+        <div style="display:flex;gap:8px;align-items:flex-start">
+          <div style="font-size:14px;color:var(--syn-success-main);flex-shrink:0;line-height:1.2">✓</div>
+          <div><div style="font-size:12px;font-weight:500;color:var(--syn-success-text)">Focus ring (instantané)</div><div style="font-size:11px;color:var(--syn-success-text);opacity:0.8">outline 2px -- obligatoire pour accessibilité clavier</div></div>
+        </div>
+        <div style="display:flex;gap:8px;align-items:flex-start">
+          <div style="font-size:14px;color:var(--syn-success-main);flex-shrink:0;line-height:1.2">✓</div>
+          <div><div style="font-size:12px;font-weight:500;color:var(--syn-success-text)">Toggle thumb translateX (150ms)</div><div style="font-size:11px;color:var(--syn-success-text);opacity:0.8">Mouvement physique du switch</div></div>
+        </div>
+        <div style="display:flex;gap:8px;align-items:flex-start">
+          <div style="font-size:14px;color:var(--syn-success-main);flex-shrink:0;line-height:1.2">✓</div>
+          <div><div style="font-size:12px;font-weight:500;color:var(--syn-success-text)">Chevron rotate (200ms)</div><div style="font-size:11px;color:var(--syn-success-text);opacity:0.8">Accordéon, select, dropdown ouvert/fermé</div></div>
+        </div>
+        <div style="display:flex;gap:8px;align-items:flex-start">
+          <div style="font-size:14px;color:var(--syn-success-main);flex-shrink:0;line-height:1.2">✓</div>
+          <div><div style="font-size:12px;font-weight:500;color:var(--syn-success-text)">Spinners (600ms linear ∞)</div><div style="font-size:11px;color:var(--syn-success-text);opacity:0.8">Indicateurs de chargement uniquement</div></div>
+        </div>
+        <div style="display:flex;gap:8px;align-items:flex-start">
+          <div style="font-size:14px;color:var(--syn-success-main);flex-shrink:0;line-height:1.2">✓</div>
+          <div><div style="font-size:12px;font-weight:500;color:var(--syn-success-text)">Skeleton shimmer (1.4s linear ∞)</div><div style="font-size:11px;color:var(--syn-success-text);opacity:0.8">États de chargement de contenu</div></div>
+        </div>
+        <div style="display:flex;gap:8px;align-items:flex-start">
+          <div style="font-size:14px;color:var(--syn-success-main);flex-shrink:0;line-height:1.2">✓</div>
+          <div><div style="font-size:12px;font-weight:500;color:var(--syn-success-text)">Stagger 50ms entre items de liste</div><div style="font-size:11px;color:var(--syn-success-text);opacity:0.8">Apparition en cascade pour les listes de contenu chargé</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 8. RÈGLES ═══ -->
+<section id="regles">
+  <div class="sec-header">
+    <div class="sec-num">8</div>
+    <div>
+      <div class="sec-title">Règles absolues — Animations</div>
+      <div class="sec-desc">Ces règles s'appliquent à chaque fichier de style du projet SYNGESCO sans exception.</div>
+    </div>
+  </div>
+
+  <div style="margin-bottom:20px">
+    <div class="subsec-title">Durées</div>
+    <div class="rule-block required"><div><div class="rule-title">Utiliser uniquement les 6 tokens de durée</div><div class="rule-detail">Jamais de valeur en dur (pas de 300ms, 400ms, 0.3s) dans le code. Toujours var(--syn-dur-fast), var(--syn-dur-normal), etc.</div></div></div>
+    <div class="rule-block required"><div><div class="rule-title">Justification fonctionnelle obligatoire pour chaque animation</div><div class="rule-detail">Avant d'ajouter une animation, se poser la question : "cette animation communique-t-elle une information à l'utilisateur ?" Si non → ne pas l'ajouter.</div></div></div>
+    <div class="rule-block forbidden"><div><div class="rule-title">Jamais d'animation sans propriété transform ou opacity explicite</div><div class="rule-detail">Animer width, height directement est coûteux en performance. Utiliser transform: scaleX/Y à la place sauf pour les accordéons (height indispensable).</div></div></div>
+  </div>
+
+  <div style="margin-bottom:20px">
+    <div class="subsec-title">Accessibilité — prefers-reduced-motion</div>
+    <div class="rule-block required"><div><div class="rule-title">Respecter prefers-reduced-motion obligatoirement</div><div class="rule-detail">Pour les utilisateurs ayant activé "réduire les animations" dans leur OS, toutes les animations doivent être désactivées ou réduites à un simple opacity. Cela inclut les spinners qui deviennent statiques.</div></div></div>
+    <div class="rule-block warning"><div><div class="rule-title">Spinners : garder une indication visuelle même sans animation</div><div class="rule-detail">En mode prefers-reduced-motion, le spinner statique reste visible mais ne tourne plus. L'indicateur de chargement est préservé même sans l'animation.</div></div></div>
+  </div>
+
+  <div>
+    <div class="subsec-title">Courbes</div>
+    <div class="rule-block required"><div><div class="rule-title">linear pour les micro-interactions répétées (hover, focus)</div><div class="rule-detail">Les interactions répétées des dizaines de fois par jour (hover sur bouton, focus input) utilisent linear. La courbe standard est var(--syn-timing).</div></div></div>
+    <div class="rule-block required"><div><div class="rule-title">syn-timing-appear pour les éléments qui entrent, syn-timing-dismiss pour ceux qui sortent</div><div class="rule-detail">Cette asymétrie est intentionnelle : les objets arrivent avec une décélération naturelle, et partent avec une accélération. C'est la physique du monde réel.</div></div></div>
+    <div class="rule-block forbidden"><div><div class="rule-title">Jamais de spring élastique (bounce, back, elastic)</div><div class="rule-detail">Le rebond brise l'ambiance formelle et fiable de SYNGESCO. Ces courbes appartiennent aux applications grand public ludiques, pas aux outils institutionnels.</div></div></div>
+  </div>
+</section>
+
+</main>
+</div>
+
+<script>
+function toggleTheme(){const h=document.documentElement;const d=h.getAttribute('data-theme')==='dark';h.setAttribute('data-theme',d?'light':'dark');document.getElementById('lbl').textContent=d?'Clair':'Sombre'}
+function goTo(id){document.getElementById(id)?.scrollIntoView({behavior:'smooth'})}
+
+/* ── TIMING COMPARATOR ── */
+let compRunning=false;
+function launchComparator(){
+  if(compRunning)return;
+  compRunning=true;
+  const balls={fast:document.getElementById('tb-fast'),normal:document.getElementById('tb-normal'),slow:document.getElementById('tb-slow')};
+  const track=document.getElementById('tt-fast');
+  const maxLeft=track.offsetWidth-34;
+  // Reset all to start
+  Object.values(balls).forEach(b=>{b.style.transition='none';b.style.left='6px'});
+  setTimeout(()=>{
+    balls.fast.style.transition=`left 150ms linear`;
+    balls.normal.style.transition=`left 200ms linear`;
+    balls.slow.style.transition=`left 350ms linear`;
+    balls.fast.style.left=maxLeft+'px';
+    balls.normal.style.left=maxLeft+'px';
+    balls.slow.style.left=maxLeft+'px';
+    setTimeout(()=>{
+      Object.values(balls).forEach(b=>{b.style.transition='none';b.style.left='6px'});
+      compRunning=false;
+    },1200);
+  },80);
+}
+
+/* ── APPEAR DEMOS ── */
+function triggerAppear(id,fromTransform,dur,curve){
+  const el=document.getElementById(id);
+  if(!el)return;
+  el.style.display='block';
+  el.style.opacity='0';
+  el.style.transform=fromTransform;
+  el.style.transition='none';
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{
+    el.style.transition=`opacity ${dur} ${curve}, transform ${dur} ${curve}`;
+    el.style.opacity='1';
+    el.style.transform='none';
+  }));
+  setTimeout(()=>{el.style.opacity='0';el.style.transform=fromTransform.includes('Y')?'translateY(-4px)':'translateX(10px)';
+    setTimeout(()=>{el.style.display='none';el.style.opacity='';el.style.transform='';el.style.transition='';},200);
+  },1800);
+}
+
+/* ── STAGGER ── */
+const staggerData=[
+  {name:'Ngoma Jean-Baptiste',meta:'Terminale A · Moy. 15,4',status:'ok'},
+  {name:'Mouamba Carine',meta:'4ème B · Moy. 10,2',status:'warn'},
+  {name:'Loemba Patrick',meta:'6ème C · Moy. 7,8',status:'err'},
+  {name:'Bitsindou Aimée',meta:'Terminale A · Moy. 13,7',status:'ok'},
+];
+const statusColors={ok:'var(--syn-success-main)',warn:'var(--syn-warning-main)',err:'var(--syn-error-main)'};
+let staggerRunning=false;
+function triggerStagger(){
+  if(staggerRunning)return;staggerRunning=true;
+  const c=document.getElementById('stagger-list');
+  c.innerHTML='';
+  staggerData.forEach((item,i)=>{
+    const div=document.createElement('div');
+    div.style.cssText=`display:flex;align-items:center;gap:10px;padding:9px 12px;background:var(--syn-bg-surface);border:0.5px solid var(--syn-border-default);border-radius:4px;opacity:0;transform:translateY(8px);transition:opacity 150ms linear,transform 150ms linear`;
+    div.innerHTML=`<div style="width:6px;height:6px;border-radius:50%;background:${statusColors[item.status]};flex-shrink:0"></div><div><div style="font-size:12px;font-weight:500;color:var(--syn-text-primary)">${item.name}</div><div style="font-size:10px;color:var(--syn-text-tertiary)">${item.meta}</div></div>`;
+    c.appendChild(div);
+    setTimeout(()=>{div.style.opacity='1';div.style.transform='none'},i*60+20);
+  });
+  setTimeout(()=>{staggerRunning=false},600);
+}
+
+/* ── KEYFRAME REPLAY ── */
+function replayKF(id,anim){
+  const el=document.getElementById(id);if(!el)return;
+  el.style.animation='none';
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{el.style.animation=anim+' forwards'}));
+}
+
+/* ── SCROLLSPY ── */
+const obs=new IntersectionObserver((e)=>{e.forEach(en=>{if(en.isIntersecting){document.querySelectorAll('.sb-item').forEach(i=>i.classList.remove('active'));const map={durees:'durees',courbes:'courbes',comparateur:'comparateur',micro:'micro',apparition:'apparition',keyframes:'keyframes',forbidden:'forbidden',regles:'regles'};const k=map[en.target.id];if(k)document.querySelector(`.sb-item[onclick*="${k}"]`)?.classList.add('active')}})},{threshold:0.15,rootMargin:'-52px 0px 0px 0px'});
+document.querySelectorAll('section[id]').forEach(s=>obs.observe(s));
+
+// Init stagger
+triggerStagger();
+</script>
+</body>
+</html>

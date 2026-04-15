@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+
+<html class="light" lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Demande de documents - SYNGESCO</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-background": "#131d24",
+                        "surface-container-high": "#dfe9f4",
+                        "on-primary": "#ffffff",
+                        "on-secondary-container": "#4e627e",
+                        "surface-container-low": "#ecf5ff",
+                        "primary-fixed": "#d3e4ff",
+                        "on-error-container": "#93000a",
+                        "surface-variant": "#dae4ef",
+                        "on-primary-fixed-variant": "#004882",
+                        "on-error": "#ffffff",
+                        "inverse-primary": "#a2c9ff",
+                        "outline": "#727782",
+                        "inverse-surface": "#28313a",
+                        "primary": "#115ea2",
+                        "on-secondary": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "secondary-container": "#cadeff",
+                        "on-secondary-fixed-variant": "#344863",
+                        "background": "#f6f9ff",
+                        "tertiary-fixed-dim": "#f9bc4b",
+                        "surface": "#f6f9ff",
+                        "inverse-on-surface": "#e8f2fd",
+                        "tertiary-fixed": "#ffdeaa",
+                        "on-tertiary": "#ffffff",
+                        "tertiary-container": "#9a6c00",
+                        "on-surface": "#131d24",
+                        "secondary": "#4b607c",
+                        "on-tertiary-container": "#fffbff",
+                        "surface-bright": "#f6f9ff",
+                        "on-primary-fixed": "#001c38",
+                        "surface-dim": "#d1dbe6",
+                        "secondary-fixed-dim": "#b3c8e8",
+                        "surface-container-highest": "#dae4ef",
+                        "on-tertiary-fixed-variant": "#5f4100",
+                        "primary-container": "#3777bd",
+                        "on-tertiary-fixed": "#271900",
+                        "tertiary": "#7a5500",
+                        "primary-fixed-dim": "#a2c9ff",
+                        "outline-variant": "#c1c7d2",
+                        "on-surface-variant": "#414751",
+                        "on-secondary-fixed": "#041c35",
+                        "surface-tint": "#1660a5",
+                        "secondary-fixed": "#d3e4ff",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container": "#e5effa",
+                        "on-primary-container": "#fdfcff",
+                        "error": "#ba1a1a"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["Plus Jakarta Sans"],
+                        "body": ["Plus Jakarta Sans"],
+                        "label": ["Plus Jakarta Sans"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #f6f9ff;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+            background-repeat: repeat;
+            background-size: 200px;
+            opacity: 1;
+        }
+        .grain-overlay {
+            pointer-events: none;
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 9999;
+            opacity: 0.03;
+            mix-blend-mode: overlay;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        }
+        .glass-header {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            border-bottom: 0.5px solid #c1c7d2;
+            box-shadow: inset 0 1px 0 rgba(255,255,255,0.1);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .hairline-border {
+            border: 0.5px solid #c1c7d2;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="text-on-surface selection:bg-primary-fixed selection:text-on-primary-fixed">
+<div class="grain-overlay"></div>
+<!-- Header / TopAppBar -->
+<header class="fixed top-0 w-full z-50 glass-header flex justify-between items-center px-4 md:px-8 h-16">
+<div class="flex items-center gap-4">
+<button class="p-2 hover:bg-surface-container-high rounded-full transition-all active:scale-95">
+<span class="material-symbols-outlined text-primary">arrow_back</span>
+</button>
+<h1 class="text-xl font-bold tracking-tight text-primary">Documents officiels</h1>
+</div>
+<div class="flex items-center gap-3">
+<span class="text-xs font-semibold uppercase tracking-wider text-outline px-3 py-1 bg-surface-container rounded-full hidden md:block">Session 2023-2024</span>
+<div class="w-10 h-10 rounded-full border-2 border-primary/20 overflow-hidden">
+<img alt="Profile" class="w-full h-full object-cover" data-alt="Professional studio portrait of a university administrator with a neutral background, high-end editorial lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCDEX0gtujNFWTdXVEgxDHU15sjh_tOBns8d1ivKG_YhvVVF-xmc8dWHoQC8-yyMcV0H3ktyvWk5IkzGJlxwLVojQVlKP7X7SNJlBSSuxZogCXLca_EXtYiaOcMWMBvBRkyRT_bbGnBH-8bW2joaDyUDvyRCZQ2KMRzE_cGBGonjesRPAJx7vOvPApNGsvZe89eU48WYQsoEcoI7WBJ25E-7aNlRX6QXQkRsNh5Rp7Joo-2xpiHkl1HzwhxZDyykahMP4UxCjuyluet"/>
+</div>
+</div>
+</header>
+<main class="pt-24 pb-12 px-4 max-w-6xl mx-auto">
+<!-- Tabs Navigation -->
+<div class="flex gap-8 mb-10 border-b border-outline-variant/30 overflow-x-auto no-scrollbar">
+<button class="pb-4 text-sm font-bold uppercase tracking-[0.05em] text-primary border-b-2 border-primary whitespace-nowrap transition-all">
+                Demander
+            </button>
+<button class="pb-4 text-sm font-bold uppercase tracking-[0.05em] text-outline hover:text-primary whitespace-nowrap transition-all">
+                Mes demandes
+            </button>
+</div>
+<!-- Section 1: Demand Area (Bento Grid Style) -->
+<section class="mb-16">
+<div class="mb-6">
+<h2 class="text-2xl font-bold text-on-surface tracking-tight">Types de documents</h2>
+<p class="text-outline text-sm">Sélectionnez le document officiel que vous souhaitez obtenir.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+<!-- Card: Scolarité -->
+<div class="group relative bg-surface-container-lowest hairline-border p-6 rounded-xl hover:bg-surface-container transition-all cursor-pointer active:scale-[0.98]">
+<div class="w-12 h-12 bg-primary/10 text-primary flex items-center justify-center rounded-lg mb-6 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-3xl" style="font-variation-settings: 'FILL' 1;">school</span>
+</div>
+<h3 class="text-lg font-semibold mb-2">Certificat de Scolarité</h3>
+<p class="text-on-surface-variant text-sm leading-relaxed mb-4">Attestation officielle confirmant votre inscription pour l'année académique en cours.</p>
+<div class="flex items-center gap-2 text-primary font-bold text-xs uppercase tracking-widest">
+<span>Sélectionner</span>
+<span class="material-symbols-outlined text-sm">arrow_forward</span>
+</div>
+</div>
+<!-- Card: Présence -->
+<div class="group relative bg-surface-container-lowest hairline-border p-6 rounded-xl hover:bg-surface-container transition-all cursor-pointer active:scale-[0.98]">
+<div class="w-12 h-12 bg-tertiary-fixed-dim/20 text-tertiary flex items-center justify-center rounded-lg mb-6 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-3xl" style="font-variation-settings: 'FILL' 1;">assignment_turned_in</span>
+</div>
+<h3 class="text-lg font-semibold mb-2">Attestation de Présence</h3>
+<p class="text-on-surface-variant text-sm leading-relaxed mb-4">Document certifiant votre assiduité aux cours et activités pédagogiques.</p>
+<div class="flex items-center gap-2 text-primary font-bold text-xs uppercase tracking-widest">
+<span>Sélectionner</span>
+<span class="material-symbols-outlined text-sm">arrow_forward</span>
+</div>
+</div>
+<!-- Card: Relevé -->
+<div class="group relative bg-surface-container-lowest hairline-border p-6 rounded-xl hover:bg-surface-container transition-all cursor-pointer active:scale-[0.98]">
+<div class="w-12 h-12 bg-secondary-container text-secondary flex items-center justify-center rounded-lg mb-6 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-3xl" style="font-variation-settings: 'FILL' 1;">description</span>
+</div>
+<h3 class="text-lg font-semibold mb-2">Relevé de Notes</h3>
+<p class="text-on-surface-variant text-sm leading-relaxed mb-4">Transcription officielle de vos résultats académiques par semestre.</p>
+<div class="flex items-center gap-2 text-primary font-bold text-xs uppercase tracking-widest">
+<span>Sélectionner</span>
+<span class="material-symbols-outlined text-sm">arrow_forward</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Section 2: Mes Demandes (Task-Focused List) -->
+<section>
+<div class="flex justify-between items-end mb-6">
+<div>
+<h2 class="text-2xl font-bold text-on-surface tracking-tight">Demandes récentes</h2>
+<p class="text-outline text-sm">Suivi de vos requêtes en cours de traitement.</p>
+</div>
+<button class="text-xs font-bold text-primary uppercase tracking-widest hover:underline">Voir tout l'historique</button>
+</div>
+<div class="bg-surface-container-lowest hairline-border rounded-xl overflow-hidden">
+<!-- List Item 1: En attente -->
+<div class="flex items-center justify-between p-5 border-b-[0.5px] border-outline-variant/30 hover:bg-surface-container-low transition-colors">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center">
+<span class="material-symbols-outlined text-outline">hourglass_empty</span>
+</div>
+<div>
+<p class="font-semibold text-on-surface">Relevé de Notes - Semestre 1</p>
+<p class="text-xs text-outline uppercase tracking-tight">Soumis le 12 Octobre 2023</p>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<span class="px-3 py-1 bg-error-container text-on-error-container text-[10px] font-bold uppercase tracking-wider rounded-full">
+                            En attente
+                        </span>
+<button class="material-symbols-outlined text-outline-variant hover:text-primary transition-colors">more_vert</button>
+</div>
+</div>
+<!-- List Item 2: Disponible -->
+<div class="flex items-center justify-between p-5 border-b-[0.5px] border-outline-variant/30 hover:bg-surface-container-low transition-colors">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<div>
+<p class="font-semibold text-on-surface">Certificat de Scolarité</p>
+<p class="text-xs text-outline uppercase tracking-tight">Prêt depuis le 08 Octobre 2023</p>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<span class="px-3 py-1 bg-primary-container text-on-primary-container text-[10px] font-bold uppercase tracking-wider rounded-full">
+                            Disponible
+                        </span>
+<button class="flex items-center gap-1 text-primary text-sm font-bold px-3 py-1.5 bg-primary/5 hover:bg-primary/10 rounded-lg transition-all active:scale-95">
+<span class="material-symbols-outlined text-sm">download</span>
+<span>PDF</span>
+</button>
+</div>
+</div>
+<!-- List Item 3: En cours -->
+<div class="flex items-center justify-between p-5 hover:bg-surface-container-low transition-colors">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center">
+<span class="material-symbols-outlined text-outline">sync</span>
+</div>
+<div>
+<p class="font-semibold text-on-surface">Attestation de Présence</p>
+<p class="text-xs text-outline uppercase tracking-tight">Soumis le 05 Octobre 2023</p>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<span class="px-3 py-1 bg-surface-container-high text-on-secondary-container text-[10px] font-bold uppercase tracking-wider rounded-full">
+                            Traitement
+                        </span>
+<button class="material-symbols-outlined text-outline-variant hover:text-primary transition-colors">more_vert</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Information Context Card -->
+<div class="mt-12 p-6 bg-gradient-to-br from-primary to-primary-container rounded-xl text-white relative overflow-hidden group">
+<div class="absolute -right-4 -top-4 opacity-10 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-[120px]">info</span>
+</div>
+<div class="relative z-10 max-w-lg">
+<h4 class="text-lg font-bold mb-2">Besoin d'un document spécifique ?</h4>
+<p class="text-primary-fixed text-sm mb-4 leading-relaxed">Si vous ne trouvez pas le type de document recherché, veuillez vous adresser directement au guichet administratif de l'institution.</p>
+<button class="bg-white text-primary px-4 py-2 rounded-lg text-xs font-bold uppercase tracking-widest hover:bg-opacity-90 transition-all active:scale-95">
+                    Contacter le secrétariat
+                </button>
+</div>
+</div>
+</main>
+<!-- Side Navigation Placeholder (Hidden on Mobile) -->
+<div class="hidden md:flex fixed left-0 top-16 bottom-0 w-20 flex-col items-center py-8 gap-8 border-r border-outline-variant/20 bg-white/50 backdrop-blur-sm z-40">
+<div class="w-12 h-12 flex items-center justify-center text-outline hover:text-primary hover:bg-surface-container-high rounded-xl cursor-pointer transition-all">
+<span class="material-symbols-outlined">dashboard</span>
+</div>
+<div class="w-12 h-12 flex items-center justify-center text-primary bg-primary-container/20 rounded-xl cursor-pointer transition-all">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">description</span>
+</div>
+<div class="w-12 h-12 flex items-center justify-center text-outline hover:text-primary hover:bg-surface-container-high rounded-xl cursor-pointer transition-all">
+<span class="material-symbols-outlined">event</span>
+</div>
+<div class="w-12 h-12 flex items-center justify-center text-outline hover:text-primary hover:bg-surface-container-high rounded-xl cursor-pointer transition-all">
+<span class="material-symbols-outlined">settings</span>
+</div>
+</div>
+</body></html>

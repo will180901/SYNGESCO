@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+
+<html class="light" lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SYNGESCO - Activation TOTP</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "tertiary-container": "#9a6c00",
+                    "on-tertiary-fixed-variant": "#5f4100",
+                    "tertiary-fixed": "#ffdeaa",
+                    "on-error-container": "#93000a",
+                    "error-container": "#ffdad6",
+                    "surface-container-lowest": "#ffffff",
+                    "background": "#f6f9ff",
+                    "inverse-on-surface": "#e8f2fd",
+                    "tertiary": "#7a5500",
+                    "on-surface": "#131d24",
+                    "surface-container-low": "#ecf5ff",
+                    "surface-container-high": "#dfe9f4",
+                    "on-secondary-fixed": "#041c35",
+                    "secondary": "#4b607c",
+                    "primary-fixed-dim": "#a2c9ff",
+                    "on-primary-container": "#fdfcff",
+                    "surface": "#f6f9ff",
+                    "error": "#ba1a1a",
+                    "primary": "#115ea2",
+                    "on-secondary-fixed-variant": "#344863",
+                    "surface-bright": "#f6f9ff",
+                    "secondary-fixed-dim": "#b3c8e8",
+                    "inverse-surface": "#28313a",
+                    "secondary-fixed": "#d3e4ff",
+                    "secondary-container": "#cadeff",
+                    "on-primary-fixed": "#001c38",
+                    "on-primary": "#ffffff",
+                    "tertiary-fixed-dim": "#f9bc4b",
+                    "on-tertiary-container": "#fffbff",
+                    "outline": "#727782",
+                    "on-surface-variant": "#414751",
+                    "on-tertiary": "#ffffff",
+                    "surface-container": "#e5effa",
+                    "surface-dim": "#d1dbe6",
+                    "surface-tint": "#1660a5",
+                    "on-tertiary-fixed": "#271900",
+                    "primary-container": "#3777bd",
+                    "primary-fixed": "#d3e4ff",
+                    "inverse-primary": "#a2c9ff",
+                    "surface-variant": "#dae4ef",
+                    "on-secondary-container": "#4e627e",
+                    "on-secondary": "#ffffff",
+                    "on-error": "#ffffff",
+                    "on-background": "#131d24",
+                    "surface-container-highest": "#dae4ef",
+                    "outline-variant": "#c1c7d2",
+                    "on-primary-fixed-variant": "#004882"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "fontFamily": {
+                    "headline": ["Plus Jakarta Sans"],
+                    "body": ["Plus Jakarta Sans"],
+                    "label": ["Plus Jakarta Sans"]
+            }
+          },
+        }
+      }
+    </script>
+<style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-image: radial-gradient(circle at 2px 2px, rgba(193, 199, 210, 0.15) 1px, transparent 0);
+            background-size: 24px 24px;
+        }
+        .grain-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 9999;
+            opacity: 0.03;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .otp-input:focus {
+            outline: none;
+            background-color: rgba(17, 94, 162, 0.05);
+            border-color: #115ea2;
+        }
+    </style>
+</head>
+<body class="bg-background min-h-screen flex items-center justify-center p-6 antialiased">
+<div class="grain-overlay"></div>
+<!-- Main Container Card -->
+<main class="w-full max-w-xl bg-surface-container-lowest border-[0.5px] border-outline-variant rounded-xl overflow-hidden relative shadow-sm">
+<!-- Header Branding -->
+<div class="pt-10 pb-6 text-center">
+<h1 class="text-xl font-extrabold tracking-tighter text-primary">SYNGESCO</h1>
+</div>
+<!-- Horizontal Stepper -->
+<nav class="flex px-10 mb-10 items-center justify-between relative">
+<div class="absolute top-1/2 left-10 right-10 h-[1px] bg-outline-variant -z-10 -translate-y-1/2"></div>
+<!-- Step 1: Active -->
+<div class="flex flex-col items-center gap-2">
+<div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center text-on-primary text-xs font-bold ring-4 ring-surface-container-lowest">1</div>
+<span class="text-[11px] font-bold tracking-wider text-primary uppercase">Scanner</span>
+</div>
+<!-- Step 2: Inactive -->
+<div class="flex flex-col items-center gap-2">
+<div class="w-8 h-8 rounded-full bg-surface-container-high border-[0.5px] border-outline-variant flex items-center justify-center text-on-surface-variant text-xs font-bold ring-4 ring-surface-container-lowest">2</div>
+<span class="text-[11px] font-semibold tracking-wider text-on-surface-variant uppercase">Confirmer</span>
+</div>
+<!-- Step 3: Inactive -->
+<div class="flex flex-col items-center gap-2">
+<div class="w-8 h-8 rounded-full bg-surface-container-high border-[0.5px] border-outline-variant flex items-center justify-center text-on-surface-variant text-xs font-bold ring-4 ring-surface-container-lowest">3</div>
+<span class="text-[11px] font-semibold tracking-wider text-on-surface-variant uppercase">Secours</span>
+</div>
+</nav>
+<!-- Step 1 Content -->
+<section class="px-10 pb-12" id="step-1">
+<div class="text-center mb-8">
+<h2 class="text-2xl font-semibold text-on-surface mb-2">Activer la double authentification</h2>
+<p class="text-on-surface-variant text-sm max-w-sm mx-auto">Ouvrez votre application d'authentification et scannez ce code.</p>
+</div>
+<!-- QR Code Placeholder -->
+<div class="flex justify-center mb-10">
+<div class="p-4 bg-white border-[0.5px] border-outline-variant rounded-xl shadow-sm">
+<img alt="QR Code pour TOTP" class="w-[180px] h-[180px] object-contain" data-alt="Digital black and white QR code on a clean white background with a subtle blue brand accent color" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDCPmlmWVBKxuJ8HsGE1VU-qwCWDponXvYX-ClhS6tBB1vLu73FAVCfbrJj7s4_LJdR91wA-6fAeCfhpJVe668pCtbY_RccR9wTDeS8SyM6Kqmwews3adUmw474hQxjnMjI_gWIoQDjTAaKnZXtUUnlC1XLSbompwY2KXLe5tMVbDsil011c2qPfIiZjLKDqbRfNhrRfe7H1whzR5JrHOorECVV-8te1xxJKkYA1lixdmS0KQjYxZJ7mjeRwwlX_aGev0gpa-IVWFDb"/>
+</div>
+</div>
+<!-- Secret Key Area -->
+<div class="space-y-3">
+<label class="block text-[11px] font-bold uppercase tracking-widest text-outline text-center">Clé secrète alternative</label>
+<div class="flex items-center justify-between bg-surface-container-low border-[0.5px] border-outline-variant rounded-lg px-4 py-3 group hover:border-primary transition-colors cursor-pointer">
+<code class="font-mono text-sm tracking-widest text-on-surface font-semibold">JBSW Y3DP EBLW 64T7</code>
+<span class="material-symbols-outlined text-outline group-hover:text-primary transition-colors" data-icon="content_copy">content_copy</span>
+</div>
+</div>
+<!-- Navigation Button -->
+<div class="mt-10">
+<button class="w-full bg-primary text-on-primary font-semibold py-3.5 rounded-lg hover:opacity-90 active:scale-[0.98] transition-all flex items-center justify-center gap-2 shadow-sm">
+                    Suivant
+                    <span class="material-symbols-outlined text-sm" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+</section>
+<!-- Hidden Step 2 Fragment (for visual structure reference in code) -->
+<section class="hidden px-10 pb-12" id="step-2">
+<div class="text-center mb-8">
+<h2 class="text-2xl font-semibold text-on-surface mb-2">Confirmer le code</h2>
+<p class="text-on-surface-variant text-sm">Saisissez le code à 6 chiffres généré par votre application.</p>
+</div>
+<div class="flex gap-2 justify-center mb-10">
+<input class="otp-input w-12 h-14 text-center text-xl font-bold border-[0.5px] border-outline-variant rounded-lg bg-surface-container-lowest transition-all" maxlength="1" type="text"/>
+<input class="otp-input w-12 h-14 text-center text-xl font-bold border-[0.5px] border-outline-variant rounded-lg bg-surface-container-lowest transition-all" maxlength="1" type="text"/>
+<input class="otp-input w-12 h-14 text-center text-xl font-bold border-[0.5px] border-outline-variant rounded-lg bg-surface-container-lowest transition-all" maxlength="1" type="text"/>
+<div class="w-2"></div>
+<input class="otp-input w-12 h-14 text-center text-xl font-bold border-[0.5px] border-outline-variant rounded-lg bg-surface-container-lowest transition-all" maxlength="1" type="text"/>
+<input class="otp-input w-12 h-14 text-center text-xl font-bold border-[0.5px] border-outline-variant rounded-lg bg-surface-container-lowest transition-all" maxlength="1" type="text"/>
+<input class="otp-input w-12 h-14 text-center text-xl font-bold border-[0.5px] border-outline-variant rounded-lg bg-surface-container-lowest transition-all" maxlength="1" type="text"/>
+</div>
+</section>
+<!-- Hidden Step 3 Fragment (for visual structure reference in code) -->
+<section class="hidden px-10 pb-12" id="step-3">
+<div class="text-center mb-8">
+<h2 class="text-2xl font-semibold text-on-surface mb-2">Codes de secours</h2>
+<p class="text-on-surface-variant text-sm">Conservez ces codes en lieu sûr. Ils permettent l'accès en cas de perte de votre appareil.</p>
+</div>
+<div class="grid grid-cols-2 gap-3 mb-8">
+<div class="bg-surface-container-low p-2 rounded border-[0.5px] border-outline-variant font-mono text-center text-xs">8472-1029</div>
+<div class="bg-surface-container-low p-2 rounded border-[0.5px] border-outline-variant font-mono text-center text-xs">9384-2103</div>
+<div class="bg-surface-container-low p-2 rounded border-[0.5px] border-outline-variant font-mono text-center text-xs">1120-4493</div>
+<div class="bg-surface-container-low p-2 rounded border-[0.5px] border-outline-variant font-mono text-center text-xs">0023-1944</div>
+<div class="bg-surface-container-low p-2 rounded border-[0.5px] border-outline-variant font-mono text-center text-xs">6672-8831</div>
+<div class="bg-surface-container-low p-2 rounded border-[0.5px] border-outline-variant font-mono text-center text-xs">3341-0982</div>
+<div class="bg-surface-container-low p-2 rounded border-[0.5px] border-outline-variant font-mono text-center text-xs">5521-0012</div>
+<div class="bg-surface-container-low p-2 rounded border-[0.5px] border-outline-variant font-mono text-center text-xs">7723-9918</div>
+</div>
+</section>
+</main>
+</body></html>

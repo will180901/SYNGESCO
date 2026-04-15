@@ -1,0 +1,950 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CG-06 — Navigation & Structure · SYNGESCO Design System</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --syn-blue-50:#EFF4FB;--syn-blue-100:#D6E4F5;--syn-blue-200:#ADC9EB;
+  --syn-blue-300:#7AABDF;--syn-blue-400:#4A87CE;--syn-blue-500:#2563B8;
+  --syn-blue-600:#1A4FA0;--syn-blue-700:#1A3A6C;--syn-blue-800:#122A52;--syn-blue-900:#0B1C38;
+  --syn-gray-50:#F7F9FC;--syn-gray-100:#EDF1F7;--syn-gray-200:#D8E2ED;
+  --syn-gray-300:#B8C9DB;--syn-gray-400:#8A9BB0;--syn-gray-500:#6B7A8D;
+  --syn-gray-600:#4A5568;--syn-gray-700:#3A4A5E;--syn-gray-800:#1E2D42;--syn-gray-900:#0F1724;
+  --syn-success-bg:#EDF7F1;--syn-success-border:#A8D5B8;--syn-success-text:#2D7A4F;--syn-success-main:#2D7A4F;
+  --syn-error-bg:#FAEAEA;--syn-error-border:#E8AAAA;--syn-error-text:#B44343;--syn-error-main:#B44343;
+  --syn-warning-bg:#FEF6E8;--syn-warning-border:#F0C878;--syn-warning-text:#B5752A;--syn-warning-main:#B5752A;
+  --syn-info-bg:#EFF4FB;--syn-info-border:#ADC9EB;--syn-info-text:#2563B8;--syn-info-main:#2563B8;
+  --syn-bg-page:#F0F4F8;--syn-bg-surface:#FFFFFF;--syn-bg-elevated:#FFFFFF;
+  --syn-bg-sunken:#EDF1F7;--syn-bg-glass:rgba(255,255,255,0.72);--syn-bg-overlay:rgba(15,23,36,0.48);
+  --syn-text-primary:#0F1724;--syn-text-secondary:#3A4A5E;--syn-text-tertiary:#6B7A8D;
+  --syn-text-placeholder:#8A9BB0;--syn-text-disabled:#B8C9DB;--syn-text-inverse:#FFFFFF;
+  --syn-text-accent:#2563B8;--syn-text-accent-mid:#4A87CE;
+  --syn-border-subtle:#EDF1F7;--syn-border-default:#D8E2ED;--syn-border-strong:#B8C9DB;
+  --syn-border-accent:#4A87CE;--syn-border-focus:#4A87CE;
+  --syn-accent:#4A87CE;--syn-accent-hover:#2563B8;--syn-accent-active:#1A4FA0;
+  --syn-accent-subtle:#EFF4FB;--syn-accent-mid:#2563B8;--syn-accent-text:#FFFFFF;
+  --syn-glass-blur:blur(14px) saturate(1.4);--syn-glass-border:rgba(255,255,255,0.30);
+  --syn-radius-xs:4px;--syn-radius-sm:6px;--syn-radius-md:8px;--syn-radius-lg:10px;--syn-radius-xl:12px;
+  --syn-dur-fast:150ms;--syn-dur-normal:200ms;--syn-timing:linear;
+  --grain-url:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='256' height='256' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  --grain-op-btn:0.17;--grain-op-card:0.055;--grain-op-bg:0.028;
+}
+[data-theme="dark"] {
+  --syn-bg-page:#0D1117;--syn-bg-surface:#161B22;--syn-bg-elevated:#1C2230;
+  --syn-bg-sunken:#0A0E14;--syn-bg-glass:rgba(22,27,34,0.78);--syn-bg-overlay:rgba(0,0,0,0.65);
+  --syn-text-primary:#E6EDF3;--syn-text-secondary:#8B949E;--syn-text-tertiary:#6E7681;
+  --syn-text-placeholder:#484F58;--syn-text-disabled:#30363D;--syn-text-inverse:#0D1117;
+  --syn-text-accent:#7AABDF;--syn-text-accent-mid:#4A87CE;
+  --syn-border-subtle:#21262D;--syn-border-default:#30363D;--syn-border-strong:#484F58;
+  --syn-border-accent:#4A87CE;--syn-border-focus:#7AABDF;
+  --syn-accent:#4A87CE;--syn-accent-hover:#7AABDF;--syn-accent-active:#2563B8;
+  --syn-accent-subtle:rgba(26,58,108,0.35);--syn-accent-mid:#2563B8;--syn-accent-text:#FFFFFF;
+  --syn-glass-border:rgba(255,255,255,0.07);
+  --syn-success-bg:rgba(45,122,79,0.12);--syn-success-border:#1A5C32;--syn-success-text:#4ADE80;
+  --syn-error-bg:rgba(180,67,67,0.12);--syn-error-border:#5C1A1A;--syn-error-text:#F87171;
+  --syn-warning-bg:rgba(181,117,42,0.12);--syn-warning-border:#5C3A0D;--syn-warning-text:#FBBF24;
+  --syn-info-bg:rgba(37,99,184,0.12);--syn-info-border:#4A87CE;--syn-info-text:#7AABDF;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{font-size:16px;scroll-behavior:smooth}
+body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-size:13px;line-height:1.6;color:var(--syn-text-primary);background:var(--syn-bg-page);transition:background var(--syn-dur-normal) var(--syn-timing),color var(--syn-dur-normal) var(--syn-timing)}
+body::after{content:'';position:fixed;inset:0;background-image:var(--grain-url);background-size:256px 256px;background-repeat:repeat;opacity:var(--grain-op-bg);pointer-events:none;z-index:0;mix-blend-mode:multiply}
+[data-theme="dark"] body::after{mix-blend-mode:screen;opacity:calc(var(--grain-op-bg)*1.8)}
+a{color:inherit;text-decoration:none}
+.navbar{position:fixed;top:0;left:0;right:0;height:52px;background:var(--syn-bg-glass);backdrop-filter:var(--syn-glass-blur);-webkit-backdrop-filter:var(--syn-glass-blur);border-bottom:0.5px solid var(--syn-border-default);display:flex;align-items:center;padding:0 24px;z-index:200}
+.navbar::after{content:'';position:absolute;inset:0;background-image:var(--grain-url);background-size:256px 256px;opacity:calc(var(--grain-op-card)*0.8);mix-blend-mode:overlay;pointer-events:none}
+[data-theme="dark"] .navbar::after{mix-blend-mode:screen}
+.nav-back{font-size:12px;color:var(--syn-text-tertiary);display:flex;align-items:center;gap:5px}
+.nav-back svg{width:14px;height:14px;stroke:currentColor;stroke-width:1.5;fill:none}
+.nav-sep{width:0.5px;height:16px;background:var(--syn-border-default);margin:0 12px}
+.nav-pill{font-size:10px;font-weight:500;background:var(--syn-accent-subtle);color:var(--syn-text-accent-mid);border:0.5px solid var(--syn-info-border);border-radius:var(--syn-radius-xs);padding:2px 8px}
+.nav-title{font-size:13px;font-weight:600;color:var(--syn-text-primary)}
+.ns{flex:1}
+.toggle-wrap{display:flex;align-items:center;gap:8px}
+.toggle-label{font-size:11px;color:var(--syn-text-tertiary)}
+.toggle-btn{width:40px;height:22px;background:var(--syn-bg-sunken);border:0.5px solid var(--syn-border-default);border-radius:99px;cursor:pointer;position:relative;transition:background var(--syn-dur-normal) var(--syn-timing);outline:none}
+.toggle-btn::before{content:'';position:absolute;top:3px;left:3px;width:14px;height:14px;border-radius:50%;background:var(--syn-accent);transition:transform var(--syn-dur-fast) var(--syn-timing)}
+[data-theme="dark"] .toggle-btn::before{transform:translateX(18px)}
+.layout{display:flex;padding-top:52px;min-height:100vh;position:relative;z-index:1}
+.sidebar{width:208px;flex-shrink:0;position:fixed;top:52px;left:0;bottom:0;overflow-y:auto;scrollbar-width:thin;padding:24px 12px;background:var(--syn-bg-glass);backdrop-filter:var(--syn-glass-blur);-webkit-backdrop-filter:var(--syn-glass-blur);border-right:0.5px solid var(--syn-border-default)}
+.sidebar::after{content:'';position:absolute;inset:0;background-image:var(--grain-url);background-size:256px 256px;opacity:calc(var(--grain-op-card)*1.1);mix-blend-mode:overlay;pointer-events:none}
+[data-theme="dark"] .sidebar::after{mix-blend-mode:screen}
+.sb-group-label{font-size:10px;font-weight:500;color:var(--syn-text-placeholder);letter-spacing:0.07em;text-transform:uppercase;padding:0 8px;margin:20px 0 6px}
+.sb-group-label:first-child{margin-top:0}
+.sb-item{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:var(--syn-radius-xs);font-size:12px;color:var(--syn-text-secondary);transition:background var(--syn-dur-fast) var(--syn-timing),color var(--syn-dur-fast) var(--syn-timing);cursor:pointer}
+.sb-item:hover{background:var(--syn-accent-subtle);color:var(--syn-text-accent)}
+.sb-item.active{background:var(--syn-accent-subtle);color:var(--syn-accent);font-weight:500}
+.sb-num{width:16px;height:16px;border-radius:3px;background:var(--syn-accent-subtle);color:var(--syn-text-accent-mid);font-size:9px;font-weight:600;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.sb-item.active .sb-num{background:var(--syn-accent-mid);color:white}
+.content{flex:1;margin-left:208px;padding:40px 48px 80px;max-width:1000px}
+section{padding-top:8px;margin-bottom:56px;scroll-margin-top:72px}
+section:last-child{margin-bottom:0}
+.sec-header{display:flex;align-items:flex-start;gap:14px;margin-bottom:24px;padding-bottom:16px;border-bottom:0.5px solid var(--syn-border-subtle)}
+.sec-num{width:32px;height:32px;border-radius:var(--syn-radius-sm);background:var(--syn-accent);color:white;font-size:12px;font-weight:600;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px;position:relative;overflow:hidden}
+.sec-num::after{content:'';position:absolute;inset:0;background-image:var(--grain-url);background-size:128px 128px;opacity:var(--grain-op-btn);mix-blend-mode:overlay;pointer-events:none}
+[data-theme="dark"] .sec-num::after{mix-blend-mode:screen}
+.sec-title{font-size:18px;font-weight:600;color:var(--syn-text-primary);letter-spacing:-0.01em;margin-bottom:4px}
+.sec-desc{font-size:12.5px;color:var(--syn-text-secondary);line-height:1.6;max-width:620px}
+.prose{font-size:13px;color:var(--syn-text-secondary);line-height:1.7;margin-bottom:16px;max-width:680px}
+.prose strong{color:var(--syn-text-primary);font-weight:500}
+.subsec-title{font-size:13px;font-weight:600;color:var(--syn-text-primary);margin-bottom:12px;margin-top:24px}
+code{font-family:'Courier New',monospace;background:var(--syn-bg-sunken);padding:1px 5px;border-radius:3px;font-size:11px;color:var(--syn-text-accent-mid)}
+
+/* ── COMP CARD ── */
+.comp-card{background:var(--syn-bg-glass);backdrop-filter:var(--syn-glass-blur);-webkit-backdrop-filter:var(--syn-glass-blur);border:0.5px solid var(--syn-border-default);border-radius:var(--syn-radius-md);overflow:hidden;margin-bottom:12px;position:relative}
+.comp-card::after{content:'';position:absolute;inset:0;background-image:var(--grain-url);background-size:256px 256px;opacity:var(--grain-op-card);mix-blend-mode:overlay;pointer-events:none}
+[data-theme="dark"] .comp-card::after{mix-blend-mode:screen}
+.comp-header{padding:10px 16px;border-bottom:0.5px solid var(--syn-border-subtle);background:var(--syn-bg-sunken);font-size:11px;font-weight:500;color:var(--syn-text-tertiary);display:flex;align-items:center;justify-content:space-between;letter-spacing:0.04em}
+.comp-body{padding:20px}
+
+/* ═══════════════════════════════════════
+   DÉMO SIDEBAR INTERACTIVE
+═══════════════════════════════════════ */
+.sidebar-demo{
+  width:208px;background:var(--syn-bg-glass);
+  backdrop-filter:var(--syn-glass-blur);-webkit-backdrop-filter:var(--syn-glass-blur);
+  border:0.5px solid var(--syn-border-default);
+  border-radius:var(--syn-radius-lg);overflow:hidden;
+  position:relative;flex-shrink:0;
+}
+.sidebar-demo::after{content:'';position:absolute;inset:0;background-image:var(--grain-url);background-size:256px 256px;opacity:calc(var(--grain-op-card)*1.2);mix-blend-mode:overlay;pointer-events:none;z-index:5}
+[data-theme="dark"] .sidebar-demo::after{mix-blend-mode:screen}
+.sd-header{
+  padding:14px 12px 10px;
+  border-bottom:0.5px solid var(--syn-border-subtle);
+}
+.sd-wordmark{font-size:14px;font-weight:600;color:var(--syn-accent);letter-spacing:0.02em}
+.sd-subtitle{font-size:10px;color:var(--syn-text-tertiary);margin-top:1px}
+.sd-body{padding:10px 8px}
+.sd-group{font-size:9px;font-weight:500;color:var(--syn-text-placeholder);letter-spacing:0.08em;text-transform:uppercase;padding:8px 8px 4px;margin-top:2px}
+.sd-group:first-child{padding-top:0;margin-top:0}
+.sd-item{
+  display:flex;align-items:center;gap:8px;
+  padding:6px 8px;border-radius:var(--syn-radius-xs);
+  font-size:11.5px;color:var(--syn-text-secondary);
+  cursor:pointer;transition:background var(--syn-dur-fast) var(--syn-timing),color var(--syn-dur-fast) var(--syn-timing);
+  position:relative;z-index:10;
+}
+.sd-item:hover{background:var(--syn-accent-subtle);color:var(--syn-text-accent)}
+.sd-item.active{background:var(--syn-accent-subtle);color:var(--syn-accent);font-weight:500}
+.sd-icon{width:14px;height:14px;flex-shrink:0;opacity:0.7}
+.sd-icon svg{width:100%;height:100%;stroke:currentColor;stroke-width:1.5;fill:none}
+.sd-item.active .sd-icon{opacity:1}
+.sd-badge{
+  margin-left:auto;font-size:10px;font-weight:600;
+  min-width:18px;height:18px;border-radius:99px;padding:0 5px;
+  display:flex;align-items:center;justify-content:center;
+}
+.sd-badge-blue{background:var(--syn-accent);color:white}
+.sd-badge-warn{background:var(--syn-warning-main);color:white}
+.sd-sep{height:0.5px;background:var(--syn-border-subtle);margin:8px 0}
+.sd-user{
+  padding:10px 12px;border-top:0.5px solid var(--syn-border-subtle);
+  display:flex;align-items:center;gap:8px;
+}
+.sd-avatar{width:24px;height:24px;border-radius:50%;background:var(--syn-accent-subtle);color:var(--syn-accent);font-size:9px;font-weight:600;display:flex;align-items:center;justify-content:center;border:0.5px solid var(--syn-border-default);flex-shrink:0}
+.sd-user-name{font-size:11px;font-weight:500;color:var(--syn-text-primary)}
+.sd-user-role{font-size:10px;color:var(--syn-text-tertiary)}
+
+/* ═══ TOPBAR DÉMO ═══ */
+.topbar-demo{
+  height:52px;
+  background:var(--syn-bg-glass);
+  backdrop-filter:var(--syn-glass-blur);-webkit-backdrop-filter:var(--syn-glass-blur);
+  border:0.5px solid var(--syn-border-default);
+  border-radius:var(--syn-radius-md);
+  display:flex;align-items:center;padding:0 16px;gap:12px;
+  position:relative;overflow:hidden;margin-bottom:10px;
+}
+.topbar-demo::after{content:'';position:absolute;inset:0;background-image:var(--grain-url);background-size:256px 256px;opacity:calc(var(--grain-op-card)*0.9);mix-blend-mode:overlay;pointer-events:none}
+[data-theme="dark"] .topbar-demo::after{mix-blend-mode:screen}
+.tb-left{display:flex;align-items:center;gap:10px;flex:1}
+.tb-right{display:flex;align-items:center;gap:6px}
+.tb-title{font-size:13px;font-weight:600;color:var(--syn-text-primary)}
+.tb-sub{font-size:11px;color:var(--syn-text-tertiary)}
+.tb-sep{width:0.5px;height:16px;background:var(--syn-border-default)}
+
+/* Btn inline pour topbar */
+.tb-btn{display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border-radius:var(--syn-radius-xs);font-size:11px;font-weight:500;cursor:pointer;border:none;font-family:'Plus Jakarta Sans',sans-serif;transition:background var(--syn-dur-fast) var(--syn-timing),color var(--syn-dur-fast) var(--syn-timing);position:relative;overflow:hidden}
+.tb-btn::after{content:'';position:absolute;inset:0;background-image:var(--grain-url);background-size:64px 64px;opacity:0;mix-blend-mode:overlay;pointer-events:none}
+.tb-btn-primary{background:var(--syn-accent);color:white}
+.tb-btn-primary::after{opacity:var(--grain-op-btn)}
+[data-theme="dark"] .tb-btn-primary::after{mix-blend-mode:screen}
+.tb-btn-primary:hover{background:var(--syn-accent-hover)}
+.tb-btn-ghost{background:transparent;color:var(--syn-text-secondary);border:0.5px solid var(--syn-border-strong)}
+.tb-btn-ghost:hover{background:var(--syn-bg-sunken);border-color:var(--syn-border-accent)}
+.tb-btn-icon{background:transparent;color:var(--syn-text-tertiary);border:0.5px solid var(--syn-border-default);width:28px;height:28px;padding:0;display:inline-flex;align-items:center;justify-content:center}
+.tb-btn-icon:hover{background:var(--syn-bg-sunken);color:var(--syn-text-primary)}
+.tb-btn-icon svg{width:14px;height:14px;stroke:currentColor;stroke-width:1.5;fill:none}
+
+/* ═══ BREADCRUMB ═══ */
+.breadcrumb{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.bc-item{font-size:12px;color:var(--syn-text-tertiary);cursor:pointer;transition:color var(--syn-dur-fast) var(--syn-timing)}
+.bc-item:hover{color:var(--syn-text-accent-mid)}
+.bc-item.current{color:var(--syn-text-primary);font-weight:500;cursor:default}
+.bc-sep{font-size:10px;color:var(--syn-text-placeholder)}
+
+/* ═══ ONGLETS ═══ */
+.tabs-wrap{border-bottom:0.5px solid var(--syn-border-default);margin-bottom:0}
+.tabs-list{display:flex;gap:0}
+.tab-item{
+  display:flex;align-items:center;gap:6px;
+  padding:10px 16px 11px;
+  font-size:13px;font-weight:400;color:var(--syn-text-secondary);
+  cursor:pointer;border-bottom:2px solid transparent;
+  transition:color var(--syn-dur-fast) var(--syn-timing),border-color var(--syn-dur-fast) var(--syn-timing);
+  white-space:nowrap;
+  margin-bottom:-0.5px;
+}
+.tab-item:hover{color:var(--syn-text-primary)}
+.tab-item.active{color:var(--syn-text-accent);font-weight:500;border-bottom-color:var(--syn-accent)}
+.tab-badge{
+  font-size:10px;font-weight:600;padding:1px 6px;border-radius:99px;
+  background:var(--syn-bg-sunken);color:var(--syn-text-tertiary);
+  border:0.5px solid var(--syn-border-default);
+}
+.tab-item.active .tab-badge{background:var(--syn-accent-subtle);color:var(--syn-text-accent-mid);border-color:var(--syn-info-border)}
+.tab-content{
+  padding:20px 0;font-size:13px;color:var(--syn-text-secondary);
+  border-top:none;display:none;
+}
+.tab-content.active{display:block}
+
+/* ═══ ONGLETS VARIANTE PILLS ═══ */
+.tabs-pills{display:flex;gap:4px;background:var(--syn-bg-sunken);border:0.5px solid var(--syn-border-default);border-radius:var(--syn-radius-sm);padding:3px}
+.tab-pill{
+  padding:5px 12px;border-radius:var(--syn-radius-xs);
+  font-size:12px;font-weight:400;color:var(--syn-text-secondary);
+  cursor:pointer;transition:all var(--syn-dur-fast) var(--syn-timing);
+}
+.tab-pill:hover{color:var(--syn-text-primary)}
+.tab-pill.active{background:var(--syn-bg-surface);color:var(--syn-text-accent);font-weight:500;border:0.5px solid var(--syn-border-default)}
+
+/* ═══ PAGINATION ═══ */
+.pagination{display:flex;align-items:center;gap:6px}
+.page-btn{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-width:32px;height:32px;padding:0 6px;
+  border-radius:var(--syn-radius-xs);font-size:12px;font-weight:500;
+  cursor:pointer;border:0.5px solid var(--syn-border-default);
+  background:var(--syn-bg-surface);color:var(--syn-text-secondary);
+  transition:all var(--syn-dur-fast) var(--syn-timing);font-family:'Plus Jakarta Sans',sans-serif;
+}
+.page-btn:hover{background:var(--syn-bg-sunken);border-color:var(--syn-border-strong);color:var(--syn-text-primary)}
+.page-btn.active{background:var(--syn-accent);color:white;border-color:var(--syn-accent);position:relative;overflow:hidden}
+.page-btn.active::after{content:'';position:absolute;inset:0;background-image:var(--grain-url);background-size:64px 64px;opacity:var(--grain-op-btn);mix-blend-mode:overlay;pointer-events:none}
+[data-theme="dark"] .page-btn.active::after{mix-blend-mode:screen}
+.page-btn.disabled{cursor:not-allowed;opacity:0.4}
+.page-ellipsis{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;font-size:12px;color:var(--syn-text-placeholder)}
+.pagination-info{font-size:11px;color:var(--syn-text-tertiary)}
+.page-select{padding:4px 24px 4px 8px;background:var(--syn-bg-surface);border:0.5px solid var(--syn-border-default);border-radius:var(--syn-radius-xs);font-family:'Plus Jakarta Sans',sans-serif;font-size:11px;color:var(--syn-text-secondary);appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 12 12'%3E%3Cpath d='M2 4l4 4 4-4' stroke='%236B7A8D' stroke-width='1.2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 6px center;cursor:pointer;outline:none}
+.page-select:focus{border-color:var(--syn-border-accent)}
+
+/* ═══ DROPDOWN MENU ═══ */
+.dropdown-wrap{position:relative;display:inline-flex}
+.dropdown-menu{
+  position:absolute;top:calc(100% + 6px);right:0;
+  background:var(--syn-bg-surface);
+  -webkit-
+  border:0.5px solid var(--syn-border-default);
+  border-radius:var(--syn-radius-md);
+  padding:4px;min-width:196px;z-index:50;
+  position:relative;top:0;margin-top:8px;
+}
+.dropdown-menu::after{content:'';position:absolute;inset:0;background-image:var(--grain-url);background-size:128px 128px;opacity:calc(var(--grain-op-card)*1.2);mix-blend-mode:overlay;pointer-events:none;border-radius:inherit}
+[data-theme="dark"] .dropdown-menu::after{mix-blend-mode:screen}
+.dd-item{
+  display:flex;align-items:center;gap:10px;padding:7px 10px;
+  border-radius:var(--syn-radius-xs);font-size:12px;
+  color:var(--syn-text-secondary);cursor:pointer;
+  transition:background var(--syn-dur-fast) var(--syn-timing),color var(--syn-dur-fast) var(--syn-timing);
+  position:relative;z-index:1;
+}
+.dd-item:hover{background:var(--syn-accent-subtle);color:var(--syn-text-accent)}
+.dd-item.danger{color:var(--syn-error-text)}
+.dd-item.danger:hover{background:var(--syn-error-bg);color:var(--syn-error-text)}
+.dd-item.disabled{color:var(--syn-text-disabled);cursor:not-allowed}
+.dd-item.disabled:hover{background:none}
+.dd-icon{width:14px;height:14px;flex-shrink:0}
+.dd-icon svg{width:100%;height:100%;stroke:currentColor;stroke-width:1.5;fill:none}
+.dd-sep{height:0.5px;background:var(--syn-border-subtle);margin:4px 0}
+.dd-label{font-size:10px;font-weight:500;color:var(--syn-text-placeholder);letter-spacing:0.06em;text-transform:uppercase;padding:6px 10px 3px;position:relative;z-index:1}
+.dd-shortcut{margin-left:auto;font-size:10px;font-family:'Courier New',monospace;color:var(--syn-text-placeholder);background:var(--syn-bg-sunken);padding:1px 5px;border-radius:3px}
+
+/* ═══ TOKEN TABLE ═══ */
+.token-table{width:100%;border-collapse:collapse}
+.token-table th{font-size:10px;font-weight:500;color:var(--syn-text-tertiary);letter-spacing:0.06em;text-transform:uppercase;padding:6px 10px;border-bottom:0.5px solid var(--syn-border-default);text-align:left;background:var(--syn-bg-sunken)}
+.token-table td{padding:7px 10px;border-bottom:0.5px solid var(--syn-border-subtle);font-size:11.5px;vertical-align:middle}
+.token-table tr:hover td{background:var(--syn-accent-subtle)}
+.token-table tr:last-child td{border-bottom:none}
+.tok{font-family:'Courier New',monospace;font-size:11px;color:var(--syn-text-accent-mid);cursor:pointer}
+.tok:hover{color:var(--syn-accent)}
+
+/* ═══ RULES ═══ */
+.rule-block{padding:10px 14px;border-radius:var(--syn-radius-sm);font-size:12px;margin-bottom:6px;display:flex;align-items:flex-start;gap:10px}
+.rule-block::before{content:'';width:2.5px;min-height:16px;border-radius:2px;flex-shrink:0;margin-top:1px}
+.rule-block.forbidden{background:var(--syn-error-bg);color:var(--syn-error-text)}
+.rule-block.forbidden::before{background:var(--syn-error-main)}
+.rule-block.required{background:var(--syn-success-bg);color:var(--syn-success-text)}
+.rule-block.required::before{background:var(--syn-success-main)}
+.rule-block.warning{background:var(--syn-warning-bg);color:var(--syn-warning-text)}
+.rule-block.warning::before{background:var(--syn-warning-main)}
+.rule-title{font-weight:600}
+.rule-detail{font-size:11px;margin-top:2px;opacity:0.85}
+.copy-feedback{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--syn-bg-elevated);color:var(--syn-text-primary);border:0.5px solid var(--syn-border-default);border-radius:var(--syn-radius-md);padding:8px 16px;font-size:12px;font-weight:500;z-index:999;opacity:0;transition:opacity var(--syn-dur-fast) var(--syn-timing);pointer-events:none;backdrop-filter:blur(8px)}
+.copy-feedback.show{opacity:1}
+</style>
+</head>
+<body>
+
+<nav class="navbar">
+  <a class="nav-back" href="index.html">
+    <svg viewBox="0 0 16 16"><polyline points="10 3 5 8 10 13"/></svg>Design System
+  </a>
+  <div class="nav-sep"></div>
+  <span class="nav-pill">CG-06</span>&nbsp;&nbsp;
+  <span class="nav-title">Navigation &amp; Structure</span>
+  <div class="ns"></div>
+  <div class="toggle-wrap">
+    <span class="toggle-label" id="lbl">Clair</span>
+    <button class="toggle-btn" onclick="toggleTheme()" aria-label="Basculer thème"></button>
+  </div>
+</nav>
+
+<div class="layout">
+<aside class="sidebar">
+  <div class="sb-group-label">Navigation</div>
+  <div class="sb-item active" onclick="goTo('sidebar')"><div class="sb-num">1</div>Sidebar</div>
+  <div class="sb-item" onclick="goTo('topbar')"><div class="sb-num">2</div>Topbar</div>
+  <div class="sb-item" onclick="goTo('breadcrumb')"><div class="sb-num">3</div>Breadcrumb</div>
+
+  <div class="sb-group-label">Composants</div>
+  <div class="sb-item" onclick="goTo('onglets')"><div class="sb-num">4</div>Onglets</div>
+  <div class="sb-item" onclick="goTo('pagination')"><div class="sb-num">5</div>Pagination</div>
+  <div class="sb-item" onclick="goTo('dropdown')"><div class="sb-num">6</div>Menus contextuels</div>
+
+  <div class="sb-group-label">Référence</div>
+  <div class="sb-item" onclick="goTo('tokens')"><div class="sb-num">7</div>Tokens</div>
+  <div class="sb-item" onclick="goTo('regles')"><div class="sb-num">8</div>Règles</div>
+</aside>
+
+<main class="content">
+
+<!-- ═══ 1. SIDEBAR ═══ -->
+<section id="sidebar">
+  <div class="sec-header">
+    <div class="sec-num">1</div>
+    <div>
+      <div class="sec-title">Sidebar verticale fixe — Anatomie complète</div>
+      <div class="sec-desc">208px × hauteur totale. Glassmorphism + grain. Cliquer les items pour changer l'état actif.</div>
+    </div>
+  </div>
+
+  <div style="display:flex;gap:20px;align-items:flex-start">
+
+    <!-- SIDEBAR DÉMO INTERACTIVE -->
+    <div class="sidebar-demo">
+      <div class="sd-header">
+        <div class="sd-wordmark">SYNGESCO</div>
+        <div class="sd-subtitle">Lycée de Bacongo · Brazzaville</div>
+      </div>
+      <div class="sd-body">
+        <div class="sd-group">Pédagogie</div>
+        <div class="sd-item active" id="sd-dash" onclick="setActive('sd-dash')">
+          <div class="sd-icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></div>
+          Tableau de bord
+        </div>
+        <div class="sd-item" id="sd-app" onclick="setActive('sd-app')">
+          <div class="sd-icon"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/></svg></div>
+          Apprenants
+          <div class="sd-badge sd-badge-blue">847</div>
+        </div>
+        <div class="sd-item" id="sd-res" onclick="setActive('sd-res')">
+          <div class="sd-icon"><svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
+          Résultats
+        </div>
+        <div class="sd-item" id="sd-abs" onclick="setActive('sd-abs')">
+          <div class="sd-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+          Absences
+          <div class="sd-badge sd-badge-warn">3</div>
+        </div>
+        <div class="sd-item" id="sd-bul" onclick="setActive('sd-bul')">
+          <div class="sd-icon"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div>
+          Bulletins
+        </div>
+
+        <div class="sd-sep"></div>
+        <div class="sd-group">Administration</div>
+        <div class="sd-item" id="sd-ens" onclick="setActive('sd-ens')">
+          <div class="sd-icon"><svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
+          Enseignants
+        </div>
+        <div class="sd-item" id="sd-pai" onclick="setActive('sd-pai')">
+          <div class="sd-icon"><svg viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg></div>
+          Paiements
+        </div>
+        <div class="sd-item" id="sd-emp" onclick="setActive('sd-emp')">
+          <div class="sd-icon"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div>
+          Emplois du temps
+        </div>
+
+        <div class="sd-sep"></div>
+        <div class="sd-group">Système</div>
+        <div class="sd-item" id="sd-par" onclick="setActive('sd-par')">
+          <div class="sd-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-2 2 2 2 0 01-2-2v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg></div>
+          Paramètres
+        </div>
+        <div class="sd-item" id="sd-sync" onclick="setActive('sd-sync')">
+          <div class="sd-icon"><svg viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0114.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0020.49 15"/></svg></div>
+          Synchronisation
+          <div class="sd-badge" style="background:var(--syn-success-main);color:white;font-size:8px;padding:1px 5px">OK</div>
+        </div>
+      </div>
+
+      <!-- User at bottom -->
+      <div class="sd-user">
+        <div class="sd-avatar">DK</div>
+        <div>
+          <div class="sd-user-name">Directeur Kimba</div>
+          <div class="sd-user-role">DirecteurÉcole</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Annotations -->
+    <div style="flex:1">
+      <div class="subsec-title" style="margin-top:0">Anatomie de la sidebar</div>
+      <table class="token-table">
+        <tr><th>Zone</th><th>Hauteur / Padding</th><th>Règle</th></tr>
+        <tr><td style="font-weight:500">Header</td><td class="tok">14px 12px 10px</td><td style="font-size:11px;color:var(--syn-text-tertiary)">Wordmark + contexte établissement</td></tr>
+        <tr><td style="font-weight:500">Group label</td><td class="tok">9px · 0.08em tracking</td><td style="font-size:11px;color:var(--syn-text-tertiary)">Uppercase · --syn-text-placeholder</td></tr>
+        <tr><td style="font-weight:500">Nav item</td><td class="tok">6px 8px · h:auto</td><td style="font-size:11px;color:var(--syn-text-tertiary)">gap:8px (icône + label + badge)</td></tr>
+        <tr><td style="font-weight:500">Icônes</td><td class="tok">14px × 14px SVG</td><td style="font-size:11px;color:var(--syn-text-tertiary)">stroke-width: 1.5 · Lucide Icons</td></tr>
+        <tr><td style="font-weight:500">Badge</td><td class="tok">h:18px · r:99px</td><td style="font-size:11px;color:var(--syn-text-tertiary)">Blue = count · Warn = urgent</td></tr>
+        <tr><td style="font-weight:500">User area</td><td class="tok">10px 12px · border-top</td><td style="font-size:11px;color:var(--syn-text-tertiary)">Avatar 24px + nom + rôle</td></tr>
+        <tr><td style="font-weight:500">Largeur</td><td class="tok">208px fixe</td><td style="font-size:11px;color:var(--syn-text-tertiary)">--syn-layout-sidebar · Non redimensionnable</td></tr>
+      </table>
+
+      <div style="margin-top:14px;padding:12px 14px;background:var(--syn-info-bg);border:0.5px solid var(--syn-info-border);border-radius:var(--syn-radius-sm)">
+        <div style="font-size:12px;font-weight:600;color:var(--syn-info-text);margin-bottom:4px">Effets appliqués</div>
+        <div style="font-size:11px;color:var(--syn-info-text);opacity:0.85;display:flex;flex-direction:column;gap:3px">
+          <div>→ background: rgba(255,255,255,0.72) · backdrop-filter: blur(14px) saturate(1.4)</div>
+          <div>→ Grain opacity: 0.055 × 1.2 = 0.066 via ::after</div>
+          <div>→ border-right: 0.5px solid --syn-border-default</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 2. TOPBAR ═══ -->
+<section id="topbar">
+  <div class="sec-header">
+    <div class="sec-num">2</div>
+    <div>
+      <div class="sec-title">Topbar contextuelle — 3 configurations</div>
+      <div class="sec-desc">52px fixe. Le contenu change selon le contexte (page, module, action). Glassmorphism + grain identiques à la sidebar.</div>
+    </div>
+  </div>
+
+  <!-- Config 1: Dashboard -->
+  <div style="font-size:11px;font-weight:500;color:var(--syn-text-tertiary);letter-spacing:0.05em;text-transform:uppercase;margin-bottom:8px">Configuration 1 — Dashboard</div>
+  <div class="topbar-demo">
+    <div class="tb-left">
+      <div class="breadcrumb">
+        <span class="bc-item">Lycée de Bacongo</span>
+        <span class="bc-sep">›</span>
+        <span class="bc-item current">Tableau de bord</span>
+      </div>
+    </div>
+    <div class="tb-right">
+      <button class="tb-btn tb-btn-icon" title="Notifications">
+        <svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg>
+      </button>
+      <button class="tb-btn tb-btn-icon" title="Synchroniser">
+        <svg viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0114.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0020.49 15"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Config 2: Module page -->
+  <div style="font-size:11px;font-weight:500;color:var(--syn-text-tertiary);letter-spacing:0.05em;text-transform:uppercase;margin:16px 0 8px">Configuration 2 — Page module (Apprenants)</div>
+  <div class="topbar-demo">
+    <div class="tb-left">
+      <div class="breadcrumb">
+        <span class="bc-item">Lycée de Bacongo</span>
+        <span class="bc-sep">›</span>
+        <span class="bc-item current">Apprenants</span>
+      </div>
+      <div class="tb-sep"></div>
+      <div class="tb-sub">847 apprenants · Année 2025–2026</div>
+    </div>
+    <div class="tb-right">
+      <button class="tb-btn tb-btn-ghost" style="display:flex;align-items:center;gap:5px">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        Rechercher
+      </button>
+      <button class="tb-btn tb-btn-ghost" style="display:flex;align-items:center;gap:5px">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+        Filtrer
+      </button>
+      <button class="tb-btn tb-btn-primary" style="display:flex;align-items:center;gap:5px">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        Nouvel apprenant
+      </button>
+    </div>
+  </div>
+
+  <!-- Config 3: Detail page with back -->
+  <div style="font-size:11px;font-weight:500;color:var(--syn-text-tertiary);letter-spacing:0.05em;text-transform:uppercase;margin:16px 0 8px">Configuration 3 — Page détail</div>
+  <div class="topbar-demo">
+    <div class="tb-left">
+      <button class="tb-btn tb-btn-ghost" style="display:flex;align-items:center;gap:5px;margin-right:4px">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="15 18 9 12 15 6"/></svg>
+        Retour
+      </button>
+      <div class="tb-sep"></div>
+      <div class="tb-left" style="flex-direction:column;align-items:flex-start;gap:0;padding-left:8px">
+        <div class="tb-title">Ngoma Jean-Baptiste</div>
+        <div class="tb-sub">Terminale A · Matricule SYN-2025-00847</div>
+      </div>
+    </div>
+    <div class="tb-right">
+      <button class="tb-btn tb-btn-ghost">Modifier</button>
+      <button class="tb-btn tb-btn-ghost" style="display:flex;align-items:center;gap:5px">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <div style="margin-top:12px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px">
+    <div style="background:var(--syn-bg-surface);border:0.5px solid var(--syn-border-default);border-radius:var(--syn-radius-sm);padding:10px 12px;text-align:center">
+      <div style="font-size:10px;color:var(--syn-text-tertiary);margin-bottom:3px">Hauteur</div>
+      <div style="font-size:14px;font-weight:600;color:var(--syn-text-primary);font-family:'Courier New',monospace">52px</div>
+    </div>
+    <div style="background:var(--syn-bg-surface);border:0.5px solid var(--syn-border-default);border-radius:var(--syn-radius-sm);padding:10px 12px;text-align:center">
+      <div style="font-size:10px;color:var(--syn-text-tertiary);margin-bottom:3px">Padding</div>
+      <div style="font-size:14px;font-weight:600;color:var(--syn-text-primary);font-family:'Courier New',monospace">0 16px</div>
+    </div>
+    <div style="background:var(--syn-bg-surface);border:0.5px solid var(--syn-border-default);border-radius:var(--syn-radius-sm);padding:10px 12px;text-align:center">
+      <div style="font-size:10px;color:var(--syn-text-tertiary);margin-bottom:3px">z-index</div>
+      <div style="font-size:14px;font-weight:600;color:var(--syn-text-primary);font-family:'Courier New',monospace">200</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 3. BREADCRUMB ═══ -->
+<section id="breadcrumb">
+  <div class="sec-header">
+    <div class="sec-num">3</div>
+    <div>
+      <div class="sec-title">Breadcrumb — Navigation contextuelle</div>
+      <div class="sec-desc">Chemin de navigation hiérarchique. Toujours dans la topbar gauche. La page courante est non-cliquable.</div>
+    </div>
+  </div>
+
+  <div class="comp-card">
+    <div class="comp-header">Standard — 4 niveaux</div>
+    <div class="comp-body">
+      <div class="breadcrumb">
+        <span class="bc-item">Ministère</span>
+        <span class="bc-sep">›</span>
+        <span class="bc-item">Brazzaville</span>
+        <span class="bc-sep">›</span>
+        <span class="bc-item">Lycée de Bacongo</span>
+        <span class="bc-sep">›</span>
+        <span class="bc-item current">Résultats scolaires</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="comp-card">
+    <div class="comp-header">Troncature — Chemin trop long (5+ niveaux)</div>
+    <div class="comp-body">
+      <div class="breadcrumb">
+        <span class="bc-item">Ministère</span>
+        <span class="bc-sep">›</span>
+        <span class="bc-item" style="cursor:pointer;color:var(--syn-text-accent-mid)">···</span>
+        <span class="bc-sep">›</span>
+        <span class="bc-item">Lycée de Bacongo</span>
+        <span class="bc-sep">›</span>
+        <span class="bc-item">Apprenants</span>
+        <span class="bc-sep">›</span>
+        <span class="bc-item current">Ngoma Jean-Baptiste</span>
+      </div>
+      <div style="margin-top:10px;font-size:11px;color:var(--syn-text-tertiary)">Au-delà de 4 niveaux visibles, les niveaux intermédiaires sont remplacés par "···" cliquable qui affiche un dropdown des niveaux cachés.</div>
+    </div>
+  </div>
+
+  <table class="token-table">
+    <tr><th>Élément</th><th>Style</th><th>Comportement</th></tr>
+    <tr><td style="font-weight:500">Item cliquable</td><td class="tok">--syn-text-tertiary · fs:12</td><td style="font-size:11px;color:var(--syn-text-tertiary)">Hover → --syn-text-accent-mid · cursor:pointer</td></tr>
+    <tr><td style="font-weight:500">Page courante</td><td class="tok">--syn-text-primary · fw:500 · fs:12</td><td style="font-size:11px;color:var(--syn-text-tertiary)">cursor:default · non-interactif</td></tr>
+    <tr><td style="font-weight:500">Séparateur</td><td class="tok">› · --syn-text-placeholder · fs:10</td><td style="font-size:11px;color:var(--syn-text-tertiary)">Character CSS · margin:0 5px</td></tr>
+    <tr><td style="font-weight:500">Gap</td><td class="tok">5px</td><td style="font-size:11px;color:var(--syn-text-tertiary)">Entre items et séparateurs</td></tr>
+  </table>
+</section>
+
+<!-- ═══ 4. ONGLETS ═══ -->
+<section id="onglets">
+  <div class="sec-header">
+    <div class="sec-num">4</div>
+    <div>
+      <div class="sec-title">Onglets — Line &amp; Pills</div>
+      <div class="sec-desc">Deux variantes. Line (bordure basse) pour les vues de données. Pills pour les filtres compacts. Cliquer pour changer l'onglet actif.</div>
+    </div>
+  </div>
+
+  <!-- Onglets LINE -->
+  <div class="comp-card">
+    <div class="comp-header">Variante Line — Standard SYNGESCO</div>
+    <div class="comp-body" style="padding:0">
+      <div class="tabs-wrap">
+        <div class="tabs-list">
+          <div class="tab-item active" onclick="setTab(this,'tc-all')">
+            Tous les apprenants
+            <span class="tab-badge">847</span>
+          </div>
+          <div class="tab-item" onclick="setTab(this,'tc-adm')">
+            Admis
+            <span class="tab-badge">612</span>
+          </div>
+          <div class="tab-item" onclick="setTab(this,'tc-risk')">
+            À risque
+            <span class="tab-badge">47</span>
+          </div>
+          <div class="tab-item" onclick="setTab(this,'tc-abs')">
+            Absents ce mois
+            <span class="tab-badge">24</span>
+          </div>
+          <div class="tab-item" onclick="setTab(this,'tc-red')">Redoublants</div>
+        </div>
+      </div>
+      <div style="padding:16px 20px">
+        <div id="tc-all" class="tab-content active">Affichage de <strong style="color:var(--syn-text-primary)">847 apprenants</strong> — Lycée de Bacongo — Année 2025–2026</div>
+        <div id="tc-adm" class="tab-content">Affichage de <strong style="color:var(--syn-success-text)">612 apprenants admis</strong> avec une moyenne ≥ 10/20 au T2</div>
+        <div id="tc-risk" class="tab-content">Affichage de <strong style="color:var(--syn-error-text)">47 apprenants à risque de décrochage</strong> — Détectés par MODULE 19</div>
+        <div id="tc-abs" class="tab-content">Affichage de <strong style="color:var(--syn-warning-text)">24 apprenants absents</strong> ce mois sans justification</div>
+        <div id="tc-red" class="tab-content">Affichage des apprenants en situation de redoublement — Décision du conseil de classe</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Onglets PILLS -->
+  <div class="comp-card">
+    <div class="comp-header">Variante Pills — Filtres compacts</div>
+    <div class="comp-body">
+      <div class="tabs-pills">
+        <div class="tab-pill active" onclick="setPill(this)">Trimestre 1</div>
+        <div class="tab-pill" onclick="setPill(this)">Trimestre 2</div>
+        <div class="tab-pill" onclick="setPill(this)">Trimestre 3</div>
+        <div class="tab-pill" onclick="setPill(this)">Année complète</div>
+      </div>
+      <div style="margin-top:12px;font-size:11px;color:var(--syn-text-tertiary)">Usage : filtres temporels, changement de vue compacte, comparaison de périodes.</div>
+    </div>
+  </div>
+
+  <table class="token-table">
+    <tr><th>État</th><th>color</th><th>border-bottom</th><th>font-weight</th></tr>
+    <tr><td style="font-weight:500">Default</td><td class="tok">--syn-text-secondary</td><td style="font-family:'Courier New',monospace;font-size:11px;color:var(--syn-text-secondary)">2px solid transparent</td><td style="font-family:'Courier New',monospace;font-size:11px">400</td></tr>
+    <tr><td style="font-weight:500">Hover</td><td class="tok">--syn-text-primary</td><td style="font-family:'Courier New',monospace;font-size:11px;color:var(--syn-text-secondary)">2px solid transparent</td><td style="font-family:'Courier New',monospace;font-size:11px">400</td></tr>
+    <tr><td style="font-weight:500">Active</td><td class="tok">--syn-text-accent</td><td class="tok">--syn-accent · 2px</td><td style="font-family:'Courier New',monospace;font-size:11px">500</td></tr>
+  </table>
+</section>
+
+<!-- ═══ 5. PAGINATION ═══ -->
+<section id="pagination">
+  <div class="sec-header">
+    <div class="sec-num">5</div>
+    <div>
+      <div class="sec-title">Pagination — Navigation de données</div>
+      <div class="sec-desc">Boutons de page avec indicateur actif grain. Navigation précédent/suivant. Sélecteur d'items par page.</div>
+    </div>
+  </div>
+
+  <div class="comp-card">
+    <div class="comp-header">Pagination complète — interactive</div>
+    <div class="comp-body" style="display:flex;flex-direction:column;gap:16px">
+
+      <!-- Full pagination -->
+      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px">
+        <div class="pagination" id="paginationA">
+          <button class="page-btn" id="pa-prev" onclick="changePage('A',-1)" title="Précédent">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="15 18 9 12 15 6"/></svg>
+          </button>
+          <button class="page-btn" data-p="1" onclick="gotoPage('A',1)">1</button>
+          <button class="page-btn" data-p="2" onclick="gotoPage('A',2)">2</button>
+          <button class="page-btn active" data-p="3" onclick="gotoPage('A',3)">3</button>
+          <button class="page-btn" data-p="4" onclick="gotoPage('A',4)">4</button>
+          <button class="page-btn" data-p="5" onclick="gotoPage('A',5)">5</button>
+          <div class="page-ellipsis">···</div>
+          <button class="page-btn" data-p="34" onclick="gotoPage('A',34)">34</button>
+          <button class="page-btn" id="pa-next" onclick="changePage('A',1)" title="Suivant">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="9 18 15 12 9 6"/></svg>
+          </button>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px">
+          <span class="pagination-info" id="pa-info">Page 3 sur 34 · 847 apprenants</span>
+          <select class="page-select" onchange="updatePerPage(this.value)">
+            <option value="25" selected>25 / page</option>
+            <option value="50">50 / page</option>
+            <option value="100">100 / page</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Compact pagination -->
+      <div style="display:flex;align-items:center;gap:10px;padding-top:12px;border-top:0.5px solid var(--syn-border-subtle)">
+        <span style="font-size:11px;color:var(--syn-text-tertiary)">Variante compacte :</span>
+        <div class="pagination">
+          <button class="page-btn disabled" title="Précédent">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="15 18 9 12 15 6"/></svg>
+          </button>
+          <span style="font-size:12px;color:var(--syn-text-secondary);padding:0 8px">1 / 34</span>
+          <button class="page-btn" title="Suivant">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="9 18 15 12 9 6"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <table class="token-table">
+    <tr><th>État</th><th>background</th><th>border</th><th>color</th></tr>
+    <tr><td style="font-weight:500">Default</td><td class="tok">--syn-bg-surface</td><td class="tok">--syn-border-default</td><td class="tok">--syn-text-secondary</td></tr>
+    <tr><td style="font-weight:500">Hover</td><td class="tok">--syn-bg-sunken</td><td class="tok">--syn-border-strong</td><td class="tok">--syn-text-primary</td></tr>
+    <tr><td style="font-weight:500">Active</td><td class="tok">--syn-accent</td><td class="tok">--syn-accent</td><td style="font-family:'Courier New',monospace;font-size:11px">white + grain 0.17</td></tr>
+    <tr><td style="font-weight:500">Disabled</td><td class="tok">--syn-bg-surface</td><td class="tok">--syn-border-default</td><td style="font-family:'Courier New',monospace;font-size:11px">opacity: 0.4</td></tr>
+  </table>
+</section>
+
+<!-- ═══ 6. DROPDOWN ═══ -->
+<section id="dropdown">
+  <div class="sec-header">
+    <div class="sec-num">6</div>
+    <div>
+      <div class="sec-title">Menus contextuels &amp; Dropdowns</div>
+      <div class="sec-desc">Glassmorphism + grain. Sections séparées par des séparateurs. Items danger en rouge.</div>
+    </div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px">
+
+    <!-- Menu actions apprenant -->
+    <div>
+      <div style="font-size:11px;font-weight:500;color:var(--syn-text-tertiary);letter-spacing:0.05em;text-transform:uppercase;margin-bottom:8px">Actions apprenant</div>
+      <div class="dropdown-menu">
+        <div class="dd-label">Actions</div>
+        <div class="dd-item">
+          <div class="dd-icon"><svg viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></div>
+          Modifier le dossier
+          <span class="dd-shortcut">⌘E</span>
+        </div>
+        <div class="dd-item">
+          <div class="dd-icon"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div>
+          Voir le bulletin
+        </div>
+        <div class="dd-item">
+          <div class="dd-icon"><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></div>
+          Exporter le dossier
+        </div>
+        <div class="dd-sep"></div>
+        <div class="dd-label">Avancé</div>
+        <div class="dd-item">
+          <div class="dd-icon"><svg viewBox="0 0 24 24"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg></div>
+          Valider le passage
+        </div>
+        <div class="dd-item disabled">
+          <div class="dd-icon"><svg viewBox="0 0 24 24"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 014-4h14"/></svg></div>
+          Transférer (désactivé)
+        </div>
+        <div class="dd-sep"></div>
+        <div class="dd-item danger">
+          <div class="dd-icon"><svg viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/></svg></div>
+          Archiver le dossier
+        </div>
+      </div>
+    </div>
+
+    <!-- Menu exportation -->
+    <div>
+      <div style="font-size:11px;font-weight:500;color:var(--syn-text-tertiary);letter-spacing:0.05em;text-transform:uppercase;margin-bottom:8px">Exportation</div>
+      <div class="dropdown-menu">
+        <div class="dd-label">Format</div>
+        <div class="dd-item">
+          <div class="dd-icon"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></div>
+          Exporter en PDF
+        </div>
+        <div class="dd-item">
+          <div class="dd-icon"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div>
+          Exporter en CSV
+        </div>
+        <div class="dd-item">
+          <div class="dd-icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/><line x1="9" y1="3" x2="9" y2="21"/><line x1="15" y1="3" x2="15" y2="21"/></svg></div>
+          Exporter en Excel
+        </div>
+        <div class="dd-sep"></div>
+        <div class="dd-item">
+          <div class="dd-icon"><svg viewBox="0 0 24 24"><path d="M4 12v8a2 2 0 002 2h12a2 2 0 002-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg></div>
+          Partager le lien
+        </div>
+      </div>
+    </div>
+
+    <!-- Menu profil user -->
+    <div>
+      <div style="font-size:11px;font-weight:500;color:var(--syn-text-tertiary);letter-spacing:0.05em;text-transform:uppercase;margin-bottom:8px">Menu utilisateur</div>
+      <div class="dropdown-menu">
+        <div style="padding:10px 10px 6px;position:relative;z-index:1;border-bottom:0.5px solid var(--syn-border-subtle);margin-bottom:4px">
+          <div style="font-size:12px;font-weight:600;color:var(--syn-text-primary)">Directeur Kimba</div>
+          <div style="font-size:11px;color:var(--syn-text-tertiary)">Lycée de Bacongo</div>
+        </div>
+        <div class="dd-item">
+          <div class="dd-icon"><svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
+          Mon profil
+        </div>
+        <div class="dd-item">
+          <div class="dd-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09"/></svg></div>
+          Paramètres
+        </div>
+        <div class="dd-sep"></div>
+        <div class="dd-item danger">
+          <div class="dd-icon"><svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg></div>
+          Se déconnecter
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div style="margin-top:12px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px">
+    <div style="background:var(--syn-bg-surface);border:0.5px solid var(--syn-border-default);border-radius:var(--syn-radius-sm);padding:10px 12px;text-align:center">
+      <div style="font-size:10px;color:var(--syn-text-tertiary);margin-bottom:3px">Position</div>
+      <div style="font-size:12px;font-weight:500;color:var(--syn-text-primary)">top: 100% + 6px</div>
+    </div>
+    <div style="background:var(--syn-bg-surface);border:0.5px solid var(--syn-border-default);border-radius:var(--syn-radius-sm);padding:10px 12px;text-align:center">
+      <div style="font-size:10px;color:var(--syn-text-tertiary);margin-bottom:3px">Largeur min</div>
+      <div style="font-size:12px;font-weight:500;color:var(--syn-text-primary)">196px</div>
+    </div>
+    <div style="background:var(--syn-bg-surface);border:0.5px solid var(--syn-border-default);border-radius:var(--syn-radius-sm);padding:10px 12px;text-align:center">
+      <div style="font-size:10px;color:var(--syn-text-tertiary);margin-bottom:3px">z-index</div>
+      <div style="font-size:12px;font-weight:500;color:var(--syn-text-primary)">50</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 7. TOKENS ═══ -->
+<section id="tokens">
+  <div class="sec-header">
+    <div class="sec-num">7</div>
+    <div>
+      <div class="sec-title">Tokens de navigation</div>
+      <div class="sec-desc">Toutes les valeurs clés des composants de navigation, dans un seul tableau de référence.</div>
+    </div>
+  </div>
+
+  <table class="token-table">
+    <tr><th>Composant</th><th>Token / Valeur</th><th>Description</th></tr>
+    <tr><td style="font-weight:500">Sidebar width</td><td><span class="tok" onclick="copyTok('--syn-layout-sidebar')">--syn-layout-sidebar</span></td><td style="font-size:11px;color:var(--syn-text-tertiary)">208px — fixe, non redimensionnable</td></tr>
+    <tr><td style="font-weight:500">Topbar height</td><td><span class="tok" onclick="copyTok('--syn-layout-topbar')">--syn-layout-topbar</span></td><td style="font-size:11px;color:var(--syn-text-tertiary)">52px — fixe</td></tr>
+    <tr><td style="font-weight:500">Nav item padding</td><td><span class="tok" onclick="copyTok('--syn-nav-py')">6px 8px</span></td><td style="font-size:11px;color:var(--syn-text-tertiary)">py:6 / px:8 / gap:8</td></tr>
+    <tr><td style="font-weight:500">Nav item active bg</td><td><span class="tok" onclick="copyTok('--syn-accent-subtle')">--syn-accent-subtle</span></td><td style="font-size:11px;color:var(--syn-text-tertiary)">+ color: --syn-accent + fw:500</td></tr>
+    <tr><td style="font-weight:500">Tab indicator</td><td><span class="tok" onclick="copyTok('--syn-accent')">2px solid --syn-accent</span></td><td style="font-size:11px;color:var(--syn-text-tertiary)">border-bottom sur l'item actif</td></tr>
+    <tr><td style="font-weight:500">Tab padding</td><td style="font-family:'Courier New',monospace;font-size:11px;color:var(--syn-text-secondary)">10px 16px 11px</td><td style="font-size:11px;color:var(--syn-text-tertiary)">py-top:10 / py-bottom:11 pour aligner la bordure</td></tr>
+    <tr><td style="font-weight:500">Pagination btn size</td><td style="font-family:'Courier New',monospace;font-size:11px;color:var(--syn-text-secondary)">32px × 32px</td><td style="font-size:11px;color:var(--syn-text-tertiary)">min-width:32 / height:32</td></tr>
+    <tr><td style="font-weight:500">Dropdown z-index</td><td style="font-family:'Courier New',monospace;font-size:11px;color:var(--syn-text-secondary)">50</td><td style="font-size:11px;color:var(--syn-text-tertiary)">En dessous du topbar (z:200)</td></tr>
+    <tr><td style="font-weight:500">Breadcrumb sep</td><td style="font-family:'Courier New',monospace;font-size:11px;color:var(--syn-text-secondary)">›</td><td style="font-size:11px;color:var(--syn-text-tertiary)">Caractère CSS · color: --syn-text-placeholder</td></tr>
+  </table>
+</section>
+
+<!-- ═══ 8. RÈGLES ═══ -->
+<section id="regles">
+  <div class="sec-header">
+    <div class="sec-num">8</div>
+    <div>
+      <div class="sec-title">Règles de navigation</div>
+      <div class="sec-desc">Ces règles garantissent la cohérence de toute la navigation SYNGESCO.</div>
+    </div>
+  </div>
+
+  <div style="margin-bottom:20px">
+    <div class="subsec-title">Interdictions</div>
+    <div class="rule-block forbidden"><div><div class="rule-title">Jamais de topbar sans glassmorphism</div><div class="rule-detail">La topbar est toujours en verre poli. Une topbar opaque brise la cohérence visuelle SYNGESCO.</div></div></div>
+    <div class="rule-block forbidden"><div><div class="rule-title">Jamais de sidebar redimensionnable</div><div class="rule-detail">La sidebar est strictement fixe à 208px. Pas de resize handle, pas de collapse/expand. Sur mobile uniquement, elle devient un drawer (hors scope desktop).</div></div></div>
+    <div class="rule-block forbidden"><div><div class="rule-title">Jamais de tabs avec fond de couleur sur l'item actif (variante Line)</div><div class="rule-detail">L'indicateur actif est uniquement une bordure basse de 2px. Pas de background coloré sur les tabs en variante Line.</div></div></div>
+    <div class="rule-block forbidden"><div><div class="rule-title">Jamais de breadcrumb sans page courante non-cliquable</div><div class="rule-detail">Le dernier item du breadcrumb est toujours la page courante — non interactif, font-weight:500, --syn-text-primary.</div></div></div>
+    <div class="rule-block forbidden"><div><div class="rule-title">Les menus dropdown utilisent une surface opaque (pas de glassmorphism)</div><div class="rule-detail">Seuls la sidebar, la topbar, les cartes et les toasts utilisent le verre poli. Les dropdowns, menus contextuels, inputs, boutons et badges restent sur surface opaque pour garantir la lisibilité en toutes circonstances.</div></div></div>
+  </div>
+
+  <div>
+    <div class="subsec-title">Obligations</div>
+    <div class="rule-block required"><div><div class="rule-title">Sidebar : glassmorphism + grain obligatoires</div><div class="rule-detail">background: rgba(255,255,255,0.72) · backdrop-filter: blur(14px) saturate(1.4) · grain ::after opacity: 0.066 · border-right: 0.5px.</div></div></div>
+    <div class="rule-block required"><div><div class="rule-title">Item actif sidebar : --syn-accent-subtle + --syn-accent + fw:500</div><div class="rule-detail">Ces trois propriétés ensemble définissent l'état actif. Ne jamais en appliquer deux sur trois seulement.</div></div></div>
+    <div class="rule-block required"><div><div class="rule-title">Icônes de navigation : SVG Lucide 14px × 14px, stroke-width: 1.5</div><div class="rule-detail">Toujours des SVG, jamais d'émojis, jamais d'icônes ASCII. Taille 14px dans la sidebar, 16px dans la topbar.</div></div></div>
+    <div class="rule-block required"><div><div class="rule-title">Pagination : bouton actif avec grain 0.17</div><div class="rule-detail">Le bouton de page active porte le grain SYNGESCO identique aux boutons primaires. C'est la signature sur tous les éléments interactifs primaires.</div></div></div>
+    <div class="rule-block warning"><div><div class="rule-title">Dropdown : toujours fermé via click hors du menu ou via Echap</div><div class="rule-detail">Ne jamais laisser un dropdown ouvert sans mécanisme de fermeture. L'utilisateur doit pouvoir en sortir facilement.</div></div></div>
+  </div>
+</section>
+
+</main>
+</div>
+
+<div class="copy-feedback" id="copy-feedback">Copié</div>
+
+<script>
+function toggleTheme(){const h=document.documentElement;const d=h.getAttribute('data-theme')==='dark';h.setAttribute('data-theme',d?'light':'dark');document.getElementById('lbl').textContent=d?'Clair':'Sombre'}
+function goTo(id){document.getElementById(id)?.scrollIntoView({behavior:'smooth'})}
+function copyTok(tok){navigator.clipboard.writeText(tok).catch(()=>{});const f=document.getElementById('copy-feedback');f.textContent='var('+tok+') copié';f.classList.add('show');setTimeout(()=>f.classList.remove('show'),1600)}
+
+// Sidebar interactive
+const SD_ITEMS=['sd-dash','sd-app','sd-res','sd-abs','sd-bul','sd-ens','sd-pai','sd-emp','sd-par','sd-sync'];
+function setActive(id){SD_ITEMS.forEach(i=>{const el=document.getElementById(i);if(el)el.classList.toggle('active',i===id)})}
+
+// Tabs line
+function setTab(el,contentId){
+  el.parentElement.querySelectorAll('.tab-item').forEach(t=>t.classList.remove('active'));
+  el.classList.add('active');
+  document.querySelectorAll('.tab-content').forEach(c=>{c.classList.remove('active')});
+  const c=document.getElementById(contentId);if(c)c.classList.add('active');
+}
+
+// Tabs pills
+function setPill(el){
+  el.parentElement.querySelectorAll('.tab-pill').forEach(p=>p.classList.remove('active'));
+  el.classList.add('active');
+}
+
+// Pagination
+let currentPage=3;
+const totalPages=34;
+function gotoPage(prefix,page){
+  currentPage=page;
+  updatePagination();
+}
+function changePage(prefix,dir){
+  currentPage=Math.max(1,Math.min(totalPages,currentPage+dir));
+  updatePagination();
+}
+function updatePagination(){
+  const btns=document.querySelectorAll('[data-p]');
+  btns.forEach(b=>{b.classList.toggle('active',parseInt(b.getAttribute('data-p'))===currentPage)});
+  const infoEl=document.getElementById('pa-info');
+  const perPage=parseInt(document.querySelector('.page-select').value)||25;
+  if(infoEl)infoEl.textContent=`Page ${currentPage} sur ${totalPages} · ${perPage} apprenants affichés`;
+  const prev=document.getElementById('pa-prev');const next=document.getElementById('pa-next');
+  if(prev)prev.classList.toggle('disabled',currentPage<=1);
+  if(next)next.classList.toggle('disabled',currentPage>=totalPages);
+}
+function updatePerPage(val){
+  const infoEl=document.getElementById('pa-info');
+  if(infoEl)infoEl.textContent=`Page ${currentPage} sur ${totalPages} · ${val} apprenants affichés`;
+}
+
+// Scrollspy
+const obs=new IntersectionObserver((e)=>{e.forEach(en=>{if(en.isIntersecting){document.querySelectorAll('.sb-item').forEach(i=>i.classList.remove('active'));const map={sidebar:'sidebar',topbar:'topbar',breadcrumb:'breadcrumb',onglets:'onglets',pagination:'pagination',dropdown:'dropdown',tokens:'tokens',regles:'regles'};const k=map[en.target.id];if(k)document.querySelector(`.sb-item[onclick*="${k}"]`)?.classList.add('active')}})},{threshold:0.2,rootMargin:'-52px 0px 0px 0px'});
+document.querySelectorAll('section[id]').forEach(s=>obs.observe(s));
+</script>
+</body>
+</html>

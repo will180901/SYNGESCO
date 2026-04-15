@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+
+<html class="light" lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SYNGESCO - Liste des enseignants (C11)</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                "on-background": "#131d24",
+                "surface-tint": "#1660a5",
+                "primary-fixed-dim": "#a2c9ff",
+                "on-primary-fixed-variant": "#004882",
+                "surface-dim": "#d1dbe6",
+                "error": "#ba1a1a",
+                "surface-container-lowest": "#ffffff",
+                "secondary-container": "#cadeff",
+                "on-surface-variant": "#414751",
+                "outline": "#727782",
+                "on-secondary-container": "#4e627e",
+                "tertiary-fixed-dim": "#f9bc4b",
+                "surface-container-low": "#ecf5ff",
+                "on-error-container": "#93000a",
+                "surface-container-highest": "#dae4ef",
+                "on-tertiary-fixed-variant": "#5f4100",
+                "on-tertiary-fixed": "#271900",
+                "on-primary-container": "#fdfcff",
+                "primary-container": "#3777bd",
+                "on-surface": "#131d24",
+                "secondary": "#4b607c",
+                "secondary-fixed-dim": "#b3c8e8",
+                "outline-variant": "#c1c7d2",
+                "secondary-fixed": "#d3e4ff",
+                "background": "#f6f9ff",
+                "on-tertiary": "#ffffff",
+                "surface-container-high": "#dfe9f4",
+                "on-secondary-fixed-variant": "#344863",
+                "on-secondary": "#ffffff",
+                "on-primary-fixed": "#001c38",
+                "tertiary-container": "#9a6c00",
+                "error-container": "#ffdad6",
+                "inverse-on-surface": "#e8f2fd",
+                "primary-fixed": "#d3e4ff",
+                "primary": "#115ea2",
+                "inverse-surface": "#28313a",
+                "tertiary-fixed": "#ffdeaa",
+                "on-primary": "#ffffff",
+                "surface": "#f6f9ff",
+                "surface-variant": "#dae4ef",
+                "tertiary": "#7a5500",
+                "surface-container": "#e5effa",
+                "surface-bright": "#f6f9ff",
+                "on-tertiary-container": "#fffbff",
+                "on-error": "#ffffff",
+                "on-secondary-fixed": "#041c35",
+                "inverse-primary": "#a2c9ff"
+            },
+            "borderRadius": {
+                "DEFAULT": "0.125rem",
+                "lg": "0.25rem",
+                "xl": "0.5rem",
+                "full": "0.75rem"
+            },
+            "fontFamily": {
+                "headline": ["Plus Jakarta Sans"],
+                "body": ["Plus Jakarta Sans"],
+                "label": ["Plus Jakarta Sans"]
+            }
+          },
+        },
+      }
+    </script>
+<style>body {
+    font-family: "Plus Jakarta Sans", sans-serif;
+    background-color: #f6f9ff;
+    color: #131d24;
+    margin: 0
+    }
+.grainy-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 100;
+    opacity: 0.03;
+    background-image: url(https://lh3.googleusercontent.com/aida-public/AB6AXuDaZmib0TEjpjFpNoI7hTdsCdKg3IJweyXjzuvHRwDMmYGc4zOEqCh8GXvbxmLqXuM1dBQ8t-l_O6iBZTrskEARCtIgPy8vwQVXTGnymMdrKboGp_wpAWQfzWnTLzHRtOFOckXNlxuV8w6DtnBAQyJhmUodyOAk_LVzaNGVeD8jNXAzxbx0LpQ9byPSFRA9cZlSH4umMjr4QSKZCCxD2d6vlt5U64K6Wwy2i33C3J5bwtFlWcvlGrjupeyqPXMlUBo-dDe3zv7z_YSB)
+    }
+.hairline-border {
+    border: 0.5px solid #c1c7d2
+    }
+.glass-nav {
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px)
+    }
+.material-symbols-outlined {
+    font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24
+    }
+tr:hover {
+    background-color: #ecf5ff;
+    transition: background-color 0.2s ease
+    }</style>
+</head>
+<body class="flex min-h-screen">
+<div class="grainy-overlay"></div>
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 h-full w-[208px] z-[60] bg-white/70 backdrop-blur-xl border-r border-blue-100/30 flex flex-col py-6 px-4 gap-y-2">
+<div class="mb-8 px-2">
+<h1 class="text-xl font-bold text-blue-900 tracking-tighter uppercase">SYNGESCO</h1>
+<p class="text-[10px] font-medium text-slate-500 uppercase tracking-widest mt-1">Portail Institutionnel</p>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-3 px-3 py-2 text-slate-500 hover:text-blue-600 hover:bg-blue-50/40 rounded-lg transition-all group" href="#">
+<span class="material-symbols-outlined text-[20px]">dashboard</span>
+<span class="text-sm font-medium">Tableau de bord</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-blue-700 border-r-2 border-blue-700 font-semibold bg-blue-50/40 rounded-lg translate-x-1 transition-transform" href="#">
+<span class="material-symbols-outlined text-[20px]">groups</span>
+<span class="text-sm font-medium">Personnel</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-500 hover:text-blue-600 hover:bg-blue-50/40 rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined text-[20px]">account_balance_wallet</span>
+<span class="text-sm font-medium">Finances</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-500 hover:text-blue-600 hover:bg-blue-50/40 rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined text-[20px]">account_balance</span>
+<span class="text-sm font-medium">Patrimoine</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-500 hover:text-blue-600 hover:bg-blue-50/40 rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined text-[20px]">description</span>
+<span class="text-sm font-medium">Documents</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-500 hover:text-blue-600 hover:bg-blue-50/40 rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined text-[20px]">inventory_2</span>
+<span class="text-sm font-medium">Archives</span>
+</a>
+</nav>
+<div class="mt-auto space-y-4">
+<button class="w-full py-2.5 px-4 bg-primary text-white text-xs font-semibold rounded shadow-sm hover:opacity-90 active:scale-[0.98] transition-all">
+                Nouveau Dossier
+            </button>
+<div class="pt-4 border-t border-blue-100/30">
+<a class="flex items-center gap-3 px-3 py-2 text-slate-500 hover:text-error transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]">logout</span>
+<span class="text-sm font-medium">Déconnexion</span>
+</a>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="ml-[208px] w-[calc(100%-208px)] flex flex-col min-h-screen">
+<!-- TopNavBar -->
+<header class="fixed top-0 right-0 h-[52px] w-[calc(100%-208px)] z-50 bg-white/80 backdrop-blur-md border-b border-blue-100/20 flex justify-between items-center px-6">
+<div class="flex items-center gap-4">
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-lg">search</span>
+<input class="bg-surface-container-low border-none rounded-full py-1.5 pl-10 pr-4 text-xs w-64 focus:ring-1 focus:ring-primary/30 transition-all outline-none" placeholder="Rechercher un enseignant..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<button class="p-2 text-slate-500 hover:bg-blue-50/50 rounded-full transition-colors relative">
+<span class="material-symbols-outlined text-[20px]">notifications</span>
+<span class="absolute top-2 right-2 w-1.5 h-1.5 bg-error rounded-full"></span>
+</button>
+<button class="p-2 text-slate-500 hover:bg-blue-50/50 rounded-full transition-colors">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+</button>
+<button class="p-2 text-slate-500 hover:bg-blue-50/50 rounded-full transition-colors">
+<span class="material-symbols-outlined text-[20px]">help</span>
+</button>
+<div class="h-6 w-[1px] bg-slate-200 mx-1"></div>
+<div class="flex items-center gap-2 pl-2">
+<img class="h-8 w-8 rounded-full object-cover border border-blue-100" data-alt="portrait of a professional male administrator in a light blue shirt looking confident" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAc9T3kFtmuMHK1rnStQlbHkaNICdKjJdFNSxoxF49YVPavqpevP4M52N8tEXndWLCW5c9NOLALAyFPEbTGAr-GlFHAz5zVUMR7ptqut-2CTqZ9OPzutUbyAWkqHqEuXp7aodm6xQ20D1sW0NSOVyovXafrxy9X75VjrxsjF_wep5aMbP-tZUPexAJs-aG99fwOHH5nlYCbQ_fzcM7bGTwqt8FeQ9pzg9dkG2q2BgcF0n1-uk8NxvdPrcxPLw4aRQAuzCDJEXobT6K_"/>
+<div class="hidden xl:block">
+<p class="text-xs font-bold text-blue-900 leading-none">M. Makosso</p>
+<p class="text-[10px] text-slate-500">Administrateur</p>
+</div>
+</div>
+</div>
+</header>
+<!-- Page Content -->
+<div class="mt-[52px] p-8 flex-1">
+<!-- Hero Header Section -->
+<section class="mb-8 flex justify-between items-end">
+<div>
+<h2 class="text-3xl font-extrabold text-blue-900 tracking-tight flex items-center gap-3">
+                        Enseignants
+                        <span class="bg-blue-100 text-blue-700 text-xs font-bold px-2 py-1 rounded tracking-normal">142 TOTAL</span>
+</h2>
+<p class="text-slate-500 text-sm mt-1">Gestion du corps professoral et des charges académiques.</p>
+</div>
+<button class="bg-primary text-white flex items-center gap-2 px-5 py-2.5 rounded shadow-sm hover:opacity-90 active:scale-[0.99] transition-all text-sm font-semibold">
+<span class="material-symbols-outlined text-[18px]">person_add</span>
+                    Ajouter un enseignant
+                </button>
+</section>
+<!-- Filters Section -->
+<section class="bg-white hairline-border rounded-xl p-4 mb-6 flex flex-wrap gap-4 items-center">
+<div class="flex-1 min-w-[240px]">
+<label class="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1 block">Filtrer par matière</label>
+<select class="w-full bg-surface-container-low border-none text-sm rounded py-2 px-3 focus:ring-1 focus:ring-primary/20">
+<option>Toutes les matières</option>
+<option>Mathématiques</option>
+<option>Physique-Chimie</option>
+<option>Français</option>
+<option>Histoire-Géo</option>
+</select>
+</div>
+<div class="flex-1 min-w-[240px]">
+<label class="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1 block">Statut Administratif</label>
+<div class="flex gap-2">
+<button class="bg-blue-700 text-white text-xs font-semibold px-4 py-2 rounded">Tous</button>
+<button class="bg-surface-container-low text-slate-600 text-xs font-semibold px-4 py-2 rounded hover:bg-surface-container-high transition-colors">Titulaire</button>
+<button class="bg-surface-container-low text-slate-600 text-xs font-semibold px-4 py-2 rounded hover:bg-surface-container-high transition-colors">Vacataire</button>
+<button class="bg-surface-container-low text-slate-600 text-xs font-semibold px-4 py-2 rounded hover:bg-surface-container-high transition-colors">Stagiaire</button>
+</div>
+</div>
+<div class="ml-auto">
+<button class="text-slate-500 flex items-center gap-2 text-xs font-semibold px-4 py-2 border-0.5 border-outline-variant rounded hover:bg-slate-50 transition-colors">
+<span class="material-symbols-outlined text-[18px]">filter_list</span>
+                        Filtres avancés
+                    </button>
+</div>
+</section>
+<!-- Teachers Table -->
+<div class="bg-white hairline-border rounded-xl overflow-hidden shadow-sm">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low border-b border-blue-100/20">
+<th class="py-4 px-6 text-[10px] font-bold text-slate-400 uppercase tracking-widest">Matricule</th>
+<th class="py-4 px-6 text-[10px] font-bold text-slate-400 uppercase tracking-widest">Nom &amp; Prénom</th>
+<th class="py-4 px-6 text-[10px] font-bold text-slate-400 uppercase tracking-widest">Statut</th>
+<th class="py-4 px-6 text-[10px] font-bold text-slate-400 uppercase tracking-widest">Matières</th>
+<th class="py-4 px-6 text-[10px] font-bold text-slate-400 uppercase tracking-widest">Charge</th>
+<th class="py-4 px-6 text-[10px] font-bold text-slate-400 uppercase tracking-widest text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-blue-50/50">
+<!-- Row 1 -->
+<tr>
+<td class="py-4 px-6 text-sm font-mono text-slate-600">ENS-2024-001</td>
+<td class="py-4 px-6">
+<div class="flex items-center gap-3">
+<div class="h-8 w-8 rounded-full bg-blue-100 flex items-center justify-center text-blue-700 font-bold text-xs">BN</div>
+<span class="text-sm font-semibold text-blue-900">BOUKONO Nicaise</span>
+</div>
+</td>
+<td class="py-4 px-6">
+<span class="bg-green-100 text-green-700 text-[10px] font-bold px-2 py-0.5 rounded uppercase">Titulaire</span>
+</td>
+<td class="py-4 px-6">
+<div class="flex gap-1.5 flex-wrap">
+<span class="bg-slate-100 text-slate-600 text-[10px] font-medium px-2 py-0.5 rounded">Mathématiques</span>
+<span class="bg-slate-100 text-slate-600 text-[10px] font-medium px-2 py-0.5 rounded">Informatique</span>
+</div>
+</td>
+<td class="py-4 px-6">
+<div class="flex items-center gap-2">
+<span class="text-sm font-medium text-slate-700">16h/sem</span>
+</div>
+</td>
+<td class="py-4 px-6 text-right">
+<div class="flex justify-end gap-1">
+<button class="p-1.5 text-slate-400 hover:text-blue-600 transition-colors"><span class="material-symbols-outlined text-[20px]">visibility</span></button>
+<button class="p-1.5 text-slate-400 hover:text-blue-600 transition-colors"><span class="material-symbols-outlined text-[20px]">edit</span></button>
+<button class="p-1.5 text-slate-400 hover:text-blue-600 transition-colors"><span class="material-symbols-outlined text-[20px]">how_to_reg</span></button>
+</div>
+</td>
+</tr>
+<!-- Row 2 - Surcharge -->
+<tr>
+<td class="py-4 px-6 text-sm font-mono text-slate-600">ENS-2024-042</td>
+<td class="py-4 px-6">
+<div class="flex items-center gap-3">
+<div class="h-8 w-8 rounded-full bg-blue-100 flex items-center justify-center text-blue-700 font-bold text-xs">ML</div>
+<span class="text-sm font-semibold text-blue-900">MAMPASSI Léopold</span>
+</div>
+</td>
+<td class="py-4 px-6">
+<span class="bg-blue-100 text-blue-700 text-[10px] font-bold px-2 py-0.5 rounded uppercase">Vacataire</span>
+</td>
+<td class="py-4 px-6">
+<div class="flex gap-1.5 flex-wrap">
+<span class="bg-slate-100 text-slate-600 text-[10px] font-medium px-2 py-0.5 rounded">Physique-Chimie</span>
+</div>
+</td>
+<td class="py-4 px-6">
+<div class="flex items-center gap-2">
+<span class="text-sm font-bold text-error">22h/sem</span>
+<span class="bg-error text-white text-[8px] font-black px-1.5 py-0.5 rounded uppercase tracking-tighter">Surcharge</span>
+</div>
+</td>
+<td class="py-4 px-6 text-right">
+<div class="flex justify-end gap-1">
+<button class="p-1.5 text-slate-400 hover:text-blue-600 transition-colors"><span class="material-symbols-outlined text-[20px]">visibility</span></button>
+<button class="p-1.5 text-slate-400 hover:text-blue-600 transition-colors"><span class="material-symbols-outlined text-[20px]">edit</span></button>
+<button class="p-1.5 text-slate-400 hover:text-blue-600 transition-colors"><span class="material-symbols-outlined text-[20px]">how_to_reg</span></button>
+</div>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr>
+<td class="py-4 px-6 text-sm font-mono text-slate-600">ENS-2024-089</td>
+<td class="py-4 px-6">
+<div class="flex items-center gap-3">
+<div class="h-8 w-8 rounded-full bg-blue-100 flex items-center justify-center text-blue-700 font-bold text-xs">GO</div>
+<span class="text-sm font-semibold text-blue-900">GOMA Odette</span>
+</div>
+</td>
+<td class="py-4 px-6">
+<span class="bg-green-100 text-green-700 text-[10px] font-bold px-2 py-0.5 rounded uppercase">Titulaire</span>
+</td>
+<td class="py-4 px-6">
+<div class="flex gap-1.5 flex-wrap">
+<span class="bg-slate-100 text-slate-600 text-[10px] font-medium px-2 py-0.5 rounded">Français</span>
+<span class="bg-slate-100 text-slate-600 text-[10px] font-medium px-2 py-0.5 rounded">Latin</span>
+</div>
+</td>
+<td class="py-4 px-6">
+<div class="flex items-center gap-2">
+<span class="text-sm font-medium text-slate-700">18h/sem</span>
+</div>
+</td>
+<td class="py-4 px-6 text-right">
+<div class="flex justify-end gap-1">
+<button class="p-1.5 text-slate-400 hover:text-blue-600 transition-colors"><span class="material-symbols-outlined text-[20px]">visibility</span></button>
+<button class="p-1.5 text-slate-400 hover:text-blue-600 transition-colors"><span class="material-symbols-outlined text-[20px]">edit</span></button>
+<button class="p-1.5 text-slate-400 hover:text-blue-600 transition-colors"><span class="material-symbols-outlined text-[20px]">how_to_reg</span></button>
+</div>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr>
+<td class="py-4 px-6 text-sm font-mono text-slate-600">ENS-2024-112</td>
+<td class="py-4 px-6">
+<div class="flex items-center gap-3">
+<div class="h-8 w-8 rounded-full bg-blue-100 flex items-center justify-center text-blue-700 font-bold text-xs">KK</div>
+<span class="text-sm font-semibold text-blue-900">KOUNKOU Kevin</span>
+</div>
+</td>
+<td class="py-4 px-6">
+<span class="bg-yellow-100 text-yellow-700 text-[10px] font-bold px-2 py-0.5 rounded uppercase">Stagiaire</span>
+</td>
+<td class="py-4 px-6">
+<div class="flex gap-1.5 flex-wrap">
+<span class="bg-slate-100 text-slate-600 text-[10px] font-medium px-2 py-0.5 rounded">SVT</span>
+</div>
+</td>
+<td class="py-4 px-6">
+<div class="flex items-center gap-2">
+<span class="text-sm font-medium text-slate-700">12h/sem</span>
+</div>
+</td>
+<td class="py-4 px-6 text-right">
+<div class="flex justify-end gap-1">
+<button class="p-1.5 text-slate-400 hover:text-blue-600 transition-colors"><span class="material-symbols-outlined text-[20px]">visibility</span></button>
+<button class="p-1.5 text-slate-400 hover:text-blue-600 transition-colors"><span class="material-symbols-outlined text-[20px]">edit</span></button>
+<button class="p-1.5 text-slate-400 hover:text-blue-600 transition-colors"><span class="material-symbols-outlined text-[20px]">how_to_reg</span></button>
+</div>
+</td>
+</tr>
+<!-- Row 5 - Surcharge -->
+<tr>
+<td class="py-4 px-6 text-sm font-mono text-slate-600">ENS-2024-125</td>
+<td class="py-4 px-6">
+<div class="flex items-center gap-3">
+<div class="h-8 w-8 rounded-full bg-blue-100 flex items-center justify-center text-blue-700 font-bold text-xs">NM</div>
+<span class="text-sm font-semibold text-blue-900">NSONGO Marcelle</span>
+</div>
+</td>
+<td class="py-4 px-6">
+<span class="bg-green-100 text-green-700 text-[10px] font-bold px-2 py-0.5 rounded uppercase">Titulaire</span>
+</td>
+<td class="py-4 px-6">
+<div class="flex gap-1.5 flex-wrap">
+<span class="bg-slate-100 text-slate-600 text-[10px] font-medium px-2 py-0.5 rounded">Anglais</span>
+<span class="bg-slate-100 text-slate-600 text-[10px] font-medium px-2 py-0.5 rounded">Philosophie</span>
+</div>
+</td>
+<td class="py-4 px-6">
+<div class="flex items-center gap-2">
+<span class="text-sm font-bold text-error">20h/sem</span>
+<span class="bg-error text-white text-[8px] font-black px-1.5 py-0.5 rounded uppercase tracking-tighter">Surcharge</span>
+</div>
+</td>
+<td class="py-4 px-6 text-right">
+<div class="flex justify-end gap-1">
+<button class="p-1.5 text-slate-400 hover:text-blue-600 transition-colors"><span class="material-symbols-outlined text-[20px]">visibility</span></button>
+<button class="p-1.5 text-slate-400 hover:text-blue-600 transition-colors"><span class="material-symbols-outlined text-[20px]">edit</span></button>
+<button class="p-1.5 text-slate-400 hover:text-blue-600 transition-colors"><span class="material-symbols-outlined text-[20px]">how_to_reg</span></button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+<!-- Pagination Footer -->
+<div class="bg-white px-6 py-4 flex items-center justify-between border-t border-blue-100/20">
+<span class="text-xs text-slate-500 font-medium">Affichage de 5 sur 142 enseignants</span>
+<div class="flex gap-1">
+<button class="p-1.5 rounded hover:bg-slate-100 text-slate-400 disabled:opacity-30" disabled="">
+<span class="material-symbols-outlined text-[20px]">chevron_left</span>
+</button>
+<button class="w-8 h-8 rounded bg-primary text-white text-xs font-bold">1</button>
+<button class="w-8 h-8 rounded hover:bg-slate-100 text-slate-600 text-xs font-bold">2</button>
+<button class="w-8 h-8 rounded hover:bg-slate-100 text-slate-600 text-xs font-bold">3</button>
+<span class="w-8 h-8 flex items-center justify-center text-slate-400 text-xs">...</span>
+<button class="w-8 h-8 rounded hover:bg-slate-100 text-slate-600 text-xs font-bold">29</button>
+<button class="p-1.5 rounded hover:bg-slate-100 text-slate-400">
+<span class="material-symbols-outlined text-[20px]">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Dashboard Stats Bento (Mini) -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-8">
+<div class="bg-white hairline-border rounded-xl p-6 flex items-center gap-4">
+<div class="h-12 w-12 rounded-lg bg-green-50 flex items-center justify-center">
+<span class="material-symbols-outlined text-green-600">person_check</span>
+</div>
+<div>
+<p class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Titulaires</p>
+<p class="text-2xl font-extrabold text-blue-900">88</p>
+</div>
+</div>
+<div class="bg-white hairline-border rounded-xl p-6 flex items-center gap-4">
+<div class="h-12 w-12 rounded-lg bg-blue-50 flex items-center justify-center">
+<span class="material-symbols-outlined text-blue-600">work_history</span>
+</div>
+<div>
+<p class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Vacataires</p>
+<p class="text-2xl font-extrabold text-blue-900">54</p>
+</div>
+</div>
+<div class="bg-white hairline-border rounded-xl p-6 flex items-center gap-4 border-l-4 border-l-error">
+<div class="h-12 w-12 rounded-lg bg-red-50 flex items-center justify-center">
+<span class="material-symbols-outlined text-error">warning</span>
+</div>
+<div>
+<p class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">En Surcharge</p>
+<p class="text-2xl font-extrabold text-error">12</p>
+</div>
+</div>
+</div>
+</div>
+</main>
+</body></html>

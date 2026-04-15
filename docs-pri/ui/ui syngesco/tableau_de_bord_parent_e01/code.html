@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+
+<html class="light" lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-primary-fixed": "#001c38",
+                    "surface-container-low": "#ecf5ff",
+                    "on-primary": "#ffffff",
+                    "primary-fixed": "#d3e4ff",
+                    "surface-container": "#e5effa",
+                    "on-primary-container": "#fdfcff",
+                    "on-tertiary": "#ffffff",
+                    "on-background": "#131d24",
+                    "on-tertiary-container": "#fffbff",
+                    "surface-tint": "#1660a5",
+                    "on-primary-fixed-variant": "#004882",
+                    "tertiary-fixed": "#ffdeaa",
+                    "on-tertiary-fixed-variant": "#5f4100",
+                    "on-surface-variant": "#414751",
+                    "on-secondary": "#ffffff",
+                    "tertiary": "#7a5500",
+                    "tertiary-container": "#9a6c00",
+                    "secondary-container": "#cadeff",
+                    "on-tertiary-fixed": "#271900",
+                    "inverse-on-surface": "#e8f2fd",
+                    "on-secondary-fixed": "#041c35",
+                    "on-secondary-container": "#4e627e",
+                    "tertiary-fixed-dim": "#f9bc4b",
+                    "surface-variant": "#dae4ef",
+                    "on-error-container": "#93000a",
+                    "inverse-surface": "#28313a",
+                    "surface-container-high": "#dfe9f4",
+                    "secondary-fixed": "#d3e4ff",
+                    "on-secondary-fixed-variant": "#344863",
+                    "surface": "#f6f9ff",
+                    "primary-fixed-dim": "#a2c9ff",
+                    "outline-variant": "#c1c7d2",
+                    "error-container": "#ffdad6",
+                    "primary-container": "#3777bd",
+                    "error": "#ba1a1a",
+                    "outline": "#727782",
+                    "on-surface": "#131d24",
+                    "surface-bright": "#f6f9ff",
+                    "secondary": "#4b607c",
+                    "on-error": "#ffffff",
+                    "surface-dim": "#d1dbe6",
+                    "background": "#f6f9ff",
+                    "surface-container-highest": "#dae4ef",
+                    "inverse-primary": "#a2c9ff",
+                    "primary": "#115ea2",
+                    "surface-container-lowest": "#ffffff",
+                    "secondary-fixed-dim": "#b3c8e8"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "fontFamily": {
+                    "headline": ["Plus Jakarta Sans"],
+                    "body": ["Plus Jakarta Sans"],
+                    "label": ["Plus Jakarta Sans"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .grain-overlay {
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+            opacity: 0.055;
+            pointer-events: none;
+        }
+        .glass-header {
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface font-body selection:bg-primary-fixed selection:text-on-primary-fixed">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 flex justify-between items-center px-4 h-14 bg-blue-50/80 dark:bg-slate-900/80 glass-header border-b-[0.5px] border-slate-300/50">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center text-on-primary overflow-hidden border-[0.5px] border-outline-variant">
+<img alt="Profile" class="w-full h-full object-cover" data-alt="Close-up professional portrait of a smiling father with warm lighting and a neutral background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC0Gussz0NFlwEBrLO3mbZxc6ed1XOMIQX_fXbBeZeA5K9DoFrwnXDANQ9e6IIM7S5YFHoQPpPYIIA2SZlq6BIp1AgH04cr80PFLqdCc3qShROCVE6VlI43WPpDMEzZnTvIY1S9i39T2tXkG_biZMl9dy9_ijnymrfJgAa4puZVGUypcd9YbXmaQLsEcz6wG3-xWKn0IQsbCwAWYcXYcNp4omwMbDbVt8458KpwPTsTA8Kbpnxqb3fhgwYqyqURDJeQxjlRGgOyqZeO"/>
+</div>
+<span class="text-lg font-bold text-blue-800 dark:text-blue-200 tracking-tight">SYNGESCO</span>
+</div>
+<div class="flex items-center gap-2">
+<button class="w-10 h-10 flex items-center justify-center rounded-lg hover:bg-blue-100/50 transition-all text-blue-700">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+</div>
+</header>
+<main class="pt-14 pb-24 px-4 max-w-2xl mx-auto space-y-6">
+<!-- Child Selector -->
+<section class="mt-4 overflow-x-auto no-scrollbar py-2 -mx-4 px-4">
+<div class="flex gap-3 min-w-max">
+<button class="flex items-center gap-2 px-4 py-2 bg-blue-100 text-blue-800 rounded-xl border-[0.5px] border-primary/20 relative overflow-hidden">
+<div class="grain-overlay absolute inset-0"></div>
+<div class="w-6 h-6 rounded-full bg-blue-200 border border-blue-300 flex items-center justify-center overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Portrait of a young Congolese schoolboy in a crisp white shirt with a bright, focused expression" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAaha-hCPV5SMP6XIkiyZnZIR9aHgKkEllYaMAdK6o1wL0AqhHXO639bv13DyVKBUxqO-3Ns0tDWMAEjy6KyjmAdDEuaO56x1BbPn-ugwWfrt7P_bJHwqlseJzfAngcPQk-DuyxGNNT9gs60lJRSSXjT_F8IfXYeDbY0t7JihPh--_X6hUTTNqwQSj-Z14TzzcD0IZWja2ua06LaRMURC0TbVdQl8YVyJNq1OuStcRpjiRz5s05uVWwfwX0fbA1EBvILpAqSUGM1jmh"/>
+</div>
+<span class="text-sm font-semibold">Jean-Paul</span>
+</button>
+<button class="flex items-center gap-2 px-4 py-2 bg-surface-container-lowest text-outline rounded-xl border-[0.5px] border-outline-variant relative overflow-hidden">
+<div class="w-6 h-6 rounded-full bg-surface-container-high border border-outline-variant overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Portrait of a young Congolese schoolgirl with braided hair and a cheerful smile wearing a school uniform" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDsb9VkNIdngZirgKdJoPvCL9JfC4t3dHASEPkqw76qGjbpNYa3S-c4Krexfb62Tu3KyrI2JtbuRq6RWFq4NNJcAVwV-YYctMEfbCpNaxyyj7JdrhknrrpEcC1Q0fjp6LdVp1wuRUydoBELpFb5TQXPwaFXKnDIaIaiSHRYbcl0UULXlcUQwnr2E0DuO2WxRwy8F97rSGtp7X_JI5_cIPP9rAs9Ywq0cApd5UI-tAywprWYKFNPiUH9T0w_4e3oxytopZlBYFPseo9m"/>
+</div>
+<span class="text-sm font-semibold">Marie-Grace</span>
+</button>
+</div>
+</section>
+<!-- Alertes Section -->
+<section class="space-y-3">
+<h2 class="text-[10px] font-semibold uppercase tracking-wider text-outline px-1">Alertes prioritaires</h2>
+<div class="grid grid-cols-1 gap-3">
+<div class="relative group bg-error-container/40 p-4 rounded-xl border-[0.5px] border-error/20 flex gap-4 items-start overflow-hidden">
+<div class="grain-overlay absolute inset-0"></div>
+<div class="w-10 h-10 rounded-lg bg-error/10 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-error" style="font-variation-settings: 'FILL' 1;">event_busy</span>
+</div>
+<div>
+<h3 class="text-sm font-bold text-on-error-container">Absence injustifiée</h3>
+<p class="text-xs text-on-error-container/80 mt-1">Jean-Paul était absent au cours de Mathématiques ce matin à 08:00.</p>
+</div>
+</div>
+<div class="relative group bg-tertiary-fixed/30 p-4 rounded-xl border-[0.5px] border-tertiary/20 flex gap-4 items-start overflow-hidden">
+<div class="grain-overlay absolute inset-0"></div>
+<div class="w-10 h-10 rounded-lg bg-tertiary/10 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-tertiary" style="font-variation-settings: 'FILL' 1;">payments</span>
+</div>
+<div>
+<h3 class="text-sm font-bold text-on-tertiary-fixed-variant">Paiement en attente</h3>
+<p class="text-xs text-on-tertiary-fixed-variant/80 mt-1">Le solde du 2ème trimestre pour Marie-Grace arrive à échéance le 15 Mars.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Frais Scolaires Bento -->
+<section class="space-y-3">
+<h2 class="text-[10px] font-semibold uppercase tracking-wider text-outline px-1">Frais scolaires</h2>
+<div class="bg-primary text-on-primary rounded-xl p-5 border-[0.5px] border-primary/30 shadow-sm relative overflow-hidden">
+<div class="grain-overlay absolute inset-0"></div>
+<div class="relative z-10">
+<div class="flex justify-between items-start">
+<div>
+<p class="text-[10px] uppercase tracking-widest font-semibold opacity-80">Solde Total Dû</p>
+<h3 class="text-3xl font-extrabold mt-1 tracking-tight">450.000 <span class="text-sm font-medium opacity-80 uppercase">fcfa</span></h3>
+</div>
+<button class="bg-on-primary text-primary px-4 py-2 rounded-lg text-xs font-bold hover:bg-surface-container-low transition-colors">
+                            Régler
+                        </button>
+</div>
+<div class="mt-6 pt-6 border-t border-on-primary/10 flex justify-between">
+<div>
+<p class="text-[10px] uppercase font-medium opacity-70">Payé</p>
+<p class="text-sm font-bold">1.250.000 FCFA</p>
+</div>
+<div class="text-right">
+<p class="text-[10px] uppercase font-medium opacity-70">Taux de complétion</p>
+<p class="text-sm font-bold">73%</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Notes Récentes Section -->
+<section class="space-y-3">
+<div class="flex justify-between items-end px-1">
+<h2 class="text-[10px] font-semibold uppercase tracking-wider text-outline">Notes récentes</h2>
+<button class="text-[10px] font-bold text-primary hover:underline">Voir bulletin</button>
+</div>
+<div class="space-y-2">
+<!-- Note Item -->
+<div class="relative bg-surface-container-lowest border-[0.5px] border-outline-variant p-4 rounded-xl flex items-center justify-between overflow-hidden">
+<div class="grain-overlay absolute inset-0"></div>
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-lg bg-blue-50 border-[0.5px] border-blue-100 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">menu_book</span>
+</div>
+<div>
+<h4 class="text-sm font-bold">Français (Grammaire)</h4>
+<p class="text-[10px] text-outline font-medium">Interrogation • 12 Mars 2024</p>
+</div>
+</div>
+<div class="text-right">
+<span class="text-base font-extrabold text-blue-700">18<span class="text-[10px] font-medium text-outline">/20</span></span>
+<p class="text-[10px] font-bold text-blue-600/70 uppercase">Excellent</p>
+</div>
+</div>
+<!-- Note Item -->
+<div class="relative bg-surface-container-lowest border-[0.5px] border-outline-variant p-4 rounded-xl flex items-center justify-between overflow-hidden">
+<div class="grain-overlay absolute inset-0"></div>
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-lg bg-blue-50 border-[0.5px] border-blue-100 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">functions</span>
+</div>
+<div>
+<h4 class="text-sm font-bold">Mathématiques</h4>
+<p class="text-[10px] text-outline font-medium">Examen Partiel • 10 Mars 2024</p>
+</div>
+</div>
+<div class="text-right">
+<span class="text-base font-extrabold text-tertiary">11<span class="text-[10px] font-medium text-outline">/20</span></span>
+<p class="text-[10px] font-bold text-tertiary/70 uppercase">Passable</p>
+</div>
+</div>
+<!-- Note Item -->
+<div class="relative bg-surface-container-lowest border-[0.5px] border-outline-variant p-4 rounded-xl flex items-center justify-between overflow-hidden">
+<div class="grain-overlay absolute inset-0"></div>
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-lg bg-blue-50 border-[0.5px] border-blue-100 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">public</span>
+</div>
+<div>
+<h4 class="text-sm font-bold">Histoire-Géo</h4>
+<p class="text-[10px] text-outline font-medium">Interrogation • 08 Mars 2024</p>
+</div>
+</div>
+<div class="text-right">
+<span class="text-base font-extrabold text-blue-700">15<span class="text-[10px] font-medium text-outline">/20</span></span>
+<p class="text-[10px] font-bold text-blue-600/70 uppercase">Très bien</p>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 w-full z-50 flex justify-around items-center px-2 py-3 pb-safe bg-blue-50/80 dark:bg-slate-900/80 glass-header border-t-[0.5px] border-slate-300/50">
+<div class="grain-overlay absolute inset-0"></div>
+<a class="flex flex-col items-center justify-center bg-blue-100 dark:bg-blue-900/40 text-blue-700 dark:text-blue-200 rounded-lg px-3 py-1 scale-95 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">newspaper</span>
+<span class="plus-jakarta-sans text-[10px] font-semibold uppercase tracking-wider mt-1">Actualités</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 hover:text-blue-600 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined">grade</span>
+<span class="plus-jakarta-sans text-[10px] font-semibold uppercase tracking-wider mt-1">Notes</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 hover:text-blue-600 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined">event_busy</span>
+<span class="plus-jakarta-sans text-[10px] font-semibold uppercase tracking-wider mt-1">Absences</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 hover:text-blue-600 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined">payments</span>
+<span class="plus-jakarta-sans text-[10px] font-semibold uppercase tracking-wider mt-1">Paiements</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 hover:text-blue-600 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined">chat</span>
+<span class="plus-jakarta-sans text-[10px] font-semibold uppercase tracking-wider mt-1">Messages</span>
+</a>
+</nav>
+<!-- Overlay Grain for soul -->
+<div class="fixed inset-0 pointer-events-none z-[100] opacity-[0.03]">
+<svg viewbox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+<filter id="noise">
+<feturbulence basefrequency="0.65" numoctaves="3" stitchtiles="stitch" type="fractalNoise"></feturbulence>
+</filter>
+<rect filter="url(#noise)" height="100%" width="100%"></rect>
+</svg>
+</div>
+</body></html>

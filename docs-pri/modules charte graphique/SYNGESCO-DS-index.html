@@ -1,0 +1,1235 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SYNGESCO — Design System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ─────────────────────────────────────────────────────────────
+   SYNGESCO DESIGN SYSTEM — TOKENS SOURCE DE VÉRITÉ
+   Tous les autres modules héritent de ces variables.
+───────────────────────────────────────────────────────────── */
+:root {
+  /* Palette Bleue Institutionnelle */
+  --syn-blue-50:  #EFF4FB; --syn-blue-100: #D6E4F5; --syn-blue-200: #ADC9EB;
+  --syn-blue-300: #7AABDF; --syn-blue-400: #4A87CE; --syn-blue-500: #2563B8;
+  --syn-blue-600: #1A4FA0; --syn-blue-700: #1A3A6C; --syn-blue-800: #122A52;
+  --syn-blue-900: #0B1C38;
+
+  /* Palette Gris Froids (légère teinte azurée) */
+  --syn-gray-50:  #F7F9FC; --syn-gray-100: #EDF1F7; --syn-gray-200: #D8E2ED;
+  --syn-gray-300: #B8C9DB; --syn-gray-400: #8A9BB0; --syn-gray-500: #6B7A8D;
+  --syn-gray-600: #4A5568; --syn-gray-700: #3A4A5E; --syn-gray-800: #1E2D42;
+  --syn-gray-900: #0F1724;
+
+  /* Sémantiques désaturées */
+  --syn-success-bg: #EDF7F1; --syn-success-border: #A8D5B8; --syn-success-text: #2D7A4F; --syn-success-main: #2D7A4F;
+  --syn-error-bg:   #FAEAEA; --syn-error-border:   #E8AAAA; --syn-error-text:   #B44343; --syn-error-main:   #B44343;
+  --syn-warning-bg: #FEF6E8; --syn-warning-border: #F0C878; --syn-warning-text: #B5752A; --syn-warning-main: #B5752A;
+  --syn-info-bg:    #EFF4FB; --syn-info-border:    #ADC9EB; --syn-info-text:    #2563B8; --syn-info-main:    #2563B8;
+
+  /* ── TOKENS SÉMANTIQUES — MODE CLAIR ── */
+  --syn-bg-page:        #F0F4F8;
+  --syn-bg-surface:     #FFFFFF;
+  --syn-bg-elevated:    #FFFFFF;
+  --syn-bg-sunken:      #EDF1F7;
+  --syn-bg-glass:       rgba(255,255,255,0.72);
+  --syn-bg-overlay:     rgba(15,23,36,0.48);
+
+  --syn-text-primary:     #0F1724;
+  --syn-text-secondary:   #3A4A5E;
+  --syn-text-tertiary:    #6B7A8D;
+  --syn-text-placeholder: #8A9BB0;
+  --syn-text-disabled:    #B8C9DB;
+  --syn-text-inverse:     #FFFFFF;
+  --syn-text-accent:      #4A87CE;
+  --syn-text-accent-mid:  #2563B8;
+
+  --syn-border-subtle:  #EDF1F7;
+  --syn-border-default: #D8E2ED;
+  --syn-border-strong:  #B8C9DB;
+  --syn-border-accent:  #2563B8;
+  --syn-border-focus:   #4A87CE;
+
+  --syn-accent:         #4A87CE;
+  --syn-accent-hover:   #2563B8;
+  --syn-accent-active:  #1A4FA0;
+  --syn-accent-subtle:  #EFF4FB;
+  --syn-accent-mid:     #2563B8;
+  --syn-accent-text:    #FFFFFF;
+
+  /* ── EFFETS ── */
+  --syn-glass-blur:       blur(14px) saturate(1.4);
+  --syn-glass-border:     rgba(255,255,255,0.30);
+  --syn-radius-xs:  4px;
+  --syn-radius-sm:  6px;
+  --syn-radius-md:  8px;
+  --syn-radius-lg:  10px;
+  --syn-radius-xl:  12px;
+
+  /* ── ANIMATIONS ── */
+  --syn-dur-fast:   150ms;
+  --syn-dur-normal: 200ms;
+  --syn-timing:     linear;
+
+  /* ── GRAIN ── */
+  --grain-url: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='256' height='256' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  --grain-op-btn:  0.17;
+  --grain-op-card: 0.055;
+  --grain-op-bg:   0.028;
+}
+
+/* ── MODE SOMBRE ── */
+[data-theme="dark"] {
+  --syn-bg-page:        #0D1117;
+  --syn-bg-surface:     #161B22;
+  --syn-bg-elevated:    #1C2230;
+  --syn-bg-sunken:      #0A0E14;
+  --syn-bg-glass:       rgba(22,27,34,0.78);
+  --syn-bg-overlay:     rgba(0,0,0,0.65);
+
+  --syn-text-primary:     #E6EDF3;
+  --syn-text-secondary:   #8B949E;
+  --syn-text-tertiary:    #6E7681;
+  --syn-text-placeholder: #484F58;
+  --syn-text-disabled:    #30363D;
+  --syn-text-inverse:     #0D1117;
+  --syn-text-accent:      #7AABDF;
+  --syn-text-accent-mid:  #4A87CE;
+
+  --syn-border-subtle:  #21262D;
+  --syn-border-default: #30363D;
+  --syn-border-strong:  #484F58;
+  --syn-border-accent:  #4A87CE;
+  --syn-border-focus:   #7AABDF;
+
+  --syn-accent:         #4A87CE;
+  --syn-accent-hover:   #7AABDF;
+  --syn-accent-active:  #2563B8;
+  --syn-accent-subtle:  rgba(26,58,108,0.35);
+  --syn-accent-mid:     #2563B8;
+  --syn-accent-text:    #FFFFFF;
+
+  --syn-glass-border:   rgba(255,255,255,0.07);
+
+  --syn-success-bg: rgba(45,122,79,0.12);  --syn-success-border: #1A5C32; --syn-success-text: #4ADE80;
+  --syn-error-bg:   rgba(180,67,67,0.12);  --syn-error-border:   #5C1A1A; --syn-error-text:   #F87171;
+  --syn-warning-bg: rgba(181,117,42,0.12); --syn-warning-border: #5C3A0D; --syn-warning-text: #FBBF24;
+  --syn-info-bg:    rgba(37,99,184,0.12);  --syn-info-border:    #4A87CE; --syn-info-text:    #7AABDF;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   RESET + BASE
+───────────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: 16px; }
+body {
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--syn-text-primary);
+  background: var(--syn-bg-page);
+  min-height: 100vh;
+  transition: background var(--syn-dur-normal) var(--syn-timing),
+              color var(--syn-dur-normal) var(--syn-timing);
+  position: relative;
+}
+
+/* Grain atmosphérique du fond */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: var(--grain-url);
+  background-size: 256px 256px;
+  background-repeat: repeat;
+  opacity: var(--grain-op-bg);
+  pointer-events: none;
+  z-index: 0;
+  mix-blend-mode: multiply;
+}
+[data-theme="dark"] body::after { mix-blend-mode: screen; opacity: calc(var(--grain-op-bg) * 1.8); }
+
+/* ─────────────────────────────────────────────────────────────
+   NAVBAR
+───────────────────────────────────────────────────────────── */
+.navbar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: 56px;
+  background: var(--syn-bg-glass);
+  backdrop-filter: var(--syn-glass-blur);
+  -webkit-backdrop-filter: var(--syn-glass-blur);
+  border-bottom: 0.5px solid var(--syn-border-default);
+  display: flex;
+  align-items: center;
+  padding: 0 32px;
+  z-index: 100;
+  gap: 0;
+}
+.navbar::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: var(--grain-url);
+  background-size: 256px 256px;
+  opacity: calc(var(--grain-op-card) * 0.8);
+  mix-blend-mode: overlay;
+  pointer-events: none;
+}
+[data-theme="dark"] .navbar::after { mix-blend-mode: screen; }
+
+.nav-logo {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  text-decoration: none;
+}
+.nav-wordmark {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--syn-accent);
+  letter-spacing: 0.04em;
+}
+.nav-subtitle {
+  font-size: 11px;
+  color: var(--syn-text-tertiary);
+  font-weight: 400;
+  letter-spacing: 0.02em;
+}
+.nav-divider {
+  width: 0.5px;
+  height: 16px;
+  background: var(--syn-border-default);
+  margin: 0 20px;
+}
+.nav-badge {
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--syn-text-tertiary);
+  background: var(--syn-bg-sunken);
+  border: 0.5px solid var(--syn-border-default);
+  border-radius: var(--syn-radius-xs);
+  padding: 2px 7px;
+}
+.nav-spacer { flex: 1; }
+
+/* Toggle */
+.toggle-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.toggle-label { font-size: 12px; color: var(--syn-text-tertiary); }
+.toggle-btn {
+  width: 44px; height: 24px;
+  background: var(--syn-bg-sunken);
+  border: 0.5px solid var(--syn-border-default);
+  border-radius: 99px;
+  cursor: pointer;
+  position: relative;
+  transition: background var(--syn-dur-normal) var(--syn-timing),
+              border-color var(--syn-dur-normal) var(--syn-timing);
+  outline: none;
+}
+.toggle-btn::before {
+  content: '';
+  position: absolute;
+  top: 3px; left: 3px;
+  width: 16px; height: 16px;
+  border-radius: 50%;
+  background: var(--syn-accent);
+  transition: transform var(--syn-dur-fast) var(--syn-timing);
+}
+[data-theme="dark"] .toggle-btn::before { transform: translateX(20px); }
+.toggle-icon { font-size: 12px; }
+
+/* ─────────────────────────────────────────────────────────────
+   MAIN LAYOUT
+───────────────────────────────────────────────────────────── */
+.main {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 80px 32px 80px;
+  position: relative;
+  z-index: 1;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   HERO
+───────────────────────────────────────────────────────────── */
+.hero {
+  padding: 48px 0 40px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  border-bottom: 0.5px solid var(--syn-border-default);
+  margin-bottom: 40px;
+}
+.hero-left {}
+.hero-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--syn-text-accent-mid);
+  background: var(--syn-accent-subtle);
+  border: 0.5px solid var(--syn-info-border);
+  border-radius: var(--syn-radius-xs);
+  padding: 3px 10px;
+  margin-bottom: 14px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.hero-tag::before {
+  content: '';
+  width: 5px; height: 5px;
+  border-radius: 50%;
+  background: var(--syn-accent-mid);
+}
+.hero-title {
+  font-size: 36px;
+  font-weight: 600;
+  color: var(--syn-text-primary);
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  margin-bottom: 10px;
+}
+.hero-title span { color: var(--syn-accent); }
+.hero-desc {
+  font-size: 14px;
+  color: var(--syn-text-secondary);
+  max-width: 480px;
+  line-height: 1.65;
+}
+.hero-stats {
+  display: flex;
+  gap: 28px;
+  align-items: flex-end;
+}
+.stat { text-align: right; }
+.stat-num {
+  font-size: 28px;
+  font-weight: 600;
+  color: var(--syn-accent);
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+.stat-label { font-size: 11px; color: var(--syn-text-tertiary); margin-top: 3px; }
+
+/* ─────────────────────────────────────────────────────────────
+   MODULE GRID
+───────────────────────────────────────────────────────────── */
+.section-label {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--syn-text-tertiary);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+.modules-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   MODULE CARD
+───────────────────────────────────────────────────────────── */
+.mod-card {
+  background: var(--syn-bg-glass);
+  backdrop-filter: var(--syn-glass-blur);
+  -webkit-backdrop-filter: var(--syn-glass-blur);
+  border: 0.5px solid var(--syn-border-default);
+  border-radius: var(--syn-radius-md);
+  overflow: hidden;
+  cursor: pointer;
+  text-decoration: none;
+  color: inherit;
+  display: block;
+  transition: border-color var(--syn-dur-fast) var(--syn-timing),
+              background var(--syn-dur-fast) var(--syn-timing);
+  position: relative;
+}
+.mod-card:hover { border-color: var(--syn-border-accent); }
+.mod-card:hover .mod-card-inner { background: var(--syn-accent-subtle); }
+[data-theme="dark"] .mod-card:hover .mod-card-inner { background: var(--syn-accent-subtle); }
+
+/* Grain sur les cartes */
+.mod-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: var(--grain-url);
+  background-size: 256px 256px;
+  opacity: var(--grain-op-card);
+  mix-blend-mode: overlay;
+  pointer-events: none;
+  z-index: 2;
+  border-radius: inherit;
+}
+[data-theme="dark"] .mod-card::after { mix-blend-mode: screen; opacity: calc(var(--grain-op-card) * 1.6); }
+
+/* Preview area */
+.mod-preview {
+  height: 110px;
+  border-bottom: 0.5px solid var(--syn-border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  position: relative;
+  background: var(--syn-bg-page);
+}
+
+/* Card body */
+.mod-card-inner {
+  padding: 14px 16px 16px;
+  transition: background var(--syn-dur-fast) var(--syn-timing);
+}
+.mod-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+.mod-num {
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--syn-text-accent-mid);
+  background: var(--syn-accent-subtle);
+  border: 0.5px solid var(--syn-info-border);
+  border-radius: var(--syn-radius-xs);
+  padding: 2px 7px;
+  letter-spacing: 0.04em;
+}
+.mod-status {
+  font-size: 10px;
+  font-weight: 500;
+  padding: 2px 7px;
+  border-radius: var(--syn-radius-xs);
+}
+.mod-status.ok {
+  color: var(--syn-success-text);
+  background: var(--syn-success-bg);
+  border: 0.5px solid var(--syn-success-border);
+}
+.mod-status.pending {
+  color: var(--syn-text-tertiary);
+  background: var(--syn-bg-sunken);
+  border: 0.5px solid var(--syn-border-default);
+}
+.mod-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--syn-text-primary);
+  margin-bottom: 4px;
+  line-height: 1.3;
+}
+.mod-desc {
+  font-size: 11.5px;
+  color: var(--syn-text-tertiary);
+  line-height: 1.5;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   PREVIEWS — UNIQUES POUR CHAQUE MODULE
+───────────────────────────────────────────────────────────── */
+
+/* CG-01 — Couleurs: bande de palette */
+.preview-palette { display: flex; width: 100%; height: 100%; }
+.pal-stop { flex: 1; }
+
+/* CG-02 — Typographie */
+.preview-typo {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 12px 20px;
+  gap: 4px;
+  width: 100%;
+}
+.typo-xl { font-size: 26px; font-weight: 600; color: var(--syn-text-primary); line-height: 1; letter-spacing: -0.02em; }
+.typo-md { font-size: 15px; font-weight: 500; color: var(--syn-text-secondary); line-height: 1; }
+.typo-sm { font-size: 11px; font-weight: 400; color: var(--syn-text-tertiary); line-height: 1; }
+.typo-xs { font-size: 10px; font-weight: 400; color: var(--syn-text-placeholder); letter-spacing: 0.06em; text-transform: uppercase; line-height: 1; }
+
+/* CG-03 — Espacements */
+.preview-spacing {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  padding: 16px;
+  width: 100%;
+  height: 100%;
+}
+.sp-box {
+  border: 0.5px solid var(--syn-border-default);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  border-radius: var(--syn-radius-xs);
+}
+.sp-label {
+  position: absolute;
+  bottom: -14px;
+  left: 50%; transform: translateX(-50%);
+  font-size: 9px;
+  color: var(--syn-text-tertiary);
+  white-space: nowrap;
+}
+
+/* CG-04 — Effets de surface */
+.preview-effects {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, var(--syn-blue-50) 0%, var(--syn-blue-200) 100%);
+  position: relative;
+  overflow: hidden;
+}
+[data-theme="dark"] .preview-effects {
+  background: linear-gradient(135deg, #0B1C38 0%, #4A87CE 100%);
+}
+.glass-card-demo {
+  width: 120px;
+  height: 72px;
+  background: var(--syn-bg-glass);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 0.5px solid var(--syn-glass-border);
+  border-radius: var(--syn-radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  color: var(--syn-text-primary);
+  font-weight: 500;
+  position: relative;
+  overflow: hidden;
+}
+.glass-card-demo::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: var(--grain-url);
+  background-size: 128px 128px;
+  opacity: 0.1;
+  mix-blend-mode: overlay;
+  pointer-events: none;
+}
+
+/* CG-05 — Composants fondamentaux */
+.preview-comps {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 16px;
+  width: 100%;
+  height: 100%;
+}
+.demo-btn {
+  padding: 7px 14px;
+  background: var(--syn-accent);
+  color: white;
+  border-radius: var(--syn-radius-xs);
+  font-size: 12px;
+  font-weight: 500;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  border: none;
+  cursor: default;
+  position: relative;
+  overflow: hidden;
+  letter-spacing: 0.01em;
+}
+.demo-btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: var(--grain-url);
+  background-size: 128px 128px;
+  opacity: var(--grain-op-btn);
+  mix-blend-mode: overlay;
+  pointer-events: none;
+}
+[data-theme="dark"] .demo-btn::after { mix-blend-mode: screen; opacity: calc(var(--grain-op-btn) * 1.2); }
+.demo-btn-ghost {
+  padding: 7px 14px;
+  background: transparent;
+  color: var(--syn-text-secondary);
+  border-radius: var(--syn-radius-xs);
+  font-size: 12px;
+  font-weight: 500;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  border: 0.5px solid var(--syn-border-strong);
+  cursor: default;
+}
+.demo-badge-group { display: flex; flex-direction: column; gap: 5px; }
+.demo-badge {
+  font-size: 10px;
+  font-weight: 500;
+  padding: 2px 7px;
+  border-radius: var(--syn-radius-xs);
+}
+
+/* CG-06 — Navigation */
+.preview-nav {
+  display: flex;
+  width: 100%;
+  height: 100%;
+}
+.demo-sidebar {
+  width: 120px;
+  height: 100%;
+  background: var(--syn-bg-glass);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-right: 0.5px solid var(--syn-border-default);
+  padding: 10px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  position: relative;
+  overflow: hidden;
+}
+.demo-sidebar::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: var(--grain-url);
+  background-size: 128px 128px;
+  opacity: calc(var(--grain-op-card) * 1.2);
+  mix-blend-mode: overlay;
+  pointer-events: none;
+}
+.demo-nav-item {
+  padding: 5px 8px;
+  border-radius: var(--syn-radius-xs);
+  font-size: 10px;
+  color: var(--syn-text-secondary);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.demo-nav-item.active {
+  background: var(--syn-accent-subtle);
+  color: var(--syn-accent);
+  font-weight: 500;
+}
+.demo-nav-icon {
+  width: 8px; height: 8px;
+  border-radius: 2px;
+  background: currentColor;
+  opacity: 0.6;
+  flex-shrink: 0;
+}
+.demo-nav-icon.circle {
+  border-radius: 50%;
+}
+.demo-content-area {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.demo-topbar-preview {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+  padding: 10px;
+}
+.demo-topbar {
+  height: 24px;
+  background: var(--syn-bg-surface);
+  border: 0.5px solid var(--syn-border-default);
+  border-radius: var(--syn-radius-xs);
+  display: flex;
+  align-items: center;
+  padding: 0 8px;
+  gap: 5px;
+}
+.demo-tb-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--syn-border-strong); }
+.demo-tb-line { flex: 1; height: 2px; background: var(--syn-border-subtle); border-radius: 1px; }
+
+/* CG-07 — Données */
+.preview-data {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 6px;
+  padding: 16px 20px 20px;
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+.bar-wrap { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.bar-item {
+  width: 22px;
+  background: var(--syn-accent-mid);
+  border-radius: var(--syn-radius-xs) var(--syn-radius-xs) 0 0;
+  opacity: 0.85;
+}
+.bar-item:nth-child(2) { background: var(--syn-blue-300); }
+.bar-item:nth-child(3) { background: var(--syn-accent); }
+.bar-item:nth-child(4) { background: var(--syn-blue-400); }
+.bar-item:nth-child(5) { background: var(--syn-blue-200); }
+.bar-label { font-size: 8px; color: var(--syn-text-tertiary); }
+.chart-line-overlay {
+  position: absolute;
+  bottom: 20px; left: 20px; right: 20px;
+  height: 60px;
+  pointer-events: none;
+}
+
+/* CG-08 — Feedback */
+.preview-feedback {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px;
+  width: 100%;
+  height: 100%;
+}
+.demo-toast {
+  width: 100%;
+  max-width: 240px;
+  padding: 10px 12px;
+  background: var(--syn-bg-glass);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 0.5px solid var(--syn-success-border);
+  border-radius: var(--syn-radius-md);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  position: relative;
+  overflow: hidden;
+}
+.demo-toast::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: var(--grain-url);
+  background-size: 128px 128px;
+  opacity: calc(var(--grain-op-card) * 1.4);
+  mix-blend-mode: overlay;
+  pointer-events: none;
+}
+.toast-dot {
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: var(--syn-success-main);
+  flex-shrink: 0;
+}
+.toast-text { font-size: 11px; font-weight: 500; color: var(--syn-text-primary); }
+.toast-sub { font-size: 10px; color: var(--syn-text-tertiary); }
+.demo-toast-err { border-color: var(--syn-error-border); }
+.demo-toast-err .toast-dot { background: var(--syn-error-main); }
+
+/* CG-09 — Animations */
+.preview-anim {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 16px;
+  width: 100%;
+  height: 100%;
+}
+.anim-track {
+  width: 100%;
+  height: 2px;
+  background: var(--syn-border-default);
+  border-radius: 1px;
+  position: relative;
+  overflow: hidden;
+}
+.anim-dot {
+  position: absolute;
+  top: -4px; left: 0;
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  background: var(--syn-accent);
+  animation: slide-anim 2s linear infinite;
+}
+.anim-dot-slow { animation-delay: -1s; background: var(--syn-blue-300); width: 8px; height: 8px; top: -3px; }
+@keyframes slide-anim {
+  0%   { left: 0%;   opacity: 1; }
+  90%  { left: 90%;  opacity: 1; }
+  100% { left: 100%; opacity: 0; }
+}
+.anim-info {
+  font-size: 10px;
+  color: var(--syn-text-tertiary);
+  text-align: center;
+}
+.anim-info strong { color: var(--syn-accent); }
+
+/* CG-10 — Iconographie */
+.preview-icons {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+  padding: 14px 20px;
+  align-items: center;
+  justify-items: center;
+  width: 100%;
+  height: 100%;
+}
+.icon-item {
+  width: 32px; height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--syn-text-secondary);
+}
+.icon-item svg { width: 18px; height: 18px; }
+
+/* CG-11 — Accessibilité */
+.preview-a11y {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 14px;
+  width: 100%;
+  height: 100%;
+}
+.a11y-badge {
+  padding: 6px 16px;
+  border-radius: var(--syn-radius-xs);
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+.a11y-badge.pass { background: var(--syn-success-bg); color: var(--syn-success-text); border: 0.5px solid var(--syn-success-border); }
+.a11y-badge.large { background: var(--syn-bg-surface); color: var(--syn-text-primary); border: 0.5px solid var(--syn-border-default); font-size: 14px; }
+.a11y-ratio { font-size: 10px; color: var(--syn-text-tertiary); }
+.a11y-states { display: flex; gap: 6px; }
+.state-dot {
+  width: 28px; height: 28px;
+  border-radius: var(--syn-radius-xs);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 10px; font-weight: 500;
+}
+
+/* CG-12 — Récapitulatif */
+.preview-recap {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px 16px;
+  width: 100%;
+  height: 100%;
+  justify-content: center;
+}
+.rule-line {
+  padding: 5px 8px;
+  border-radius: var(--syn-radius-xs);
+  font-size: 10.5px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.rule-line::before {
+  content: '';
+  width: 2px; height: 16px;
+  border-radius: 1px;
+  flex-shrink: 0;
+}
+.rule-line.forbidden { background: var(--syn-error-bg); color: var(--syn-error-text); }
+.rule-line.forbidden::before { background: var(--syn-error-main); }
+.rule-line.required  { background: var(--syn-success-bg); color: var(--syn-success-text); }
+.rule-line.required::before  { background: var(--syn-success-main); }
+.rule-line.tip       { background: var(--syn-warning-bg); color: var(--syn-warning-text); }
+.rule-line.tip::before       { background: var(--syn-warning-main); }
+
+/* ─────────────────────────────────────────────────────────────
+   FOOTER
+───────────────────────────────────────────────────────────── */
+.footer {
+  margin-top: 56px;
+  padding-top: 24px;
+  border-top: 0.5px solid var(--syn-border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.footer-left { font-size: 12px; color: var(--syn-text-tertiary); }
+.footer-left strong { color: var(--syn-accent); }
+.footer-right { display: flex; gap: 16px; }
+.footer-pill {
+  font-size: 11px;
+  color: var(--syn-text-placeholder);
+  background: var(--syn-bg-sunken);
+  border: 0.5px solid var(--syn-border-default);
+  border-radius: var(--syn-radius-xs);
+  padding: 3px 9px;
+}
+</style>
+</head>
+<body>
+
+<!-- ───────────────────── NAVBAR ───────────────────── -->
+<nav class="navbar">
+  <a class="nav-logo" href="index.html">
+    <span class="nav-wordmark">SYNGESCO</span>
+    <span class="nav-subtitle">Design System</span>
+  </a>
+  <div class="nav-divider"></div>
+  <span class="nav-badge">v1.0 — Mars 2026</span>
+  <div class="nav-spacer"></div>
+  <div class="toggle-wrap">
+    <span class="toggle-label" id="toggle-label">Clair</span>
+    <button class="toggle-btn" onclick="toggleTheme()" aria-label="Basculer le thème" title="Basculer clair / sombre"></button>
+  </div>
+</nav>
+
+<!-- ───────────────────── MAIN ───────────────────── -->
+<main class="main">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-left">
+      <div class="hero-tag">Charte Graphique Officielle</div>
+      <h1 class="hero-title">Design System<br><span>SYNGESCO</span></h1>
+      <p class="hero-desc">Référence visuelle et technique complète pour la conception de l'interface. Chaque module est interactif — toggle clair/sombre inclus dans chaque fichier.</p>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><div class="stat-num">12</div><div class="stat-label">Modules CG</div></div>
+      <div class="stat"><div class="stat-num">68</div><div class="stat-label">Tokens CSS</div></div>
+      <div class="stat"><div class="stat-num">5</div><div class="stat-label">Types de graphes</div></div>
+    </div>
+  </section>
+
+  <!-- MODULES GRID -->
+  <div class="section-label">Modules de la charte graphique</div>
+  <div class="modules-grid">
+
+    <!-- CG-01 Couleurs -->
+    <a class="mod-card" href="/SYNGESCO-CG-01-couleurs.html">
+      <div class="mod-preview">
+        <div class="preview-palette">
+          <div class="pal-stop" style="background:#EFF4FB"></div>
+          <div class="pal-stop" style="background:#D6E4F5"></div>
+          <div class="pal-stop" style="background:#ADC9EB"></div>
+          <div class="pal-stop" style="background:#7AABDF"></div>
+          <div class="pal-stop" style="background:#4A87CE"></div>
+          <div class="pal-stop" style="background:#2563B8"></div>
+          <div class="pal-stop" style="background:#2563B8"></div>
+          <div class="pal-stop" style="background:#4A87CE"></div>
+          <div class="pal-stop" style="background:#1A4FA0"></div>
+          <div class="pal-stop" style="background:#0B1C38"></div>
+        </div>
+      </div>
+      <div class="mod-card-inner">
+        <div class="mod-card-header">
+          <span class="mod-num">CG-01</span>
+          <span class="mod-status ok">Disponible</span>
+        </div>
+        <div class="mod-title">Couleurs &amp; Tokens</div>
+        <div class="mod-desc">Palette bleue institutionnelle, gris froids, sémantiques désaturées, 68 tokens nommés, mode clair/sombre.</div>
+      </div>
+    </a>
+
+    <!-- CG-02 Typographie -->
+    <a class="mod-card" href="/SYNGESCO-CG-02-typographie.html">
+      <div class="mod-preview">
+        <div class="preview-typo">
+          <div class="typo-xl">Aa</div>
+          <div class="typo-md">Plus Jakarta Sans</div>
+          <div class="typo-sm">400 · 500 · 600 — trois graisses</div>
+          <div class="typo-xs">Échelle typographique complète</div>
+        </div>
+      </div>
+      <div class="mod-card-inner">
+        <div class="mod-card-header">
+          <span class="mod-num">CG-02</span>
+          <span class="mod-status pending">Prochainement</span>
+        </div>
+        <div class="mod-title">Typographie</div>
+        <div class="mod-desc">Famille de polices, échelle complète, tailles, graisses, interlignages, règles d'usage.</div>
+      </div>
+    </a>
+
+    <!-- CG-03 Espacements -->
+    <a class="mod-card" href="/SYNGESCO-CG-03-espacements.html">
+      <div class="mod-preview">
+        <div class="preview-spacing">
+          <div class="sp-box" style="width:80px;height:70px;padding:12px;">
+            <span style="font-size:8px;color:var(--syn-text-tertiary)">32px</span>
+            <div class="sp-box" style="width:52px;height:42px;padding:8px;">
+              <span style="font-size:8px;color:var(--syn-text-tertiary)">16px</span>
+              <div class="sp-box" style="width:32px;height:22px;background:var(--syn-accent-subtle);">
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="mod-card-inner">
+        <div class="mod-card-header">
+          <span class="mod-num">CG-03</span>
+          <span class="mod-status pending">Prochainement</span>
+        </div>
+        <div class="mod-title">Espacements &amp; Grilles</div>
+        <div class="mod-desc">Unité de base 4px, échelle d'espacement, grilles de mise en page, gouttières, marges.</div>
+      </div>
+    </a>
+
+    <!-- CG-04 Effets de surface -->
+    <a class="mod-card" href="/SYNGESCO-CG-04-effets.html">
+      <div class="mod-preview">
+        <div class="preview-effects">
+          <div class="glass-card-demo">Verre poli + grain</div>
+        </div>
+      </div>
+      <div class="mod-card-inner">
+        <div class="mod-card-header">
+          <span class="mod-num">CG-04</span>
+          <span class="mod-status pending">Prochainement</span>
+        </div>
+        <div class="mod-title">Effets de Surface</div>
+        <div class="mod-desc">Grain prononcé, glassmorphism (sidebars, cartes, toasts), ombres ultra-flat, règles de dégradés.</div>
+      </div>
+    </a>
+
+    <!-- CG-05 Composants fondamentaux -->
+    <a class="mod-card" href="/SYNGESCO-CG-05-fondamentaux.html">
+      <div class="mod-preview">
+        <div class="preview-comps">
+          <button class="demo-btn">Valider</button>
+          <button class="demo-btn-ghost">Annuler</button>
+          <div class="demo-badge-group">
+            <div class="demo-badge" style="background:var(--syn-success-bg);color:var(--syn-success-text);border:0.5px solid var(--syn-success-border)">Succès</div>
+            <div class="demo-badge" style="background:var(--syn-error-bg);color:var(--syn-error-text);border:0.5px solid var(--syn-error-border)">Erreur</div>
+          </div>
+        </div>
+      </div>
+      <div class="mod-card-inner">
+        <div class="mod-card-header">
+          <span class="mod-num">CG-05</span>
+          <span class="mod-status pending">Prochainement</span>
+        </div>
+        <div class="mod-title">Composants Fondamentaux</div>
+        <div class="mod-desc">Boutons (grain visible), champs de formulaire, badges, tags, avatars, tooltips — tous les états.</div>
+      </div>
+    </a>
+
+    <!-- CG-06 Navigation -->
+    <a class="mod-card" href="/SYNGESCO-CG-06-navigation.html">
+      <div class="mod-preview">
+        <div class="preview-nav">
+          <div class="demo-sidebar">
+            <div class="demo-nav-item active"><div class="demo-nav-icon"></div>Tableau de bord</div>
+            <div class="demo-nav-item"><div class="demo-nav-icon"></div>Apprenants</div>
+            <div class="demo-nav-item"><div class="demo-nav-icon circle"></div>Résultats</div>
+            <div class="demo-nav-item"><div class="demo-nav-icon circle"></div>Paiements</div>
+          </div>
+          <div class="demo-content-area">
+            <div class="demo-topbar-preview">
+              <div class="demo-topbar">
+                <div class="demo-tb-dot"></div>
+                <div class="demo-tb-line"></div>
+                <div class="demo-tb-dot"></div>
+              </div>
+              <div style="height:40px;background:var(--syn-bg-surface);border:0.5px solid var(--syn-border-subtle);border-radius:var(--syn-radius-sm)"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="mod-card-inner">
+        <div class="mod-card-header">
+          <span class="mod-num">CG-06</span>
+          <span class="mod-status pending">Prochainement</span>
+        </div>
+        <div class="mod-title">Navigation &amp; Structure</div>
+        <div class="mod-desc">Sidebar verticale fixe, topbar contextuelle hybride, breadcrumb, onglets, pagination.</div>
+      </div>
+    </a>
+
+    <!-- CG-07 Données -->
+    <a class="mod-card" href="/SYNGESCO-CG-07-donnees.html">
+      <div class="mod-preview">
+        <div class="preview-data">
+          <div class="bar-wrap"><div class="bar-item" style="height:52px"></div><div class="bar-label">T1</div></div>
+          <div class="bar-wrap"><div class="bar-item" style="height:38px"></div><div class="bar-label">T2</div></div>
+          <div class="bar-wrap"><div class="bar-item" style="height:64px"></div><div class="bar-label">T3</div></div>
+          <div class="bar-wrap"><div class="bar-item" style="height:44px"></div><div class="bar-label">T4</div></div>
+          <div class="bar-wrap"><div class="bar-item" style="height:56px"></div><div class="bar-label">T5</div></div>
+          <svg class="chart-line-overlay" viewBox="0 0 200 60" preserveAspectRatio="none" fill="none">
+            <path d="M0 45 Q40 30 60 38 Q80 46 100 28 Q130 10 160 22 Q180 30 200 15" stroke="#4A87CE" stroke-width="1.5" fill="none" stroke-dasharray="4 3" opacity="0.6"/>
+          </svg>
+        </div>
+      </div>
+      <div class="mod-card-inner">
+        <div class="mod-card-header">
+          <span class="mod-num">CG-07</span>
+          <span class="mod-status pending">Prochainement</span>
+        </div>
+        <div class="mod-title">Données &amp; Graphiques</div>
+        <div class="mod-desc">5 types de graphes SYNGESCO (barres, courbes, anneau KPI, heatmap, radar institutionnel), tableaux, cartes.</div>
+      </div>
+    </a>
+
+    <!-- CG-08 Feedback -->
+    <a class="mod-card" href="/SYNGESCO-CG-08-feedback.html">
+      <div class="mod-preview">
+        <div class="preview-feedback">
+          <div class="demo-toast">
+            <div class="toast-dot"></div>
+            <div><div class="toast-text">Bulletin publié</div><div class="toast-sub">Visible pour les parents</div></div>
+          </div>
+          <div class="demo-toast demo-toast-err">
+            <div class="toast-dot" style="background:var(--syn-error-main)"></div>
+            <div><div class="toast-text">Synchronisation échouée</div><div class="toast-sub">Réessayer dans 30s</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="mod-card-inner">
+        <div class="mod-card-header">
+          <span class="mod-num">CG-08</span>
+          <span class="mod-status pending">Prochainement</span>
+        </div>
+        <div class="mod-title">Feedback &amp; Communication</div>
+        <div class="mod-desc">Toasts (haut, centré, glassmorphism), modales, drawers, alertes inline, skeletons de chargement.</div>
+      </div>
+    </a>
+
+    <!-- CG-09 Animations -->
+    <a class="mod-card" href="CG-09-animations.html">
+      <div class="mod-preview">
+        <div class="preview-anim">
+          <div style="width:100%;display:flex;flex-direction:column;gap:12px;padding:0 8px;">
+            <div>
+              <div style="font-size:9px;color:var(--syn-text-tertiary);margin-bottom:5px;">150ms · linear</div>
+              <div class="anim-track"><div class="anim-dot"></div></div>
+            </div>
+            <div>
+              <div style="font-size:9px;color:var(--syn-text-tertiary);margin-bottom:5px;">200ms · linear</div>
+              <div class="anim-track"><div class="anim-dot anim-dot-slow"></div></div>
+            </div>
+          </div>
+          <div class="anim-info"><strong>Mécanique, sans rebond</strong></div>
+        </div>
+      </div>
+      <div class="mod-card-inner">
+        <div class="mod-card-header">
+          <span class="mod-num">CG-09</span>
+          <span class="mod-status pending">Prochainement</span>
+        </div>
+        <div class="mod-title">Animations &amp; Transitions</div>
+        <div class="mod-desc">150-200ms, courbe linéaire mécanique. Chaque animation documentée avec sa justification fonctionnelle.</div>
+      </div>
+    </a>
+
+    <!-- CG-10 Iconographie -->
+    <a class="mod-card" href="CG-10-iconographie.html">
+      <div class="mod-preview">
+        <div class="preview-icons">
+          <!-- 10 icônes SVG Lucide-style -->
+          <div class="icon-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg></div>
+          <div class="icon-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/></svg></div>
+          <div class="icon-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div>
+          <div class="icon-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg></div>
+          <div class="icon-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
+          <div class="icon-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+          <div class="icon-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M22 16.92v3a2 2 0 01-2.18 2A19.79 19.79 0 018.63 19c-1.82-1.22-3.27-2.97-4.29-4.95A19.36 19.36 0 012.05 4.18 2 2 0 014 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91A16 16 0 0016 17.91l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 18z"/></svg></div>
+          <div class="icon-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg></div>
+          <div class="icon-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></div>
+          <div class="icon-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg></div>
+        </div>
+      </div>
+      <div class="mod-card-inner">
+        <div class="mod-card-header">
+          <span class="mod-num">CG-10</span>
+          <span class="mod-status pending">Prochainement</span>
+        </div>
+        <div class="mod-title">Iconographie &amp; Assets</div>
+        <div class="mod-desc">SVG exclusivement (Lucide Icons). Tailles standards 16/20/24px. Zéro icône ASCII sur les interfaces.</div>
+      </div>
+    </a>
+
+    <!-- CG-11 Accessibilité -->
+    <a class="mod-card" href="CG-11-accessibilite.html">
+      <div class="mod-preview">
+        <div class="preview-a11y">
+          <div class="a11y-badge pass">AA</div>
+          <div class="a11y-ratio">Ratio de contraste 7.2:1 — Niveau AAA</div>
+          <div class="a11y-states">
+            <div class="state-dot" style="background:var(--syn-accent-subtle);color:var(--syn-accent);border:0.5px solid var(--syn-border-accent);">◉</div>
+            <div class="state-dot" style="background:var(--syn-accent);color:white;">◉</div>
+            <div class="state-dot" style="background:var(--syn-bg-surface);color:var(--syn-text-disabled);border:0.5px solid var(--syn-border-subtle);">◉</div>
+          </div>
+        </div>
+      </div>
+      <div class="mod-card-inner">
+        <div class="mod-card-header">
+          <span class="mod-num">CG-11</span>
+          <span class="mod-status pending">Prochainement</span>
+        </div>
+        <div class="mod-title">États &amp; Accessibilité</div>
+        <div class="mod-desc">États exhaustifs UI, ratios WCAG, navigation clavier, ARIA, comportement responsive, daltonisme.</div>
+      </div>
+    </a>
+
+    <!-- CG-12 Récap -->
+    <a class="mod-card" href="CG-12-recap.html">
+      <div class="mod-preview">
+        <div class="preview-recap">
+          <div class="rule-line forbidden">Dégradés interdits sur les composants UI</div>
+          <div class="rule-line required">Grain obligatoire sur tous les boutons</div>
+          <div class="rule-line required">Plus Jakarta Sans — trois graisses uniquement</div>
+          <div class="rule-line tip">border-radius 4px minimum partout</div>
+        </div>
+      </div>
+      <div class="mod-card-inner">
+        <div class="mod-card-header">
+          <span class="mod-num">CG-12</span>
+          <span class="mod-status pending">Prochainement</span>
+        </div>
+        <div class="mod-title">Récapitulatif &amp; Règles Absolues</div>
+        <div class="mod-desc">Synthèse complète, anti-patterns interdits, obligations, guide de cohérence pour développeurs et designers.</div>
+      </div>
+    </a>
+
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-left">
+      <strong>SYNGESCO</strong> Design System — République du Congo · Ministère de l'Enseignement
+    </div>
+    <div class="footer-right">
+      <span class="footer-pill">Plus Jakarta Sans</span>
+      <span class="footer-pill">Lucide Icons SVG</span>
+      <span class="footer-pill">WCAG AA+</span>
+    </div>
+  </footer>
+
+</main>
+
+<script>
+  function toggleTheme() {
+    const html = document.documentElement;
+    const isDark = html.getAttribute('data-theme') === 'dark';
+    html.setAttribute('data-theme', isDark ? 'light' : 'dark');
+    document.getElementById('toggle-label').textContent = isDark ? 'Clair' : 'Sombre';
+  }
+</script>
+</body>
+</html>

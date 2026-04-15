@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+
+<html class="light" lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>body {
+    font-family: "Plus Jakarta Sans", sans-serif;
+    background-image: radial-gradient(at 0% 0%, rgba(17, 94, 162, 0.03) 0, transparent 50%), radial-gradient(at 50% 0%, rgba(17, 94, 162, 0.01) 0, transparent 50%)
+    }
+.grain-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.03;
+    background-image: url(https://lh3.googleusercontent.com/aida-public/AB6AXuAGmE318gXdocnzgd3b8ii2GHOThk5-KuCEcJ_J08gBgd7VSWOIRAwod8SHfHP4V6B9OJ6n9NiDrDnf77t-aiioSpNrEJui-SM6G-WHZ4PUV3g41j3966K2vI_t7LqxbgNCnHyf821byI0V1iXbMoWGx0M0NssreAXu5NOkGQJ17yK0AmrBBT1XHS-XEr172ja_VBqjBygC6_cq9cqZRzRQt7i8w7gP-DAtZI4fKL8c3LdzjQ5yd4Mn5LtGrt1ElVyjUzp_SoZQAjQr)
+    }
+.material-symbols-outlined {
+    font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
+    vertical-align: middle
+    }
+.hairline-border {
+    border: 0.5px solid #c1c7d2
+    }
+.glass-panel {
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px)
+    }</style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "on-surface": "#131d24",
+                        "error": "#ba1a1a",
+                        "on-tertiary-container": "#fffbff",
+                        "surface": "#f6f9ff",
+                        "error-container": "#ffdad6",
+                        "primary-fixed-dim": "#a2c9ff",
+                        "on-secondary-fixed": "#041c35",
+                        "background": "#f6f9ff",
+                        "on-primary-fixed-variant": "#004882",
+                        "outline": "#727782",
+                        "on-error-container": "#93000a",
+                        "primary": "#115ea2",
+                        "on-surface-variant": "#414751",
+                        "primary-fixed": "#d3e4ff",
+                        "on-tertiary": "#ffffff",
+                        "on-error": "#ffffff",
+                        "primary-container": "#3777bd",
+                        "inverse-surface": "#28313a",
+                        "surface-container-highest": "#dae4ef",
+                        "surface-container-high": "#dfe9f4",
+                        "secondary-fixed": "#d3e4ff",
+                        "tertiary-container": "#9a6c00",
+                        "tertiary-fixed": "#ffdeaa",
+                        "on-tertiary-fixed": "#271900",
+                        "tertiary-fixed-dim": "#f9bc4b",
+                        "surface-tint": "#1660a5",
+                        "inverse-primary": "#a2c9ff",
+                        "secondary": "#4b607c",
+                        "on-primary-fixed": "#001c38",
+                        "on-secondary": "#ffffff",
+                        "on-secondary-fixed-variant": "#344863",
+                        "on-secondary-container": "#4e627e",
+                        "surface-variant": "#dae4ef",
+                        "surface-bright": "#f6f9ff",
+                        "outline-variant": "#c1c7d2",
+                        "on-tertiary-fixed-variant": "#5f4100",
+                        "surface-container": "#e5effa",
+                        "on-background": "#131d24",
+                        "on-primary": "#ffffff",
+                        "surface-dim": "#d1dbe6",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container-low": "#ecf5ff",
+                        "on-primary-container": "#fdfcff",
+                        "inverse-on-surface": "#e8f2fd",
+                        "tertiary": "#7a5500",
+                        "secondary-fixed-dim": "#b3c8e8",
+                        "secondary-container": "#cadeff",
+                        "offline-orange": "#ea580c"
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    fontFamily: {
+                        "headline": ["Plus Jakarta Sans"],
+                        "body": ["Plus Jakarta Sans"],
+                        "label": ["Plus Jakarta Sans"]
+                    }
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-surface-container-low text-on-surface min-h-screen overflow-hidden">
+<div class="grain-overlay"></div>
+<!-- Sidebar Navigation -->
+<aside class="fixed left-0 top-0 h-screen w-[208px] z-50 bg-slate-50 border-r-[0.5px] border-slate-200 flex flex-col py-4 font-['Plus_Jakarta_Sans'] text-[13px] font-medium">
+<div class="px-6 mb-8">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded bg-primary flex items-center justify-center text-white">
+<span class="material-symbols-outlined text-[20px]" data-weight="fill">school</span>
+</div>
+<div>
+<h1 class="text-base font-bold text-slate-900 leading-tight">DRC National School</h1>
+<p class="text-[10px] text-slate-500 uppercase tracking-wider">Admin Portal</p>
+</div>
+</div>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-3 px-6 py-2.5 text-blue-700 border-r-2 border-blue-700 bg-blue-50/50 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[18px]" data-icon="dashboard">dashboard</span>
+<span>Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-6 py-2.5 text-slate-600 hover:bg-slate-100 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[18px]" data-icon="group">group</span>
+<span>Students</span>
+</a>
+<a class="flex items-center gap-3 px-6 py-2.5 text-slate-600 hover:bg-slate-100 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[18px]" data-icon="school">school</span>
+<span>Faculty</span>
+</a>
+<a class="flex items-center gap-3 px-6 py-2.5 text-slate-600 hover:bg-slate-100 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[18px]" data-icon="menu_book">menu_book</span>
+<span>Academics</span>
+</a>
+<a class="flex items-center gap-3 px-6 py-2.5 text-slate-600 hover:bg-slate-100 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[18px]" data-icon="payments">payments</span>
+<span>Finance</span>
+</a>
+<a class="flex items-center gap-3 px-6 py-2.5 text-slate-600 hover:bg-slate-100 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[18px]" data-icon="analytics">analytics</span>
+<span>Reports</span>
+</a>
+</nav>
+<div class="mt-auto border-t border-slate-100 pt-4">
+<a class="flex items-center gap-3 px-6 py-2.5 text-slate-600 hover:bg-slate-100 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[18px]" data-icon="contact_support">contact_support</span>
+<span>Support</span>
+</a>
+<a class="flex items-center gap-3 px-6 py-2.5 text-slate-600 hover:bg-slate-100 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[18px]" data-icon="logout">logout</span>
+<span>Logout</span>
+</a>
+</div>
+</aside>
+<!-- Main Viewport -->
+<main class="ml-[208px] min-h-screen flex flex-col">
+<!-- Top Navigation Bar -->
+<header class="h-[52px] w-full sticky top-0 z-40 bg-slate-50/80 backdrop-blur-md border-b-[0.5px] border-slate-200 px-6 flex items-center justify-between font-['Plus_Jakarta_Sans'] font-medium text-sm">
+<div class="flex items-center gap-8">
+<span class="text-lg font-semibold tracking-tight text-slate-900">AcademiaERP</span>
+<div class="relative">
+<span class="absolute left-3 top-1/2 -translate-y-1/2 material-symbols-outlined text-slate-400 text-[18px]">search</span>
+<input class="bg-slate-100/50 border-none rounded-lg pl-10 pr-4 py-1.5 w-64 text-xs focus:ring-1 focus:ring-primary/20" placeholder="Rechercher..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<!-- Offline Badge Replacement -->
+<div class="flex items-center gap-2 bg-orange-50 border border-orange-200 px-2.5 py-1 rounded-full text-orange-700 animate-pulse">
+<span class="material-symbols-outlined text-[18px]" data-icon="wifi_off">wifi_off</span>
+<span class="text-[11px] font-bold uppercase tracking-wider">Hors ligne</span>
+</div>
+<div class="flex items-center gap-2 border-l border-slate-200 pl-4">
+<button class="w-8 h-8 flex items-center justify-center text-slate-500 hover:bg-slate-100 rounded-lg transition-colors">
+<span class="material-symbols-outlined text-[20px]">notifications</span>
+</button>
+<button class="w-8 h-8 flex items-center justify-center text-slate-500 hover:bg-slate-100 rounded-lg transition-colors">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+</button>
+<div class="w-8 h-8 rounded-full overflow-hidden ml-2 border border-slate-200">
+<img alt="Administrator Profile" class="w-full h-full object-cover" data-alt="professional portrait of an administrative manager with neutral background and soft office lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAutOouPt31zfrr0KoFeDbweBORD7o9lBQH7tCxC_Ycy8XZkMFBu59Lg8oe4hTiB2GkyoEXo-LcL-6NOR44_MHKdgHxayUSCXlVVs3HO_ufFDv-cNdDAnSAqXXzYXKSiZCmbBgVxxNicY1b7_mzdRixhTeFvHNN9kGhBUSuH1daX9mqYLL_mr_l0qMcTVeapWj-cIMjg8MaLxHZd2TcTJUUYzYaY35JtghOx9Dm3isZIdNtCQvK91faQ7432KB8qS7CJVxnNcEHsODt"/>
+</div>
+</div>
+</div>
+</header>
+<!-- Content Area -->
+<div class="flex-1 p-6 relative">
+<!-- Information Banner -->
+<div class="mb-6 bg-orange-50 border-[0.5px] border-orange-200 rounded-lg p-4 flex items-center gap-4 shadow-sm">
+<div class="w-10 h-10 rounded-full bg-orange-100 flex items-center justify-center text-orange-600 shrink-0">
+<span class="material-symbols-outlined">signal_disconnected</span>
+</div>
+<div class="flex-1">
+<h3 class="text-orange-900 font-bold text-sm">Connexion perdue</h3>
+<p class="text-orange-800 text-xs opacity-90">Vous travaillez en mode hors ligne. Vos données seront synchronisées automatiquement dès le rétablissement de la connexion.</p>
+</div>
+<button class="text-orange-400 hover:text-orange-600">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+</div>
+<!-- Bento Grid Dashboard Content -->
+<div class="grid grid-cols-12 gap-6">
+<!-- Main Data View -->
+<div class="col-span-8 space-y-6">
+<div class="bg-surface-container-lowest hairline-border rounded-xl p-6">
+<div class="flex items-center justify-between mb-8">
+<div>
+<h2 class="text-xl font-semibold text-slate-900 leading-tight">Tableau de bord administratif</h2>
+<p class="text-sm text-slate-500">Vue d'ensemble des activités récentes de l'institution</p>
+</div>
+<div class="flex gap-2">
+<!-- Active Button -->
+<button class="px-4 py-2 bg-primary text-white text-xs font-semibold rounded-lg hover:bg-primary-container transition-colors shadow-sm">
+                                    Exporter PDF
+                                </button>
+<!-- Grayed Out Button with Tooltip -->
+<div class="group relative">
+<button class="px-4 py-2 bg-slate-100 text-slate-400 text-xs font-semibold rounded-lg cursor-not-allowed border-[0.5px] border-slate-200 flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px]">cloud_upload</span>
+                                        Synchroniser
+                                    </button>
+<div class="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 px-3 py-1.5 bg-slate-800 text-white text-[10px] rounded pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap z-50">
+                                        Nécessite une connexion
+                                    </div>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-3 gap-4">
+<div class="p-4 bg-slate-50 rounded-lg hairline-border">
+<p class="text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-1">Étudiants Actifs</p>
+<p class="text-2xl font-bold text-slate-900">1,284</p>
+<p class="text-[11px] text-green-600 mt-2 flex items-center gap-1 font-medium">
+<span class="material-symbols-outlined text-[14px]">trending_up</span> +12% ce mois
+                                </p>
+</div>
+<div class="p-4 bg-slate-50 rounded-lg hairline-border">
+<p class="text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-1">Taux de présence</p>
+<p class="text-2xl font-bold text-slate-900">94.2%</p>
+<p class="text-[11px] text-slate-400 mt-2 flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">update</span> Mis à jour il y a 2h
+                                </p>
+</div>
+<div class="p-4 bg-slate-50 rounded-lg hairline-border">
+<p class="text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-1">Recettes mensuelles</p>
+<p class="text-2xl font-bold text-slate-900">42,5k $</p>
+<p class="text-[11px] text-orange-600 mt-2 flex items-center gap-1 font-medium">
+<span class="material-symbols-outlined text-[14px]">offline_bolt</span> Local cache active
+                                </p>
+</div>
+</div>
+</div>
+<!-- Local Activity Table -->
+<div class="bg-surface-container-lowest hairline-border rounded-xl overflow-hidden">
+<div class="p-5 border-b-[0.5px] border-slate-200 bg-slate-50/50 flex items-center justify-between">
+<h3 class="font-bold text-sm text-slate-800">Modifications en attente de synchronisation</h3>
+<span class="text-[10px] px-2 py-0.5 bg-orange-100 text-orange-700 rounded-full font-bold">3 ÉLÉMENTS</span>
+</div>
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="text-[11px] uppercase tracking-wider text-slate-400 border-b-[0.5px] border-slate-100">
+<th class="px-6 py-3 font-semibold">Utilisateur</th>
+<th class="px-6 py-3 font-semibold">Action</th>
+<th class="px-6 py-3 font-semibold">Heure</th>
+<th class="px-6 py-3 font-semibold">Statut</th>
+</tr>
+</thead>
+<tbody class="text-xs text-slate-600">
+<tr class="border-b-[0.5px] border-slate-100 hover:bg-slate-50 transition-colors">
+<td class="px-6 py-4 font-medium text-slate-900">Admin_Jean</td>
+<td class="px-6 py-4">Mise à jour dossier : K. Mutombo</td>
+<td class="px-6 py-4 text-slate-400">10:42</td>
+<td class="px-6 py-4">
+<span class="flex items-center gap-1.5 text-orange-600 font-medium">
+<span class="w-1.5 h-1.5 rounded-full bg-orange-500 animate-pulse"></span>
+                                            En attente
+                                        </span>
+</td>
+</tr>
+<tr class="border-b-[0.5px] border-slate-100 hover:bg-slate-50 transition-colors">
+<td class="px-6 py-4 font-medium text-slate-900">Admin_Jean</td>
+<td class="px-6 py-4">Paiement frais : Classe 4ème A</td>
+<td class="px-6 py-4 text-slate-400">11:15</td>
+<td class="px-6 py-4">
+<span class="flex items-center gap-1.5 text-orange-600 font-medium">
+<span class="w-1.5 h-1.5 rounded-full bg-orange-500 animate-pulse"></span>
+                                            En attente
+                                        </span>
+</td>
+</tr>
+<tr class="hover:bg-slate-50 transition-colors">
+<td class="px-6 py-4 font-medium text-slate-900">Directeur_T</td>
+<td class="px-6 py-4">Validation rapport mensuel</td>
+<td class="px-6 py-4 text-slate-400">11:28</td>
+<td class="px-6 py-4">
+<span class="flex items-center gap-1.5 text-orange-600 font-medium">
+<span class="w-1.5 h-1.5 rounded-full bg-orange-500 animate-pulse"></span>
+                                            En attente
+                                        </span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Sidebar Utility -->
+<div class="col-span-4 space-y-6">
+<div class="bg-surface-container-lowest hairline-border rounded-xl p-5">
+<h4 class="font-bold text-sm text-slate-900 mb-4">Actions Rapides</h4>
+<div class="space-y-3">
+<button class="w-full text-left px-4 py-3 bg-slate-50 hover:bg-slate-100 rounded-lg transition-colors flex items-center justify-between group">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-slate-400 group-hover:text-primary transition-colors">person_add</span>
+<span class="text-xs font-medium text-slate-700">Nouvel Étudiant</span>
+</div>
+<span class="material-symbols-outlined text-[16px] text-slate-300">chevron_right</span>
+</button>
+<!-- Disabled Quick Action -->
+<div class="group relative">
+<button class="w-full text-left px-4 py-3 bg-slate-50 opacity-50 cursor-not-allowed rounded-lg flex items-center justify-between">
+<div class="flex items-center gap-3 text-slate-400">
+<span class="material-symbols-outlined">cloud_download</span>
+<span class="text-xs font-medium">Importer données cloud</span>
+</div>
+<span class="material-symbols-outlined text-[16px]">lock</span>
+</button>
+<div class="absolute left-0 bottom-full mb-2 w-full px-3 py-2 bg-slate-800 text-white text-[10px] rounded opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none z-50">
+                                    Action indisponible hors ligne
+                                </div>
+</div>
+</div>
+</div>
+<div class="bg-gradient-to-br from-slate-900 to-slate-800 rounded-xl p-6 text-white relative overflow-hidden shadow-lg">
+<div class="relative z-10">
+<p class="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-4">Stockage Local</p>
+<div class="flex items-end gap-2 mb-2">
+<span class="text-3xl font-bold">14.2</span>
+<span class="text-slate-400 text-sm mb-1">GB libres</span>
+</div>
+<div class="w-full bg-white/10 h-1.5 rounded-full mt-4">
+<div class="bg-blue-400 h-full rounded-full w-[65%]"></div>
+</div>
+<p class="text-[10px] text-slate-400 mt-4 leading-relaxed">Le système utilise le cache local pour sécuriser vos saisies actuelles.</p>
+</div>
+<div class="absolute -right-4 -bottom-4 opacity-10">
+<span class="material-symbols-outlined text-[120px]">hard_drive</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</body></html>

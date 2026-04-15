@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+
+<html class="light" lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SYNGESCO - Vérification TOTP</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-high": "#dfe9f4",
+                        "surface-container-low": "#ecf5ff",
+                        "on-surface-variant": "#414751",
+                        "on-surface": "#131d24",
+                        "surface-dim": "#d1dbe6",
+                        "primary": "#115ea2",
+                        "on-primary-fixed-variant": "#004882",
+                        "outline": "#727782",
+                        "on-secondary-fixed-variant": "#344863",
+                        "on-tertiary-container": "#fffbff",
+                        "on-tertiary-fixed-variant": "#5f4100",
+                        "surface-container-highest": "#dae4ef",
+                        "secondary": "#4b607c",
+                        "tertiary": "#7a5500",
+                        "on-error": "#ffffff",
+                        "on-background": "#131d24",
+                        "surface-tint": "#1660a5",
+                        "error": "#ba1a1a",
+                        "surface-container": "#e5effa",
+                        "error-container": "#ffdad6",
+                        "tertiary-fixed": "#ffdeaa",
+                        "on-tertiary-fixed": "#271900",
+                        "primary-container": "#3777bd",
+                        "tertiary-fixed-dim": "#f9bc4b",
+                        "on-primary-container": "#fdfcff",
+                        "inverse-surface": "#28313a",
+                        "primary-fixed-dim": "#a2c9ff",
+                        "secondary-container": "#cadeff",
+                        "on-secondary": "#ffffff",
+                        "on-secondary-container": "#4e627e",
+                        "on-secondary-fixed": "#041c35",
+                        "surface-bright": "#f6f9ff",
+                        "surface-variant": "#dae4ef",
+                        "secondary-fixed-dim": "#b3c8e8",
+                        "on-primary-fixed": "#001c38",
+                        "on-error-container": "#93000a",
+                        "inverse-on-surface": "#e8f2fd",
+                        "tertiary-fixed": "#ffdeaa",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary-fixed": "#d3e4ff",
+                        "outline-variant": "#c1c7d2",
+                        "inverse-primary": "#a2c9ff",
+                        "background": "#f6f9ff",
+                        "primary-fixed": "#d3e4ff",
+                        "surface": "#f6f9ff",
+                        "on-tertiary": "#ffffff",
+                        "on-primary": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["Plus Jakarta Sans"],
+                        "body": ["Plus Jakarta Sans"],
+                        "label": ["Plus Jakarta Sans"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            border: 0.5px solid #c1c7d2;
+            box-shadow: none;
+        }
+        .dark .glass-panel {
+            background: rgba(19, 29, 36, 0.7);
+            border-color: #414751;
+        }
+        .grain-overlay {
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+            opacity: 0.03;
+            pointer-events: none;
+        }
+        .timer-circle {
+            transition: stroke-dashoffset 1s linear;
+            transform: rotate(-90deg);
+            transform-origin: 50% 50%;
+        }
+    </style>
+</head>
+<body class="font-body bg-background text-on-surface min-h-screen flex flex-col relative overflow-hidden">
+<div class="fixed inset-0 grain-overlay z-0"></div>
+<div class="absolute inset-0 z-[-1] overflow-hidden">
+<div class="absolute top-[-10%] left-[-5%] w-[40%] h-[40%] bg-primary/10 rounded-full blur-[120px]"></div>
+<div class="absolute bottom-[-10%] right-[-5%] w-[40%] h-[40%] bg-secondary/10 rounded-full blur-[120px]"></div>
+</div>
+<header class="h-[52px] w-full sticky top-0 z-50 bg-white/70 dark:bg-slate-900/70 backdrop-blur-md border-b-[0.5px] border-slate-200 dark:border-slate-800 flex justify-between items-center px-6">
+<div class="text-lg font-bold tracking-tight text-slate-900 dark:text-slate-100">SYNGESCO</div>
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-slate-500 hover:bg-slate-100/50 dark:hover:bg-slate-800/50 p-2 transition-colors rounded-lg">help_outline</button>
+<button class="material-symbols-outlined text-slate-500 hover:bg-slate-100/50 dark:hover:bg-slate-800/50 p-2 transition-colors rounded-lg">language</button>
+</div>
+</header>
+<main class="flex-grow flex items-center justify-center p-4 relative z-10">
+<div class="glass-panel w-full max-w-[440px] rounded-xl p-10 flex flex-col items-center">
+<div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mb-6">
+<span class="material-symbols-outlined text-primary text-3xl" style="font-variation-settings: 'FILL' 1;">verified_user</span>
+</div>
+<h1 class="font-headline text-2xl font-bold text-on-surface tracking-tight mb-2">Vérification en deux étapes</h1>
+<p class="text-on-surface-variant text-sm text-center mb-10 max-w-[320px]">
+                Entrez le code de vérification généré par votre application mobile pour sécuriser votre accès.
+            </p>
+<form class="w-full flex flex-col items-center">
+<div class="flex gap-2 mb-8">
+<input autofocus="" class="w-[44px] h-[52px] text-center text-xl font-bold bg-surface-container-lowest border-[0.5px] border-outline-variant rounded-lg focus:ring-1 focus:ring-primary focus:border-primary focus:bg-surface-tint/10 transition-all outline-none" maxlength="1" type="text"/>
+<input class="w-[44px] h-[52px] text-center text-xl font-bold bg-surface-container-lowest border-[0.5px] border-outline-variant rounded-lg focus:ring-1 focus:ring-primary focus:border-primary focus:bg-surface-tint/10 transition-all outline-none" maxlength="1" type="text"/>
+<input class="w-[44px] h-[52px] text-center text-xl font-bold bg-surface-container-lowest border-[0.5px] border-outline-variant rounded-lg focus:ring-1 focus:ring-primary focus:border-primary focus:bg-surface-tint/10 transition-all outline-none" maxlength="1" type="text"/>
+<div class="w-2 flex items-center justify-center text-outline-variant">
+<span class="w-1 h-1 bg-outline-variant rounded-full"></span>
+</div>
+<input class="w-[44px] h-[52px] text-center text-xl font-bold bg-surface-container-lowest border-[0.5px] border-outline-variant rounded-lg focus:ring-1 focus:ring-primary focus:border-primary focus:bg-surface-tint/10 transition-all outline-none" maxlength="1" type="text"/>
+<input class="w-[44px] h-[52px] text-center text-xl font-bold bg-surface-container-lowest border-[0.5px] border-outline-variant rounded-lg focus:ring-1 focus:ring-primary focus:border-primary focus:bg-surface-tint/10 transition-all outline-none" maxlength="1" type="text"/>
+<input class="w-[44px] h-[52px] text-center text-xl font-bold bg-surface-container-lowest border-[0.5px] border-outline-variant rounded-lg focus:ring-1 focus:ring-primary focus:border-primary focus:bg-surface-tint/10 transition-all outline-none" maxlength="1" type="text"/>
+</div>
+<div class="flex items-center gap-3 mb-10 text-on-surface-variant">
+<div class="relative w-10 h-10 flex items-center justify-center">
+<svg class="w-full h-full">
+<circle class="opacity-10" cx="20" cy="20" fill="none" r="18" stroke="currentColor" stroke-width="2"></circle>
+<circle class="timer-circle" cx="20" cy="20" fill="none" r="18" stroke="#115ea2" stroke-dasharray="113" stroke-dashoffset="30" stroke-width="2"></circle>
+</svg>
+<span class="absolute text-[10px] font-bold">24s</span>
+</div>
+<span class="text-xs font-label uppercase tracking-wider">Le code expire bientôt</span>
+</div>
+<button class="w-full h-11 bg-primary text-on-primary font-medium rounded-lg active:scale-[0.98] transition-transform duration-200 hover:brightness-110 mb-6" type="submit">
+                    Vérifier l'identité
+                </button>
+<a class="text-primary text-xs font-semibold hover:underline flex items-center gap-1 transition-colors" href="#">
+<span class="material-symbols-outlined text-sm">key_visualizer</span>
+                    Utiliser un code de secours
+                </a>
+</form>
+</div>
+</main>
+<footer class="w-full py-8 flex flex-col md:flex-row justify-center items-center gap-6 relative z-10">
+<p class="font-plus-jakarta-sans text-[11px] font-medium uppercase tracking-widest text-slate-400 dark:text-slate-500">© 2024 SYNGESCO. Système d'Information Gouvernemental - République du Congo.</p>
+<div class="flex gap-6">
+<a class="font-plus-jakarta-sans text-[11px] font-medium uppercase tracking-widest text-slate-400 dark:text-slate-500 hover:text-blue-700 dark:hover:text-blue-400 transition-colors" href="#">Sécurité</a>
+<a class="font-plus-jakarta-sans text-[11px] font-medium uppercase tracking-widest text-slate-400 dark:text-slate-500 hover:text-blue-700 dark:hover:text-blue-400 transition-colors" href="#">Assistance</a>
+<a class="font-plus-jakarta-sans text-[11px] font-medium uppercase tracking-widest text-slate-400 dark:text-slate-500 hover:text-blue-700 dark:hover:text-blue-400 transition-colors" href="#">Confidentialité</a>
+</div>
+</footer>
+<div class="fixed bottom-6 right-6 flex items-center gap-4">
+<div class="glass-panel p-2 rounded-full flex gap-1 border-[0.5px] border-outline-variant">
+<button class="w-8 h-8 flex items-center justify-center rounded-full bg-primary text-on-primary shadow-sm">
+<span class="material-symbols-outlined text-[18px]">light_mode</span>
+</button>
+<button class="w-8 h-8 flex items-center justify-center rounded-full text-on-surface-variant hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-[18px]">dark_mode</span>
+</button>
+</div>
+</div>
+</body></html>

@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CG-04 — Effets de Surface · SYNGESCO Design System</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --syn-blue-50:#EFF4FB;--syn-blue-100:#D6E4F5;--syn-blue-200:#ADC9EB;
+  --syn-blue-300:#7AABDF;--syn-blue-400:#4A87CE;--syn-blue-500:#2563B8;
+  --syn-blue-600:#1A4FA0;--syn-blue-700:#1A3A6C;--syn-blue-800:#122A52;--syn-blue-900:#0B1C38;
+  --syn-gray-50:#F7F9FC;--syn-gray-100:#EDF1F7;--syn-gray-200:#D8E2ED;
+  --syn-gray-300:#B8C9DB;--syn-gray-400:#8A9BB0;--syn-gray-500:#6B7A8D;
+  --syn-gray-600:#4A5568;--syn-gray-700:#3A4A5E;--syn-gray-800:#1E2D42;--syn-gray-900:#0F1724;
+  --syn-success-bg:#EDF7F1;--syn-success-border:#A8D5B8;--syn-success-text:#2D7A4F;--syn-success-main:#2D7A4F;
+  --syn-error-bg:#FAEAEA;--syn-error-border:#E8AAAA;--syn-error-text:#B44343;--syn-error-main:#B44343;
+  --syn-warning-bg:#FEF6E8;--syn-warning-border:#F0C878;--syn-warning-text:#B5752A;--syn-warning-main:#B5752A;
+  --syn-info-bg:#EFF4FB;--syn-info-border:#ADC9EB;--syn-info-text:#2563B8;--syn-info-main:#2563B8;
+  --syn-bg-page:#F0F4F8;--syn-bg-surface:#FFFFFF;--syn-bg-elevated:#FFFFFF;
+  --syn-bg-sunken:#EDF1F7;--syn-bg-glass:rgba(255,255,255,0.72);--syn-bg-overlay:rgba(15,23,36,0.48);
+  --syn-text-primary:#0F1724;--syn-text-secondary:#3A4A5E;--syn-text-tertiary:#6B7A8D;
+  --syn-text-placeholder:#8A9BB0;--syn-text-disabled:#B8C9DB;--syn-text-inverse:#FFFFFF;
+  --syn-text-accent:#2563B8;--syn-text-accent-mid:#4A87CE;
+  --syn-border-subtle:#EDF1F7;--syn-border-default:#D8E2ED;--syn-border-strong:#B8C9DB;
+  --syn-border-accent:#4A87CE;--syn-border-focus:#4A87CE;
+  --syn-accent:#4A87CE;--syn-accent-hover:#2563B8;--syn-accent-active:#1A4FA0;
+  --syn-accent-subtle:#EFF4FB;--syn-accent-mid:#2563B8;--syn-accent-text:#FFFFFF;
+  --syn-glass-blur:blur(14px) saturate(1.4);--syn-glass-border:rgba(255,255,255,0.30);
+  --syn-radius-xs:4px;--syn-radius-sm:6px;--syn-radius-md:8px;--syn-radius-lg:10px;--syn-radius-xl:12px;
+  --syn-dur-fast:150ms;--syn-dur-normal:200ms;--syn-timing:linear;
+  --grain-url:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='256' height='256' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  --grain-op-btn:0.17;--grain-op-card:0.055;--grain-op-bg:0.028;
+  /* Interactive demo vars */
+  --demo-grain-btn:0.17;
+  --demo-glass-blur:blur(14px) saturate(1.4);
+  --demo-glass-bg:rgba(255,255,255,0.72);
+  --demo-shadow:none;
+}
+[data-theme="dark"] {
+  --syn-bg-page:#0D1117;--syn-bg-surface:#161B22;--syn-bg-elevated:#1C2230;
+  --syn-bg-sunken:#0A0E14;--syn-bg-glass:rgba(22,27,34,0.78);--syn-bg-overlay:rgba(0,0,0,0.65);
+  --syn-text-primary:#E6EDF3;--syn-text-secondary:#8B949E;--syn-text-tertiary:#6E7681;
+  --syn-text-placeholder:#484F58;--syn-text-disabled:#30363D;--syn-text-inverse:#0D1117;
+  --syn-text-accent:#7AABDF;--syn-text-accent-mid:#4A87CE;
+  --syn-border-subtle:#21262D;--syn-border-default:#30363D;--syn-border-strong:#484F58;
+  --syn-border-accent:#4A87CE;--syn-border-focus:#7AABDF;
+  --syn-accent:#4A87CE;--syn-accent-hover:#7AABDF;--syn-accent-active:#2563B8;
+  --syn-accent-subtle:rgba(26,58,108,0.35);--syn-accent-mid:#2563B8;--syn-accent-text:#FFFFFF;
+  --syn-glass-border:rgba(255,255,255,0.07);
+  --demo-glass-bg:rgba(22,27,34,0.78);
+  --syn-success-bg:rgba(45,122,79,0.12);--syn-success-border:#1A5C32;--syn-success-text:#4ADE80;
+  --syn-error-bg:rgba(180,67,67,0.12);--syn-error-border:#5C1A1A;--syn-error-text:#F87171;
+  --syn-warning-bg:rgba(181,117,42,0.12);--syn-warning-border:#5C3A0D;--syn-warning-text:#FBBF24;
+  --syn-info-bg:rgba(37,99,184,0.12);--syn-info-border:#4A87CE;--syn-info-text:#7AABDF;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{font-size:16px;scroll-behavior:smooth}
+body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-size:13px;line-height:1.6;color:var(--syn-text-primary);background:var(--syn-bg-page);transition:background var(--syn-dur-normal) var(--syn-timing),color var(--syn-dur-normal) var(--syn-timing)}
+body::after{content:'';position:fixed;inset:0;background-image:var(--grain-url);background-size:256px 256px;background-repeat:repeat;opacity:var(--grain-op-bg);pointer-events:none;z-index:0;mix-blend-mode:multiply}
+[data-theme="dark"] body::after{mix-blend-mode:screen;opacity:calc(var(--grain-op-bg)*1.8)}
+a{color:inherit;text-decoration:none}
+
+.navbar{position:fixed;top:0;left:0;right:0;height:52px;background:var(--syn-bg-glass);backdrop-filter:var(--syn-glass-blur);-webkit-backdrop-filter:var(--syn-glass-blur);border-bottom:0.5px solid var(--syn-border-default);display:flex;align-items:center;padding:0 24px;z-index:200;gap:0}
+.navbar::after{content:'';position:absolute;inset:0;background-image:var(--grain-url);background-size:256px 256px;opacity:calc(var(--grain-op-card)*0.8);mix-blend-mode:overlay;pointer-events:none}
+[data-theme="dark"] .navbar::after{mix-blend-mode:screen}
+.nav-back{font-size:12px;color:var(--syn-text-tertiary);display:flex;align-items:center;gap:5px}
+.nav-back svg{width:14px;height:14px;stroke:currentColor;stroke-width:1.5;fill:none}
+.nav-sep{width:0.5px;height:16px;background:var(--syn-border-default);margin:0 12px}
+.nav-pill{font-size:10px;font-weight:500;background:var(--syn-accent-subtle);color:var(--syn-text-accent-mid);border:0.5px solid var(--syn-info-border);border-radius:var(--syn-radius-xs);padding:2px 8px}
+.nav-title{font-size:13px;font-weight:600;color:var(--syn-text-primary)}
+.ns{flex:1}
+.toggle-wrap{display:flex;align-items:center;gap:8px}
+.toggle-label{font-size:11px;color:var(--syn-text-tertiary)}
+.toggle-btn{width:40px;height:22px;background:var(--syn-bg-sunken);border:0.5px solid var(--syn-border-default);border-radius:99px;cursor:pointer;position:relative;transition:background var(--syn-dur-normal) var(--syn-timing);outline:none}
+.toggle-btn::before{content:'';position:absolute;top:3px;left:3px;width:14px;height:14px;border-radius:50%;background:var(--syn-accent);transition:transform var(--syn-dur-fast) var(--syn-timing)}
+[data-theme="dark"] .toggle-btn::before{transform:translateX(18px)}
+
+.layout{display:flex;padding-top:52px;min-height:100vh;position:relative;z-index:1}
+.sidebar{width:208px;flex-shrink:0;position:fixed;top:52px;left:0;bottom:0;overflow-y:auto;scrollbar-width:thin;padding:24px 12px;background:var(--syn-bg-glass);backdrop-filter:var(--syn-glass-blur);-webkit-backdrop-filter:var(--syn-glass-blur);border-right:0.5px solid var(--syn-border-default)}
+.sidebar::after{content:'';position:absolute;inset:0;background-image:var(--grain-url);background-size:256px 256px;opacity:calc(var(--grain-op-card)*1.2);mix-blend-mode:overlay;pointer-events:none}
+[data-theme="dark"] .sidebar::after{mix-blend-mode:screen}
+.sb-group-label{font-size:10px;font-weight:500;color:var(--syn-text-placeholder);letter-spacing:0.07em;text-transform:uppercase;padding:0 8px;margin:20px 0 6px}
+.sb-group-label:first-child{margin-top:0}
+.sb-item{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:var(--syn-radius-xs);font-size:12px;color:var(--syn-text-secondary);transition:background var(--syn-dur-fast) var(--syn-timing),color var(--syn-dur-fast) var(--syn-timing);cursor:pointer}
+.sb-item:hover{background:var(--syn-accent-subtle);color:var(--syn-text-accent)}
+.sb-item.active{background:var(--syn-accent-subtle);color:var(--syn-accent);font-weight:500}
+.sb-num{width:16px;height:16px;border-radius:3px;background:var(--syn-accent-subtle);color:var(--syn-text-accent-mid);font-size:9px;font-weight:600;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.sb-item.active .sb-num{background:var(--syn-accent-mid);color:white}
+
+.content{flex:1;margin-left:208px;padding:40px 48px 80px;max-width:1000px}
+section{padding-top:8px;margin-bottom:56px;scroll-margin-top:72px}
+section:last-child{margin-bottom:0}
+.sec-header{display:flex;align-items:flex-start;gap:14px;margin-bottom:24px;padding-bottom:16px;border-bottom:0.5px solid var(--syn-border-subtle)}
+.sec-num{width:32px;height:32px;border-radius:var(--syn-radius-sm);background:var(--syn-accent);color:white;font-size:12px;font-weight:600;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px;position:relative;overflow:hidden}
+.sec-num::after{content:'';position:absolute;inset:0;background-image:var(--grain-url);background-size:128px 128px;opacity:var(--grain-op-btn);mix-blend-mode:overlay;pointer-events:none}
+[data-theme="dark"] .sec-num::after{mix-blend-mode:screen}
+.sec-title{font-size:18px;font-weight:600;color:var(--syn-text-primary);letter-spacing:-0.01em;margin-bottom:4px}
+.sec-desc{font-size:12.5px;color:var(--syn-text-secondary);line-height:1.6;max-width:620px}
+.prose{font-size:13px;color:var(--syn-text-secondary);line-height:1.7;margin-bottom:16px;max-width:680px}
+.prose strong{color:var(--syn-text-primary);font-weight:500}
+.subsec-title{font-size:13px;font-weight:600;color:var(--syn-text-primary);margin-bottom:10px;margin-top:20px}
+code{font-family:'Courier New',monospace;background:var(--syn-bg-sunken);padding:1px 5px;border-radius:3px;font-size:11px;color:var(--syn-text-accent-mid)}
+
+/* ── GRAIN SECTION ── */
+.grain-demo-wrap{
+  background:var(--syn-bg-surface);
+  border:0.5px solid var(--syn-border-default);
+  border-radius:var(--syn-radius-lg);
+  overflow:hidden;margin-bottom:16px;
+}
+.grain-demo-header{
+  padding:14px 20px;
+  border-bottom:0.5px solid var(--syn-border-subtle);
+  display:flex;align-items:center;justify-content:space-between;
+  background:var(--syn-bg-sunken);
+}
+.grain-demo-title{font-size:12px;font-weight:600;color:var(--syn-text-primary)}
+.grain-demo-body{padding:24px}
+
+/* Interactive grain slider */
+.slider-wrap{
+  background:var(--syn-bg-sunken);
+  border:0.5px solid var(--syn-border-default);
+  border-radius:var(--syn-radius-md);
+  padding:16px 20px;
+  margin-bottom:20px;
+  display:flex;align-items:center;gap:16px;
+}
+.slider-label{font-size:12px;font-weight:500;color:var(--syn-text-secondary);min-width:120px}
+input[type=range]{
+  flex:1;-webkit-appearance:none;appearance:none;height:3px;
+  background:var(--syn-border-default);border-radius:2px;outline:none;
+  transition:background var(--syn-dur-fast) var(--syn-timing);
+}
+input[type=range]::-webkit-slider-thumb{
+  -webkit-appearance:none;appearance:none;
+  width:14px;height:14px;border-radius:50%;
+  background:var(--syn-accent);cursor:pointer;
+  border:2px solid var(--syn-bg-surface);
+  box-shadow:none;
+}
+input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:var(--syn-accent);cursor:pointer;border:2px solid var(--syn-bg-surface)}
+.slider-value{font-size:12px;font-weight:600;color:var(--syn-accent);min-width:40px;text-align:right;font-family:'Courier New',monospace}
+
+/* Grain level demo buttons */
+.grain-buttons{display:flex;flex-direction:column;gap:12px}
+.grain-level-row{display:flex;align-items:center;gap:16px}
+.grain-btn-demo{
+  padding:8px 18px;border:none;border-radius:var(--syn-radius-xs);
+  font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-size:12px;font-weight:500;
+  cursor:default;position:relative;overflow:hidden;flex-shrink:0;
+  transition:background var(--syn-dur-fast) var(--syn-timing);
+}
+.grain-btn-demo::after{
+  content:'';position:absolute;inset:0;
+  background-image:var(--grain-url);background-size:128px 128px;
+  mix-blend-mode:overlay;pointer-events:none;
+  opacity:var(--gb-op, 0.17);
+}
+[data-theme="dark"] .grain-btn-demo::after{mix-blend-mode:screen}
+.grain-btn-demo.primary{background:var(--syn-accent);color:white}
+.grain-btn-demo.card-style{
+  background:var(--syn-bg-surface);color:var(--syn-text-primary);
+  border:0.5px solid var(--syn-border-default);
+  padding:12px 16px;border-radius:var(--syn-radius-md);
+}
+.grain-btn-demo.input-style{
+  background:var(--syn-bg-surface);color:var(--syn-text-secondary);
+  border:0.5px solid var(--syn-border-default);
+  border-radius:var(--syn-radius-xs);font-size:13px;
+}
+.grain-btn-demo.bg-style{
+  background:var(--syn-bg-page);color:var(--syn-text-tertiary);
+  border:0.5px solid var(--syn-border-subtle);
+  padding:10px 16px;
+}
+.grain-level-info{flex:1}
+.grain-level-name{font-size:12px;font-weight:600;color:var(--syn-text-primary)}
+.grain-level-val{font-size:11px;font-family:'Courier New',monospace;color:var(--syn-text-accent-mid);margin-top:1px}
+.grain-level-desc{font-size:11px;color:var(--syn-text-tertiary);margin-top:2px}
+
+/* ── GLASS SECTION ── */
+.glass-scene{
+  height:220px;border-radius:var(--syn-radius-lg);
+  position:relative;overflow:hidden;
+  margin-bottom:12px;
+  display:flex;align-items:center;justify-content:center;gap:20px;
+  padding:20px;
+}
+/* Solid color background blocks (no gradients, SYNGESCO-compliant) */
+.glass-bg{
+  position:absolute;inset:0;
+  display:grid;grid-template-columns:repeat(4,1fr);
+  grid-template-rows:1fr 1fr;
+  z-index:0;
+}
+.glass-bg-block{opacity:0.9}
+.glass-elem{
+  position:relative;z-index:2;
+  padding:16px 20px;
+  border-radius:var(--syn-radius-md);
+  font-size:12px;font-weight:500;
+  color:var(--syn-text-primary);
+  transition:all var(--syn-dur-normal) var(--syn-timing);
+  min-width:160px;text-align:center;
+}
+.glass-elem.on{
+  background:var(--demo-glass-bg);
+  backdrop-filter:var(--demo-glass-blur);
+  -webkit-backdrop-filter:var(--demo-glass-blur);
+  border:0.5px solid var(--syn-glass-border);
+  position:relative;overflow:hidden;
+}
+.glass-elem.on::after{
+  content:'';position:absolute;inset:0;
+  background-image:var(--grain-url);background-size:128px 128px;
+  opacity:calc(var(--grain-op-card)*1.4);mix-blend-mode:overlay;pointer-events:none;
+}
+[data-theme="dark"] .glass-elem.on::after{mix-blend-mode:screen}
+.glass-elem.off{
+  background:var(--syn-bg-surface);
+  border:0.5px solid var(--syn-border-default);
+}
+.glass-elem-label{font-size:10px;font-weight:500;color:var(--syn-text-tertiary);margin-bottom:6px;letter-spacing:0.04em;text-transform:uppercase}
+.glass-elem-title{font-size:14px;font-weight:600;margin-bottom:4px}
+.glass-elem-sub{font-size:11px;color:var(--syn-text-secondary)}
+.glass-toggle-row{display:flex;gap:10px;margin-bottom:20px}
+.glass-toggle{
+  padding:6px 14px;border-radius:var(--syn-radius-xs);
+  font-size:12px;font-weight:500;cursor:pointer;border:0.5px solid var(--syn-border-default);
+  background:var(--syn-bg-surface);color:var(--syn-text-secondary);
+  transition:all var(--syn-dur-fast) var(--syn-timing);
+}
+.glass-toggle.active{background:var(--syn-accent);color:white;border-color:var(--syn-accent);position:relative;overflow:hidden}
+.glass-toggle.active::after{content:'';position:absolute;inset:0;background-image:var(--grain-url);background-size:64px 64px;opacity:var(--grain-op-btn);mix-blend-mode:overlay;pointer-events:none}
+[data-theme="dark"] .glass-toggle.active::after{mix-blend-mode:screen}
+
+/* ── GLASS SPEC TABLE ── */
+.glass-spec-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:16px}
+.glass-spec-card{
+  background:var(--syn-bg-surface);
+  border:0.5px solid var(--syn-border-default);
+  border-radius:var(--syn-radius-md);
+  overflow:hidden;position:relative;
+}
+.glass-spec-card::after{content:'';position:absolute;inset:0;background-image:var(--grain-url);background-size:128px 128px;opacity:calc(var(--grain-op-card)*0.8);mix-blend-mode:overlay;pointer-events:none}
+[data-theme="dark"] .glass-spec-card::after{mix-blend-mode:screen}
+.glass-spec-header{padding:10px 14px;border-bottom:0.5px solid var(--syn-border-subtle);background:var(--syn-bg-sunken);font-size:11px;font-weight:600;color:var(--syn-text-primary);display:flex;align-items:center;justify-content:space-between}
+.glass-spec-badge{font-size:9px;font-weight:500;padding:2px 6px;border-radius:3px;background:var(--syn-success-bg);color:var(--syn-success-text);border:0.5px solid var(--syn-success-border)}
+.glass-spec-body{padding:12px 14px;display:flex;flex-direction:column;gap:6px}
+.spec-row{display:flex;align-items:flex-start;gap:10px;font-size:11px}
+.spec-key{color:var(--syn-text-tertiary);min-width:90px;flex-shrink:0}
+.spec-val{font-family:'Courier New',monospace;font-size:10.5px;color:var(--syn-text-accent-mid)}
+
+/* ── SHADOW COMPARE ── */
+.shadow-compare{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+.shadow-card{border-radius:var(--syn-radius-md);overflow:hidden}
+.shadow-card-header{padding:8px 14px;font-size:10px;font-weight:500;letter-spacing:0.06em;text-transform:uppercase;border-bottom:0.5px solid var(--syn-border-subtle)}
+.shadow-card-header.forbidden{background:var(--syn-error-bg);color:var(--syn-error-text);border-color:var(--syn-error-border)}
+.shadow-card-header.ok{background:var(--syn-success-bg);color:var(--syn-success-text);border-color:var(--syn-success-border)}
+.shadow-card-body{padding:20px;background:var(--syn-bg-page);display:flex;flex-direction:column;gap:12px;align-items:center}
+.shadow-elem-with{
+  width:100%;padding:16px;border-radius:var(--syn-radius-md);
+  background:var(--syn-bg-surface);
+  box-shadow:0 4px 16px rgba(0,0,0,0.12),0 1px 4px rgba(0,0,0,0.08);
+  border:0.5px solid var(--syn-border-default);
+  font-size:12px;font-weight:500;color:var(--syn-text-primary);
+}
+.shadow-elem-without{
+  width:100%;padding:16px;border-radius:var(--syn-radius-md);
+  background:var(--syn-bg-glass);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border:0.5px solid var(--syn-border-default);
+  font-size:12px;font-weight:500;color:var(--syn-text-primary);
+  position:relative;overflow:hidden;
+}
+.shadow-elem-without::after{content:'';position:absolute;inset:0;background-image:var(--grain-url);background-size:128px 128px;opacity:var(--grain-op-card);mix-blend-mode:overlay;pointer-events:none}
+[data-theme="dark"] .shadow-elem-without::after{mix-blend-mode:screen}
+.shadow-anno{font-size:10px;color:var(--syn-text-tertiary);text-align:center;line-height:1.4}
+
+/* ── GRADIENT RULE ── */
+.grad-demo{
+  background:var(--syn-bg-surface);
+  border:0.5px solid var(--syn-border-default);
+  border-radius:var(--syn-radius-lg);
+  overflow:hidden;margin-bottom:16px;
+}
+.grad-demo-header{padding:12px 16px;border-bottom:0.5px solid var(--syn-border-subtle);background:var(--syn-bg-sunken);font-size:11px;font-weight:500;color:var(--syn-text-tertiary);display:flex;align-items:center;justify-content:space-between}
+.grad-ok-badge{font-size:9px;font-weight:500;padding:2px 7px;border-radius:3px;background:var(--syn-success-bg);color:var(--syn-success-text);border:0.5px solid var(--syn-success-border)}
+.grad-bad-badge{font-size:9px;font-weight:500;padding:2px 7px;border-radius:3px;background:var(--syn-error-bg);color:var(--syn-error-text);border:0.5px solid var(--syn-error-border)}
+.grad-demo-body{padding:20px}
+
+/* ── COMBINED EFFECT ── */
+.combined-preview{
+  background:var(--syn-bg-page);
+  border:0.5px solid var(--syn-border-default);
+  border-radius:var(--syn-radius-lg);
+  overflow:hidden;
+  position:relative;
+}
+.combined-topbar{
+  height:44px;
+  background:var(--syn-bg-glass);
+  backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);
+  border-bottom:0.5px solid var(--syn-border-default);
+  display:flex;align-items:center;padding:0 16px;gap:10px;
+  position:relative;overflow:hidden;
+}
+.combined-topbar::after{content:'';position:absolute;inset:0;background-image:var(--grain-url);background-size:128px 128px;opacity:calc(var(--grain-op-card)*0.9);mix-blend-mode:overlay;pointer-events:none}
+[data-theme="dark"] .combined-topbar::after{mix-blend-mode:screen}
+.combined-body{display:flex;height:220px}
+.combined-sidebar{
+  width:140px;flex-shrink:0;
+  background:var(--syn-bg-glass);
+  backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);
+  border-right:0.5px solid var(--syn-border-default);
+  padding:10px 8px;
+  display:flex;flex-direction:column;gap:2px;
+  position:relative;overflow:hidden;
+}
+.combined-sidebar::after{content:'';position:absolute;inset:0;background-image:var(--grain-url);background-size:128px 128px;opacity:calc(var(--grain-op-card)*1.2);mix-blend-mode:overlay;pointer-events:none}
+[data-theme="dark"] .combined-sidebar::after{mix-blend-mode:screen}
+.combined-content{flex:1;padding:16px;display:flex;flex-direction:column;gap:10px;overflow:hidden}
+.combined-card{
+  background:var(--syn-bg-glass);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border:0.5px solid var(--syn-border-default);
+  border-radius:var(--syn-radius-md);
+  padding:12px 14px;
+  position:relative;overflow:hidden;flex:1;
+}
+.combined-card::after{content:'';position:absolute;inset:0;background-image:var(--grain-url);background-size:128px 128px;opacity:var(--grain-op-card);mix-blend-mode:overlay;pointer-events:none}
+[data-theme="dark"] .combined-card::after{mix-blend-mode:screen}
+.combined-btn{
+  display:inline-block;padding:6px 14px;background:var(--syn-accent);color:white;
+  border-radius:var(--syn-radius-xs);font-size:11px;font-weight:500;
+  position:relative;overflow:hidden;border:none;cursor:default;
+}
+.combined-btn::after{content:'';position:absolute;inset:0;background-image:var(--grain-url);background-size:64px 64px;opacity:var(--grain-op-btn);mix-blend-mode:overlay;pointer-events:none}
+[data-theme="dark"] .combined-btn::after{mix-blend-mode:screen}
+.c-nav-item{font-size:10px;padding:5px 6px;border-radius:3px;color:var(--syn-text-secondary)}
+.c-nav-item.active{background:var(--syn-accent-subtle);color:var(--syn-accent);font-weight:500}
+
+/* ── RULE BLOCKS ── */
+.rule-block{padding:10px 14px;border-radius:var(--syn-radius-sm);font-size:12px;margin-bottom:6px;display:flex;align-items:flex-start;gap:10px}
+.rule-block::before{content:'';width:2.5px;min-height:16px;border-radius:2px;flex-shrink:0;margin-top:1px}
+.rule-block.forbidden{background:var(--syn-error-bg);color:var(--syn-error-text)}
+.rule-block.forbidden::before{background:var(--syn-error-main)}
+.rule-block.required{background:var(--syn-success-bg);color:var(--syn-success-text)}
+.rule-block.required::before{background:var(--syn-success-main)}
+.rule-block.warning{background:var(--syn-warning-bg);color:var(--syn-warning-text)}
+.rule-block.warning::before{background:var(--syn-warning-main)}
+.rule-title{font-weight:600}
+.rule-detail{font-size:11px;margin-top:2px;opacity:0.85}
+.copy-feedback{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--syn-bg-elevated);color:var(--syn-text-primary);border:0.5px solid var(--syn-border-default);border-radius:var(--syn-radius-md);padding:8px 16px;font-size:12px;font-weight:500;z-index:999;opacity:0;transition:opacity var(--syn-dur-fast) var(--syn-timing);pointer-events:none;backdrop-filter:blur(8px)}
+.copy-feedback.show{opacity:1}
+</style>
+</head>
+<body>
+
+<nav class="navbar">
+  <a class="nav-back" href="index.html">
+    <svg viewBox="0 0 16 16"><polyline points="10 3 5 8 10 13"/></svg>Design System
+  </a>
+  <div class="nav-sep"></div>
+  <span class="nav-pill">CG-04</span>&nbsp;&nbsp;
+  <span class="nav-title">Effets de Surface</span>
+  <div class="ns"></div>
+  <div class="toggle-wrap">
+    <span class="toggle-label" id="lbl">Clair</span>
+    <button class="toggle-btn" onclick="toggleTheme()" aria-label="Basculer thème"></button>
+  </div>
+</nav>
+
+<div class="layout">
+<aside class="sidebar">
+  <div class="sb-group-label">Grain</div>
+  <div class="sb-item active" onclick="goTo('grain-principe')"><div class="sb-num">1</div>Principe</div>
+  <div class="sb-item" onclick="goTo('grain-interactif')"><div class="sb-num">2</div>Démo interactive</div>
+  <div class="sb-item" onclick="goTo('grain-blend')"><div class="sb-num">3</div>Mix-blend-mode</div>
+
+  <div class="sb-group-label">Glassmorphism</div>
+  <div class="sb-item" onclick="goTo('glass-demo')"><div class="sb-num">4</div>Démo live</div>
+  <div class="sb-item" onclick="goTo('glass-specs')"><div class="sb-num">5</div>Spécifications</div>
+
+  <div class="sb-group-label">Autres effets</div>
+  <div class="sb-item" onclick="goTo('ombres')"><div class="sb-num">6</div>Ultra-flat</div>
+  <div class="sb-item" onclick="goTo('degrades')"><div class="sb-num">7</div>Dégradés</div>
+  <div class="sb-item" onclick="goTo('combine')"><div class="sb-num">8</div>Effets combinés</div>
+  <div class="sb-item" onclick="goTo('regles')"><div class="sb-num">9</div>Règles</div>
+</aside>
+
+<main class="content">
+
+<!-- ═══ 1. GRAIN PRINCIPE ═══ -->
+<section id="grain-principe">
+  <div class="sec-header">
+    <div class="sec-num">1</div>
+    <div>
+      <div class="sec-title">Grain de texture — La signature SYNGESCO</div>
+      <div class="sec-desc">Le grain est l'identité visuelle distinctive de SYNGESCO. Il remplace les ombres et les dégradés pour créer profondeur et caractère.</div>
+    </div>
+  </div>
+
+  <p class="prose"><strong>Pourquoi le grain ?</strong> Le grain de texture crée une profondeur visuelle sans recourir aux ombres (interdites) ou aux dégradés (quasi-interdits). Sur les boutons, il crée un effet "affiche sérigraphiée" — professionnel, mémorable, unique. C'est la première chose que l'on reconnaît dans une interface SYNGESCO.</p>
+
+  <p class="prose"><strong>La technique :</strong> un filtre SVG <code>feTurbulence</code> génère un bruit fractal (type fractalNoise, baseFrequency 0.85, 4 octaves). Ce bruit est converti en niveaux de gris via <code>feColorMatrix saturate: 0</code>. Il est encodé en data URL et appliqué via <code>background-image</code> sur un pseudo-élément <code>::after</code>. Le <code>mix-blend-mode</code> varie selon le thème pour maintenir la cohérence visuelle.</p>
+
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px">
+    <div style="background:var(--syn-bg-surface);border:0.5px solid var(--syn-border-default);border-radius:var(--syn-radius-md);padding:16px;text-align:center">
+      <div style="font-size:10px;color:var(--syn-text-tertiary);margin-bottom:8px;letter-spacing:0.05em;text-transform:uppercase">Type de bruit</div>
+      <div style="font-size:13px;font-weight:600;color:var(--syn-text-primary)">fractalNoise</div>
+      <div style="font-size:11px;color:var(--syn-text-tertiary);margin-top:2px">Naturel, sans lignes</div>
+    </div>
+    <div style="background:var(--syn-bg-surface);border:0.5px solid var(--syn-border-default);border-radius:var(--syn-radius-md);padding:16px;text-align:center">
+      <div style="font-size:10px;color:var(--syn-text-tertiary);margin-bottom:8px;letter-spacing:0.05em;text-transform:uppercase">Fréquence</div>
+      <div style="font-size:13px;font-weight:600;color:var(--syn-text-primary)">0.85</div>
+      <div style="font-size:11px;color:var(--syn-text-tertiary);margin-top:2px">Grain dense et fin</div>
+    </div>
+    <div style="background:var(--syn-bg-surface);border:0.5px solid var(--syn-border-default);border-radius:var(--syn-radius-md);padding:16px;text-align:center">
+      <div style="font-size:10px;color:var(--syn-text-tertiary);margin-bottom:8px;letter-spacing:0.05em;text-transform:uppercase">Octaves</div>
+      <div style="font-size:13px;font-weight:600;color:var(--syn-text-primary)">4</div>
+      <div style="font-size:11px;color:var(--syn-text-tertiary);margin-top:2px">Texture riche</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 2. GRAIN INTERACTIF ═══ -->
+<section id="grain-interactif">
+  <div class="sec-header">
+    <div class="sec-num">2</div>
+    <div>
+      <div class="sec-title">Démo interactive — Les 5 niveaux de grain</div>
+      <div class="sec-desc">Utilisez le slider pour explorer l'intensité du grain sur le bouton primaire. Les 5 niveaux standard sont affichés sous le slider.</div>
+    </div>
+  </div>
+
+  <!-- Slider interactif -->
+  <div class="slider-wrap">
+    <span class="slider-label">Grain bouton primaire</span>
+    <input type="range" min="0" max="25" value="17" id="grain-slider" oninput="updateGrain(this.value)">
+    <span class="slider-value" id="grain-val-display">0.17</span>
+  </div>
+
+  <!-- Démo bouton live -->
+  <div style="display:flex;align-items:center;gap:20px;padding:24px;background:var(--syn-bg-surface);border:0.5px solid var(--syn-border-default);border-radius:var(--syn-radius-md);margin-bottom:20px">
+    <button id="live-btn" class="grain-btn-demo primary" style="padding:10px 24px;font-size:13px">Valider les notes</button>
+    <div style="flex:1">
+      <div style="font-size:12px;font-weight:500;color:var(--syn-text-primary);margin-bottom:4px">Bouton primaire SYNGESCO</div>
+      <div style="font-size:11px;color:var(--syn-text-tertiary)">Grain visible à <span id="grain-pct" style="color:var(--syn-accent);font-weight:600;font-family:'Courier New',monospace">17%</span> — La valeur recommandée est <span style="font-family:'Courier New',monospace;color:var(--syn-text-secondary)">0.17</span></div>
+    </div>
+  </div>
+
+  <!-- 5 niveaux fixés -->
+  <div class="grain-demo-wrap">
+    <div class="grain-demo-header">
+      <span class="grain-demo-title">Les 5 niveaux standards</span>
+      <span style="font-size:11px;color:var(--syn-text-tertiary)">Du plus intense au plus discret</span>
+    </div>
+    <div class="grain-demo-body">
+      <div class="grain-buttons">
+
+        <div class="grain-level-row">
+          <button class="grain-btn-demo primary" style="--gb-op:0.17;min-width:130px">Valider</button>
+          <div class="grain-level-info">
+            <div class="grain-level-name">Boutons primaires</div>
+            <div class="grain-level-val">opacity: 0.17 · mix-blend-mode: overlay</div>
+            <div class="grain-level-desc">Niveau maximal — signature visuelle SYNGESCO. Grain clairement visible, effet sérigraphie.</div>
+          </div>
+        </div>
+
+        <div style="height:0.5px;background:var(--syn-border-subtle)"></div>
+
+        <div class="grain-level-row">
+          <button class="grain-btn-demo primary" style="--gb-op:0.12;min-width:130px">Toast</button>
+          <div class="grain-level-info">
+            <div class="grain-level-name">Toasts &amp; Notifications</div>
+            <div class="grain-level-val">opacity: 0.12</div>
+            <div class="grain-level-desc">Grain important mais légèrement atténué — les toasts attirent l'œil via la glassmorphism + grain.</div>
+          </div>
+        </div>
+
+        <div style="height:0.5px;background:var(--syn-border-subtle)"></div>
+
+        <div class="grain-level-row">
+          <div class="grain-btn-demo card-style" style="--gb-op:0.055;min-width:130px">
+            <div style="font-size:10px;color:var(--syn-text-tertiary);margin-bottom:4px;letter-spacing:0.04em;text-transform:uppercase">Carte</div>
+            <div style="font-size:12px;font-weight:500">Contenu</div>
+          </div>
+          <div class="grain-level-info">
+            <div class="grain-level-name">Cartes, panneaux, glass</div>
+            <div class="grain-level-val">opacity: 0.055</div>
+            <div class="grain-level-desc">Grain subtil — crée une légère texture sans distraire du contenu principal.</div>
+          </div>
+        </div>
+
+        <div style="height:0.5px;background:var(--syn-border-subtle)"></div>
+
+        <div class="grain-level-row">
+          <button class="grain-btn-demo input-style" style="--gb-op:0.04;min-width:130px">Input actif</button>
+          <div class="grain-level-info">
+            <div class="grain-level-name">Champs de formulaire</div>
+            <div class="grain-level-val">opacity: 0.04</div>
+            <div class="grain-level-desc">Grain très discret — présent pour la cohérence atmosphérique, presque imperceptible.</div>
+          </div>
+        </div>
+
+        <div style="height:0.5px;background:var(--syn-border-subtle)"></div>
+
+        <div class="grain-level-row">
+          <div class="grain-btn-demo bg-style" style="--gb-op:0.028;min-width:130px">
+            <div style="font-size:10px;color:var(--syn-text-placeholder)">Background page</div>
+          </div>
+          <div class="grain-level-info">
+            <div class="grain-level-name">Fond de page (atmosphérique)</div>
+            <div class="grain-level-val">opacity: 0.028</div>
+            <div class="grain-level-desc">Brouillard atmosphérique — imperceptible individuellement, mais crée une cohérence globale de texture.</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 3. MIX-BLEND-MODE ═══ -->
+<section id="grain-blend">
+  <div class="sec-header">
+    <div class="sec-num">3</div>
+    <div>
+      <div class="sec-title">Mix-blend-mode — Adaptation clair/sombre</div>
+      <div class="sec-desc">Le même grain SVG produit des résultats différents selon le mode. Deux blend modes garantissent la cohérence sur fond clair ET fond sombre.</div>
+    </div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+    <div style="background:var(--syn-bg-surface);border:0.5px solid var(--syn-border-default);border-radius:var(--syn-radius-md);overflow:hidden">
+      <div style="padding:10px 14px;border-bottom:0.5px solid var(--syn-border-subtle);background:var(--syn-bg-sunken);font-size:11px;font-weight:600;color:var(--syn-text-primary)">Mode Clair</div>
+      <div style="padding:16px;display:flex;flex-direction:column;gap:10px">
+        <div style="display:flex;gap:10px;align-items:center">
+          <button class="grain-btn-demo primary" style="--gb-op:0.17">Bouton</button>
+          <div style="font-size:11px;color:var(--syn-text-secondary)"><code>mix-blend-mode: overlay</code><br><span style="font-size:10px;color:var(--syn-text-tertiary)">Le grain fonce légèrement la surface</span></div>
+        </div>
+        <div style="font-size:11px;color:var(--syn-text-tertiary);background:var(--syn-info-bg);border:0.5px solid var(--syn-info-border);border-radius:var(--syn-radius-xs);padding:8px 10px">overlay en mode clair : le grain blanc éclaircit, le grain noir assombrit. Effet naturel sur fond coloré.</div>
+      </div>
+    </div>
+    <div style="background:#161B22;border:0.5px solid #30363D;border-radius:var(--syn-radius-md);overflow:hidden">
+      <div style="padding:10px 14px;border-bottom:0.5px solid #21262D;background:#0A0E14;font-size:11px;font-weight:600;color:#E6EDF3">Mode Sombre</div>
+      <div style="padding:16px;display:flex;flex-direction:column;gap:10px">
+        <div style="display:flex;gap:10px;align-items:center">
+          <button style="padding:8px 16px;background:#4A87CE;color:white;border-radius:4px;font-family:'Plus Jakarta Sans',sans-serif;font-size:12px;font-weight:500;border:none;cursor:default;position:relative;overflow:hidden">
+            Bouton
+            <div style="position:absolute;inset:0;background-image:var(--grain-url);background-size:128px 128px;opacity:0.22;mix-blend-mode:screen;pointer-events:none"></div>
+          </button>
+          <div style="font-size:11px;color:#8B949E"><code style="background:#21262D;color:#7AABDF;padding:1px 5px;border-radius:3px;font-size:10.5px">mix-blend-mode: screen</code><br><span style="font-size:10px;color:#6E7681">Le grain éclaire la surface sombre</span></div>
+        </div>
+        <div style="font-size:11px;color:#6E7681;background:rgba(37,99,184,0.12);border:0.5px solid #4A87CE;border-radius:4px;padding:8px 10px">screen en mode sombre : le grain ajoute de la luminosité sur la surface foncée. Opacité ×1.5 pour compenser.</div>
+      </div>
+    </div>
+  </div>
+
+  <div style="margin-top:12px;padding:12px 16px;background:var(--syn-warning-bg);border:0.5px solid var(--syn-warning-border);border-radius:var(--syn-radius-sm)">
+    <div style="font-size:12px;font-weight:600;color:var(--syn-warning-text)">Règle de transition thème</div>
+    <div style="font-size:11px;color:var(--syn-warning-text);margin-top:3px;opacity:0.85">En mode sombre, l'opacité du grain est multipliée par 1.5 pour maintenir la visibilité. Le blend mode passe de <code style="font-size:10px;background:rgba(0,0,0,0.1);padding:1px 4px;border-radius:2px">overlay</code> à <code style="font-size:10px;background:rgba(0,0,0,0.1);padding:1px 4px;border-radius:2px">screen</code> via le sélecteur <code style="font-size:10px;background:rgba(0,0,0,0.1);padding:1px 4px;border-radius:2px">[data-theme="dark"]</code>.</div>
+  </div>
+</section>
+
+<!-- ═══ 4. GLASSMORPHISM DEMO ═══ -->
+<section id="glass-demo">
+  <div class="sec-header">
+    <div class="sec-num">4</div>
+    <div>
+      <div class="sec-title">Glassmorphism — Démo live clair/sombre</div>
+      <div class="sec-desc">Toggler entre verre poli actif et surface plate pour voir la différence. Le glassmorphism n'est autorisé que sur 4 composants.</div>
+    </div>
+  </div>
+
+  <div class="glass-toggle-row">
+    <button class="glass-toggle active" id="glass-on-btn" onclick="setGlass(true)">Verre poli activé</button>
+    <button class="glass-toggle" id="glass-off-btn" onclick="setGlass(false)">Surface plate (comparaison)</button>
+  </div>
+
+  <div class="glass-scene">
+    <!-- Background: solid color blocks (no gradients, SYNGESCO compliant) -->
+    <div class="glass-bg">
+      <div class="glass-bg-block" style="background:#4A87CE"></div>
+      <div class="glass-bg-block" style="background:#2563B8"></div>
+      <div class="glass-bg-block" style="background:#4A87CE"></div>
+      <div class="glass-bg-block" style="background:#7AABDF"></div>
+      <div class="glass-bg-block" style="background:#ADC9EB"></div>
+      <div class="glass-bg-block" style="background:#D6E4F5"></div>
+      <div class="glass-bg-block" style="background:#EFF4FB"></div>
+      <div class="glass-bg-block" style="background:#1E2D42"></div>
+    </div>
+
+    <!-- Sidebar glass -->
+    <div id="glass-sidebar" class="glass-elem on" style="height:140px;display:flex;flex-direction:column;gap:4px;padding:12px;min-width:120px">
+      <div class="glass-elem-label">Sidebar</div>
+      <div style="height:22px;background:rgba(37,99,184,0.12);border-radius:3px;display:flex;align-items:center;padding:0 8px;font-size:10px;color:var(--syn-accent);font-weight:500">Tableau de bord</div>
+      <div style="height:18px;border-radius:3px;display:flex;align-items:center;padding:0 8px;font-size:10px;color:var(--syn-text-secondary)">Apprenants</div>
+      <div style="height:18px;border-radius:3px;display:flex;align-items:center;padding:0 8px;font-size:10px;color:var(--syn-text-secondary)">Résultats</div>
+    </div>
+
+    <!-- Card glass -->
+    <div id="glass-card" class="glass-elem on" style="min-width:160px">
+      <div class="glass-elem-label">Card</div>
+      <div class="glass-elem-title">Taux de présence</div>
+      <div style="font-size:28px;font-weight:600;letter-spacing:-0.02em;color:var(--syn-text-primary)">87%</div>
+      <div class="glass-elem-sub">↑ +3.2% vs mois précédent</div>
+    </div>
+
+    <!-- Toast glass -->
+    <div id="glass-toast" class="glass-elem on" style="min-width:160px;border-color:rgba(168,213,184,0.5)">
+      <div class="glass-elem-label">Toast</div>
+      <div style="display:flex;align-items:flex-start;gap:8px">
+        <div style="width:7px;height:7px;border-radius:50%;background:var(--syn-success-main);flex-shrink:0;margin-top:2px"></div>
+        <div>
+          <div style="font-size:12px;font-weight:600;color:var(--syn-text-primary)">Bulletin publié</div>
+          <div style="font-size:10px;color:var(--syn-text-tertiary)">32 bulletins · 6ème A</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div style="display:flex;gap:20px;font-size:11px;color:var(--syn-text-tertiary);margin-top:8px">
+    <div>✦ Background = blocs colorés solides SYNGESCO (pas de dégradé)</div>
+    <div>✦ Le grain est présent sur chaque élément glass</div>
+  </div>
+</section>
+
+<!-- ═══ 5. GLASS SPECS ═══ -->
+<section id="glass-specs">
+  <div class="sec-header">
+    <div class="sec-num">5</div>
+    <div>
+      <div class="sec-title">Spécifications du verre poli</div>
+      <div class="sec-desc">Valeurs exactes pour les 4 composants autorisés — mode clair et mode sombre.</div>
+    </div>
+  </div>
+
+  <div class="glass-spec-grid">
+    <div class="glass-spec-card">
+      <div class="glass-spec-header">Sidebar <span class="glass-spec-badge">Autorisé</span></div>
+      <div class="glass-spec-body">
+        <div class="spec-row"><span class="spec-key">background</span><span class="spec-val">rgba(255,255,255,0.72)</span></div>
+        <div class="spec-row"><span class="spec-key">backdrop-filter</span><span class="spec-val">blur(14px) saturate(1.4)</span></div>
+        <div class="spec-row"><span class="spec-key">border</span><span class="spec-val">0.5px · --syn-border-default</span></div>
+        <div class="spec-row"><span class="spec-key">grain opacity</span><span class="spec-val">0.055 × 1.2 = 0.066</span></div>
+        <div class="spec-row"><span class="spec-key">dark bg</span><span class="spec-val">rgba(22,27,34,0.78)</span></div>
+      </div>
+    </div>
+    <div class="glass-spec-card">
+      <div class="glass-spec-header">Cartes (cards) <span class="glass-spec-badge">Autorisé</span></div>
+      <div class="glass-spec-body">
+        <div class="spec-row"><span class="spec-key">background</span><span class="spec-val">rgba(255,255,255,0.72)</span></div>
+        <div class="spec-row"><span class="spec-key">backdrop-filter</span><span class="spec-val">blur(14px) saturate(1.4)</span></div>
+        <div class="spec-row"><span class="spec-key">border</span><span class="spec-val">0.5px · --syn-glass-border</span></div>
+        <div class="spec-row"><span class="spec-key">grain opacity</span><span class="spec-val">0.055</span></div>
+        <div class="spec-row"><span class="spec-key">dark bg</span><span class="spec-val">rgba(22,27,34,0.78)</span></div>
+      </div>
+    </div>
+    <div class="glass-spec-card">
+      <div class="glass-spec-header">Toasts / Notifications <span class="glass-spec-badge">Autorisé</span></div>
+      <div class="glass-spec-body">
+        <div class="spec-row"><span class="spec-key">background</span><span class="spec-val">rgba(255,255,255,0.72)</span></div>
+        <div class="spec-row"><span class="spec-key">backdrop-filter</span><span class="spec-val">blur(12px)</span></div>
+        <div class="spec-row"><span class="spec-key">border</span><span class="spec-val">0.5px · couleur sémantique</span></div>
+        <div class="spec-row"><span class="spec-key">grain opacity</span><span class="spec-val">0.055 × 1.4 = 0.077</span></div>
+        <div class="spec-row"><span class="spec-key">position</span><span class="spec-val">top: 0 · centré horizontal</span></div>
+      </div>
+    </div>
+    <div class="glass-spec-card">
+      <div class="glass-spec-header">Topbar / Navbar <span class="glass-spec-badge">Autorisé</span></div>
+      <div class="glass-spec-body">
+        <div class="spec-row"><span class="spec-key">background</span><span class="spec-val">rgba(255,255,255,0.72)</span></div>
+        <div class="spec-row"><span class="spec-key">backdrop-filter</span><span class="spec-val">blur(14px) saturate(1.4)</span></div>
+        <div class="spec-row"><span class="spec-key">border-bottom</span><span class="spec-val">0.5px · --syn-border-default</span></div>
+        <div class="spec-row"><span class="spec-key">grain opacity</span><span class="spec-val">0.055 × 0.8 = 0.044</span></div>
+        <div class="spec-row"><span class="spec-key">z-index</span><span class="spec-val">200 (toujours au-dessus)</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div style="padding:12px 16px;background:var(--syn-error-bg);border:0.5px solid var(--syn-error-border);border-radius:var(--syn-radius-sm)">
+    <div style="font-size:12px;font-weight:600;color:var(--syn-error-text)">4 composants autorisés — Aucun autre</div>
+    <div style="font-size:11px;color:var(--syn-error-text);margin-top:3px;opacity:0.85">Boutons, badges, inputs, tableaux, modales, drawers, dropdowns → surface opaque uniquement. Le glassmorphism n'est pas décoratif — il marque les zones de navigation et communication prioritaires.</div>
+  </div>
+</section>
+
+<!-- ═══ 6. ULTRA-FLAT ═══ -->
+<section id="ombres">
+  <div class="sec-header">
+    <div class="sec-num">6</div>
+    <div>
+      <div class="sec-title">Ultra-flat — Zéro ombre portée</div>
+      <div class="sec-desc">SYNGESCO n'utilise aucun box-shadow. La profondeur vient du grain, du glassmorphism et des bordures. Voyez la différence.</div>
+    </div>
+  </div>
+
+  <div class="shadow-compare">
+    <div class="shadow-card" style="border:0.5px solid var(--syn-error-border)">
+      <div class="shadow-card-header forbidden">INTERDIT — Avec box-shadow</div>
+      <div class="shadow-card-body">
+        <div class="shadow-elem-with">
+          <div style="font-size:11px;font-weight:600;color:var(--syn-text-primary);margin-bottom:4px">Carte avec ombres</div>
+          <div style="font-size:11px;color:var(--syn-text-secondary)">box-shadow: 0 4px 16px rgba(0,0,0,0.12)</div>
+        </div>
+        <div class="shadow-anno">L'ombre crée un effet "flottant" générique.<br>Aucun caractère propre à SYNGESCO.</div>
+      </div>
+    </div>
+    <div class="shadow-card" style="border:0.5px solid var(--syn-success-border)">
+      <div class="shadow-card-header ok">SYNGESCO — Glass + Grain, sans ombre</div>
+      <div class="shadow-card-body">
+        <div class="shadow-elem-without">
+          <div style="font-size:11px;font-weight:600;color:var(--syn-text-primary);margin-bottom:4px">Carte SYNGESCO</div>
+          <div style="font-size:11px;color:var(--syn-text-secondary)">Glass + grain = profondeur sans ombre</div>
+        </div>
+        <div class="shadow-anno">La profondeur vient du grain et du verre poli.<br>Signature visuelle distinctive et cohérente.</div>
+      </div>
+    </div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:4px">
+    <div style="padding:12px 14px;background:var(--syn-error-bg);border:0.5px solid var(--syn-error-border);border-radius:var(--syn-radius-sm)">
+      <div style="font-size:12px;font-weight:600;color:var(--syn-error-text);margin-bottom:4px">Jamais utiliser</div>
+      <div style="font-size:11px;color:var(--syn-error-text);opacity:0.85;font-family:'Courier New',monospace">box-shadow: ...;<br>drop-shadow(...);<br>filter: drop-shadow(...);</div>
+    </div>
+    <div style="padding:12px 14px;background:var(--syn-success-bg);border:0.5px solid var(--syn-success-border);border-radius:var(--syn-radius-sm)">
+      <div style="font-size:12px;font-weight:600;color:var(--syn-success-text);margin-bottom:4px">Utiliser à la place</div>
+      <div style="font-size:11px;color:var(--syn-success-text);opacity:0.85;font-family:'Courier New',monospace">backdrop-filter: blur(...);<br>background-image: grain;<br>border: 0.5px solid var(--syn-border-*);</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 7. DÉGRADÉS ═══ -->
+<section id="degrades">
+  <div class="sec-header">
+    <div class="sec-num">7</div>
+    <div>
+      <div class="sec-title">Dégradés — Une seule exception autorisée</div>
+      <div class="sec-desc">Les dégradés sont interdits sur tous les composants UI. La seule exception : sous les courbes de graphiques, chaque courbe avec son propre dégradé transparent.</div>
+    </div>
+  </div>
+
+  <!-- AUTORISÉ -->
+  <div class="grad-demo">
+    <div class="grad-demo-header">Type 2 — Courbe (Line Chart) · La seule exception autorisée <span class="grad-ok-badge">✓ AUTORISÉ</span></div>
+    <div class="grad-demo-body">
+      <svg width="100%" viewBox="0 0 560 140" style="height:140px;display:block">
+        <defs>
+          <linearGradient id="g1" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#2563B8" stop-opacity="0.22"/>
+            <stop offset="100%" stop-color="#2563B8" stop-opacity="0"/>
+          </linearGradient>
+          <linearGradient id="g2" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#2D7A4F" stop-opacity="0.22"/>
+            <stop offset="100%" stop-color="#2D7A4F" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <line x1="40" y1="10" x2="540" y2="10" stroke="#EDF1F7" stroke-width="0.5"/>
+        <line x1="40" y1="50" x2="540" y2="50" stroke="#EDF1F7" stroke-width="0.5"/>
+        <line x1="40" y1="90" x2="540" y2="90" stroke="#EDF1F7" stroke-width="0.5"/>
+        <path d="M80,70 C160,70 160,50 270,58 C380,66 380,36 480,36 L480,120 L270,120 L80,120Z" fill="url(#g1)"/>
+        <path d="M80,70 C160,70 160,50 270,58 C380,66 380,36 480,36" stroke="#2563B8" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <path d="M80,90 C160,90 160,76 270,80 C380,84 380,62 480,58 L480,120 L270,120 L80,120Z" fill="url(#g2)"/>
+        <path d="M80,90 C160,90 160,76 270,80 C380,84 380,62 480,58" stroke="#2D7A4F" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <circle cx="80" cy="70" r="3.5" fill="#2563B8"/>
+        <circle cx="270" cy="58" r="3.5" fill="#2563B8"/>
+        <circle cx="480" cy="36" r="3.5" fill="#2563B8"/>
+        <circle cx="80" cy="90" r="3.5" fill="#2D7A4F"/>
+        <circle cx="270" cy="80" r="3.5" fill="#2D7A4F"/>
+        <circle cx="480" cy="58" r="3.5" fill="#2D7A4F"/>
+        <line x1="40" y1="120" x2="545" y2="120" stroke="#D8E2ED" stroke-width="0.5"/>
+        <text x="80" y="134" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-size="9" fill="#6B7A8D">T1</text>
+        <text x="270" y="134" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-size="9" fill="#6B7A8D">T2</text>
+        <text x="480" y="134" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-size="9" fill="#6B7A8D">T3</text>
+      </svg>
+      <div style="display:flex;gap:16px;margin-top:8px;font-size:11px;color:var(--syn-text-tertiary)">
+        <div style="display:flex;align-items:center;gap:5px"><div style="width:14px;height:2px;background:#2563B8;border-radius:1px"></div>Courbe bleue — dégradé #2563B8 transparent</div>
+        <div style="display:flex;align-items:center;gap:5px"><div style="width:14px;height:2px;background:#2D7A4F;border-radius:1px"></div>Courbe verte — dégradé #2D7A4F transparent</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- INTERDIT -->
+  <div class="grad-demo" style="border-color:var(--syn-error-border)">
+    <div class="grad-demo-header">Anti-pattern — Dégradé sur bouton <span class="grad-bad-badge">✗ INTERDIT</span></div>
+    <div class="grad-demo-body" style="display:flex;gap:20px;align-items:center">
+      <button style="padding:10px 24px;background:linear-gradient(135deg,#2563B8,#4A87CE);color:white;border-radius:4px;font-family:'Plus Jakarta Sans',sans-serif;font-size:13px;font-weight:500;border:none;cursor:default">Bouton avec dégradé</button>
+      <div style="flex:1">
+        <div style="font-size:12px;font-weight:600;color:var(--syn-error-text);margin-bottom:4px">Ce bouton viole les règles SYNGESCO</div>
+        <div style="font-size:11px;color:var(--syn-text-secondary)">Le dégradé sur les boutons est formellement interdit. Le grain replace le dégradé pour créer l'effet de profondeur et de caractère sur les éléments interactifs.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 8. EFFETS COMBINÉS ═══ -->
+<section id="combine">
+  <div class="sec-header">
+    <div class="sec-num">8</div>
+    <div>
+      <div class="sec-title">Effets combinés — Preview de l'interface réelle</div>
+      <div class="sec-desc">Tous les effets ensemble : grain sur boutons et cards, glassmorphism sur sidebar et topbar, ultra-flat sans ombre. C'est SYNGESCO.</div>
+    </div>
+  </div>
+
+  <div class="combined-preview">
+    <!-- Topbar -->
+    <div class="combined-topbar">
+      <div style="font-size:12px;font-weight:600;color:var(--syn-accent);position:relative;z-index:1">SYNGESCO</div>
+      <div style="font-size:11px;color:var(--syn-text-tertiary);position:relative;z-index:1">Tableau de bord · Lycée de Bacongo</div>
+      <div style="flex:1"></div>
+      <div class="combined-btn" style="font-size:11px">Synchroniser</div>
+    </div>
+
+    <!-- Body -->
+    <div class="combined-body">
+      <!-- Sidebar -->
+      <div class="combined-sidebar">
+        <div style="font-size:9px;font-weight:500;color:var(--syn-text-placeholder);letter-spacing:0.07em;text-transform:uppercase;padding:4px 6px;margin-bottom:2px;position:relative;z-index:1">Pédagogie</div>
+        <div class="c-nav-item active" style="position:relative;z-index:1">Tableau de bord</div>
+        <div class="c-nav-item" style="position:relative;z-index:1">Apprenants</div>
+        <div class="c-nav-item" style="position:relative;z-index:1">Résultats</div>
+        <div class="c-nav-item" style="position:relative;z-index:1">Absences</div>
+        <div style="font-size:9px;font-weight:500;color:var(--syn-text-placeholder);letter-spacing:0.07em;text-transform:uppercase;padding:8px 6px 4px;margin-top:4px;position:relative;z-index:1">Admin</div>
+        <div class="c-nav-item" style="position:relative;z-index:1">Paiements</div>
+        <div class="c-nav-item" style="position:relative;z-index:1">Enseignants</div>
+      </div>
+
+      <!-- Content -->
+      <div class="combined-content">
+        <!-- KPI row -->
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px">
+          <div class="combined-card">
+            <div style="font-size:9px;font-weight:500;color:var(--syn-text-tertiary);letter-spacing:0.05em;text-transform:uppercase;margin-bottom:4px;position:relative;z-index:1">Présence</div>
+            <div style="font-size:22px;font-weight:600;color:var(--syn-text-primary);letter-spacing:-0.02em;position:relative;z-index:1">87%</div>
+            <div style="font-size:10px;color:var(--syn-success-text);position:relative;z-index:1">↑ +3.2%</div>
+          </div>
+          <div class="combined-card">
+            <div style="font-size:9px;font-weight:500;color:var(--syn-text-tertiary);letter-spacing:0.05em;text-transform:uppercase;margin-bottom:4px;position:relative;z-index:1">Moyenne</div>
+            <div style="font-size:22px;font-weight:600;color:var(--syn-text-primary);letter-spacing:-0.02em;position:relative;z-index:1">14,8</div>
+            <div style="font-size:10px;color:var(--syn-text-placeholder);position:relative;z-index:1">→ Stable</div>
+          </div>
+          <div class="combined-card">
+            <div style="font-size:9px;font-weight:500;color:var(--syn-text-tertiary);letter-spacing:0.05em;text-transform:uppercase;margin-bottom:4px;position:relative;z-index:1">Paiements</div>
+            <div style="font-size:22px;font-weight:600;color:var(--syn-warning-text);letter-spacing:-0.02em;position:relative;z-index:1">62%</div>
+            <div style="font-size:10px;color:var(--syn-error-text);position:relative;z-index:1">↓ -4.1%</div>
+          </div>
+        </div>
+
+        <!-- Action button -->
+        <div style="display:flex;gap:8px;align-items:center">
+          <div class="combined-btn">Générer bulletin</div>
+          <button style="padding:6px 14px;background:transparent;color:var(--syn-text-secondary);border-radius:4px;font-family:'Plus Jakarta Sans',sans-serif;font-size:11px;font-weight:500;border:0.5px solid var(--syn-border-strong);cursor:default">Exporter CSV</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:12px;font-size:11px;color:var(--syn-text-tertiary)">
+    <div style="display:flex;align-items:center;gap:5px"><div style="width:8px;height:8px;border-radius:50%;background:var(--syn-accent)"></div>Grain sur boutons (0.17)</div>
+    <div style="display:flex;align-items:center;gap:5px"><div style="width:8px;height:8px;border-radius:50%;background:var(--syn-blue-300)"></div>Glass sur sidebar (blur 14px)</div>
+    <div style="display:flex;align-items:center;gap:5px"><div style="width:8px;height:8px;border-radius:50%;background:var(--syn-blue-200)"></div>Glass sur cards (0.055)</div>
+    <div style="display:flex;align-items:center;gap:5px"><div style="width:8px;height:8px;border-radius:50%;background:var(--syn-gray-300)"></div>Zéro ombre (ultra-flat)</div>
+  </div>
+</section>
+
+<!-- ═══ 9. RÈGLES ═══ -->
+<section id="regles">
+  <div class="sec-header">
+    <div class="sec-num">9</div>
+    <div>
+      <div class="sec-title">Règles absolues — Effets de surface</div>
+      <div class="sec-desc">Ces règles définissent l'identité visuelle de SYNGESCO. Chaque violation brise la cohérence du système.</div>
+    </div>
+  </div>
+
+  <div style="margin-bottom:20px">
+    <div class="subsec-title">Interdictions</div>
+    <div class="rule-block forbidden"><div><div class="rule-title">Jamais de box-shadow sur aucun composant SYNGESCO</div><div class="rule-detail">Aucune ombre portée, aucun drop-shadow, aucun text-shadow décoratif. La profondeur vient uniquement du grain + glassmorphism + bordures.</div></div></div>
+    <div class="rule-block forbidden"><div><div class="rule-title">Jamais de dégradé hors des courbes de graphiques</div><div class="rule-detail">Pas de linear-gradient, radial-gradient, conic-gradient sur les boutons, fonds, cartes, navbars, headers. L'unique exception est sous les courbes du type Line Chart.</div></div></div>
+    <div class="rule-block forbidden"><div><div class="rule-title">Jamais de glassmorphism sur les boutons, inputs, tableaux, badges</div><div class="rule-detail">Le glassmorphism est réservé à 4 composants : sidebar, cartes, toasts, topbar. Sur tout autre composant, utiliser une surface opaque avec grain.</div></div></div>
+    <div class="rule-block forbidden"><div><div class="rule-title">Jamais de backdrop-filter sans un background semi-transparent associé</div><div class="rule-detail">Un backdrop-filter sans background approprié produit des artefacts visuels. Toujours associer backdrop-filter avec background: rgba(..., 0.72).</div></div></div>
+    <div class="rule-block forbidden"><div><div class="rule-title">Jamais de grain sans mix-blend-mode adapté au thème</div><div class="rule-detail">Mode clair → mix-blend-mode: overlay. Mode sombre → mix-blend-mode: screen. Un mix-blend-mode fixe produit un grain invisible ou trop visible selon le thème.</div></div></div>
+  </div>
+
+  <div>
+    <div class="subsec-title">Obligations</div>
+    <div class="rule-block required"><div><div class="rule-title">Grain obligatoire sur tous les boutons primaires — opacity: 0.17</div><div class="rule-detail">C'est la signature visuelle première de SYNGESCO. Chaque bouton primaire porte ce grain. Il est non-négociable.</div></div></div>
+    <div class="rule-block required"><div><div class="rule-title">Glassmorphism obligatoire sur sidebar et topbar</div><div class="rule-detail">La navigation principale utilise toujours le verre poli. Cela crée la hiérarchie visuelle entre zone de navigation et zone de contenu.</div></div></div>
+    <div class="rule-block required"><div><div class="rule-title">Dégradé de la couleur de la courbe — toujours transparent à 0% en bas</div><div class="rule-detail">Le dégradé sous les courbes part de 22% d'opacité (couleur de la courbe) en haut, et descend à 0% en bas du graphe. Jamais opaque.</div></div></div>
+    <div class="rule-block warning"><div><div class="rule-title">En mode sombre, multiplier l'opacité du grain par 1.5</div><div class="rule-detail">La visibilité du grain sur fond sombre est réduite. Le facteur 1.5 compense cette perte pour maintenir une cohérence visuelle clair/sombre.</div></div></div>
+  </div>
+</section>
+
+</main>
+</div>
+
+<div class="copy-feedback" id="copy-feedback">Copié</div>
+
+<script>
+function toggleTheme(){
+  const h=document.documentElement;
+  const dark=h.getAttribute('data-theme')==='dark';
+  h.setAttribute('data-theme',dark?'light':'dark');
+  document.getElementById('lbl').textContent=dark?'Clair':'Sombre';
+}
+
+function goTo(id){document.getElementById(id)?.scrollIntoView({behavior:'smooth'})}
+
+function showFeedback(msg){const f=document.getElementById('copy-feedback');f.textContent=msg;f.classList.add('show');setTimeout(()=>f.classList.remove('show'),1600)}
+
+// ── GRAIN SLIDER ──
+function updateGrain(v){
+  const op=(v/100).toFixed(2);
+  document.getElementById('live-btn').style.setProperty('--gb-op',op);
+  document.getElementById('grain-val-display').textContent=op;
+  document.getElementById('grain-pct').textContent=v+'%';
+}
+
+// ── GLASS TOGGLE ──
+let glassOn=true;
+function setGlass(on){
+  glassOn=on;
+  const ids=['glass-sidebar','glass-card','glass-toast'];
+  ids.forEach(id=>{
+    const el=document.getElementById(id);
+    if(!el) return;
+    if(on){el.className='glass-elem on'}
+    else{el.className='glass-elem off'}
+  });
+  document.getElementById('glass-on-btn').className='glass-toggle'+(on?' active':'');
+  document.getElementById('glass-off-btn').className='glass-toggle'+(on?'':' active');
+}
+
+// ── SCROLLSPY ──
+const obs=new IntersectionObserver((e)=>{e.forEach(en=>{if(en.isIntersecting){document.querySelectorAll('.sb-item').forEach(i=>i.classList.remove('active'));const map={'grain-principe':'grain-principe','grain-interactif':'grain-interactif','grain-blend':'grain-blend','glass-demo':'glass-demo','glass-specs':'glass-specs','ombres':'ombres','degrades':'degrades','combine':'combine','regles':'regles'};const k=map[en.target.id];if(k)document.querySelector(`.sb-item[onclick*="${k}"]`)?.classList.add('active')}})},{threshold:0.2,rootMargin:'-52px 0px 0px 0px'});
+document.querySelectorAll('section[id]').forEach(s=>obs.observe(s));
+</script>
+</body>
+</html>

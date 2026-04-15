@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+
+<html class="light" lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SYNGESCO - Réinscription Apprenant</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "tertiary": "#7a5500",
+                    "on-tertiary": "#ffffff",
+                    "secondary-fixed": "#d3e4ff",
+                    "on-tertiary-container": "#fffbff",
+                    "on-error-container": "#93000a",
+                    "surface-tint": "#1660a5",
+                    "secondary-container": "#cadeff",
+                    "on-tertiary-fixed-variant": "#5f4100",
+                    "on-secondary-fixed": "#041c35",
+                    "on-error": "#ffffff",
+                    "primary-fixed-dim": "#a2c9ff",
+                    "surface-variant": "#dae4ef",
+                    "surface-container-low": "#ecf5ff",
+                    "on-primary-container": "#fdfcff",
+                    "tertiary-fixed-dim": "#f9bc4b",
+                    "secondary": "#4b607c",
+                    "primary": "#115ea2",
+                    "on-background": "#131d24",
+                    "on-surface-variant": "#414751",
+                    "on-primary-fixed-variant": "#004882",
+                    "surface-bright": "#f6f9ff",
+                    "outline-variant": "#c1c7d2",
+                    "on-primary": "#ffffff",
+                    "surface": "#f6f9ff",
+                    "error-container": "#ffdad6",
+                    "on-secondary": "#ffffff",
+                    "on-secondary-container": "#4e627e",
+                    "primary-fixed": "#d3e4ff",
+                    "on-surface": "#131d24",
+                    "on-secondary-fixed-variant": "#344863",
+                    "surface-container": "#e5effa",
+                    "inverse-primary": "#a2c9ff",
+                    "surface-container-highest": "#dae4ef",
+                    "primary-container": "#3777bd",
+                    "error": "#ba1a1a",
+                    "background": "#f6f9ff",
+                    "tertiary-fixed": "#ffdeaa",
+                    "tertiary-container": "#9a6c00",
+                    "surface-container-lowest": "#ffffff",
+                    "inverse-surface": "#28313a",
+                    "secondary-fixed-dim": "#b3c8e8",
+                    "inverse-on-surface": "#e8f2fd",
+                    "surface-container-high": "#dfe9f4",
+                    "surface-dim": "#d1dbe6",
+                    "on-primary-fixed": "#001c38",
+                    "outline": "#727782",
+                    "on-tertiary-fixed": "#271900"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "fontFamily": {
+                    "headline": ["Plus Jakarta Sans"],
+                    "body": ["Plus Jakarta Sans"],
+                    "label": ["Plus Jakarta Sans"]
+            }
+          },
+        }
+      }
+    </script>
+<style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .grain-overlay {
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+            opacity: 0.03;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body class="bg-surface-container-low min-h-screen text-on-surface selection:bg-primary/20">
+<div class="fixed inset-0 grain-overlay z-50"></div>
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 bottom-0 w-[208px] border-r border-outline-variant/50 bg-surface dark:bg-slate-900 z-50 flex flex-col py-6">
+<div class="px-6 mb-10">
+<h1 class="text-2xl font-semibold tracking-tight text-primary dark:text-blue-400">SYNGESCO</h1>
+<p class="text-[10px] font-label uppercase tracking-[0.05em] text-outline mt-1">Système de Gestion</p>
+</div>
+<nav class="flex-1 px-3 space-y-1">
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 rounded transition-all group" href="#">
+<span class="material-symbols-outlined text-[20px]">dashboard</span>
+<span class="text-[0.875rem]">Vue d'ensemble</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 rounded transition-all group" href="#">
+<span class="material-symbols-outlined text-[20px]">admin_panel_settings</span>
+<span class="text-[0.875rem]">Gestion Administrative</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 rounded transition-all group" href="#">
+<span class="material-symbols-outlined text-[20px]">groups</span>
+<span class="text-[0.875rem]">Ressources Humaines</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 rounded transition-all group" href="#">
+<span class="material-symbols-outlined text-[20px]">payments</span>
+<span class="text-[0.875rem]">Finances</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 bg-white dark:bg-slate-800 text-primary font-semibold border-r-2 border-primary rounded transition-all group active:scale-[0.99]" href="#">
+<span class="material-symbols-outlined text-[20px]">how_to_reg</span>
+<span class="text-[0.875rem]">Inscriptions</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 rounded transition-all group" href="#">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+<span class="text-[0.875rem]">Paramètres</span>
+</a>
+</nav>
+<div class="px-6 mt-auto">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-primary-container/20 flex items-center justify-center overflow-hidden border-[0.5px] border-outline-variant">
+<img class="w-full h-full object-cover" data-alt="professional portrait of a school administrator in a bright modern office setting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBObDJj1rwXrpSi5nGZcWFbZUnaP4kcuf1Hey4EqH8xgJMzS2-d-gfwnph0zu86bb4_eTOpsTqq7qVMEpKi0O1ZCh_gef-pMs_Wr28WQdMEoggai3rJ5J-mlre2gY-4X8qH6my8r4fvKIv8FNRMWuEDhqs__6QQJqaPiQMzGVAok7lsr78pf6MfF2iVS0PKqq5eRaRsChcXyWvz9aFpgJu9AGakzAgqMT6U-zPcBalVCuJPJ2SvQqdGM0-tmvaY9Ism72K5h0ys5fXD"/>
+</div>
+<div class="overflow-hidden">
+<p class="text-xs font-semibold truncate">Admin User</p>
+<p class="text-[10px] text-outline truncate">Directeur</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- TopNavBar -->
+<header class="fixed top-0 right-0 left-[208px] h-[52px] bg-white/80 dark:bg-slate-950/80 backdrop-blur-md z-40 border-b border-outline-variant/50 border-[0.5px] flex justify-between items-center px-6">
+<div class="flex items-center gap-4">
+<nav class="flex items-center gap-6">
+<a class="text-[10px] font-label uppercase tracking-wider text-slate-500 hover:text-primary transition-colors" href="#">Dashboard</a>
+<a class="text-[10px] font-label uppercase tracking-wider text-slate-500 hover:text-primary transition-colors" href="#">Reports</a>
+<a class="text-[10px] font-label uppercase tracking-wider text-slate-500 hover:text-primary transition-colors" href="#">Settings</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<button class="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-slate-100 transition-colors text-slate-600">
+<span class="material-symbols-outlined text-[20px]">notifications</span>
+</button>
+<button class="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-slate-100 transition-colors text-slate-600">
+<span class="material-symbols-outlined text-[20px]">account_circle</span>
+</button>
+</div>
+</header>
+<!-- Main Content -->
+<main class="ml-[208px] pt-[52px] p-8 min-h-screen">
+<div class="max-w-[1200px] mx-auto space-y-6">
+<!-- Header Section -->
+<div class="flex items-center justify-between">
+<div>
+<nav class="flex items-center gap-2 text-xs text-outline mb-1">
+<span>Inscriptions</span>
+<span class="material-symbols-outlined text-sm">chevron_right</span>
+<span class="text-primary font-medium">Réinscription apprenant</span>
+</nav>
+<h2 class="text-2xl font-bold tracking-tight text-on-surface">Réinscription de l'apprenant</h2>
+</div>
+<div class="flex items-center gap-3">
+<button class="px-4 py-2 border border-outline-variant text-sm font-medium hover:bg-surface-container-highest transition-all rounded-lg active:scale-[0.98]">
+                        Annuler
+                    </button>
+<button class="px-6 py-2 bg-primary text-on-primary text-sm font-medium hover:opacity-90 transition-all rounded-lg shadow-sm active:scale-[0.98]">
+                        Confirmer la réinscription
+                    </button>
+</div>
+</div>
+<!-- Financial Alert -->
+<div class="bg-error-container/20 border-[0.5px] border-error/20 p-4 flex items-start gap-4 rounded-xl">
+<div class="w-10 h-10 rounded-full bg-error/10 flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-error">warning</span>
+</div>
+<div>
+<h3 class="text-sm font-bold text-error tracking-tight">ALERTE : Arriérés Financiers Détectés</h3>
+<p class="text-xs text-on-error-container/80 mt-1">L'apprenant présente un solde débiteur de <span class="font-bold">450.000 CDF</span> pour l'année scolaire précédente. La validation de la réinscription est soumise à régularisation ou dérogation administrative.</p>
+</div>
+<button class="ml-auto text-xs font-bold text-error underline underline-offset-4 hover:opacity-70">
+                    Voir détails
+                </button>
+</div>
+<div class="grid grid-cols-12 gap-8">
+<!-- Left Column: Learner Summary (Read Only) -->
+<div class="col-span-5 space-y-6">
+<div class="bg-surface-container-lowest border-[0.5px] border-outline-variant/50 p-6 rounded-xl relative overflow-hidden">
+<div class="absolute top-0 right-0 p-4">
+<span class="px-2 py-1 bg-surface-container text-[10px] font-label text-outline rounded border-[0.5px] border-outline-variant/30">MATRICULE : 2023-AP042</span>
+</div>
+<div class="flex items-start gap-5 mb-8">
+<div class="w-24 h-24 rounded-lg bg-surface-container overflow-hidden border-[0.5px] border-outline-variant">
+<img class="w-full h-full object-cover" data-alt="high-quality studio portrait of a young male student in school uniform with a soft neutral grey background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD4T_l2j4NHsdXn52eZ5f6YoC_vgGRxMZxdFxyv4ZY-yKVzfT0IbSUIQhF-xVxJYLFw3AKnYRpaMMlKiczTwkYAe8wM69y9Juk-uke8-6jTJ0ZTTYHT7rPHF-rQgeTRovdtkRx0nlvs_k0Ic-8bfNVzk_A9Hnj3m-Hl6j2h0Yu6wOaRuW6gmf4jAurTNvZniu91Nylhxik0IRRJPWyvsBasZ2e1wkke3ffcRVzk22sJccsDCaZHMLs5NE3sv9btGkItp5Opn6KqwSoW"/>
+</div>
+<div>
+<h4 class="text-xl font-bold tracking-tight text-on-surface">KABAMBA MUKADI</h4>
+<p class="text-sm text-outline font-medium">Jean-Paul</p>
+<div class="mt-4 flex flex-wrap gap-2">
+<span class="px-2 py-0.5 bg-secondary-container/20 text-on-secondary-container text-[10px] font-bold rounded uppercase tracking-wider border-[0.5px] border-secondary-container">Ancien élève</span>
+<span class="px-2 py-0.5 bg-primary-container/10 text-primary text-[10px] font-bold rounded uppercase tracking-wider border-[0.5px] border-primary-container/30">Dossier Complet</span>
+</div>
+</div>
+</div>
+<div class="space-y-4">
+<div class="grid grid-cols-2 gap-4">
+<div class="p-3 bg-surface-container-low rounded-lg border-[0.5px] border-outline-variant/30">
+<p class="text-[10px] font-label text-outline uppercase tracking-wider mb-1">Date de naissance</p>
+<p class="text-sm font-semibold">12 Mars 2008 (15 ans)</p>
+</div>
+<div class="p-3 bg-surface-container-low rounded-lg border-[0.5px] border-outline-variant/30">
+<p class="text-[10px] font-label text-outline uppercase tracking-wider mb-1">Sexe</p>
+<p class="text-sm font-semibold">Masculin</p>
+</div>
+</div>
+<div class="p-4 bg-surface-container-low rounded-lg border-[0.5px] border-outline-variant/30">
+<h5 class="text-[10px] font-label text-outline uppercase tracking-widest mb-3 border-b border-outline-variant/20 pb-2">Parcours Précédent (2023-2024)</h5>
+<div class="flex justify-between items-center">
+<div>
+<p class="text-xs text-outline">Niveau &amp; Classe</p>
+<p class="text-sm font-bold">2ème Humanités Littéraires - A</p>
+</div>
+<div class="text-right">
+<p class="text-xs text-outline">Résultat Annuel</p>
+<p class="text-sm font-bold text-primary">Promu (68.4%)</p>
+</div>
+</div>
+</div>
+<div class="p-4 bg-surface-container-low rounded-lg border-[0.5px] border-outline-variant/30">
+<h5 class="text-[10px] font-label text-outline uppercase tracking-widest mb-3 border-b border-outline-variant/20 pb-2">Informations de Contact</h5>
+<div class="space-y-2">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-sm text-outline">person_celebrate</span>
+<p class="text-xs"><span class="font-semibold">Tuteur:</span> M. Dieudonné KABAMBA</p>
+</div>
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-sm text-outline">call</span>
+<p class="text-xs">+243 812 345 678</p>
+</div>
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-sm text-outline">location_on</span>
+<p class="text-xs">Q. Ma campagne, Av. de la Paix n°12</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Statistics Cards Asymmetric -->
+<div class="grid grid-cols-2 gap-4">
+<div class="bg-surface-container-lowest border-[0.5px] border-outline-variant/50 p-4 rounded-xl">
+<p class="text-[10px] font-label text-outline uppercase tracking-wider mb-1">Absences (23-24)</p>
+<p class="text-2xl font-bold tracking-tight">04 <span class="text-xs font-normal text-outline">Jours</span></p>
+</div>
+<div class="bg-surface-container-lowest border-[0.5px] border-outline-variant/50 p-4 rounded-xl">
+<p class="text-[10px] font-label text-outline uppercase tracking-wider mb-1">Conduite</p>
+<div class="flex items-center gap-1 text-primary">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm">star</span>
+<span class="text-xs font-bold ml-1 text-on-surface">TB</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column: Re-registration Form -->
+<div class="col-span-7">
+<div class="bg-white border-[0.5px] border-outline-variant/50 rounded-xl p-8 shadow-[0_4px_20px_-10px_rgba(17,94,162,0.1)]">
+<div class="flex items-center gap-3 mb-8">
+<div class="w-1 h-8 bg-primary rounded-full"></div>
+<h3 class="text-xl font-bold tracking-tight">Formulaire de Réinscription 2024-2025</h3>
+</div>
+<form class="space-y-8">
+<!-- Academic Details -->
+<section>
+<h4 class="text-[10px] font-label text-primary uppercase tracking-widest mb-6 flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">school</span> 
+                                    Orientation Académique
+                                </h4>
+<div class="grid grid-cols-2 gap-6">
+<div class="space-y-2">
+<label class="text-xs font-bold text-on-surface/70 ml-1">Niveau d'étude <span class="text-error">*</span></label>
+<select class="w-full h-11 bg-surface-container-lowest border-outline-variant/50 rounded-lg text-sm focus:ring-primary/20 focus:border-primary transition-all">
+<option selected="">3ème Humanités</option>
+<option>2ème Humanités (Redoublement)</option>
+</select>
+</div>
+<div class="space-y-2">
+<label class="text-xs font-bold text-on-surface/70 ml-1">Option / Section <span class="text-error">*</span></label>
+<select class="w-full h-11 bg-surface-container-lowest border-outline-variant/50 rounded-lg text-sm focus:ring-primary/20 focus:border-primary transition-all">
+<option selected="">Littéraire</option>
+<option>Scientifique</option>
+<option>Commerciale &amp; Administrative</option>
+</select>
+</div>
+<div class="space-y-2 col-span-2">
+<label class="text-xs font-bold text-on-surface/70 ml-1">Attribution Classe <span class="text-error">*</span></label>
+<div class="grid grid-cols-3 gap-3">
+<label class="relative flex items-center justify-center p-3 border border-outline-variant/50 rounded-lg cursor-pointer hover:bg-surface-container-low transition-all has-[:checked]:border-primary has-[:checked]:bg-primary/5">
+<input checked="" class="sr-only" name="class" type="radio"/>
+<span class="text-sm font-bold">Classe A</span>
+<span class="absolute top-1 right-1 material-symbols-outlined text-xs text-primary hidden peer-checked:block">check_circle</span>
+</label>
+<label class="relative flex items-center justify-center p-3 border border-outline-variant/50 rounded-lg cursor-pointer hover:bg-surface-container-low transition-all has-[:checked]:border-primary has-[:checked]:bg-primary/5">
+<input class="sr-only" name="class" type="radio"/>
+<span class="text-sm font-bold">Classe B</span>
+</label>
+<label class="relative flex items-center justify-center p-3 border border-outline-variant/50 rounded-lg cursor-pointer hover:bg-surface-container-low transition-all has-[:checked]:border-primary has-[:checked]:bg-primary/5">
+<input class="sr-only" name="class" type="radio"/>
+<span class="text-sm font-bold">Classe C</span>
+</label>
+</div>
+</div>
+</div>
+</section>
+<!-- Options & Services -->
+<section>
+<h4 class="text-[10px] font-label text-primary uppercase tracking-widest mb-6 flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">add_task</span> 
+                                    Services Additionnels
+                                </h4>
+<div class="space-y-3">
+<div class="flex items-center justify-between p-4 border border-outline-variant/30 rounded-xl hover:border-primary/50 transition-colors bg-surface-container-lowest">
+<div class="flex gap-4">
+<span class="material-symbols-outlined text-primary">directions_bus</span>
+<div>
+<p class="text-sm font-bold">Transport Scolaire</p>
+<p class="text-[10px] text-outline">Ramassage domicile-école quotidien</p>
+</div>
+</div>
+<input class="w-5 h-5 rounded border-outline-variant text-primary focus:ring-primary/20" type="checkbox"/>
+</div>
+<div class="flex items-center justify-between p-4 border border-outline-variant/30 rounded-xl hover:border-primary/50 transition-colors bg-surface-container-lowest">
+<div class="flex gap-4">
+<span class="material-symbols-outlined text-primary">restaurant</span>
+<div>
+<p class="text-sm font-bold">Cantine Scolaire</p>
+<p class="text-[10px] text-outline">Repas chaud complet à midi</p>
+</div>
+</div>
+<input checked="" class="w-5 h-5 rounded border-outline-variant text-primary focus:ring-primary/20" type="checkbox"/>
+</div>
+</div>
+</section>
+<!-- Administrative Status -->
+<section>
+<h4 class="text-[10px] font-label text-primary uppercase tracking-widest mb-6 flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">description</span> 
+                                    Documents &amp; Remarques
+                                </h4>
+<div class="space-y-4">
+<div class="p-4 bg-surface-container-low rounded-lg border-dashed border border-outline-variant flex flex-col items-center justify-center py-8">
+<span class="material-symbols-outlined text-3xl text-outline mb-2">cloud_upload</span>
+<p class="text-xs font-semibold">Télécharger le certificat médical annuel</p>
+<p class="text-[10px] text-outline mt-1">PDF, JPG (Max. 2MB)</p>
+</div>
+<div class="space-y-2">
+<label class="text-xs font-bold text-on-surface/70 ml-1">Observations Administratives</label>
+<textarea class="w-full bg-surface-container-lowest border-outline-variant/50 rounded-lg text-sm focus:ring-primary/20 focus:border-primary transition-all resize-none" placeholder="Ajouter une note particulière sur ce dossier de réinscription..." rows="3"></textarea>
+</div>
+</div>
+</section>
+<!-- Total Preview (Tonal Shift) -->
+<div class="p-6 bg-surface-container-high rounded-xl border-[0.5px] border-outline-variant/50">
+<div class="flex justify-between items-center mb-4">
+<p class="text-sm font-semibold">Total Frais Réinscription</p>
+<p class="text-xl font-black text-primary tracking-tight">185.000 CDF</p>
+</div>
+<div class="flex items-center gap-2 text-[10px] text-on-surface/60">
+<span class="material-symbols-outlined text-[14px]">info</span>
+<span>Inclut : Frais de dossier, Assurance, et 1er versement Minerval.</span>
+</div>
+</div>
+</form>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- FAB (Suppressed based on context: Details/Transactional screen) -->
+</body></html>

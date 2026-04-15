@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+
+<html class="light" lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SYNGESCO - Carte Scolaire Nationale</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary": "#ffffff",
+                        "on-primary-fixed": "#001c38",
+                        "on-secondary-container": "#4e627e",
+                        "on-secondary-fixed-variant": "#344863",
+                        "secondary": "#4b607c",
+                        "surface-container": "#e5effa",
+                        "surface-bright": "#f6f9ff",
+                        "surface-variant": "#dae4ef",
+                        "on-tertiary-fixed-variant": "#5f4100",
+                        "outline-variant": "#c1c7d2",
+                        "on-primary-container": "#fdfcff",
+                        "inverse-on-surface": "#e8f2fd",
+                        "on-primary": "#ffffff",
+                        "on-background": "#131d24",
+                        "surface-container-low": "#ecf5ff",
+                        "surface-dim": "#d1dbe6",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary-fixed-dim": "#b3c8e8",
+                        "secondary-container": "#cadeff",
+                        "tertiary": "#7a5500",
+                        "error-container": "#ffdad6",
+                        "primary-fixed-dim": "#a2c9ff",
+                        "on-surface": "#131d24",
+                        "error": "#ba1a1a",
+                        "surface": "#f6f9ff",
+                        "on-tertiary-container": "#fffbff",
+                        "outline": "#727782",
+                        "on-error-container": "#93000a",
+                        "primary": "#115ea2",
+                        "on-primary-fixed-variant": "#004882",
+                        "on-secondary-fixed": "#041c35",
+                        "background": "#f6f9ff",
+                        "on-tertiary": "#ffffff",
+                        "on-error": "#ffffff",
+                        "primary-container": "#3777bd",
+                        "on-surface-variant": "#414751",
+                        "primary-fixed": "#d3e4ff",
+                        "tertiary-fixed-dim": "#f9bc4b",
+                        "surface-tint": "#1660a5",
+                        "inverse-primary": "#a2c9ff",
+                        "on-tertiary-fixed": "#271900",
+                        "surface-container-highest": "#dae4ef",
+                        "surface-container-high": "#dfe9f4",
+                        "secondary-fixed": "#d3e4ff",
+                        "inverse-surface": "#28313a",
+                        "tertiary-fixed": "#ffdeaa",
+                        "tertiary-container": "#9a6c00"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["Plus Jakarta Sans"],
+                        "body": ["Plus Jakarta Sans"],
+                        "label": ["Plus Jakarta Sans"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; -webkit-font-smoothing: antialiased; }
+        .glass-nav { backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+        .grain-overlay { background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E"); opacity: 0.03; pointer-events: none; }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hairline-border { border-width: 0.5px; }
+        .map-gradient-overlay { background: linear-gradient(to right, rgba(246, 249, 255, 0.9) 0%, rgba(246, 249, 255, 0) 260px); }
+    </style>
+</head>
+<body class="bg-surface-container-low text-on-background overflow-hidden selection:bg-primary-fixed">
+<div class="fixed inset-0 grain-overlay z-50"></div>
+<!-- Sidebar Navigation -->
+<aside class="fixed left-0 top-0 bottom-0 w-[208px] flex flex-col z-[60] bg-slate-50/90 dark:bg-slate-950/90 backdrop-blur-xl border-r-[0.5px] border-slate-200 dark:border-slate-800">
+<div class="p-6">
+<h1 class="text-xl font-bold text-blue-700 dark:text-blue-300 tracking-tight">SYNGESCO</h1>
+<p class="font-['Plus_Jakarta_Sans'] text-[10px] tracking-wider uppercase font-bold text-slate-500 mt-1">Republic of the Congo</p>
+</div>
+<nav class="flex-1 px-3 space-y-1">
+<a class="flex items-center gap-3 px-3 py-2.5 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-900 rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined text-[20px]">dashboard</span>
+<span class="font-['Plus_Jakarta_Sans'] text-[13px] tracking-wide uppercase font-bold">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 bg-blue-50 dark:bg-blue-900/20 text-blue-700 dark:text-blue-300 border-r-2 border-blue-700 rounded-lg" href="#">
+<span class="material-symbols-outlined text-[20px]">map</span>
+<span class="font-['Plus_Jakarta_Sans'] text-[13px] tracking-wide uppercase font-bold">School Mapping</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-900 rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined text-[20px]">query_stats</span>
+<span class="font-['Plus_Jakarta_Sans'] text-[13px] tracking-wide uppercase font-bold">White Zone Analysis</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-900 rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined text-[20px]">calendar_today</span>
+<span class="font-['Plus_Jakarta_Sans'] text-[13px] tracking-wide uppercase font-bold">Academic Years</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-900 rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined text-[20px]">domain</span>
+<span class="font-['Plus_Jakarta_Sans'] text-[13px] tracking-wide uppercase font-bold">Departmental Oversight</span>
+</a>
+</nav>
+<div class="px-3 py-6 border-t-[0.5px] border-slate-200 dark:border-slate-800 space-y-1">
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-900 rounded-lg" href="#">
+<span class="material-symbols-outlined text-[20px]">contact_support</span>
+<span class="font-['Plus_Jakarta_Sans'] text-[13px] tracking-wide uppercase font-bold">Support</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-900 rounded-lg" href="#">
+<span class="material-symbols-outlined text-[20px]">logout</span>
+<span class="font-['Plus_Jakarta_Sans'] text-[13px] tracking-wide uppercase font-bold">Sign Out</span>
+</a>
+</div>
+</aside>
+<!-- Top Navigation Bar -->
+<header class="fixed top-0 right-0 left-[208px] h-[52px] flex items-center justify-between px-6 z-40 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md border-b-[0.5px] border-slate-200 dark:border-slate-800">
+<div class="flex items-center gap-4">
+<div class="relative">
+<span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 material-symbols-outlined text-lg">search</span>
+<input class="w-80 h-8 pl-10 pr-4 rounded-full bg-slate-100 dark:bg-slate-800 border-none text-xs focus:ring-1 focus:ring-primary" placeholder="Search school, city or department..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-4 text-slate-500">
+<button class="hover:text-primary transition-colors material-symbols-outlined text-[20px]">notifications</button>
+<button class="hover:text-primary transition-colors material-symbols-outlined text-[20px]">settings</button>
+<button class="hover:text-primary transition-colors material-symbols-outlined text-[20px]">help</button>
+</div>
+<div class="h-6 w-[0.5px] bg-slate-200"></div>
+<div class="flex items-center gap-2">
+<div class="text-right">
+<p class="text-[11px] font-bold text-on-surface">DR. MAKOSSO</p>
+<p class="text-[10px] text-slate-500 uppercase tracking-tighter">National Admin</p>
+</div>
+<div class="w-8 h-8 rounded-full bg-primary/10 border border-primary/20 flex items-center justify-center overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Professional headshot of a government administrator with a clean business look" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBaSPREkpRFodEdNzJrIplX50pOdN0wNr3bmAO5VuZCOJSn4k0pJ3SNoeDLevussTK5UpX_9Kc1JLFHXEwuMgVuOt10AG4bl1aBAUynSSQNwSOZJFYvrYSUi5e8tQDDOaEKKgWzb_ym9H2HMkhn3UzEEX3cQD10Og94X2e0SA2HV3VnjnLbF5nY3FZZ1TijfbjmD9XBpH4he_LnW_agy_v4XaSQRB40J3rZEJWhuAR8GeRv9261Ed55Qbjh8OKkDe6C31ec_awYCLUC"/>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="fixed inset-0 ml-[208px] mt-[52px] flex">
+<!-- Interactive Filter Sidebar (Left Panel) -->
+<aside class="w-[260px] h-full bg-surface/95 border-r-[0.5px] border-outline-variant z-30 flex flex-col hide-scrollbar overflow-y-auto">
+<div class="p-5">
+<div class="flex items-center justify-between mb-6">
+<h2 class="text-xs font-bold uppercase tracking-widest text-slate-500">Global Filters</h2>
+<button class="text-[10px] font-semibold text-primary underline">Reset all</button>
+</div>
+<div class="space-y-4">
+<!-- Filter Accordion Groups -->
+<div class="space-y-2">
+<label class="text-[11px] font-bold text-slate-600 uppercase">Department</label>
+<select class="w-full h-9 bg-surface-container-lowest border-[0.5px] border-outline-variant rounded text-xs px-3 focus:ring-primary focus:border-primary">
+<option>All Departments</option>
+<option>Brazzaville</option>
+<option>Pointe-Noire</option>
+<option>Pool</option>
+<option>Kouilou</option>
+</select>
+</div>
+<div class="space-y-2">
+<label class="text-[11px] font-bold text-slate-600 uppercase">School Type</label>
+<div class="grid grid-cols-1 gap-2">
+<label class="flex items-center gap-3 p-2 bg-surface-container-lowest border-[0.5px] border-outline-variant rounded cursor-pointer hover:bg-slate-50">
+<input checked="" class="rounded border-outline text-primary focus:ring-primary w-4 h-4" type="checkbox"/>
+<span class="text-xs">Public Institution</span>
+</label>
+<label class="flex items-center gap-3 p-2 bg-surface-container-lowest border-[0.5px] border-outline-variant rounded cursor-pointer hover:bg-slate-50">
+<input checked="" class="rounded border-outline text-primary focus:ring-primary w-4 h-4" type="checkbox"/>
+<span class="text-xs">Private Approved</span>
+</label>
+</div>
+</div>
+<div class="space-y-2">
+<label class="text-[11px] font-bold text-slate-600 uppercase">Educational Cycle</label>
+<div class="flex flex-wrap gap-2">
+<button class="px-3 py-1.5 rounded-full text-[10px] font-bold bg-primary text-white">Primaire</button>
+<button class="px-3 py-1.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-600 border-[0.5px] border-outline-variant">Collège</button>
+<button class="px-3 py-1.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-600 border-[0.5px] border-outline-variant">Lycée</button>
+</div>
+</div>
+<div class="pt-4 border-t-[0.5px] border-outline-variant">
+<label class="text-[11px] font-bold text-slate-600 uppercase block mb-3">Sync Status</label>
+<div class="space-y-3">
+<div class="flex items-center justify-between text-xs">
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-emerald-500"></div>
+<span>Synchronized</span>
+</div>
+<span class="font-bold">1,240</span>
+</div>
+<div class="flex items-center justify-between text-xs">
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-amber-500"></div>
+<span>Sync Late</span>
+</div>
+<span class="font-bold">142</span>
+</div>
+<div class="flex items-center justify-between text-xs">
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-red-500"></div>
+<span>Disconnected</span>
+</div>
+<span class="font-bold">28</span>
+</div>
+</div>
+</div>
+<div class="pt-6">
+<button class="w-full py-2.5 bg-primary text-white text-xs font-bold rounded shadow-sm hover:opacity-90 transition-opacity uppercase tracking-wider">Apply Filters</button>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Map Area -->
+<section class="flex-1 relative bg-slate-200">
+<!-- Map Placeholder View -->
+<div class="absolute inset-0 z-10">
+<img class="w-full h-full object-cover grayscale-[0.2] contrast-[1.1]" data-alt="High-resolution topographic satellite map of Central African terrain with lush green rainforests and river arteries" data-location="Republic of the Congo" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBon64291EW9uLe4ab3ZPmKvRUzDSG0iJnO1msnjCqjTU66SShHJ1HvvHHj1iSoX63ONZgfJGxkgF7kK3IiGVTib6KexkZOScwDBOcMbWe2_0OXvJ3Ihdycy2REsWKfe8TJtoXKuPFGy09Qq-_58Jw_tbvxwA3lpsDsvfLpU0iZHywCjbQgjBvito57Dn6BC8V1i_6pQjC5X5QwNQzt0gzfVDvAhxr3URKpBiDNh1W0uEvjM2ScRKxwk4DnhktYVGDu8R61Nu9PtFeM"/>
+<div class="absolute inset-0 bg-primary/5"></div>
+</div>
+<!-- Custom Map UI Elements -->
+<div class="absolute top-4 left-4 z-20 flex flex-col gap-2">
+<div class="bg-white/90 backdrop-blur shadow-sm border-[0.5px] border-outline-variant rounded flex flex-col p-1">
+<button class="w-8 h-8 flex items-center justify-center hover:bg-slate-100 rounded transition-colors material-symbols-outlined text-lg">add</button>
+<div class="h-[0.5px] bg-slate-200 mx-1"></div>
+<button class="w-8 h-8 flex items-center justify-center hover:bg-slate-100 rounded transition-colors material-symbols-outlined text-lg">remove</button>
+</div>
+<button class="bg-white/90 backdrop-blur shadow-sm border-[0.5px] border-outline-variant rounded w-8 h-8 flex items-center justify-center hover:bg-slate-100 transition-colors material-symbols-outlined text-lg">my_location</button>
+</div>
+<!-- Layer Toggle Overlays -->
+<div class="absolute bottom-6 left-1/2 -translate-x-1/2 z-20 flex gap-1.5 p-1.5 bg-white/90 backdrop-blur-md rounded-lg shadow-xl border-[0.5px] border-white">
+<button class="px-4 py-2 rounded text-[11px] font-bold uppercase tracking-tight flex items-center gap-2 bg-primary text-white transition-all">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">layers</span>
+                    Density
+                </button>
+<button class="px-4 py-2 rounded text-[11px] font-bold uppercase tracking-tight flex items-center gap-2 text-slate-600 hover:bg-slate-100 transition-all">
+<span class="material-symbols-outlined text-[16px]">show_chart</span>
+                    Performance
+                </button>
+<button class="px-4 py-2 rounded text-[11px] font-bold uppercase tracking-tight flex items-center gap-2 text-slate-600 hover:bg-slate-100 transition-all">
+<span class="material-symbols-outlined text-[16px]">sync</span>
+                    Sync
+                </button>
+<button class="px-4 py-2 rounded text-[11px] font-bold uppercase tracking-tight flex items-center gap-2 text-slate-600 hover:bg-slate-100 transition-all">
+<span class="material-symbols-outlined text-[16px]">emergency_home</span>
+                    White Zones
+                </button>
+</div>
+<!-- Mock Map Markers -->
+<!-- Marker 1: Sync Green -->
+<div class="absolute top-[30%] left-[45%] z-20 group cursor-pointer">
+<div class="relative">
+<div class="w-6 h-6 rounded-full bg-emerald-500 border-2 border-white shadow-lg flex items-center justify-center transform group-hover:scale-125 transition-transform">
+<span class="material-symbols-outlined text-white text-[12px]" style="font-variation-settings: 'FILL' 1;">school</span>
+</div>
+<div class="absolute top-full left-1/2 -translate-x-1/2 mt-1 px-2 py-1 bg-slate-900 text-white text-[9px] rounded whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity font-bold uppercase">Lycée Savorgnan</div>
+</div>
+</div>
+<!-- Marker 2: Late Orange -->
+<div class="absolute top-[55%] left-[60%] z-20 group cursor-pointer">
+<div class="relative">
+<div class="w-8 h-8 rounded-full bg-amber-500 border-2 border-white shadow-lg flex items-center justify-center transform group-hover:scale-125 transition-transform">
+<span class="material-symbols-outlined text-white text-[14px]" style="font-variation-settings: 'FILL' 1;">school</span>
+</div>
+<div class="absolute top-full left-1/2 -translate-x-1/2 mt-1 px-2 py-1 bg-slate-900 text-white text-[9px] rounded whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity font-bold uppercase">Ecole Primaire Ouenze</div>
+</div>
+</div>
+<!-- Marker 3: Disconnected Red -->
+<div class="absolute top-[20%] left-[75%] z-20 group cursor-pointer">
+<div class="relative">
+<div class="w-6 h-6 rounded-full bg-red-500 border-2 border-white shadow-lg flex items-center justify-center transform group-hover:scale-125 transition-transform animate-pulse">
+<span class="material-symbols-outlined text-white text-[12px]" style="font-variation-settings: 'FILL' 1;">warning</span>
+</div>
+<div class="absolute top-full left-1/2 -translate-x-1/2 mt-1 px-2 py-1 bg-slate-900 text-white text-[9px] rounded whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity font-bold uppercase">Lycée de Mossaka</div>
+</div>
+</div>
+<!-- Marker Cluster Mockup -->
+<div class="absolute top-[40%] left-[25%] z-20 cursor-pointer">
+<div class="w-10 h-10 rounded-full bg-primary/20 border border-primary/40 flex items-center justify-center shadow-lg">
+<div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center text-white text-xs font-bold ring-2 ring-white">24</div>
+</div>
+</div>
+<!-- Right Detail Panel (Slide-in) -->
+<aside class="absolute top-4 right-4 bottom-4 w-[320px] bg-white shadow-2xl rounded-xl z-30 transform transition-transform duration-300 border-[0.5px] border-outline-variant flex flex-col overflow-hidden">
+<div class="relative h-32 w-full overflow-hidden shrink-0">
+<img class="w-full h-full object-cover" data-alt="Architectural exterior shot of a modern clean university campus building with blue sky background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCiFWaa8iAB3RX4jgb_gXlGOZdbQRba0hg37mJNsRz__6hw1QitzxVspOCDJW4GiBnEs9Dbjv9vLjHEWxbo8vCWFfkim6JH-2erLOrXUBWZaeXKDvZO_1mC-XPWPj-XPL1-8OozWZy24utE9oCpJa3C8iEeosZQLR-rREQ4vz4PPbMt7O0jb5uBxFErGGQXYaSSHP6oclHtfIXe90hUcGukt3g1dh2s3Ed2LiZDPTBqHCzoX58sLoQr3MsRgHz1O8rrW6rB624LRYx5"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+<button class="absolute top-2 right-2 w-7 h-7 bg-white/20 backdrop-blur rounded-full flex items-center justify-center text-white hover:bg-white/40 material-symbols-outlined text-sm">close</button>
+<div class="absolute bottom-3 left-4">
+<span class="px-2 py-0.5 bg-emerald-500 text-white text-[9px] font-bold uppercase rounded">Status: Active</span>
+<h3 class="text-white font-bold text-sm mt-1">Lycée Chaminade</h3>
+</div>
+</div>
+<div class="flex-1 overflow-y-auto p-5 space-y-6 hide-scrollbar">
+<div class="grid grid-cols-2 gap-4">
+<div class="space-y-1">
+<p class="text-[10px] font-bold text-slate-400 uppercase">Registry Code</p>
+<p class="text-xs font-semibold text-on-surface">BZV-CH-0042</p>
+</div>
+<div class="space-y-1">
+<p class="text-[10px] font-bold text-slate-400 uppercase">Department</p>
+<p class="text-xs font-semibold text-on-surface">Brazzaville</p>
+</div>
+</div>
+<div class="space-y-3">
+<p class="text-[10px] font-bold text-slate-400 uppercase">Academic Cycles</p>
+<div class="flex flex-wrap gap-2">
+<div class="flex items-center gap-1.5 px-2.5 py-1 bg-surface-container rounded-md border-[0.5px] border-outline-variant">
+<span class="material-symbols-outlined text-[14px] text-primary">check_circle</span>
+<span class="text-[10px] font-bold">1er Cycle</span>
+</div>
+<div class="flex items-center gap-1.5 px-2.5 py-1 bg-surface-container rounded-md border-[0.5px] border-outline-variant">
+<span class="material-symbols-outlined text-[14px] text-primary">check_circle</span>
+<span class="text-[10px] font-bold">2nd Cycle</span>
+</div>
+</div>
+</div>
+<div class="p-4 bg-slate-50 border-[0.5px] border-outline-variant rounded-lg space-y-4">
+<div class="flex items-center justify-between">
+<p class="text-[10px] font-bold text-slate-400 uppercase">Data Synchronization</p>
+<span class="text-[10px] text-emerald-600 font-bold">Healthy</span>
+</div>
+<div class="flex items-center gap-3">
+<div class="flex-1 h-1.5 bg-slate-200 rounded-full overflow-hidden">
+<div class="w-[98%] h-full bg-emerald-500"></div>
+</div>
+<span class="text-[10px] font-bold text-on-surface">98%</span>
+</div>
+<p class="text-[10px] text-slate-500 italic">Last successful sync: 12 Oct 2023, 14:30 GMT</p>
+</div>
+<div class="space-y-3">
+<p class="text-[10px] font-bold text-slate-400 uppercase">Key Indicators</p>
+<div class="space-y-2">
+<div class="flex items-center justify-between p-2 hover:bg-slate-50 rounded transition-colors">
+<span class="text-xs text-slate-600">Student Count</span>
+<span class="text-xs font-bold">2,410</span>
+</div>
+<div class="flex items-center justify-between p-2 hover:bg-slate-50 rounded transition-colors">
+<span class="text-xs text-slate-600">Teacher Ratio</span>
+<span class="text-xs font-bold">1:42</span>
+</div>
+<div class="flex items-center justify-between p-2 hover:bg-slate-50 rounded transition-colors">
+<span class="text-xs text-slate-600">Absenteeism Rate</span>
+<span class="text-xs font-bold text-amber-600">4.2%</span>
+</div>
+</div>
+</div>
+</div>
+<div class="p-4 bg-white border-t-[0.5px] border-outline-variant flex gap-2 shrink-0">
+<button class="flex-1 py-2 bg-primary text-white text-[11px] font-bold rounded-lg uppercase">Manage School</button>
+<button class="w-10 h-10 border-[0.5px] border-outline-variant flex items-center justify-center rounded-lg hover:bg-slate-50 transition-colors">
+<span class="material-symbols-outlined text-slate-500">open_in_new</span>
+</button>
+</div>
+</aside>
+</section>
+</main>
+</body></html>

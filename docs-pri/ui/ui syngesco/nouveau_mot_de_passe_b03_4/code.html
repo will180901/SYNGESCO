@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+
+<html class="light" lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SYNGESCO ERP - Réinitialisation du Mot de Passe</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-high": "#dfe9f4",
+                        "surface-container-low": "#ecf5ff",
+                        "on-surface-variant": "#414751",
+                        "on-surface": "#131d24",
+                        "surface-dim": "#d1dbe6",
+                        "primary": "#115ea2",
+                        "on-primary-fixed-variant": "#004882",
+                        "outline": "#727782",
+                        "on-secondary-fixed-variant": "#344863",
+                        "on-tertiary-container": "#fffbff",
+                        "on-tertiary-fixed-variant": "#5f4100",
+                        "surface-container-highest": "#dae4ef",
+                        "secondary": "#4b607c",
+                        "tertiary": "#7a5500",
+                        "on-error": "#ffffff",
+                        "on-background": "#131d24",
+                        "surface-tint": "#1660a5",
+                        "error": "#ba1a1a",
+                        "surface-container": "#e5effa",
+                        "error-container": "#ffdad6",
+                        "tertiary-fixed": "#ffdeaa",
+                        "on-tertiary-fixed": "#271900",
+                        "primary-container": "#3777bd",
+                        "tertiary-fixed-dim": "#f9bc4b",
+                        "on-primary-container": "#fdfcff",
+                        "inverse-surface": "#28313a",
+                        "primary-fixed-dim": "#a2c9ff",
+                        "secondary-container": "#cadeff",
+                        "on-secondary": "#ffffff",
+                        "on-secondary-container": "#4e627e",
+                        "on-secondary-fixed": "#041c35",
+                        "surface-bright": "#f6f9ff",
+                        "surface-variant": "#dae4ef",
+                        "secondary-fixed-dim": "#b3c8e8",
+                        "on-primary-fixed": "#001c38",
+                        "on-error-container": "#93000a",
+                        "inverse-on-surface": "#e8f2fd",
+                        "tertiary-container": "#9a6c00",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary-fixed": "#d3e4ff",
+                        "outline-variant": "#c1c7d2",
+                        "inverse-primary": "#a2c9ff",
+                        "background": "#f6f9ff",
+                        "primary-fixed": "#d3e4ff",
+                        "surface": "#f6f9ff",
+                        "on-tertiary": "#ffffff",
+                        "on-primary": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["Plus Jakarta Sans"],
+                        "body": ["Plus Jakarta Sans"],
+                        "label": ["Plus Jakarta Sans"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .grain-overlay {
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+            opacity: 0.03;
+            pointer-events: none;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            border-top: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.02);
+        }
+        .dark .glass-card {
+            background: rgba(19, 29, 36, 0.7);
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body min-h-screen relative flex flex-col items-center">
+<div class="fixed inset-0 grain-overlay z-0"></div>
+<!-- Header / Brand Anchor -->
+<header class="w-full h-[52px] sticky top-0 z-50 bg-white/70 dark:bg-slate-900/70 backdrop-blur-md border-b-[0.5px] border-slate-200 dark:border-slate-800 flex justify-between items-center px-6">
+<div class="flex items-center gap-2">
+<span class="text-lg font-bold tracking-tight text-slate-900 dark:text-slate-100">SYNGESCO</span>
+</div>
+<div class="flex items-center gap-4">
+<button class="text-slate-500 dark:text-slate-400 hover:bg-slate-100/50 dark:hover:bg-slate-800/50 p-1.5 rounded transition-colors">
+<span class="material-symbols-outlined text-[20px]">language</span>
+</button>
+<button class="text-slate-500 dark:text-slate-400 hover:bg-slate-100/50 dark:hover:bg-slate-800/50 p-1.5 rounded transition-colors">
+<span class="material-symbols-outlined text-[20px]">help_outline</span>
+</button>
+</div>
+</header>
+<!-- Main Content: Password Reset Canvas -->
+<main class="flex-grow flex items-center justify-center px-4 py-12 w-full max-w-7xl z-10">
+<div class="glass-card w-full max-w-[480px] p-8 md:p-10 rounded-xl border-[0.5px] border-outline-variant/30 flex flex-col gap-8">
+<!-- Contextual Branding -->
+<div class="flex flex-col gap-2">
+<h1 class="text-2xl font-semibold tracking-tight text-on-surface leading-tight">Nouveau mot de passe</h1>
+<p class="text-sm text-on-surface-variant font-medium">Sécurisez votre compte SYNGESCO avec un mot de passe robuste conforme aux normes institutionnelles.</p>
+</div>
+<!-- Form -->
+<form class="flex flex-col gap-6">
+<!-- Field: New Password -->
+<div class="flex flex-col gap-2.5">
+<label class="font-label text-[11px] font-semibold uppercase tracking-widest text-on-surface-variant" for="new_password">Nouveau mot de passe</label>
+<div class="relative group">
+<input class="w-full h-11 px-4 bg-surface-container-lowest border-[0.5px] border-outline-variant rounded focus:border-primary focus:ring-0 focus:bg-white transition-all text-sm outline-none" id="new_password" placeholder="••••••••" required="" type="password"/>
+<button class="absolute right-3 top-1/2 -translate-y-1/2 text-outline hover:text-primary transition-colors" type="button">
+<span class="material-symbols-outlined">visibility</span>
+</button>
+</div>
+<!-- Strength Indicator -->
+<div class="flex flex-col gap-1.5 mt-1">
+<div class="flex gap-1 h-1 w-full">
+<div class="flex-1 bg-tertiary-fixed rounded-full"></div>
+<div class="flex-1 bg-tertiary-fixed rounded-full"></div>
+<div class="flex-1 bg-surface-container-highest rounded-full"></div>
+<div class="flex-1 bg-surface-container-highest rounded-full"></div>
+</div>
+<div class="flex justify-between items-center">
+<span class="text-[10px] font-bold text-tertiary uppercase tracking-wider">Force du mot de passe : Moyen</span>
+</div>
+</div>
+</div>
+<!-- Complexity Checklist -->
+<div class="bg-surface-container-low/50 p-4 rounded-lg border-[0.5px] border-outline-variant/20 flex flex-col gap-3">
+<h3 class="font-label text-[10px] font-bold uppercase tracking-widest text-on-surface-variant">Règles de sécurité</h3>
+<ul class="grid grid-cols-1 gap-2">
+<li class="flex items-center gap-2 text-xs font-medium text-tertiary">
+<span class="material-symbols-outlined text-[16px]">check_circle</span>
+                            Au moins 8 caractères
+                        </li>
+<li class="flex items-center gap-2 text-xs font-medium text-tertiary">
+<span class="material-symbols-outlined text-[16px]">check_circle</span>
+                            Une majuscule et une minuscule
+                        </li>
+<li class="flex items-center gap-2 text-xs font-medium text-on-surface-variant/60">
+<span class="material-symbols-outlined text-[16px]">circle</span>
+                            Au moins un chiffre
+                        </li>
+<li class="flex items-center gap-2 text-xs font-medium text-on-surface-variant/60">
+<span class="material-symbols-outlined text-[16px]">circle</span>
+                            Un caractère spécial (!@#$...)
+                        </li>
+</ul>
+</div>
+<!-- Field: Confirm Password -->
+<div class="flex flex-col gap-2.5">
+<label class="font-label text-[11px] font-semibold uppercase tracking-widest text-on-surface-variant" for="confirm_password">Confirmer le mot de passe</label>
+<input class="w-full h-11 px-4 bg-surface-container-lowest border-[0.5px] border-outline-variant rounded focus:border-primary focus:ring-0 focus:bg-white transition-all text-sm outline-none" id="confirm_password" placeholder="••••••••" required="" type="password"/>
+</div>
+<!-- Actions -->
+<div class="flex flex-col gap-4 pt-2">
+<button class="w-full h-11 bg-primary text-on-primary font-semibold text-sm rounded shadow-sm hover:brightness-110 active:scale-[0.98] transition-all relative overflow-hidden flex items-center justify-center gap-2" type="submit">
+<div class="absolute inset-0 grain-overlay" style="opacity: 0.17;"></div>
+<span>Enregistrer le mot de passe</span>
+<span class="material-symbols-outlined text-[18px]">verified_user</span>
+</button>
+<a class="text-[11px] font-bold text-on-surface-variant hover:text-primary uppercase tracking-widest text-center transition-colors" href="#">Retour à la connexion</a>
+</div>
+</form>
+</div>
+</main>
+<!-- Illustration Background Element (Decorative) -->
+<div class="fixed top-1/4 -right-20 w-96 h-96 bg-primary/5 rounded-full blur-[100px] -z-10"></div>
+<div class="fixed bottom-1/4 -left-20 w-80 h-80 bg-tertiary/5 rounded-full blur-[80px] -z-10"></div>
+<!-- Footer -->
+<footer class="w-full py-8 z-10 flex flex-col md:flex-row justify-center items-center gap-6">
+<p class="font-plus-jakarta-sans text-[11px] font-medium uppercase tracking-widest text-slate-400 dark:text-slate-500">© 2024 SYNGESCO - RÉPUBLIQUE DU CONGO. Système d'Information Gouvernemental.</p>
+<div class="flex gap-6">
+<a class="font-plus-jakarta-sans text-[11px] font-medium uppercase tracking-widest text-slate-400 dark:text-slate-500 hover:text-blue-600 dark:hover:text-blue-300 transition-colors" href="#">Sécurité</a>
+<a class="font-plus-jakarta-sans text-[11px] font-medium uppercase tracking-widest text-slate-400 dark:text-slate-500 hover:text-blue-600 dark:hover:text-blue-300 transition-colors" href="#">Assistance</a>
+<a class="font-plus-jakarta-sans text-[11px] font-medium uppercase tracking-widest text-slate-400 dark:text-slate-500 hover:text-blue-600 dark:hover:text-blue-300 transition-colors" href="#">Confidentialité</a>
+</div>
+</footer>
+</body></html>

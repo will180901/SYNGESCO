@@ -1,0 +1,1175 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CG-05 — Composants Fondamentaux · SYNGESCO Design System</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --syn-blue-50:#EFF4FB;--syn-blue-100:#D6E4F5;--syn-blue-200:#ADC9EB;
+  --syn-blue-300:#7AABDF;--syn-blue-400:#4A87CE;--syn-blue-500:#2563B8;
+  --syn-blue-600:#1A4FA0;--syn-blue-700:#1A3A6C;--syn-blue-800:#122A52;--syn-blue-900:#0B1C38;
+  --syn-gray-50:#F7F9FC;--syn-gray-100:#EDF1F7;--syn-gray-200:#D8E2ED;
+  --syn-gray-300:#B8C9DB;--syn-gray-400:#8A9BB0;--syn-gray-500:#6B7A8D;
+  --syn-gray-600:#4A5568;--syn-gray-700:#3A4A5E;--syn-gray-800:#1E2D42;--syn-gray-900:#0F1724;
+  --syn-success-bg:#EDF7F1;--syn-success-border:#A8D5B8;--syn-success-text:#2D7A4F;--syn-success-main:#2D7A4F;
+  --syn-error-bg:#FAEAEA;--syn-error-border:#E8AAAA;--syn-error-text:#B44343;--syn-error-main:#B44343;
+  --syn-warning-bg:#FEF6E8;--syn-warning-border:#F0C878;--syn-warning-text:#B5752A;--syn-warning-main:#B5752A;
+  --syn-info-bg:#EFF4FB;--syn-info-border:#ADC9EB;--syn-info-text:#2563B8;--syn-info-main:#2563B8;
+  --syn-bg-page:#F0F4F8;--syn-bg-surface:#FFFFFF;--syn-bg-elevated:#FFFFFF;
+  --syn-bg-sunken:#EDF1F7;--syn-bg-glass:rgba(255,255,255,0.72);--syn-bg-overlay:rgba(15,23,36,0.48);
+  --syn-text-primary:#0F1724;--syn-text-secondary:#3A4A5E;--syn-text-tertiary:#6B7A8D;
+  --syn-text-placeholder:#8A9BB0;--syn-text-disabled:#B8C9DB;--syn-text-inverse:#FFFFFF;
+  --syn-text-accent:#2563B8;--syn-text-accent-mid:#4A87CE;
+  --syn-border-subtle:#EDF1F7;--syn-border-default:#D8E2ED;--syn-border-strong:#B8C9DB;
+  --syn-border-accent:#4A87CE;--syn-border-focus:#4A87CE;
+  --syn-accent:#4A87CE;--syn-accent-hover:#2563B8;--syn-accent-active:#1A4FA0;
+  --syn-accent-subtle:#EFF4FB;--syn-accent-mid:#2563B8;--syn-accent-text:#FFFFFF;
+  --syn-glass-blur:blur(14px) saturate(1.4);--syn-glass-border:rgba(255,255,255,0.30);
+  --syn-radius-xs:4px;--syn-radius-sm:6px;--syn-radius-md:8px;--syn-radius-lg:10px;--syn-radius-xl:12px;
+  --syn-dur-fast:150ms;--syn-dur-normal:200ms;--syn-timing:linear;
+  --grain-url:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='256' height='256' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  --grain-op-btn:0.17;--grain-op-card:0.055;--grain-op-bg:0.028;
+}
+[data-theme="dark"] {
+  --syn-bg-page:#0D1117;--syn-bg-surface:#161B22;--syn-bg-elevated:#1C2230;
+  --syn-bg-sunken:#0A0E14;--syn-bg-glass:rgba(22,27,34,0.78);--syn-bg-overlay:rgba(0,0,0,0.65);
+  --syn-text-primary:#E6EDF3;--syn-text-secondary:#8B949E;--syn-text-tertiary:#6E7681;
+  --syn-text-placeholder:#484F58;--syn-text-disabled:#30363D;--syn-text-inverse:#0D1117;
+  --syn-text-accent:#7AABDF;--syn-text-accent-mid:#4A87CE;
+  --syn-border-subtle:#21262D;--syn-border-default:#30363D;--syn-border-strong:#484F58;
+  --syn-border-accent:#4A87CE;--syn-border-focus:#7AABDF;
+  --syn-accent:#4A87CE;--syn-accent-hover:#7AABDF;--syn-accent-active:#2563B8;
+  --syn-accent-subtle:rgba(26,58,108,0.35);--syn-accent-mid:#2563B8;--syn-accent-text:#FFFFFF;
+  --syn-glass-border:rgba(255,255,255,0.07);
+  --syn-success-bg:rgba(45,122,79,0.12);--syn-success-border:#1A5C32;--syn-success-text:#4ADE80;
+  --syn-error-bg:rgba(180,67,67,0.12);--syn-error-border:#5C1A1A;--syn-error-text:#F87171;
+  --syn-warning-bg:rgba(181,117,42,0.12);--syn-warning-border:#5C3A0D;--syn-warning-text:#FBBF24;
+  --syn-info-bg:rgba(37,99,184,0.12);--syn-info-border:#4A87CE;--syn-info-text:#7AABDF;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{font-size:16px;scroll-behavior:smooth}
+body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-size:13px;line-height:1.6;color:var(--syn-text-primary);background:var(--syn-bg-page);transition:background var(--syn-dur-normal) var(--syn-timing),color var(--syn-dur-normal) var(--syn-timing)}
+body::after{content:'';position:fixed;inset:0;background-image:var(--grain-url);background-size:256px 256px;background-repeat:repeat;opacity:var(--grain-op-bg);pointer-events:none;z-index:0;mix-blend-mode:multiply}
+[data-theme="dark"] body::after{mix-blend-mode:screen;opacity:calc(var(--grain-op-bg)*1.8)}
+a{color:inherit;text-decoration:none}
+
+/* ── NAV ── */
+.navbar{position:fixed;top:0;left:0;right:0;height:52px;background:var(--syn-bg-glass);backdrop-filter:var(--syn-glass-blur);-webkit-backdrop-filter:var(--syn-glass-blur);border-bottom:0.5px solid var(--syn-border-default);display:flex;align-items:center;padding:0 24px;z-index:200}
+.navbar::after{content:'';position:absolute;inset:0;background-image:var(--grain-url);background-size:256px 256px;opacity:calc(var(--grain-op-card)*0.8);mix-blend-mode:overlay;pointer-events:none}
+[data-theme="dark"] .navbar::after{mix-blend-mode:screen}
+.nav-back{font-size:12px;color:var(--syn-text-tertiary);display:flex;align-items:center;gap:5px}
+.nav-back svg{width:14px;height:14px;stroke:currentColor;stroke-width:1.5;fill:none}
+.nav-sep{width:0.5px;height:16px;background:var(--syn-border-default);margin:0 12px}
+.nav-pill{font-size:10px;font-weight:500;background:var(--syn-accent-subtle);color:var(--syn-text-accent-mid);border:0.5px solid var(--syn-info-border);border-radius:var(--syn-radius-xs);padding:2px 8px}
+.nav-title{font-size:13px;font-weight:600;color:var(--syn-text-primary)}
+.ns{flex:1}
+.toggle-wrap{display:flex;align-items:center;gap:8px}
+.toggle-label{font-size:11px;color:var(--syn-text-tertiary)}
+.toggle-btn{width:40px;height:22px;background:var(--syn-bg-sunken);border:0.5px solid var(--syn-border-default);border-radius:99px;cursor:pointer;position:relative;transition:background var(--syn-dur-normal) var(--syn-timing);outline:none}
+.toggle-btn::before{content:'';position:absolute;top:3px;left:3px;width:14px;height:14px;border-radius:50%;background:var(--syn-accent);transition:transform var(--syn-dur-fast) var(--syn-timing)}
+[data-theme="dark"] .toggle-btn::before{transform:translateX(18px)}
+
+/* ── LAYOUT ── */
+.layout{display:flex;padding-top:52px;min-height:100vh;position:relative;z-index:1}
+.sidebar{width:208px;flex-shrink:0;position:fixed;top:52px;left:0;bottom:0;overflow-y:auto;scrollbar-width:thin;padding:24px 12px;background:var(--syn-bg-glass);backdrop-filter:var(--syn-glass-blur);-webkit-backdrop-filter:var(--syn-glass-blur);border-right:0.5px solid var(--syn-border-default)}
+.sidebar::after{content:'';position:absolute;inset:0;background-image:var(--grain-url);background-size:256px 256px;opacity:calc(var(--grain-op-card)*1.1);mix-blend-mode:overlay;pointer-events:none}
+[data-theme="dark"] .sidebar::after{mix-blend-mode:screen}
+.sb-group-label{font-size:10px;font-weight:500;color:var(--syn-text-placeholder);letter-spacing:0.07em;text-transform:uppercase;padding:0 8px;margin:20px 0 6px}
+.sb-group-label:first-child{margin-top:0}
+.sb-item{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:var(--syn-radius-xs);font-size:12px;color:var(--syn-text-secondary);transition:background var(--syn-dur-fast) var(--syn-timing),color var(--syn-dur-fast) var(--syn-timing);cursor:pointer}
+.sb-item:hover{background:var(--syn-accent-subtle);color:var(--syn-text-accent)}
+.sb-item.active{background:var(--syn-accent-subtle);color:var(--syn-accent);font-weight:500}
+.sb-num{width:16px;height:16px;border-radius:3px;background:var(--syn-accent-subtle);color:var(--syn-text-accent-mid);font-size:9px;font-weight:600;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.sb-item.active .sb-num{background:var(--syn-accent-mid);color:white}
+.content{flex:1;margin-left:208px;padding:40px 48px 80px;max-width:1000px}
+section{padding-top:8px;margin-bottom:56px;scroll-margin-top:72px}
+section:last-child{margin-bottom:0}
+.sec-header{display:flex;align-items:flex-start;gap:14px;margin-bottom:24px;padding-bottom:16px;border-bottom:0.5px solid var(--syn-border-subtle)}
+.sec-num{width:32px;height:32px;border-radius:var(--syn-radius-sm);background:var(--syn-accent);color:white;font-size:12px;font-weight:600;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px;position:relative;overflow:hidden}
+.sec-num::after{content:'';position:absolute;inset:0;background-image:var(--grain-url);background-size:128px 128px;opacity:var(--grain-op-btn);mix-blend-mode:overlay;pointer-events:none}
+[data-theme="dark"] .sec-num::after{mix-blend-mode:screen}
+.sec-title{font-size:18px;font-weight:600;color:var(--syn-text-primary);letter-spacing:-0.01em;margin-bottom:4px}
+.sec-desc{font-size:12.5px;color:var(--syn-text-secondary);line-height:1.6;max-width:620px}
+.prose{font-size:13px;color:var(--syn-text-secondary);line-height:1.7;margin-bottom:16px;max-width:680px}
+.prose strong{color:var(--syn-text-primary);font-weight:500}
+.subsec-title{font-size:13px;font-weight:600;color:var(--syn-text-primary);margin-bottom:12px;margin-top:24px}
+code{font-family:'Courier New',monospace;background:var(--syn-bg-sunken);padding:1px 5px;border-radius:3px;font-size:11px;color:var(--syn-text-accent-mid)}
+
+/* ═══════════════════════════════════
+   BOUTONS — SYSTÈME COMPLET
+═══════════════════════════════════ */
+/* Base */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-weight:500;
+  border:none;cursor:pointer;border-radius:var(--syn-radius-xs);
+  transition:background var(--syn-dur-fast) var(--syn-timing),
+             border-color var(--syn-dur-fast) var(--syn-timing),
+             color var(--syn-dur-fast) var(--syn-timing);
+  position:relative;overflow:hidden;white-space:nowrap;outline:none;
+  text-decoration:none;
+}
+.btn:focus-visible{outline:2px solid var(--syn-border-focus);outline-offset:2px}
+/* Sizes */
+.btn-sm{font-size:11px;padding:5px 10px;height:28px}
+.btn-md{font-size:12px;padding:8px 16px;height:34px}
+.btn-lg{font-size:13px;padding:10px 20px;height:40px}
+/* Grain overlay (buttons only) */
+.btn::after{
+  content:'';position:absolute;inset:0;
+  background-image:var(--grain-url);background-size:128px 128px;
+  opacity:var(--btn-grain,0);mix-blend-mode:overlay;pointer-events:none;
+}
+[data-theme="dark"] .btn::after{mix-blend-mode:screen}
+
+/* Primary */
+.btn-primary{
+  background:var(--syn-accent);color:var(--syn-accent-text);
+  --btn-grain:var(--grain-op-btn);
+}
+.btn-primary:hover{background:var(--syn-accent-hover)}
+.btn-primary:active{background:var(--syn-accent-active)}
+.btn-primary:disabled{background:var(--syn-bg-sunken);color:var(--syn-text-disabled);cursor:not-allowed;--btn-grain:0}
+
+/* Ghost */
+.btn-ghost{
+  background:transparent;color:var(--syn-text-secondary);
+  border:0.5px solid var(--syn-border-strong);
+  --btn-grain:0;
+}
+.btn-ghost:hover{background:var(--syn-bg-sunken);border-color:var(--syn-border-accent);color:var(--syn-text-primary)}
+.btn-ghost:active{background:var(--syn-accent-subtle);border-color:var(--syn-accent)}
+.btn-ghost:disabled{color:var(--syn-text-disabled);border-color:var(--syn-border-subtle);cursor:not-allowed}
+
+/* Minimal / Text */
+.btn-minimal{
+  background:transparent;color:var(--syn-text-accent-mid);
+  border:none;--btn-grain:0;padding-left:4px;padding-right:4px;
+}
+.btn-minimal:hover{background:var(--syn-accent-subtle);color:var(--syn-accent)}
+.btn-minimal:active{color:var(--syn-accent-active)}
+.btn-minimal:disabled{color:var(--syn-text-disabled);cursor:not-allowed}
+
+/* Danger */
+.btn-danger{
+  background:var(--syn-error-main);color:white;
+  --btn-grain:var(--grain-op-btn);
+}
+.btn-danger:hover{background:#9A3535}
+.btn-danger:active{background:#7D2929}
+.btn-danger:disabled{background:var(--syn-bg-sunken);color:var(--syn-text-disabled);cursor:not-allowed;--btn-grain:0}
+
+/* Success */
+.btn-success{
+  background:var(--syn-success-main);color:white;
+  --btn-grain:var(--grain-op-btn);
+}
+.btn-success:hover{background:#236040}
+.btn-success:active{background:#1A4A31}
+
+/* States forced */
+.btn-state-hover{background:var(--syn-accent-hover)!important}
+.btn-state-focus{outline:2px solid var(--syn-border-focus)!important;outline-offset:2px!important}
+.btn-state-active{background:var(--syn-accent-active)!important}
+.btn-state-disabled{background:var(--syn-bg-sunken)!important;color:var(--syn-text-disabled)!important;cursor:not-allowed!important;--btn-grain:0!important}
+
+/* Loading spinner */
+@keyframes spin{to{transform:rotate(360deg)}}
+.spinner{
+  width:12px;height:12px;
+  border:1.5px solid rgba(255,255,255,0.3);
+  border-top-color:rgba(255,255,255,0.9);
+  border-radius:50%;
+  animation:spin 600ms linear infinite;
+  flex-shrink:0;
+}
+.spinner-dark{border:1.5px solid rgba(42,82,142,0.2);border-top-color:var(--syn-accent)}
+
+/* ═══════════════════════════════════
+   COMPOSANT SHOWCASE LAYOUT
+═══════════════════════════════════ */
+.comp-card{
+  background:var(--syn-bg-glass);
+  backdrop-filter:var(--syn-glass-blur);-webkit-backdrop-filter:var(--syn-glass-blur);
+  border:0.5px solid var(--syn-border-default);
+  border-radius:var(--syn-radius-md);overflow:hidden;margin-bottom:12px;
+  position:relative;
+}
+.comp-card::after{content:'';position:absolute;inset:0;background-image:var(--grain-url);background-size:256px 256px;opacity:var(--grain-op-card);mix-blend-mode:overlay;pointer-events:none}
+[data-theme="dark"] .comp-card::after{mix-blend-mode:screen}
+.comp-header{padding:10px 16px;border-bottom:0.5px solid var(--syn-border-subtle);background:var(--syn-bg-sunken);font-size:11px;font-weight:500;color:var(--syn-text-tertiary);display:flex;align-items:center;justify-content:space-between;letter-spacing:0.04em}
+.comp-body{padding:20px}
+.comp-note{font-size:10px;color:var(--syn-text-placeholder);font-family:'Courier New',monospace}
+
+/* Variante grid */
+.btn-variante-grid{display:grid;grid-template-columns:140px repeat(4,1fr);gap:0;border:0.5px solid var(--syn-border-default);border-radius:var(--syn-radius-md);overflow:hidden}
+.btn-vg-header{background:var(--syn-bg-sunken);padding:8px 12px;font-size:10px;font-weight:500;color:var(--syn-text-tertiary);letter-spacing:0.06em;text-transform:uppercase;border-bottom:0.5px solid var(--syn-border-default);border-right:0.5px solid var(--syn-border-subtle)}
+.btn-vg-header:last-child{border-right:none}
+.btn-vg-row-label{padding:0 12px;display:flex;align-items:center;font-size:11px;font-weight:500;color:var(--syn-text-secondary);border-right:0.5px solid var(--syn-border-subtle);border-top:0.5px solid var(--syn-border-subtle)}
+.btn-vg-cell{padding:14px 12px;display:flex;align-items:center;justify-content:center;border-right:0.5px solid var(--syn-border-subtle);border-top:0.5px solid var(--syn-border-subtle)}
+.btn-vg-cell:last-child{border-right:none}
+
+/* States grid */
+.states-row{display:grid;grid-template-columns:repeat(6,1fr);gap:16px;align-items:end}
+.state-item{display:flex;flex-direction:column;align-items:center;gap:8px}
+.state-label{font-size:10px;font-weight:500;color:var(--syn-text-tertiary);letter-spacing:0.04em;text-transform:uppercase}
+.state-token{font-size:10px;font-family:'Courier New',monospace;color:var(--syn-text-accent-mid)}
+
+/* ═══════════════════════════════════
+   FORMULAIRES
+═══════════════════════════════════ */
+.form-group{margin-bottom:16px}
+.form-label{display:block;font-size:12px;font-weight:500;color:var(--syn-text-secondary);margin-bottom:5px}
+.form-label .required{color:var(--syn-error-main);margin-left:2px}
+.form-input{
+  width:100%;padding:7px 10px;
+  background:var(--syn-bg-surface);
+  border:0.5px solid var(--syn-border-default);
+  border-radius:var(--syn-radius-xs);
+  font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-size:13px;
+  color:var(--syn-text-primary);
+  outline:none;transition:border-color var(--syn-dur-fast) var(--syn-timing);
+  appearance:none;
+}
+.form-input::placeholder{color:var(--syn-text-placeholder)}
+.form-input:focus{border-color:var(--syn-border-accent);box-shadow:none}
+.form-input:disabled{background:var(--syn-bg-sunken);color:var(--syn-text-disabled);cursor:not-allowed}
+.form-input.input-error{border-color:var(--syn-error-main)}
+.form-input.input-success{border-color:var(--syn-success-main)}
+.form-helper{font-size:11px;color:var(--syn-text-tertiary);margin-top:4px}
+.form-helper.error{color:var(--syn-error-text)}
+.form-helper.success{color:var(--syn-success-text)}
+
+/* Input avec icône */
+.input-wrap{position:relative}
+.input-icon-l{position:absolute;left:10px;top:50%;transform:translateY(-50%);width:14px;height:14px;color:var(--syn-text-tertiary);pointer-events:none}
+.input-icon-r{position:absolute;right:10px;top:50%;transform:translateY(-50%);width:14px;height:14px;color:var(--syn-text-tertiary);pointer-events:none}
+.form-input.has-icon-l{padding-left:32px}
+.form-input.has-icon-r{padding-right:32px}
+
+/* Select */
+.form-select{
+  width:100%;padding:7px 32px 7px 10px;
+  background:var(--syn-bg-surface);
+  border:0.5px solid var(--syn-border-default);
+  border-radius:var(--syn-radius-xs);
+  font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-size:13px;
+  color:var(--syn-text-primary);outline:none;
+  cursor:pointer;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M2 4l4 4 4-4' stroke='%236B7A8D' stroke-width='1.2' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 10px center;
+  appearance:none;-webkit-appearance:none;
+  transition:border-color var(--syn-dur-fast) var(--syn-timing);
+}
+.form-select:focus{border-color:var(--syn-border-accent)}
+
+/* Textarea */
+.form-textarea{
+  width:100%;padding:8px 10px;
+  background:var(--syn-bg-surface);
+  border:0.5px solid var(--syn-border-default);
+  border-radius:var(--syn-radius-xs);
+  font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-size:13px;
+  color:var(--syn-text-primary);outline:none;
+  resize:vertical;min-height:80px;
+  transition:border-color var(--syn-dur-fast) var(--syn-timing);
+}
+.form-textarea::placeholder{color:var(--syn-text-placeholder)}
+.form-textarea:focus{border-color:var(--syn-border-accent)}
+
+/* ── CHECKBOX & RADIO ── */
+.check-group{display:flex;align-items:center;gap:10px;cursor:pointer;user-select:none}
+.check-input{
+  width:16px;height:16px;
+  border:0.5px solid var(--syn-border-strong);
+  border-radius:var(--syn-radius-xs);
+  background:var(--syn-bg-surface);
+  appearance:none;-webkit-appearance:none;
+  cursor:pointer;flex-shrink:0;
+  transition:all var(--syn-dur-fast) var(--syn-timing);
+  position:relative;outline:none;
+}
+.check-input:checked{
+  background:var(--syn-accent);border-color:var(--syn-accent);
+}
+.check-input:checked::after{
+  content:'';position:absolute;
+  left:4px;top:1px;width:5px;height:9px;
+  border:1.5px solid white;border-top:none;border-left:none;
+  transform:rotate(45deg);
+}
+.check-input:focus-visible{outline:2px solid var(--syn-border-focus);outline-offset:2px}
+.check-label{font-size:13px;color:var(--syn-text-primary)}
+
+.radio-input{border-radius:50%}
+.radio-input:checked::after{
+  content:'';position:absolute;
+  top:50%;left:50%;transform:translate(-50%,-50%);
+  width:6px;height:6px;border-radius:50%;background:white;
+}
+.radio-input:checked{background:var(--syn-accent);border-color:var(--syn-accent)}
+
+/* ── TOGGLE SWITCH ── */
+.switch-wrap{display:flex;align-items:center;gap:10px;cursor:pointer}
+.switch-track{
+  width:36px;height:20px;border-radius:99px;
+  background:var(--syn-border-strong);
+  border:0.5px solid var(--syn-border-strong);
+  position:relative;cursor:pointer;
+  transition:background var(--syn-dur-fast) var(--syn-timing),border-color var(--syn-dur-fast) var(--syn-timing);
+  flex-shrink:0;
+}
+.switch-track.on{background:var(--syn-accent);border-color:var(--syn-accent)}
+.switch-thumb{
+  position:absolute;top:2px;left:2px;
+  width:14px;height:14px;border-radius:50%;
+  background:white;
+  transition:transform var(--syn-dur-fast) var(--syn-timing);
+}
+.switch-track.on .switch-thumb{transform:translateX(16px)}
+.switch-label{font-size:13px;color:var(--syn-text-primary)}
+
+/* ── BADGES ── */
+.badge{
+  display:inline-flex;align-items:center;gap:5px;
+  font-size:11px;font-weight:500;
+  padding:2px 8px;border-radius:var(--syn-radius-xs);
+  border:0.5px solid;
+  white-space:nowrap;
+}
+.badge-info{background:var(--syn-info-bg);color:var(--syn-info-text);border-color:var(--syn-info-border)}
+.badge-success{background:var(--syn-success-bg);color:var(--syn-success-text);border-color:var(--syn-success-border)}
+.badge-warning{background:var(--syn-warning-bg);color:var(--syn-warning-text);border-color:var(--syn-warning-border)}
+.badge-error{background:var(--syn-error-bg);color:var(--syn-error-text);border-color:var(--syn-error-border)}
+.badge-neutral{background:var(--syn-bg-sunken);color:var(--syn-text-tertiary);border-color:var(--syn-border-default)}
+.badge-accent{background:var(--syn-accent-subtle);color:var(--syn-text-accent);border-color:var(--syn-info-border)}
+.badge-dot{width:6px;height:6px;border-radius:50%;flex-shrink:0}
+
+/* ── AVATARS ── */
+.avatar{
+  border-radius:50%;
+  display:inline-flex;align-items:center;justify-content:center;
+  font-weight:600;border:0.5px solid var(--syn-border-default);
+  flex-shrink:0;position:relative;overflow:hidden;
+  background:var(--syn-accent-subtle);color:var(--syn-text-accent);
+}
+.avatar-sm{width:24px;height:24px;font-size:9px}
+.avatar-md{width:32px;height:32px;font-size:11px}
+.avatar-lg{width:40px;height:40px;font-size:13px}
+.avatar-xl{width:48px;height:48px;font-size:16px}
+.avatar-wrap{position:relative;display:inline-flex}
+.avatar-status{
+  position:absolute;bottom:0;right:0;
+  width:9px;height:9px;border-radius:50%;
+  border:1.5px solid var(--syn-bg-surface);
+}
+.status-online{background:var(--syn-success-main)}
+.status-away{background:var(--syn-warning-main)}
+.status-offline{background:var(--syn-border-strong)}
+
+/* Avatar group */
+.avatar-group{display:flex}
+.avatar-group .avatar{margin-left:-8px;border:1.5px solid var(--syn-bg-surface)}
+.avatar-group .avatar:first-child{margin-left:0}
+.avatar-count{background:var(--syn-bg-sunken);color:var(--syn-text-tertiary);font-size:10px;font-weight:600;border:1.5px solid var(--syn-bg-surface)}
+
+/* ── TOOLTIP ── */
+.tooltip-wrap{position:relative;display:inline-flex;align-items:center}
+.tooltip{
+  position:absolute;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%);
+  background:#0F1724;color:white;
+  font-size:11px;font-weight:500;
+  padding:5px 10px;border-radius:var(--syn-radius-xs);
+  white-space:nowrap;pointer-events:none;
+  z-index:50;
+}
+[data-theme="dark"] .tooltip{background:var(--syn-bg-elevated);border:0.5px solid var(--syn-border-default)}
+.tooltip::after{
+  content:'';position:absolute;top:100%;left:50%;transform:translateX(-50%);
+  border:4px solid transparent;border-top-color:#0F1724;
+}
+[data-theme="dark"] .tooltip::after{border-top-color:var(--syn-bg-elevated)}
+
+/* Tooltip right */
+.tooltip-right{position:absolute;left:calc(100% + 8px);top:50%;transform:translateY(-50%);bottom:auto}
+.tooltip-right::after{top:50%;left:-8px;transform:translateY(-50%);border-top-color:transparent;border-right-color:#0F1724}
+[data-theme="dark"] .tooltip-right::after{border-top-color:transparent;border-right-color:var(--syn-bg-elevated)}
+
+/* ── CHIP / TAG ── */
+.chip{
+  display:inline-flex;align-items:center;gap:5px;
+  font-size:12px;font-weight:500;padding:4px 10px;
+  border-radius:var(--syn-radius-xs);
+  border:0.5px solid var(--syn-border-default);
+  background:var(--syn-bg-surface);color:var(--syn-text-secondary);
+  cursor:pointer;transition:all var(--syn-dur-fast) var(--syn-timing);
+}
+.chip:hover{border-color:var(--syn-border-accent);color:var(--syn-text-accent)}
+.chip.active{background:var(--syn-accent-subtle);border-color:var(--syn-info-border);color:var(--syn-text-accent)}
+.chip-close{width:14px;height:14px;display:flex;align-items:center;justify-content:center;border-radius:50%;color:var(--syn-text-tertiary)}
+.chip-close:hover{background:var(--syn-border-subtle);color:var(--syn-text-primary)}
+
+/* ── SEPARATOR ── */
+.separator{height:0.5px;background:var(--syn-border-default);margin:16px 0}
+.separator-labeled{display:flex;align-items:center;gap:12px;margin:16px 0}
+.separator-labeled::before,.separator-labeled::after{content:'';flex:1;height:0.5px;background:var(--syn-border-subtle)}
+.separator-label{font-size:11px;font-weight:500;color:var(--syn-text-tertiary);white-space:nowrap;letter-spacing:0.04em}
+
+/* ── RULE BLOCKS ── */
+.rule-block{padding:10px 14px;border-radius:var(--syn-radius-sm);font-size:12px;margin-bottom:6px;display:flex;align-items:flex-start;gap:10px}
+.rule-block::before{content:'';width:2.5px;min-height:16px;border-radius:2px;flex-shrink:0;margin-top:1px}
+.rule-block.forbidden{background:var(--syn-error-bg);color:var(--syn-error-text)}
+.rule-block.forbidden::before{background:var(--syn-error-main)}
+.rule-block.required{background:var(--syn-success-bg);color:var(--syn-success-text)}
+.rule-block.required::before{background:var(--syn-success-main)}
+.rule-block.warning{background:var(--syn-warning-bg);color:var(--syn-warning-text)}
+.rule-block.warning::before{background:var(--syn-warning-main)}
+.rule-title{font-weight:600}
+.rule-detail{font-size:11px;margin-top:2px;opacity:0.85}
+
+/* ── TOKEN TABLE ── */
+.token-table{width:100%;border-collapse:collapse}
+.token-table th{font-size:10px;font-weight:500;color:var(--syn-text-tertiary);letter-spacing:0.06em;text-transform:uppercase;padding:6px 10px;border-bottom:0.5px solid var(--syn-border-default);text-align:left;background:var(--syn-bg-sunken)}
+.token-table td{padding:7px 10px;border-bottom:0.5px solid var(--syn-border-subtle);font-size:11.5px;vertical-align:middle}
+.token-table tr:hover td{background:var(--syn-accent-subtle)}
+.token-table tr:last-child td{border-bottom:none}
+.tok{font-family:'Courier New',monospace;font-size:11px;color:var(--syn-text-accent-mid);cursor:pointer}
+.tok:hover{color:var(--syn-accent)}
+
+.copy-feedback{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--syn-bg-elevated);color:var(--syn-text-primary);border:0.5px solid var(--syn-border-default);border-radius:var(--syn-radius-md);padding:8px 16px;font-size:12px;font-weight:500;z-index:999;opacity:0;transition:opacity var(--syn-dur-fast) var(--syn-timing);pointer-events:none;backdrop-filter:blur(8px)}
+.copy-feedback.show{opacity:1}
+</style>
+</head>
+<body>
+
+<nav class="navbar">
+  <a class="nav-back" href="index.html">
+    <svg viewBox="0 0 16 16"><polyline points="10 3 5 8 10 13"/></svg>Design System
+  </a>
+  <div class="nav-sep"></div>
+  <span class="nav-pill">CG-05</span>&nbsp;&nbsp;
+  <span class="nav-title">Composants Fondamentaux</span>
+  <div class="ns"></div>
+  <div class="toggle-wrap">
+    <span class="toggle-label" id="lbl">Clair</span>
+    <button class="toggle-btn" onclick="toggleTheme()" aria-label="Basculer thème"></button>
+  </div>
+</nav>
+
+<div class="layout">
+<aside class="sidebar">
+  <div class="sb-group-label">Boutons</div>
+  <div class="sb-item active" onclick="goTo('btn-variantes')"><div class="sb-num">1</div>Variantes</div>
+  <div class="sb-item" onclick="goTo('btn-tailles')"><div class="sb-num">2</div>Tailles</div>
+  <div class="sb-item" onclick="goTo('btn-etats')"><div class="sb-num">3</div>États complets</div>
+  <div class="sb-item" onclick="goTo('btn-icones')"><div class="sb-num">4</div>Boutons + icônes</div>
+
+  <div class="sb-group-label">Formulaires</div>
+  <div class="sb-item" onclick="goTo('form-inputs')"><div class="sb-num">5</div>Inputs</div>
+  <div class="sb-item" onclick="goTo('form-selection')"><div class="sb-num">6</div>Checkbox, Radio, Toggle</div>
+
+  <div class="sb-group-label">Autres</div>
+  <div class="sb-item" onclick="goTo('badges')"><div class="sb-num">7</div>Badges &amp; Tags</div>
+  <div class="sb-item" onclick="goTo('avatars')"><div class="sb-num">8</div>Avatars</div>
+  <div class="sb-item" onclick="goTo('tooltips')"><div class="sb-num">9</div>Tooltips &amp; Chips</div>
+  <div class="sb-item" onclick="goTo('regles')"><div class="sb-num">10</div>Règles</div>
+</aside>
+
+<main class="content">
+
+<!-- ═══ 1. BOUTONS VARIANTES ═══ -->
+<section id="btn-variantes">
+  <div class="sec-header">
+    <div class="sec-num">1</div>
+    <div>
+      <div class="sec-title">Boutons — 5 variantes</div>
+      <div class="sec-desc">Survol, clic, focus clavier (Tab) — tous les états fonctionnent nativement. Le grain sur Primary est la signature SYNGESCO.</div>
+    </div>
+  </div>
+
+  <div class="btn-variante-grid">
+    <div class="btn-vg-header">Variante</div>
+    <div class="btn-vg-header">SM — 28px</div>
+    <div class="btn-vg-header">MD — 34px</div>
+    <div class="btn-vg-header">LG — 40px</div>
+    <div class="btn-vg-header">Token</div>
+
+    <div class="btn-vg-row-label">Primary</div>
+    <div class="btn-vg-cell"><button class="btn btn-primary btn-sm">Valider</button></div>
+    <div class="btn-vg-cell"><button class="btn btn-primary btn-md">Valider</button></div>
+    <div class="btn-vg-cell"><button class="btn btn-primary btn-lg">Valider les notes</button></div>
+    <div class="btn-vg-cell"><code class="tok">btn-primary</code></div>
+
+    <div class="btn-vg-row-label">Ghost</div>
+    <div class="btn-vg-cell"><button class="btn btn-ghost btn-sm">Annuler</button></div>
+    <div class="btn-vg-cell"><button class="btn btn-ghost btn-md">Annuler</button></div>
+    <div class="btn-vg-cell"><button class="btn btn-ghost btn-lg">Annuler l'action</button></div>
+    <div class="btn-vg-cell"><code class="tok">btn-ghost</code></div>
+
+    <div class="btn-vg-row-label">Minimal</div>
+    <div class="btn-vg-cell"><button class="btn btn-minimal btn-sm">Voir tout</button></div>
+    <div class="btn-vg-cell"><button class="btn btn-minimal btn-md">Voir tout</button></div>
+    <div class="btn-vg-cell"><button class="btn btn-minimal btn-lg">Voir tous les apprenants</button></div>
+    <div class="btn-vg-cell"><code class="tok">btn-minimal</code></div>
+
+    <div class="btn-vg-row-label">Danger</div>
+    <div class="btn-vg-cell"><button class="btn btn-danger btn-sm">Supprimer</button></div>
+    <div class="btn-vg-cell"><button class="btn btn-danger btn-md">Supprimer</button></div>
+    <div class="btn-vg-cell"><button class="btn btn-danger btn-lg">Supprimer le compte</button></div>
+    <div class="btn-vg-cell"><code class="tok">btn-danger</code></div>
+
+    <div class="btn-vg-row-label">Success</div>
+    <div class="btn-vg-cell"><button class="btn btn-success btn-sm">Confirmer</button></div>
+    <div class="btn-vg-cell"><button class="btn btn-success btn-md">Confirmer</button></div>
+    <div class="btn-vg-cell"><button class="btn btn-success btn-lg">Confirmer le paiement</button></div>
+    <div class="btn-vg-cell"><code class="tok">btn-success</code></div>
+  </div>
+
+  <div style="margin-top:12px;font-size:11px;color:var(--syn-text-tertiary)">✦ Survoler, cliquer, et utiliser Tab pour voir les états interactifs réels.</div>
+</section>
+
+<!-- ═══ 2. BOUTONS TAILLES ═══ -->
+<section id="btn-tailles">
+  <div class="sec-header">
+    <div class="sec-num">2</div>
+    <div>
+      <div class="sec-title">Tailles — Dimensions exactes</div>
+      <div class="sec-desc">3 tailles de boutons avec leurs tokens de padding. La hauteur est fixe pour chaque taille.</div>
+    </div>
+  </div>
+
+  <div class="comp-card">
+    <div class="comp-header">Comparaison des 3 tailles</div>
+    <div class="comp-body">
+      <div style="display:flex;align-items:flex-end;gap:20px;flex-wrap:wrap">
+        <div style="display:flex;flex-direction:column;align-items:center;gap:8px">
+          <button class="btn btn-primary btn-sm">Petit</button>
+          <div style="text-align:center">
+            <div style="font-size:10px;font-weight:500;color:var(--syn-text-tertiary);letter-spacing:0.05em;text-transform:uppercase">SM</div>
+            <div style="font-size:11px;font-family:'Courier New',monospace;color:var(--syn-text-accent-mid);margin-top:2px">h:28px</div>
+            <div style="font-size:10px;color:var(--syn-text-tertiary)">5px 10px · fs:11</div>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:8px">
+          <button class="btn btn-primary btn-md">Standard</button>
+          <div style="text-align:center">
+            <div style="font-size:10px;font-weight:500;color:var(--syn-text-tertiary);letter-spacing:0.05em;text-transform:uppercase">MD ★</div>
+            <div style="font-size:11px;font-family:'Courier New',monospace;color:var(--syn-text-accent-mid);margin-top:2px">h:34px</div>
+            <div style="font-size:10px;color:var(--syn-text-tertiary)">8px 16px · fs:12</div>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:8px">
+          <button class="btn btn-primary btn-lg">Grand bouton</button>
+          <div style="text-align:center">
+            <div style="font-size:10px;font-weight:500;color:var(--syn-text-tertiary);letter-spacing:0.05em;text-transform:uppercase">LG</div>
+            <div style="font-size:11px;font-family:'Courier New',monospace;color:var(--syn-text-accent-mid);margin-top:2px">h:40px</div>
+            <div style="font-size:10px;color:var(--syn-text-tertiary)">10px 20px · fs:13</div>
+          </div>
+        </div>
+        <div style="flex:1;padding-left:20px;border-left:0.5px solid var(--syn-border-subtle)">
+          <div style="font-size:11px;font-weight:500;color:var(--syn-text-secondary);margin-bottom:8px">Usage par contexte</div>
+          <div style="font-size:11px;color:var(--syn-text-tertiary);display:flex;flex-direction:column;gap:5px">
+            <div><span style="font-family:'Courier New',monospace;color:var(--syn-text-accent-mid)">SM</span> — Actions dans tableaux, badges-actions, dropdowns</div>
+            <div><span style="font-family:'Courier New',monospace;color:var(--syn-text-accent-mid)">MD</span> — Taille standard · 90% des cas d'usage</div>
+            <div><span style="font-family:'Courier New',monospace;color:var(--syn-text-accent-mid)">LG</span> — CTA principal de page, modales importantes</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 3. ÉTATS COMPLETS ═══ -->
+<section id="btn-etats">
+  <div class="sec-header">
+    <div class="sec-num">3</div>
+    <div>
+      <div class="sec-title">États complets — Bouton Primary MD</div>
+      <div class="sec-desc">6 états obligatoires pour chaque bouton SYNGESCO. Le bouton interactif au centre fonctionne réellement.</div>
+    </div>
+  </div>
+
+  <div class="comp-card">
+    <div class="comp-header">États statiques (visualisation de référence)</div>
+    <div class="comp-body">
+      <div class="states-row">
+        <div class="state-item">
+          <div class="state-label">Default</div>
+          <button class="btn btn-primary btn-md">Valider</button>
+          <div class="state-token">background:<br>--syn-accent</div>
+        </div>
+        <div class="state-item">
+          <div class="state-label">Hover</div>
+          <button class="btn btn-primary btn-md btn-state-hover">Valider</button>
+          <div class="state-token">background:<br>--syn-accent-hover</div>
+        </div>
+        <div class="state-item">
+          <div class="state-label">Focus</div>
+          <button class="btn btn-primary btn-md btn-state-focus">Valider</button>
+          <div class="state-token">outline: 2px<br>--syn-border-focus</div>
+        </div>
+        <div class="state-item">
+          <div class="state-label">Active</div>
+          <button class="btn btn-primary btn-md btn-state-active">Valider</button>
+          <div class="state-token">background:<br>--syn-accent-active</div>
+        </div>
+        <div class="state-item">
+          <div class="state-label">Loading</div>
+          <button class="btn btn-primary btn-md" style="cursor:wait">
+            <div class="spinner"></div>Traitement
+          </button>
+          <div class="state-token">cursor: wait<br>spinner animé</div>
+        </div>
+        <div class="state-item">
+          <div class="state-label">Disabled</div>
+          <button class="btn btn-primary btn-md btn-state-disabled" disabled>Valider</button>
+          <div class="state-token">bg: --syn-bg-sunken<br>cursor: not-allowed</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="comp-card">
+    <div class="comp-header">Ghost — États complets</div>
+    <div class="comp-body">
+      <div class="states-row">
+        <div class="state-item">
+          <div class="state-label">Default</div>
+          <button class="btn btn-ghost btn-md">Annuler</button>
+        </div>
+        <div class="state-item">
+          <div class="state-label">Hover</div>
+          <button class="btn btn-ghost btn-md" style="background:var(--syn-bg-sunken);border-color:var(--syn-border-accent);color:var(--syn-text-primary)">Annuler</button>
+        </div>
+        <div class="state-item">
+          <div class="state-label">Focus</div>
+          <button class="btn btn-ghost btn-md btn-state-focus">Annuler</button>
+        </div>
+        <div class="state-item">
+          <div class="state-label">Active</div>
+          <button class="btn btn-ghost btn-md" style="background:var(--syn-accent-subtle);border-color:var(--syn-accent)">Annuler</button>
+        </div>
+        <div class="state-item">
+          <div class="state-label">Loading</div>
+          <button class="btn btn-ghost btn-md" style="cursor:wait">
+            <div class="spinner spinner-dark"></div>…
+          </button>
+        </div>
+        <div class="state-item">
+          <div class="state-label">Disabled</div>
+          <button class="btn btn-ghost btn-md" disabled style="color:var(--syn-text-disabled);border-color:var(--syn-border-subtle);cursor:not-allowed">Annuler</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="comp-card">
+    <div class="comp-header">Transitions — Valeurs exactes</div>
+    <div class="comp-body">
+      <table class="token-table">
+        <tr><th>Propriété</th><th>Valeur</th><th>Token</th></tr>
+        <tr><td>Durée</td><td style="font-family:'Courier New',monospace;font-size:11px;color:var(--syn-text-secondary)">150ms</td><td><span class="tok" onclick="copyTok('--syn-dur-fast')">--syn-dur-fast</span></td></tr>
+        <tr><td>Courbe</td><td style="font-family:'Courier New',monospace;font-size:11px;color:var(--syn-text-secondary)">linear</td><td><span class="tok" onclick="copyTok('--syn-timing')">--syn-timing</span></td></tr>
+        <tr><td>Propriétés animées</td><td style="font-family:'Courier New',monospace;font-size:11px;color:var(--syn-text-secondary)">background, border-color, color</td><td>—</td></tr>
+        <tr><td>Focus ring</td><td style="font-family:'Courier New',monospace;font-size:11px;color:var(--syn-text-secondary)">outline: 2px solid · offset: 2px</td><td><span class="tok" onclick="copyTok('--syn-border-focus')">--syn-border-focus</span></td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 4. BOUTONS + ICÔNES ═══ -->
+<section id="btn-icones">
+  <div class="sec-header">
+    <div class="sec-num">4</div>
+    <div>
+      <div class="sec-title">Boutons avec icônes &amp; groupes</div>
+      <div class="sec-desc">Gap fixe de 6px entre icône et label. Icônes SVG 14px en SM, 16px en MD, 18px en LG.</div>
+    </div>
+  </div>
+
+  <div class="comp-card">
+    <div class="comp-header">Icône + Texte</div>
+    <div class="comp-body" style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+      <button class="btn btn-primary btn-md">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+        Valider les notes
+      </button>
+      <button class="btn btn-ghost btn-md">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Exporter CSV
+      </button>
+      <button class="btn btn-minimal btn-md">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        Rechercher
+      </button>
+      <button class="btn btn-danger btn-md">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 01-2 2H8a2 2 0 01-2-2L5 6"/><path d="M10 11v6M14 11v6"/></svg>
+        Supprimer
+      </button>
+    </div>
+  </div>
+
+  <div class="comp-card">
+    <div class="comp-header">Icon-only (bouton icône seul) &amp; Groupes</div>
+    <div class="comp-body" style="display:flex;gap:20px;align-items:center;flex-wrap:wrap">
+      <!-- Icon only -->
+      <div style="display:flex;gap:6px">
+        <button class="btn btn-primary btn-md" style="width:34px;padding:0" title="Valider">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+        </button>
+        <button class="btn btn-ghost btn-md" style="width:34px;padding:0" title="Modifier">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+        </button>
+        <button class="btn btn-ghost btn-md" style="width:34px;padding:0" title="Supprimer">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/></svg>
+        </button>
+      </div>
+      <!-- Button group -->
+      <div style="display:flex;gap:8px;align-items:center">
+        <button class="btn btn-primary btn-md">Publier le bulletin</button>
+        <button class="btn btn-ghost btn-md">Aperçu</button>
+      </div>
+      <!-- Split button / action -->
+      <div style="display:flex">
+        <button class="btn btn-primary btn-md" style="border-radius:4px 0 0 4px">Générer</button>
+        <button class="btn btn-primary btn-md" style="border-radius:0 4px 4px 0;border-left:0.5px solid rgba(255,255,255,0.2);padding:0 8px">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 5. INPUTS ═══ -->
+<section id="form-inputs">
+  <div class="sec-header">
+    <div class="sec-num">5</div>
+    <div>
+      <div class="sec-title">Champs de formulaire</div>
+      <div class="sec-desc">Inputs, selects, textareas avec tous leurs états. Cliquer dans les champs pour voir l'état focus en direct.</div>
+    </div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px">
+    <!-- Left column: standard inputs -->
+    <div>
+      <div class="subsec-title" style="margin-top:0">États des inputs</div>
+
+      <div class="form-group">
+        <label class="form-label">Default — vide</label>
+        <input type="text" class="form-input" placeholder="Ex : Ngoma Jean-Baptiste">
+        <div class="form-helper">Cliquer pour voir l'état focus</div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Filled — valeur saisie</label>
+        <input type="text" class="form-input" value="Mouamba Carine">
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Erreur <span class="required">*</span></label>
+        <input type="text" class="form-input input-error" value="12345">
+        <div class="form-helper error">Format invalide — entrez un nom complet</div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Succès — validé</label>
+        <input type="text" class="form-input input-success" value="Jean-Baptiste Ngoma">
+        <div class="form-helper success">Nom validé et reconnu dans le système</div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Disabled</label>
+        <input type="text" class="form-input" value="Champ non modifiable" disabled>
+        <div class="form-helper">Ce champ est en lecture seule</div>
+      </div>
+    </div>
+
+    <!-- Right column: types and variations -->
+    <div>
+      <div class="subsec-title" style="margin-top:0">Types et variantes</div>
+
+      <div class="form-group">
+        <label class="form-label">Input avec icône gauche</label>
+        <div class="input-wrap">
+          <svg class="input-icon-l" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="text" class="form-input has-icon-l" placeholder="Rechercher un apprenant…">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Select / Dropdown</label>
+        <select class="form-select">
+          <option value="">Sélectionner une classe</option>
+          <option>6ème A — 38 apprenants</option>
+          <option>4ème B — 42 apprenants</option>
+          <option>Terminale C — 36 apprenants</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Textarea</label>
+        <textarea class="form-textarea" placeholder="Observations sur l'apprenant…">L'apprenant a montré des progrès significatifs ce trimestre.</textarea>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Input numérique — Frais scolaires (FCFA)</label>
+        <div class="input-wrap">
+          <input type="text" class="form-input has-icon-r" value="45 000">
+          <span class="input-icon-r" style="width:auto;font-size:10px;font-weight:500;color:var(--syn-text-tertiary);right:8px">FCFA</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tokens table -->
+  <div class="subsec-title">Tokens des champs</div>
+  <table class="token-table">
+    <tr><th>État</th><th>border</th><th>background</th><th>Padding</th></tr>
+    <tr><td style="font-weight:500">Default</td><td class="tok" onclick="copyTok('--syn-border-default')">--syn-border-default</td><td class="tok" onclick="copyTok('--syn-bg-surface')">--syn-bg-surface</td><td style="font-family:'Courier New',monospace;font-size:11px;color:var(--syn-text-secondary)">7px 10px</td></tr>
+    <tr><td style="font-weight:500">Focus</td><td class="tok" onclick="copyTok('--syn-border-accent')">--syn-border-accent</td><td class="tok" onclick="copyTok('--syn-bg-surface')">--syn-bg-surface</td><td style="font-family:'Courier New',monospace;font-size:11px;color:var(--syn-text-secondary)">7px 10px</td></tr>
+    <tr><td style="font-weight:500">Error</td><td class="tok" onclick="copyTok('--syn-error-main')">--syn-error-main</td><td class="tok" onclick="copyTok('--syn-bg-surface')">--syn-bg-surface</td><td style="font-family:'Courier New',monospace;font-size:11px;color:var(--syn-text-secondary)">7px 10px</td></tr>
+    <tr><td style="font-weight:500">Disabled</td><td class="tok" onclick="copyTok('--syn-border-subtle')">--syn-border-subtle</td><td class="tok" onclick="copyTok('--syn-bg-sunken')">--syn-bg-sunken</td><td style="font-family:'Courier New',monospace;font-size:11px;color:var(--syn-text-secondary)">7px 10px</td></tr>
+  </table>
+</section>
+
+<!-- ═══ 6. CHECKBOX, RADIO, TOGGLE ═══ -->
+<section id="form-selection">
+  <div class="sec-header">
+    <div class="sec-num">6</div>
+    <div>
+      <div class="sec-title">Checkbox, Radio &amp; Toggle</div>
+      <div class="sec-desc">Composants de sélection interactifs. Cliquer pour changer l'état.</div>
+    </div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px">
+    <!-- Checkboxes -->
+    <div class="comp-card">
+      <div class="comp-header">Checkbox</div>
+      <div class="comp-body" style="display:flex;flex-direction:column;gap:12px">
+        <label class="check-group">
+          <input type="checkbox" class="check-input" checked>
+          <span class="check-label">Validé</span>
+        </label>
+        <label class="check-group">
+          <input type="checkbox" class="check-input">
+          <span class="check-label">En attente</span>
+        </label>
+        <label class="check-group">
+          <input type="checkbox" class="check-input" disabled>
+          <span class="check-label" style="color:var(--syn-text-disabled)">Désactivé</span>
+        </label>
+        <label class="check-group">
+          <input type="checkbox" class="check-input" checked disabled>
+          <span class="check-label" style="color:var(--syn-text-disabled)">Coché désactivé</span>
+        </label>
+      </div>
+    </div>
+
+    <!-- Radios -->
+    <div class="comp-card">
+      <div class="comp-header">Radio</div>
+      <div class="comp-body" style="display:flex;flex-direction:column;gap:12px">
+        <label class="check-group">
+          <input type="radio" name="demo-r" class="check-input radio-input" checked>
+          <span class="check-label">Admis</span>
+        </label>
+        <label class="check-group">
+          <input type="radio" name="demo-r" class="check-input radio-input">
+          <span class="check-label">Redoublant</span>
+        </label>
+        <label class="check-group">
+          <input type="radio" name="demo-r" class="check-input radio-input">
+          <span class="check-label">Orienté</span>
+        </label>
+        <label class="check-group">
+          <input type="radio" name="demo-r" class="check-input radio-input" disabled>
+          <span class="check-label" style="color:var(--syn-text-disabled)">Désactivé</span>
+        </label>
+      </div>
+    </div>
+
+    <!-- Toggles -->
+    <div class="comp-card">
+      <div class="comp-header">Toggle Switch</div>
+      <div class="comp-body" style="display:flex;flex-direction:column;gap:14px">
+        <div class="switch-wrap" onclick="toggleSwitch('sw1')">
+          <div class="switch-track on" id="sw1"><div class="switch-thumb"></div></div>
+          <span class="switch-label">Notifications SMS</span>
+        </div>
+        <div class="switch-wrap" onclick="toggleSwitch('sw2')">
+          <div class="switch-track" id="sw2"><div class="switch-thumb"></div></div>
+          <span class="switch-label">Alertes email</span>
+        </div>
+        <div class="switch-wrap" onclick="toggleSwitch('sw3')">
+          <div class="switch-track on" id="sw3"><div class="switch-thumb"></div></div>
+          <span class="switch-label">Mode hors-ligne</span>
+        </div>
+        <div class="switch-wrap" style="opacity:0.45;cursor:not-allowed">
+          <div class="switch-track" id="sw4"><div class="switch-thumb"></div></div>
+          <span class="switch-label" style="color:var(--syn-text-disabled)">TOTP (désactivé)</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 7. BADGES ═══ -->
+<section id="badges">
+  <div class="sec-header">
+    <div class="sec-num">7</div>
+    <div>
+      <div class="sec-title">Badges &amp; Tags de statut</div>
+      <div class="sec-desc">6 variantes sémantiques. Avec ou sans dot de couleur. 3 tailles via font-size.</div>
+    </div>
+  </div>
+
+  <div class="comp-card">
+    <div class="comp-header">Variantes sémantiques</div>
+    <div class="comp-body" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+      <span class="badge badge-info">Info</span>
+      <span class="badge badge-success">Succès</span>
+      <span class="badge badge-warning">Alerte</span>
+      <span class="badge badge-error">Erreur</span>
+      <span class="badge badge-neutral">Neutre</span>
+      <span class="badge badge-accent">Accent</span>
+    </div>
+  </div>
+
+  <div class="comp-card">
+    <div class="comp-header">Avec dot de statut</div>
+    <div class="comp-body" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+      <span class="badge badge-success"><div class="badge-dot" style="background:var(--syn-success-main)"></div>En ligne · Synchronisé</span>
+      <span class="badge badge-warning"><div class="badge-dot" style="background:var(--syn-warning-main)"></div>Hors ligne · En attente</span>
+      <span class="badge badge-error"><div class="badge-dot" style="background:var(--syn-error-main)"></div>Échec sync · Vérifier</span>
+      <span class="badge badge-neutral"><div class="badge-dot" style="background:var(--syn-text-disabled)"></div>Inactif</span>
+    </div>
+  </div>
+
+  <div class="comp-card">
+    <div class="comp-header">Badges contextuels SYNGESCO</div>
+    <div class="comp-body" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+      <span class="badge badge-success">Admis</span>
+      <span class="badge badge-error">À risque décrochage</span>
+      <span class="badge badge-warning">Vigilance · 3 absences</span>
+      <span class="badge badge-info">Trimestre 2</span>
+      <span class="badge badge-neutral">Archivé</span>
+      <span class="badge badge-accent">CG-05 · Validé</span>
+      <span class="badge badge-success"><div class="badge-dot" style="background:var(--syn-success-main)"></div>Bulletin publié</span>
+      <span class="badge badge-warning"><div class="badge-dot" style="background:var(--syn-warning-main)"></div>Arriéré 35 000 FCFA</span>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 8. AVATARS ═══ -->
+<section id="avatars">
+  <div class="sec-header">
+    <div class="sec-num">8</div>
+    <div>
+      <div class="sec-title">Avatars</div>
+      <div class="sec-desc">4 tailles, initiales, indicateur de statut, groupe. Toujours circulaires.</div>
+    </div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px">
+    <div class="comp-card">
+      <div class="comp-header">Tailles</div>
+      <div class="comp-body" style="display:flex;gap:12px;align-items:center">
+        <div style="display:flex;flex-direction:column;align-items:center;gap:5px">
+          <div class="avatar avatar-sm">NJ</div>
+          <div style="font-size:9px;color:var(--syn-text-tertiary);font-family:'Courier New',monospace">24px</div>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:5px">
+          <div class="avatar avatar-md">NJ</div>
+          <div style="font-size:9px;color:var(--syn-text-tertiary);font-family:'Courier New',monospace">32px</div>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:5px">
+          <div class="avatar avatar-lg">NJ</div>
+          <div style="font-size:9px;color:var(--syn-text-tertiary);font-family:'Courier New',monospace">40px</div>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:5px">
+          <div class="avatar avatar-xl">NJ</div>
+          <div style="font-size:9px;color:var(--syn-text-tertiary);font-family:'Courier New',monospace">48px</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="comp-card">
+      <div class="comp-header">Indicateur de statut</div>
+      <div class="comp-body" style="display:flex;gap:16px;align-items:center">
+        <div style="display:flex;flex-direction:column;align-items:center;gap:8px">
+          <div class="avatar-wrap">
+            <div class="avatar avatar-lg">MC</div>
+            <div class="avatar-status status-online"></div>
+          </div>
+          <div style="font-size:10px;color:var(--syn-text-tertiary)">En ligne</div>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:8px">
+          <div class="avatar-wrap">
+            <div class="avatar avatar-lg" style="background:var(--syn-warning-bg);color:var(--syn-warning-text)">LP</div>
+            <div class="avatar-status status-away"></div>
+          </div>
+          <div style="font-size:10px;color:var(--syn-text-tertiary)">Absent</div>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:8px">
+          <div class="avatar-wrap">
+            <div class="avatar avatar-lg" style="background:var(--syn-bg-sunken);color:var(--syn-text-tertiary)">BK</div>
+            <div class="avatar-status status-offline"></div>
+          </div>
+          <div style="font-size:10px;color:var(--syn-text-tertiary)">Hors ligne</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="comp-card">
+      <div class="comp-header">Groupe d'avatars</div>
+      <div class="comp-body" style="display:flex;flex-direction:column;gap:14px">
+        <div>
+          <div style="font-size:10px;color:var(--syn-text-tertiary);margin-bottom:8px">Classe de Terminale A — 38 apprenants</div>
+          <div style="display:flex;align-items:center;gap:8px">
+            <div class="avatar-group">
+              <div class="avatar avatar-md">NJ</div>
+              <div class="avatar avatar-md" style="background:var(--syn-warning-bg);color:var(--syn-warning-text)">MC</div>
+              <div class="avatar avatar-md" style="background:var(--syn-success-bg);color:var(--syn-success-text)">LP</div>
+              <div class="avatar avatar-md avatar-count">+35</div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div style="font-size:10px;color:var(--syn-text-tertiary);margin-bottom:8px">Équipe enseignante — 4ème B</div>
+          <div class="avatar-group">
+            <div class="avatar avatar-sm" style="background:#EFF4FB;color:#4A87CE">SM</div>
+            <div class="avatar avatar-sm" style="background:#EDF7F1;color:#2D7A4F">AK</div>
+            <div class="avatar avatar-sm" style="background:#FEF6E8;color:#B5752A">BN</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 9. TOOLTIPS & CHIPS ═══ -->
+<section id="tooltips">
+  <div class="sec-header">
+    <div class="sec-num">9</div>
+    <div>
+      <div class="sec-title">Tooltips &amp; Chips de filtre</div>
+      <div class="sec-desc">Tooltips toujours visibles ici pour référence de design. Chips pour le filtrage des données.</div>
+    </div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+    <div class="comp-card">
+      <div class="comp-header">Tooltips — Positions</div>
+      <div class="comp-body" style="display:flex;gap:32px;align-items:center;padding:32px 16px;justify-content:center">
+        <div style="display:flex;flex-direction:column;align-items:center;gap:32px">
+          <!-- Top -->
+          <div style="position:relative;display:inline-flex">
+            <button class="btn btn-ghost btn-sm">Survol</button>
+            <div class="tooltip">Synchroniser avec le serveur</div>
+          </div>
+          <!-- Bottom -->
+          <div style="position:relative;display:inline-flex">
+            <button class="btn btn-ghost btn-sm">Survol</button>
+            <div class="tooltip" style="bottom:auto;top:calc(100% + 8px)">
+              Dernière sync : 14h32
+              <span style="position:absolute;bottom:100%;left:50%;transform:translateX(-50%);border:4px solid transparent;border-bottom-color:#0F1724"></span>
+            </div>
+          </div>
+        </div>
+        <div style="position:relative;display:inline-flex">
+          <button class="btn btn-ghost btn-sm">Survol</button>
+          <div class="tooltip tooltip-right">Ouvrir en plein écran</div>
+        </div>
+      </div>
+      <div style="padding:8px 14px;border-top:0.5px solid var(--syn-border-subtle);font-size:10px;color:var(--syn-text-tertiary)">Fond #0F1724 · fs:11 · padding 5px 10px · radius:4px · arrow:4px</div>
+    </div>
+
+    <div class="comp-card">
+      <div class="comp-header">Chips de filtre</div>
+      <div class="comp-body" style="display:flex;flex-direction:column;gap:12px">
+        <div style="display:flex;gap:6px;flex-wrap:wrap">
+          <div class="chip active">Tous les apprenants</div>
+          <div class="chip">Admis</div>
+          <div class="chip">À risque</div>
+          <div class="chip">Absents</div>
+        </div>
+        <div class="separator"></div>
+        <div style="font-size:10px;color:var(--syn-text-tertiary);margin-bottom:4px">Avec fermeture</div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap">
+          <div class="chip active">
+            Terminale A
+            <span class="chip-close">
+              <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </span>
+          </div>
+          <div class="chip active">
+            Brazzaville
+            <span class="chip-close">
+              <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </span>
+          </div>
+          <div class="chip">+ Filtrer</div>
+        </div>
+        <div style="font-size:10px;color:var(--syn-text-tertiary)">border-radius: --syn-radius-xs (4px) · No pill style</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 10. RÈGLES ═══ -->
+<section id="regles">
+  <div class="sec-header">
+    <div class="sec-num">10</div>
+    <div>
+      <div class="sec-title">Règles absolues — Composants fondamentaux</div>
+      <div class="sec-desc">Ces règles s'appliquent à chaque instance de chaque composant, sans exception.</div>
+    </div>
+  </div>
+
+  <div style="margin-bottom:20px">
+    <div class="subsec-title">Boutons — Interdictions</div>
+    <div class="rule-block forbidden"><div><div class="rule-title">Jamais de border-radius > 4px sur les boutons</div><div class="rule-detail">Les boutons SYNGESCO utilisent uniquement --syn-radius-xs (4px). Pas de boutons ronds, pas de style pill sur les boutons d'action.</div></div></div>
+    <div class="rule-block forbidden"><div><div class="rule-title">Jamais de dégradé sur les boutons (même Primary)</div><div class="rule-detail">Le grain remplace le dégradé. Un bouton primary avec dégradé et sans grain est invalide.</div></div></div>
+    <div class="rule-block forbidden"><div><div class="rule-title">Jamais de box-shadow sur les boutons</div><div class="rule-detail">Aucun effet d'élévation. L'interaction se signale par le changement de background, pas par une ombre.</div></div></div>
+    <div class="rule-block forbidden"><div><div class="rule-title">Jamais de bouton sans état :disabled défini</div><div class="rule-detail">Chaque bouton doit avoir un état disabled explicite (cursor: not-allowed, couleurs atténuées). Un bouton non-disabled mais inactif est un anti-pattern.</div></div></div>
+  </div>
+
+  <div style="margin-bottom:20px">
+    <div class="subsec-title">Boutons — Obligations</div>
+    <div class="rule-block required"><div><div class="rule-title">Grain opacity 0.17 obligatoire sur tous les boutons Primary</div><div class="rule-detail">C'est la règle numéro 1 de CG-04 rappelée ici : chaque bouton Primary porte le grain SYNGESCO.</div></div></div>
+    <div class="rule-block required"><div><div class="rule-title">Transition 150ms linear sur background et border-color</div><div class="rule-detail">Les 3 propriétés animées : background, border-color, color. Pas d'autres propriétés dans la transition.</div></div></div>
+    <div class="rule-block required"><div><div class="rule-title">:focus-visible avec outline 2px solid --syn-border-focus, offset 2px</div><div class="rule-detail">Obligatoire pour l'accessibilité clavier. Jamais outline:none sans alternative visible.</div></div></div>
+  </div>
+
+  <div>
+    <div class="subsec-title">Formulaires — Règles</div>
+    <div class="rule-block required"><div><div class="rule-title">Bordure 0.5px solid, jamais 1px sur les champs de formulaire</div><div class="rule-detail">Cohérent avec tous les autres composants SYNGESCO. 0.5px est la règle d'or.</div></div></div>
+    <div class="rule-block required"><div><div class="rule-title">Font-size 13px (--syn-text-md) dans les champs</div><div class="rule-detail">Jamais moins de 13px dans un input pour garantir la lisibilité sur tous les appareils.</div></div></div>
+    <div class="rule-block warning"><div><div class="rule-title">Le label apparaît toujours au-dessus du champ, jamais comme placeholder seul</div><div class="rule-detail">Le placeholder peut disparaître. Un label flottant (floating label) est une anti-pattern SYNGESCO — trop complexe pour les secrétaires novices.</div></div></div>
+  </div>
+</section>
+
+</main>
+</div>
+
+<div class="copy-feedback" id="copy-feedback">Copié</div>
+
+<script>
+function toggleTheme(){const h=document.documentElement;const d=h.getAttribute('data-theme')==='dark';h.setAttribute('data-theme',d?'light':'dark');document.getElementById('lbl').textContent=d?'Clair':'Sombre'}
+function goTo(id){document.getElementById(id)?.scrollIntoView({behavior:'smooth'})}
+function copyTok(tok){navigator.clipboard.writeText(tok).catch(()=>{});const f=document.getElementById('copy-feedback');f.textContent='var('+tok+') copié';f.classList.add('show');setTimeout(()=>f.classList.remove('show'),1600)}
+
+function toggleSwitch(id){
+  const t=document.getElementById(id);
+  t.classList.toggle('on');
+}
+
+const obs=new IntersectionObserver((e)=>{e.forEach(en=>{if(en.isIntersecting){document.querySelectorAll('.sb-item').forEach(i=>i.classList.remove('active'));const map={'btn-variantes':'btn-variantes','btn-tailles':'btn-tailles','btn-etats':'btn-etats','btn-icones':'btn-icones','form-inputs':'form-inputs','form-selection':'form-selection','badges':'badges','avatars':'avatars','tooltips':'tooltips','regles':'regles'};const k=map[en.target.id];if(k)document.querySelector(`.sb-item[onclick*="${k}"]`)?.classList.add('active')}})},{threshold:0.2,rootMargin:'-52px 0px 0px 0px'});
+document.querySelectorAll('section[id]').forEach(s=>obs.observe(s));
+</script>
+</body>
+</html>
